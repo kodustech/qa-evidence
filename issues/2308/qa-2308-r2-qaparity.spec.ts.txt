@@ -1,0 +1,30 @@
+// Evaluate the QA Mongo snapshot of rule gate fields with this checkout's real compile-hash gate.
+import * as fs from 'fs';
+import * as H from '@libs/common/utils/kody-rules/compile-hash';
+import { writeOut } from './stack';
+const SNAP = process.env.QA2308_SNAP!;
+it('qa parity', () => {
+    const rules = JSON.parse(fs.readFileSync(SNAP, 'utf8'));
+    const LIVE = new Date('2026-11-27T20:14:53Z');
+    const rows = rules.map((r: any) => {
+        const ca = (H as any).compileAttemptIsCurrent(r);
+        const cn = (H as any).contextNeedIsCurrent(r);
+        const legacy = (H as any).wasDeclinedByLegacyCosmeticGate ? (H as any).wasDeclinedByLegacyCosmeticGate(r) : null;
+        const at = r.compileAttempt?.attemptedAt ? new Date(r.compileAttempt.attemptedAt) : null;
+        return { org: r.organizationId, uuid: r.uuid, status: r.status, hasAttempt: !!r.compileAttempt, ca, cn, skip: ca && cn, legacyCosmetic: legacy, declineReason: r.compileAttempt?.declineReason ?? null, cosmeticSource: r.compileAttempt?.cosmeticSource ?? null, attemptAfterFix: at ? at >= LIVE : null, hasDetector: !!r.detector, ctxSource: r.contextNeed?.source ?? null };
+    });
+    const by = (f: (x: any) => any) => rows.reduce((a: any, x: any) => { const k = String(f(x)); a[k] = (a[k] || 0) + 1; return a; }, {});
+    const active = rows.filter((x: any) => x.status === 'active');
+    const summary = {
+        total: rows.length, active: active.length,
+        activeWithAttempt: active.filter((x: any) => x.hasAttempt).length,
+        activeWithAttempt_wouldSkip: active.filter((x: any) => x.hasAttempt && x.skip).length,
+        activeWithAttempt_wouldRecompile: active.filter((x: any) => x.hasAttempt && !x.skip).length,
+        recompileReasons: by((x: any) => (x.status === 'active' && x.hasAttempt && !x.skip ? `ca=${x.ca} cn=${x.cn} legacyCosmetic=${x.legacyCosmetic} decline=${x.declineReason} afterFix=${x.attemptAfterFix}` : 'n/a')),
+        activeNoAttempt: active.filter((x: any) => !x.hasAttempt).length,
+        attemptsAfterFix: active.filter((x: any) => x.attemptAfterFix).length,
+        attemptsAfterFix_notSettled: active.filter((x: any) => x.attemptAfterFix && !x.skip).map((x: any) => ({ org: x.org, uuid: x.uuid, ca: x.ca, cn: x.cn, declineReason: x.declineReason })),
+    };
+    writeOut('QAPARITY', { summary, notSkipped: rows.filter((x: any) => x.status === 'active' && x.hasAttempt && !x.skip) });
+    console.log(JSON.stringify(summary, null, 1));
+});
