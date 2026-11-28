@@ -1,0 +1,63 @@
+# QA #2308 audit item 2: cross-process WRITE race. Backfill worker process compiles unsettled rules with its model call HELD;
+# the API process (separate OS process) lands a text edit and a severity save on those rules and compiles them itself; then the
+# backfill call is released and its late writes hit the same rules.
+import sys, json, time, os, socket, urllib.request, threading
+sys.path.insert(0, os.path.dirname(__file__))
+from wpdrv import *
+if os.path.exists(EVENTS): os.remove(EVENTS)
+mongo("db.dropDatabase(); print(JSON.stringify({ok:1}))")
+def free_port():
+    s = socket.socket(); s.bind(('127.0.0.1', 0)); p = s.getsockname()[1]; s.close(); return p
+def start_api(tag):
+    port = free_port(); p = spawn(tag, 'api-server', port=str(port)); wait_ev(tag, 'api.listening', 240); return p, port
+def post(port, body):
+    req = urllib.request.Request(f'http://127.0.0.1:{port}/save', data=json.dumps(body).encode(), headers={'content-type': 'application/json'}, method='POST')
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r: return r.status, json.loads(r.read())
+    except urllib.error.HTTPError as e: return e.code, json.loads(e.read() or b'{}')
+def stop_api(p, port):
+    try: urllib.request.urlopen(urllib.request.Request(f'http://127.0.0.1:{port}/shutdown', data=b'{}', method='POST'), timeout=60).read()
+    except Exception: pass
+    finish(p)
+def llm(tag): return len([x for x in ctl.log if x['tag'] == tag and x['kind'] == 'llm'])
+SEM_EX = [{'snippet': 'await grades.save(g);', 'isCorrect': False}, {'snippet': 'await assertEnrolled(s); await grades.save(g);', 'isCorrect': True}]
+MECH_EX = [{'snippet': 'console.log(student.id);', 'isCorrect': False}, {'snippet': 'this.logger.info(student.id);', 'isCorrect': True}]
+def dto(title, rule, ex, **kw): d = {'title': title, 'rule': rule, 'path': 'qa2308/**', 'severity': 'medium', 'examples': ex, 'origin': 'manual', 'status': 'active', 'type': 'standard', 'scope': 'file', 'repositoryId': 'global'}; d.update(kw); return d
+def rule_full(u):
+    r = rule(u); d = dto(r['title'], r['rule'], r['examples'], severity=r['severity']); d['uuid'] = u; return d
+def full(u):
+    r = rule(u); return {'rule': r['rule'][-45:], 'severity': r['severity'], 'detector': (r.get('detector') or {}).get('pattern'), 'fileScope': (r.get('fileScope') or {}).get('extensions'), 'contextNeed': (r.get('contextNeed') or {}).get('need'), 'gate': state(u)}
+R = {}
+api, port = start_api('api')
+BASE = 'Do not call console.log in qa2308 files; use the injected logger.'
+R1 = post(port, dto('qa2308 wp4 R1 edit', BASE + ' Variant B.', MECH_EX))[1]['uuid']
+R2 = post(port, dto('qa2308 wp4 R2 severity', 'Grade export must include the campus id.', SEM_EX))[1]['uuid']
+R3 = post(port, dto('qa2308 wp4 R3 control', BASE, MECH_EX))[1]['uuid']
+time.sleep(4)
+# make them unsettled, as a rule that predates the compiler (no attempt, no context, no scope, no detector)
+for u in (R1, R2, R3):
+    mongo(f"db.kodyRules.updateOne({{organizationId:'org-qa2308-wp','rules.uuid':'{u}'}},{{$unset:{{'rules.$.compileAttempt':1,'rules.$.contextNeed':1,'rules.$.fileScope':1,'rules.$.detector':1}}}});print(JSON.stringify({{ok:1}}))")
+R['seeded'] = {k: full(u) for k, u in (('R1', R1), ('R2', R2), ('R3', R3))}
+ctl.set('bf', 'llm', 'hold')
+bf = spawn('bf', 'backfill', loops='1'); wait_ev('bf', 'backfill.start', 240)
+t0 = time.time()
+while time.time() - t0 < 60 and len([x for x in events('bf') if x['ev'] == 'llm.request']) < 3: time.sleep(0.3)
+R['bfHeldRequests'] = [x['t'] for x in events('bf') if x['ev'] == 'llm.request']
+R['apiEdit'] = post(port, dict(rule_full(R1), rule=BASE + ' Variant C.'))
+R['apiSeverity'] = post(port, dict(rule_full(R2), severity='critical'))
+time.sleep(4)
+R['midBeforeRelease'] = {'R1': full(R1), 'R2': full(R2), 'R3': full(R3), 'apiCalls': llm('api')}
+ctl.release('bf', 'llm'); finish(bf); time.sleep(3)
+R['afterRelease'] = {'R1': full(R1), 'R2': full(R2), 'R3': full(R3)}
+R['bfWrites'] = [x for x in events('bf') if x['ev'] in ('llm.response', 'db.detectorWritten', 'db.attemptWritten', 'backfill.end')]
+c0 = llm('api')
+for u in (R1, R2, R3): post(port, rule_full(u))
+time.sleep(4)
+R['nextUnchangedSaves'] = {'calls': llm('api') - c0, 'R1': full(R1), 'R2': full(R2), 'R3': full(R3)}
+R['apiSaveEvents'] = [x for x in events('api') if x['ev'] == 'http.save']
+stop_api(api, port)
+R['pids'] = {'api': sorted({x['pid'] for x in events('api')}), 'bf': sorted({x['pid'] for x in events('bf')})}
+v = os.environ.get('QA2308_VERSION', 'merge')
+json.dump(R, open(f'{OUT}/{v}-WP4.json', 'w'), indent=1, default=str)
+a = R['afterRelease']; n = R['nextUnchangedSaves']
+print(json.dumps({'v': v, 'pids': R['pids'], 'held': R['bfHeldRequests'], 'apiEditAt': R['apiEdit'][1].get('start'), 'R1': {'text': a['R1']['rule'][-12:], 'det': a['R1']['detector'], 'settled': a['R1']['gate']['gateWouldSkip']}, 'R2': {'sev': a['R2']['severity'], 'settled': a['R2']['gate']['gateWouldSkip']}, 'R3': {'det': a['R3']['detector'], 'settled': a['R3']['gate']['gateWouldSkip']}, 'nextCalls': n['calls'], 'R1next': n['R1']['detector']}))
