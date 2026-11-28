@@ -1,0 +1,247 @@
+[
+ {
+  "id": "T4",
+  "label": "a unknown key",
+  "endpoint": "/parameters/create-or-update",
+  "sent": {
+   "cv": {
+    "answerEveryone": true
+   }
+  },
+  "status": 400,
+  "resp": "configValue.property answerEveryone should not exist",
+  "row_before": {
+   "uuid": "27740cd9-3604-4c30-bbc0-0d728a825fd2",
+   "version": "56",
+   "conversation": {
+    "implicitReplies": false
+   }
+  },
+  "row_after": {
+   "uuid": "27740cd9-3604-4c30-bbc0-0d728a825fd2",
+   "version": "56",
+   "conversation": {
+    "implicitReplies": false
+   }
+  },
+  "row_changed": false,
+  "global_after": {
+   "conversation": {
+    "implicitReplies": false
+   },
+   "riskAssessmentActive": false,
+   "kodyRulesGeneratorEnabled": false
+  },
+  "param_rows_before_after": [
+   [
+    "58",
+    "2"
+   ],
+   [
+    "58",
+    "2"
+   ]
+  ],
+  "null_team_rows_before_after": [
+   "0",
+   "0"
+  ]
+ },
+ {
+  "id": "T4",
+  "label": "b runOnDraft \"false\"",
+  "endpoint": "/parameters/create-or-update",
+  "sent": {
+   "cv": {
+    "runOnDraft": "false"
+   }
+  },
+  "status": 201,
+  "resp": "{'data': True, 'statusCode': 201, 'type': 'Boolean'}",
+  "row_before": {
+   "uuid": "27740cd9-3604-4c30-bbc0-0d728a825fd2",
+   "version": "56",
+   "conversation": {
+    "implicitReplies": false
+   }
+  },
+  "row_after": {
+   "uuid": "d1db2792-ee88-4687-b02e-f89f11aea3b8",
+   "version": "57",
+   "conversation": {
+    "implicitReplies": false
+   }
+  },
+  "row_changed": false,
+  "global_after": {
+   "conversation": {
+    "implicitReplies": false
+   },
+   "riskAssessmentActive": false,
+   "kodyRulesGeneratorEnabled": false
+  },
+  "param_rows_before_after": [
+   [
+    "58",
+    "2"
+   ],
+   [
+    "59",
+    "2"
+   ]
+  ],
+  "null_team_rows_before_after": [
+   "0",
+   "0"
+  ]
+ },
+ {
+  "id": "T4",
+  "label": "c organizationAndTeamData {}",
+  "endpoint": "/parameters/create-or-update",
+  "sent": {
+   "cv": {
+    "runOnDraft": false
+   },
+   "otd": {}
+  },
+  "status": 201,
+  "resp": "{'data': {'_uuid': '5f8406e2-d51c-4ad0-a44e-75eb3df3a01d', '_active': True, '_configKey': 'code_review_config', '_configValue': {'id': 'global', 'name': 'Global', 'configs': {'runOnDraft': False}, 'isSelected': True, 'repositories': [{'id': '1468014267', 'name': 'claude-athena', 'configs': {}, 'isSe",
+  "row_before": {
+   "uuid": "d1db2792-ee88-4687-b02e-f89f11aea3b8",
+   "version": "57",
+   "conversation": {
+    "implicitReplies": false
+   }
+  },
+  "row_after": {
+   "uuid": "d1db2792-ee88-4687-b02e-f89f11aea3b8",
+   "version": "57",
+   "conversation": {
+    "implicitReplies": false
+   }
+  },
+  "row_changed": false,
+  "global_after": {
+   "conversation": {
+    "implicitReplies": false
+   },
+   "riskAssessmentActive": false,
+   "kodyRulesGeneratorEnabled": false
+  },
+  "param_rows_before_after": [
+   [
+    "59",
+    "2"
+   ],
+   [
+    "59",
+    "2"
+   ]
+  ],
+  "null_team_rows_before_after": [
+   "0",
+   "1"
+  ]
+ },
+ {
+  "id": "T4",
+  "label": "d organizationAndTeamData missing",
+  "endpoint": "/parameters/create-or-update",
+  "sent": {
+   "cv": {
+    "runOnDraft": false
+   },
+   "omit": [
+    "organizationAndTeamData"
+   ]
+  },
+  "status": 400,
+  "resp": "organizationAndTeamData must be an object",
+  "row_before": {
+   "uuid": "d1db2792-ee88-4687-b02e-f89f11aea3b8",
+   "version": "57",
+   "conversation": {
+    "implicitReplies": false
+   }
+  },
+  "row_after": {
+   "uuid": "d1db2792-ee88-4687-b02e-f89f11aea3b8",
+   "version": "57",
+   "conversation": {
+    "implicitReplies": false
+   }
+  },
+  "row_changed": false,
+  "global_after": {
+   "conversation": {
+    "implicitReplies": false
+   },
+   "riskAssessmentActive": false,
+   "kodyRulesGeneratorEnabled": false
+  },
+  "param_rows_before_after": [
+   [
+    "59",
+    "2"
+   ],
+   [
+    "59",
+    "2"
+   ]
+  ],
+  "null_team_rows_before_after": [
+   "1",
+   "1"
+  ]
+ },
+ {
+  "id": "T4",
+  "label": "e configValue missing",
+  "endpoint": "/parameters/create-or-update",
+  "sent": {
+   "cv": null,
+   "omit": [
+    "configValue"
+   ]
+  },
+  "status": 500,
+  "resp": "An unexpected error occurred",
+  "row_before": {
+   "uuid": "d1db2792-ee88-4687-b02e-f89f11aea3b8",
+   "version": "57",
+   "conversation": {
+    "implicitReplies": false
+   }
+  },
+  "row_after": {
+   "uuid": "d1db2792-ee88-4687-b02e-f89f11aea3b8",
+   "version": "57",
+   "conversation": {
+    "implicitReplies": false
+   }
+  },
+  "row_changed": false,
+  "global_after": {
+   "conversation": {
+    "implicitReplies": false
+   },
+   "riskAssessmentActive": false,
+   "kodyRulesGeneratorEnabled": false
+  },
+  "param_rows_before_after": [
+   [
+    "59",
+    "2"
+   ],
+   [
+    "59",
+    "2"
+   ]
+  ],
+  "null_team_rows_before_after": [
+   "1",
+   "1"
+  ]
+ }
+]
