@@ -431,3 +431,26 @@ describe('QA2671 retest harness', () => {
         rec('R-M11', res);
     });
 });
+
+describe('QA2671 replay of live GitHub PR files (claude-ares#12)', () => {
+    it('R-M27-live GitHub mode-only file as GitHub returns it (status modified, no patch)', async () => {
+        const live = JSON.parse(fs.readFileSync(process.env.QA_GH_FILES as string, 'utf8'));
+        const gh = new GithubService({} as any, {} as any, {} as any, { getFromCache: jest.fn(), addToCache: jest.fn() } as any, { get: jest.fn() } as any);
+        jest.spyOn(gh as any, 'getGithubAuthDetails').mockResolvedValue({ org: 'o', authMode: 'token' });
+        jest.spyOn(gh as any, 'instanceOctokit').mockResolvedValue({ paginate: async () => live, rest: { pulls: { listFiles: {} } } });
+        const mapped = await gh.getFilesByPullRequestId({ organizationAndTeamData: { organizationId: 'org-A', teamId: 't' }, repository: { id: 'r', name: 'claude-ares' }, prNumber: 12 } as any);
+        const SH = 'qa2671/deploy-kiosk.sh';
+        const CSF = 'qa2671/Telemetry/SessionTelemetryClient.cs';
+        const { out } = await runStage([
+            f(SH, 1, 1, { label: 'kody_rules', brokenKodyRulesIds: ['rule-strict'], oneSentenceSummary: 'Deploy script is missing set -euo pipefail' }),
+            f(SH, 3, 4, { label: 'bug' }),
+            f(CSF, 21, 21, { label: 'security' }),
+        ], { changedFiles: mapped });
+        const inl = await postInline(out.validSuggestions, out.discardedSuggestions, mapped as any);
+        rec('R-M27-live', {
+            mapped: mapped.map((m: any) => show(m)),
+            routes: { [SH]: routeOf(out, SH), [CSF]: routeOf(out, CSF) },
+            inlinePosts: inl.calls.map((c: any) => ({ path: c.req.path, line: c.req.line, start_line: c.req.start_line })),
+        });
+    });
+});
