@@ -1,0 +1,109 @@
+{
+  "github_13_rename_only": {
+    "apiFiles": 0,
+    "apiPrLevel": 2,
+    "issues": [],
+    "counts": {
+      "findingsTotal": 0,
+      "bugs": 0,
+      "flags": 0,
+      "hasFindings": false
+    },
+    "rail": null,
+    "nothingToFlag": true
+  },
+  "github_12_mixed": {
+    "apiFiles": 4,
+    "apiPrLevel": 1,
+    "issues": [
+      {
+        "file": "qa2671/attendance.ts",
+        "line": 20,
+        "severity": "high",
+        "category": "bug",
+        "msg": "For any non-empty absentees array this evaluates to `undefin"
+      },
+      {
+        "file": "qa2671/attendance.ts",
+        "line": 13,
+        "severity": "medium",
+        "category": "bug",
+        "msg": "An empty class yields `0/0` → NaN, or Infinity when absent p"
+      },
+      {
+        "file": "qa2671/instrumentation-client.ts",
+        "line": 33,
+        "severity": "high",
+        "category": "kody_rules",
+        "msg": "The session token is the student's auth credential, so anyon"
+      },
+      {
+        "file": "qa2671/renamed-and-edited.ts",
+        "line": 12,
+        "severity": "medium",
+        "category": "security",
+        "msg": "`student.sessionToken` is the student's auth credential, and"
+      }
+    ],
+    "counts": {
+      "findingsTotal": 4,
+      "bugs": 2,
+      "flags": 2,
+      "hasFindings": true
+    },
+    "rail": {
+      "rows": [
+        "For any non-empty absentees array this evaluates to `undefined`, so `. … [attendance.ts:20]",
+        "The session token is the student's auth credential, so anyone with dev … [instrumentation-client.ts:33]",
+        "An empty class yields `0/0` → NaN, or Infinity when absent plus missin … [attendance.ts:13]",
+        "`student.sessionToken` is the student's auth credential, and logging i … [renamed-and-edited.ts:12]"
+      ],
+      "prLevelLabelShown": 0,
+      "activePrLevelClassHasPreWrap": null
+    },
+    "nothingToFlag": false
+  },
+  "gitlab_12_mixed": {
+    "apiFiles": 3,
+    "apiPrLevel": 1,
+    "issues": [
+      {
+        "file": "qa2671/attendance.ts",
+        "line": 22,
+        "severity": "medium",
+        "category": "bug",
+        "msg": "Index with `absentees.length - 1` instead."
+      },
+      {
+        "file": "qa2671/attendance.ts",
+        "line": 17,
+        "severity": "medium",
+        "category": "bug",
+        "msg": "Dividing by `expected` returns `NaN` or `Infinity` when the "
+      },
+      {
+        "file": "qa2671/renamed-and-edited.ts",
+        "line": 12,
+        "severity": "medium",
+        "category": "security",
+        "msg": "Anyone with log access can harvest this live credential and "
+      }
+    ],
+    "counts": {
+      "findingsTotal": 3,
+      "bugs": 0,
+      "flags": 3,
+      "hasFindings": true
+    },
+    "rail": {
+      "rows": [
+        "Index with `absentees.length - 1` instead. … [attendance.ts:22]",
+        "Dividing by `expected` returns `NaN` or `Infinity` when the roster is  … [attendance.ts:17]",
+        "Anyone with log access can harvest this live credential and reuse the  … [renamed-and-edited.ts:12]"
+      ],
+      "prLevelLabelShown": 0,
+      "activePrLevelClassHasPreWrap": null
+    },
+    "nothingToFlag": false
+  }
+}
