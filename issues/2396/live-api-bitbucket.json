@@ -1,0 +1,146 @@
+[
+ {
+  "id": "S8a",
+  "note": "Cloud: invalid API token",
+  "org": "4db31794-b43d-4b8a-8e3f-33f304c4f86d",
+  "at": "2026-11-28T20:03:02Z",
+  "secs": 1.5,
+  "request": {
+   "integrationType": "BITBUCKET",
+   "authMode": "token",
+   "username": "qa2396user",
+   "email": "qa2396@example.test"
+  },
+  "status": 400,
+  "body": {
+   "statusCode": 400,
+   "timestamp": "2026-11-28T20:03:04.315Z",
+   "path": "/code-management/auth-integration",
+   "error": "Bad Request",
+   "message": "Bitbucket Cloud did not accept the credentials (401). Check the token and try again."
+  }
+ },
+ {
+  "id": "S8b",
+  "note": "Cloud: no token",
+  "org": "4db31794-b43d-4b8a-8e3f-33f304c4f86d",
+  "at": "2026-11-28T20:03:04Z",
+  "secs": 0.6,
+  "request": {
+   "integrationType": "BITBUCKET",
+   "authMode": "token",
+   "username": "qa2396user"
+  },
+  "status": 400,
+  "body": {
+   "statusCode": 400,
+   "timestamp": "2026-11-28T20:03:04.951Z",
+   "path": "/code-management/auth-integration",
+   "error": "Bad Request",
+   "message": "A token is required to connect Bitbucket Cloud"
+  }
+ },
+ {
+  "id": "S8c",
+  "note": "Cloud: OAuth mode",
+  "org": "4db31794-b43d-4b8a-8e3f-33f304c4f86d",
+  "at": "2026-11-28T20:03:04Z",
+  "secs": 0.6,
+  "request": {
+   "integrationType": "BITBUCKET",
+   "authMode": "oauth",
+   "code": "x"
+  },
+  "status": 400,
+  "body": {
+   "statusCode": 400,
+   "timestamp": "2026-11-28T20:03:05.581Z",
+   "path": "/code-management/auth-integration",
+   "error": "Bad Request",
+   "message": "Authenticating on Bitbucket via OAuth not implemented"
+  }
+ },
+ {
+  "id": "S10a",
+  "note": "Data Center (basic, host): host answers 401",
+  "org": "4db31794-b43d-4b8a-8e3f-33f304c4f86d",
+  "at": "2026-11-28T20:03:05Z",
+  "secs": 0.9,
+  "request": {
+   "integrationType": "BITBUCKET",
+   "authMode": "basic",
+   "username": "qa2396user",
+   "host": "https://asking-biblical-greater-grew.trycloudflare.com/gl-401"
+  },
+  "status": 400,
+  "body": {
+   "statusCode": 400,
+   "timestamp": "2026-11-28T20:03:06.517Z",
+   "path": "/code-management/auth-integration",
+   "error": "Bad Request",
+   "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again."
+  }
+ },
+ {
+  "id": "S10b",
+  "note": "Data Center: host answers 500",
+  "org": "4db31794-b43d-4b8a-8e3f-33f304c4f86d",
+  "at": "2026-11-28T20:03:06Z",
+  "secs": 0.9,
+  "request": {
+   "integrationType": "BITBUCKET",
+   "authMode": "basic",
+   "username": "qa2396user",
+   "host": "https://asking-biblical-greater-grew.trycloudflare.com/gl-500"
+  },
+  "status": 500,
+  "body": {
+   "statusCode": 500,
+   "timestamp": "2026-11-28T20:03:07.413Z",
+   "path": "/code-management/auth-integration",
+   "error": "Internal Server Error",
+   "message": "An unexpected error occurred"
+  }
+ },
+ {
+  "id": "S10c",
+  "note": "Data Center: host without scheme",
+  "org": "4db31794-b43d-4b8a-8e3f-33f304c4f86d",
+  "at": "2026-11-28T20:03:07Z",
+  "secs": 0.6,
+  "request": {
+   "integrationType": "BITBUCKET",
+   "authMode": "basic",
+   "username": "qa2396user",
+   "host": "asking-biblical-greater-grew.trycloudflare.com/gl-401"
+  },
+  "status": 400,
+  "body": {
+   "statusCode": 400,
+   "timestamp": "2026-11-28T20:03:08.042Z",
+   "path": "/code-management/auth-integration",
+   "error": "Bad Request",
+   "message": "Include https:// in the Bitbucket Data Center URL, for example https://bitbucket.example.com."
+  }
+ },
+ {
+  "id": "S10d",
+  "note": "basic without host",
+  "org": "4db31794-b43d-4b8a-8e3f-33f304c4f86d",
+  "at": "2026-11-28T20:03:08Z",
+  "secs": 0.6,
+  "request": {
+   "integrationType": "BITBUCKET",
+   "authMode": "basic",
+   "username": "qa2396user"
+  },
+  "status": 400,
+  "body": {
+   "statusCode": 400,
+   "timestamp": "2026-11-28T20:03:08.671Z",
+   "path": "/code-management/auth-integration",
+   "error": "Bad Request",
+   "message": "Bitbucket Cloud authenticates with a token, not a username and password"
+  }
+ }
+]
