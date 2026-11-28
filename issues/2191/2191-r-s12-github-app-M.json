@@ -1,0 +1,308 @@
+{
+ "ok": {
+  "scripted": [],
+  "httpRequests": 1,
+  "requests": [
+   [
+    "23:20:01.117",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    200,
+    "skipped"
+   ]
+  ],
+  "wallMs": 38,
+  "checkRunIdAfter": null,
+  "errorLogs": []
+ },
+ "500_once": {
+  "scripted": [
+   500
+  ],
+  "httpRequests": 2,
+  "requests": [
+   [
+    "23:20:02.110",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    500,
+    "skipped"
+   ],
+   [
+    "23:20:03.169",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    200,
+    "skipped"
+   ]
+  ],
+  "wallMs": 2049,
+  "checkRunIdAfter": null,
+  "errorLogs": []
+ },
+ "500_x3_then_ok": {
+  "scripted": [
+   500,
+   500,
+   500
+  ],
+  "httpRequests": 4,
+  "requests": [
+   [
+    "23:20:03.195",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    500,
+    "skipped"
+   ],
+   [
+    "23:20:04.203",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    500,
+    "skipped"
+   ],
+   [
+    "23:20:08.212",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    500,
+    "skipped"
+   ],
+   [
+    "23:20:09.362",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    200,
+    "skipped"
+   ]
+  ],
+  "wallMs": 6192,
+  "checkRunIdAfter": null,
+  "errorLogs": []
+ },
+ "500_always": {
+  "scripted": [
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500
+  ],
+  "httpRequests": 9,
+  "requests": [
+   [
+    "23:20:10.368",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    500,
+    "skipped"
+   ],
+   [
+    "23:20:11.372",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    500,
+    "skipped"
+   ],
+   [
+    "23:20:15.378",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    500,
+    "skipped"
+   ],
+   [
+    "23:20:16.246",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    500,
+    "skipped"
+   ],
+   [
+    "23:20:17.253",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    500,
+    "skipped"
+   ],
+   [
+    "23:20:21.259",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    500,
+    "skipped"
+   ],
+   [
+    "23:20:23.064",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    500,
+    "skipped"
+   ],
+   [
+    "23:20:24.069",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    500,
+    "skipped"
+   ],
+   [
+    "23:20:28.075",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    500,
+    "skipped"
+   ]
+  ],
+  "wallMs": 18713,
+  "checkRunIdAfter": 1,
+  "errorLogs": [
+   {
+    "message": "Failed to finalize check",
+    "metadata": {
+     "checkRunId": 1,
+     "platformType": "GITHUB",
+     "conclusion": "SKIPPED"
+    }
+   }
+  ]
+ },
+ "404_always": {
+  "scripted": [
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404
+  ],
+  "httpRequests": 9,
+  "requests": [
+   [
+    "23:20:28.098",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    404,
+    "skipped"
+   ],
+   [
+    "23:20:28.103",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    404,
+    "skipped"
+   ],
+   [
+    "23:20:28.108",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    404,
+    "skipped"
+   ],
+   [
+    "23:20:29.148",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    404,
+    "skipped"
+   ],
+   [
+    "23:20:29.153",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    404,
+    "skipped"
+   ],
+   [
+    "23:20:29.157",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    404,
+    "skipped"
+   ],
+   [
+    "23:20:31.208",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    404,
+    "skipped"
+   ],
+   [
+    "23:20:31.211",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    404,
+    "skipped"
+   ],
+   [
+    "23:20:31.215",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    404,
+    "skipped"
+   ]
+  ],
+  "wallMs": 3139,
+  "checkRunIdAfter": 1,
+  "errorLogs": [
+   {
+    "message": "Failed to finalize check",
+    "metadata": {
+     "checkRunId": 1,
+     "platformType": "GITHUB",
+     "conclusion": "SKIPPED"
+    }
+   }
+  ]
+ }
+}
