@@ -1,0 +1,663 @@
+{
+ "M": {
+  "stageOrder": [
+   "PrepareCliFilesStage",
+   "CreateSandboxStage",
+   "AgentReviewStage",
+   "AggregateResultsStage",
+   "FormatCliOutputStage"
+  ],
+  "stages": {
+   "PrepareCliFilesStage": {
+    "validSuggestions": [],
+    "fileAnalysisResults": [],
+    "prAnalysisResults_validSuggestionsByPR": [],
+    "validSuggestionsByPR": [],
+    "errors": []
+   },
+   "AgentReviewStage": {
+    "validSuggestions": [
+     {
+      "tag": "B",
+      "file": "qa2420/attendance-report.ts",
+      "start": 90,
+      "end": 90
+     },
+     {
+      "tag": "BUG",
+      "file": "qa2420/fees.ts",
+      "start": 2,
+      "end": 2
+     }
+    ],
+    "fileAnalysisResults": [
+     {
+      "tag": "B",
+      "file": "qa2420/attendance-report.ts",
+      "start": 90
+     },
+     {
+      "tag": "BUG",
+      "file": "qa2420/fees.ts",
+      "start": 2
+     }
+    ],
+    "prAnalysisResults_validSuggestionsByPR": [],
+    "validSuggestionsByPR": [
+     {
+      "tag": "A",
+      "file": "qa2420/attendance-report.ts"
+     },
+     {
+      "tag": "T"
+     },
+     {
+      "tag": "E",
+      "file": "qa2420/attendance-report.ts"
+     }
+    ],
+    "errors": []
+   },
+   "AggregateResultsStage": {
+    "validSuggestions": [
+     {
+      "tag": "B",
+      "file": "qa2420/attendance-report.ts",
+      "start": 90,
+      "end": 90
+     },
+     {
+      "tag": "BUG",
+      "file": "qa2420/fees.ts",
+      "start": 2,
+      "end": 2
+     }
+    ],
+    "fileAnalysisResults": [
+     {
+      "tag": "B",
+      "file": "qa2420/attendance-report.ts",
+      "start": 90
+     },
+     {
+      "tag": "BUG",
+      "file": "qa2420/fees.ts",
+      "start": 2
+     }
+    ],
+    "prAnalysisResults_validSuggestionsByPR": [],
+    "validSuggestionsByPR": [
+     {
+      "tag": "A",
+      "file": "qa2420/attendance-report.ts"
+     },
+     {
+      "tag": "T"
+     },
+     {
+      "tag": "E",
+      "file": "qa2420/attendance-report.ts"
+     }
+    ],
+    "errors": []
+   },
+   "FormatCliOutputStage": {
+    "validSuggestions": [
+     {
+      "tag": "B",
+      "file": "qa2420/attendance-report.ts",
+      "start": 90,
+      "end": 90
+     },
+     {
+      "tag": "BUG",
+      "file": "qa2420/fees.ts",
+      "start": 2,
+      "end": 2
+     }
+    ],
+    "fileAnalysisResults": [
+     {
+      "tag": "B",
+      "file": "qa2420/attendance-report.ts",
+      "start": 90
+     },
+     {
+      "tag": "BUG",
+      "file": "qa2420/fees.ts",
+      "start": 2
+     }
+    ],
+    "prAnalysisResults_validSuggestionsByPR": [],
+    "validSuggestionsByPR": [
+     {
+      "tag": "A",
+      "file": "qa2420/attendance-report.ts"
+     },
+     {
+      "tag": "T"
+     },
+     {
+      "tag": "E",
+      "file": "qa2420/attendance-report.ts"
+     }
+    ],
+    "errors": []
+   }
+  },
+  "cliResponse": {
+   "summary": "Found 4 issues in 2 files",
+   "filesAnalyzed": 2,
+   "issues": [
+    {
+     "tag": "B",
+     "file": "qa2420/attendance-report.ts",
+     "line": 90,
+     "endLine": 90,
+     "category": "kody_rules",
+     "ruleId": "qa2420-rule-b-console-log",
+     "severity": "high",
+     "message": "B: console.log in source\n\nKody rule violation: [No console\\.log](/settings/code-review/global/kody-rules/qa2420-rule-b-console-log?teamId=team-qa)"
+    },
+    {
+     "tag": "BUG",
+     "file": "qa2420/fees.ts",
+     "line": 2,
+     "endLine": 2,
+     "category": "bug",
+     "severity": "high",
+     "message": "BUG: divide by empty list"
+    },
+    {
+     "tag": "A",
+     "file": "qa2420/attendance-report.ts",
+     "line": 0,
+     "category": "kody_rules",
+     "ruleId": "qa2420-rule-a-file-without-test",
+     "severity": "high",
+     "message": "`qa2420/attendance-report.ts` \u2014 A: qa2420/attendance-report.ts has no test file\n\nKody rule violation: [Every source file has a test](/settings/code-review/global/kody-rules/qa2420-rule-a-file-without-test?teamId=team-qa)"
+    },
+    {
+     "tag": "E",
+     "file": "qa2420/attendance-report.ts",
+     "line": 0,
+     "category": "kody_rules",
+     "ruleId": "qa2420-rule-e-title-file-scope",
+     "severity": "high",
+     "message": "`qa2420/attendance-report.ts` \u2014 E: title CLI Review lacks [qa2420-file]\n\n**Also found in:**\n- `qa2420/fees.ts`\n\nKody rule violation: [Title prefix \\(file scope\\)](/settings/code-review/global/kody-rules/qa2420-rule-e-title-file-scope?teamId=team-qa)"
+    }
+   ],
+   "rawIssues": [
+    {
+     "file": "qa2420/attendance-report.ts",
+     "line": 90,
+     "endLine": 90,
+     "severity": "high",
+     "category": "kody_rules",
+     "title": "B: console.log in source",
+     "message": "B: console.log in source\n\nKody rule violation: [No console\\.log](/settings/code-review/global/kody-rules/qa2420-rule-b-console-log?teamId=team-qa)",
+     "suggestion": "",
+     "ruleId": "qa2420-rule-b-console-log",
+     "fixable": false
+    },
+    {
+     "file": "qa2420/fees.ts",
+     "line": 2,
+     "endLine": 2,
+     "severity": "high",
+     "category": "bug",
+     "title": "BUG: divide by empty list",
+     "message": "BUG: divide by empty list",
+     "suggestion": "",
+     "fixable": false
+    },
+    {
+     "file": "qa2420/attendance-report.ts",
+     "line": 0,
+     "severity": "high",
+     "category": "kody_rules",
+     "title": "A: qa2420/attendance-report.ts has no test file",
+     "message": "`qa2420/attendance-report.ts` \u2014 A: qa2420/attendance-report.ts has no test file\n\nKody rule violation: [Every source file has a test](/settings/code-review/global/kody-rules/qa2420-rule-a-file-without-test?teamId=team-qa)",
+     "ruleId": "qa2420-rule-a-file-without-test",
+     "fixable": false
+    },
+    {
+     "file": "qa2420/attendance-report.ts",
+     "line": 0,
+     "severity": "high",
+     "category": "kody_rules",
+     "title": "E: title CLI Review lacks [qa2420-file]",
+     "message": "`qa2420/attendance-report.ts` \u2014 E: title CLI Review lacks [qa2420-file]\n\n**Also found in:**\n- `qa2420/fees.ts`\n\nKody rule violation: [Title prefix \\(file scope\\)](/settings/code-review/global/kody-rules/qa2420-rule-e-title-file-scope?teamId=team-qa)",
+     "ruleId": "qa2420-rule-e-title-file-scope",
+     "fixable": false
+    }
+   ]
+  }
+ },
+ "P": {
+  "stageOrder": [
+   "PrepareCliFilesStage",
+   "CreateSandboxStage",
+   "AgentReviewStage",
+   "AggregateResultsStage",
+   "FormatCliOutputStage"
+  ],
+  "stages": {
+   "PrepareCliFilesStage": {
+    "validSuggestions": [],
+    "fileAnalysisResults": [],
+    "prAnalysisResults_validSuggestionsByPR": [],
+    "validSuggestionsByPR": [],
+    "errors": []
+   },
+   "AgentReviewStage": {
+    "validSuggestions": [
+     {
+      "tag": "B",
+      "file": "qa2420/attendance-report.ts",
+      "start": 90,
+      "end": 90
+     },
+     {
+      "tag": "BUG",
+      "file": "qa2420/fees.ts",
+      "start": 2,
+      "end": 2
+     }
+    ],
+    "fileAnalysisResults": [
+     {
+      "tag": "B",
+      "file": "qa2420/attendance-report.ts",
+      "start": 90
+     },
+     {
+      "tag": "BUG",
+      "file": "qa2420/fees.ts",
+      "start": 2
+     }
+    ],
+    "prAnalysisResults_validSuggestionsByPR": [],
+    "validSuggestionsByPR": [
+     {
+      "tag": "A"
+     },
+     {
+      "tag": "T"
+     },
+     {
+      "tag": "E"
+     }
+    ],
+    "errors": []
+   },
+   "AggregateResultsStage": {
+    "validSuggestions": [
+     {
+      "tag": "B",
+      "file": "qa2420/attendance-report.ts",
+      "start": 90,
+      "end": 90
+     },
+     {
+      "tag": "BUG",
+      "file": "qa2420/fees.ts",
+      "start": 2,
+      "end": 2
+     }
+    ],
+    "fileAnalysisResults": [
+     {
+      "tag": "B",
+      "file": "qa2420/attendance-report.ts",
+      "start": 90
+     },
+     {
+      "tag": "BUG",
+      "file": "qa2420/fees.ts",
+      "start": 2
+     }
+    ],
+    "prAnalysisResults_validSuggestionsByPR": [],
+    "validSuggestionsByPR": [
+     {
+      "tag": "A"
+     },
+     {
+      "tag": "T"
+     },
+     {
+      "tag": "E"
+     }
+    ],
+    "errors": []
+   },
+   "FormatCliOutputStage": {
+    "validSuggestions": [
+     {
+      "tag": "B",
+      "file": "qa2420/attendance-report.ts",
+      "start": 90,
+      "end": 90
+     },
+     {
+      "tag": "BUG",
+      "file": "qa2420/fees.ts",
+      "start": 2,
+      "end": 2
+     }
+    ],
+    "fileAnalysisResults": [
+     {
+      "tag": "B",
+      "file": "qa2420/attendance-report.ts",
+      "start": 90
+     },
+     {
+      "tag": "BUG",
+      "file": "qa2420/fees.ts",
+      "start": 2
+     }
+    ],
+    "prAnalysisResults_validSuggestionsByPR": [],
+    "validSuggestionsByPR": [
+     {
+      "tag": "A"
+     },
+     {
+      "tag": "T"
+     },
+     {
+      "tag": "E"
+     }
+    ],
+    "errors": []
+   }
+  },
+  "cliResponse": {
+   "summary": "Found 2 issues in 2 files",
+   "filesAnalyzed": 2,
+   "issues": [
+    {
+     "tag": "B",
+     "file": "qa2420/attendance-report.ts",
+     "line": 90,
+     "endLine": 90,
+     "category": "kody_rules",
+     "ruleId": "qa2420-rule-b-console-log",
+     "severity": "high",
+     "message": "B: console.log in source\n\nKody rule violation: [No console\\.log](/settings/code-review/global/kody-rules/qa2420-rule-b-console-log?teamId=team-qa)"
+    },
+    {
+     "tag": "BUG",
+     "file": "qa2420/fees.ts",
+     "line": 2,
+     "endLine": 2,
+     "category": "bug",
+     "severity": "high",
+     "message": "BUG: divide by empty list"
+    }
+   ],
+   "rawIssues": [
+    {
+     "file": "qa2420/attendance-report.ts",
+     "line": 90,
+     "endLine": 90,
+     "severity": "high",
+     "category": "kody_rules",
+     "title": "B: console.log in source",
+     "message": "B: console.log in source\n\nKody rule violation: [No console\\.log](/settings/code-review/global/kody-rules/qa2420-rule-b-console-log?teamId=team-qa)",
+     "suggestion": "",
+     "ruleId": "qa2420-rule-b-console-log",
+     "fixable": false
+    },
+    {
+     "file": "qa2420/fees.ts",
+     "line": 2,
+     "endLine": 2,
+     "severity": "high",
+     "category": "bug",
+     "title": "BUG: divide by empty list",
+     "message": "BUG: divide by empty list",
+     "suggestion": "",
+     "fixable": false
+    }
+   ]
+  }
+ },
+ "Q": {
+  "stageOrder": [
+   "PrepareCliFilesStage",
+   "CreateSandboxStage",
+   "AgentReviewStage",
+   "AggregateResultsStage",
+   "FormatCliOutputStage"
+  ],
+  "stages": {
+   "PrepareCliFilesStage": {
+    "validSuggestions": [],
+    "fileAnalysisResults": [],
+    "prAnalysisResults_validSuggestionsByPR": [],
+    "validSuggestionsByPR": [],
+    "errors": []
+   },
+   "AgentReviewStage": {
+    "validSuggestions": [
+     {
+      "tag": "B",
+      "file": "qa2420/attendance-report.ts",
+      "start": 90,
+      "end": 90
+     },
+     {
+      "tag": "BUG",
+      "file": "qa2420/fees.ts",
+      "start": 2,
+      "end": 2
+     }
+    ],
+    "fileAnalysisResults": [
+     {
+      "tag": "B",
+      "file": "qa2420/attendance-report.ts",
+      "start": 90
+     },
+     {
+      "tag": "BUG",
+      "file": "qa2420/fees.ts",
+      "start": 2
+     }
+    ],
+    "prAnalysisResults_validSuggestionsByPR": [],
+    "validSuggestionsByPR": [
+     {
+      "tag": "A",
+      "file": "qa2420/attendance-report.ts"
+     },
+     {
+      "tag": "T"
+     },
+     {
+      "tag": "E",
+      "file": "qa2420/attendance-report.ts"
+     }
+    ],
+    "errors": []
+   },
+   "AggregateResultsStage": {
+    "validSuggestions": [
+     {
+      "tag": "B",
+      "file": "qa2420/attendance-report.ts",
+      "start": 90,
+      "end": 90
+     },
+     {
+      "tag": "BUG",
+      "file": "qa2420/fees.ts",
+      "start": 2,
+      "end": 2
+     }
+    ],
+    "fileAnalysisResults": [
+     {
+      "tag": "B",
+      "file": "qa2420/attendance-report.ts",
+      "start": 90
+     },
+     {
+      "tag": "BUG",
+      "file": "qa2420/fees.ts",
+      "start": 2
+     }
+    ],
+    "prAnalysisResults_validSuggestionsByPR": [],
+    "validSuggestionsByPR": [
+     {
+      "tag": "A",
+      "file": "qa2420/attendance-report.ts"
+     },
+     {
+      "tag": "T"
+     },
+     {
+      "tag": "E",
+      "file": "qa2420/attendance-report.ts"
+     }
+    ],
+    "errors": []
+   },
+   "FormatCliOutputStage": {
+    "validSuggestions": [
+     {
+      "tag": "B",
+      "file": "qa2420/attendance-report.ts",
+      "start": 90,
+      "end": 90
+     },
+     {
+      "tag": "BUG",
+      "file": "qa2420/fees.ts",
+      "start": 2,
+      "end": 2
+     }
+    ],
+    "fileAnalysisResults": [
+     {
+      "tag": "B",
+      "file": "qa2420/attendance-report.ts",
+      "start": 90
+     },
+     {
+      "tag": "BUG",
+      "file": "qa2420/fees.ts",
+      "start": 2
+     }
+    ],
+    "prAnalysisResults_validSuggestionsByPR": [],
+    "validSuggestionsByPR": [
+     {
+      "tag": "A",
+      "file": "qa2420/attendance-report.ts"
+     },
+     {
+      "tag": "T"
+     },
+     {
+      "tag": "E",
+      "file": "qa2420/attendance-report.ts"
+     }
+    ],
+    "errors": []
+   }
+  },
+  "cliResponse": {
+   "summary": "Found 4 issues in 2 files",
+   "filesAnalyzed": 2,
+   "issues": [
+    {
+     "tag": "B",
+     "file": "qa2420/attendance-report.ts",
+     "line": 90,
+     "endLine": 90,
+     "category": "kody_rules",
+     "ruleId": "qa2420-rule-b-console-log",
+     "severity": "high",
+     "message": "B: console.log in source\n\nKody rule violation: [No console\\.log](/settings/code-review/global/kody-rules/qa2420-rule-b-console-log?teamId=team-qa)"
+    },
+    {
+     "tag": "BUG",
+     "file": "qa2420/fees.ts",
+     "line": 2,
+     "endLine": 2,
+     "category": "bug",
+     "severity": "high",
+     "message": "BUG: divide by empty list"
+    },
+    {
+     "tag": "A",
+     "file": "qa2420/attendance-report.ts",
+     "line": 0,
+     "category": "kody_rules",
+     "ruleId": "qa2420-rule-a-file-without-test",
+     "severity": "high",
+     "message": "`qa2420/attendance-report.ts` \u2014 A: qa2420/attendance-report.ts has no test file\n\nKody rule violation: [Every source file has a test](/settings/code-review/global/kody-rules/qa2420-rule-a-file-without-test?teamId=team-qa)"
+    },
+    {
+     "tag": "E",
+     "file": "qa2420/attendance-report.ts",
+     "line": 0,
+     "category": "kody_rules",
+     "ruleId": "qa2420-rule-e-title-file-scope",
+     "severity": "high",
+     "message": "`qa2420/attendance-report.ts` \u2014 E: title CLI Review lacks [qa2420-file]\n\n**Also found in:**\n- `qa2420/fees.ts`\n\nKody rule violation: [Title prefix \\(file scope\\)](/settings/code-review/global/kody-rules/qa2420-rule-e-title-file-scope?teamId=team-qa)"
+    }
+   ],
+   "rawIssues": [
+    {
+     "file": "qa2420/attendance-report.ts",
+     "line": 90,
+     "endLine": 90,
+     "severity": "high",
+     "category": "kody_rules",
+     "title": "B: console.log in source",
+     "message": "B: console.log in source\n\nKody rule violation: [No console\\.log](/settings/code-review/global/kody-rules/qa2420-rule-b-console-log?teamId=team-qa)",
+     "suggestion": "",
+     "ruleId": "qa2420-rule-b-console-log",
+     "fixable": false
+    },
+    {
+     "file": "qa2420/fees.ts",
+     "line": 2,
+     "endLine": 2,
+     "severity": "high",
+     "category": "bug",
+     "title": "BUG: divide by empty list",
+     "message": "BUG: divide by empty list",
+     "suggestion": "",
+     "fixable": false
+    },
+    {
+     "file": "qa2420/attendance-report.ts",
+     "line": 0,
+     "severity": "high",
+     "category": "kody_rules",
+     "title": "A: qa2420/attendance-report.ts has no test file",
+     "message": "`qa2420/attendance-report.ts` \u2014 A: qa2420/attendance-report.ts has no test file\n\nKody rule violation: [Every source file has a test](/settings/code-review/global/kody-rules/qa2420-rule-a-file-without-test?teamId=team-qa)",
+     "ruleId": "qa2420-rule-a-file-without-test",
+     "fixable": false
+    },
+    {
+     "file": "qa2420/attendance-report.ts",
+     "line": 0,
+     "severity": "high",
+     "category": "kody_rules",
+     "title": "E: title CLI Review lacks [qa2420-file]",
+     "message": "`qa2420/attendance-report.ts` \u2014 E: title CLI Review lacks [qa2420-file]\n\n**Also found in:**\n- `qa2420/fees.ts`\n\nKody rule violation: [Title prefix \\(file scope\\)](/settings/code-review/global/kody-rules/qa2420-rule-e-title-file-scope?teamId=team-qa)",
+     "ruleId": "qa2420-rule-e-title-file-scope",
+     "fixable": false
+    }
+   ]
+  }
+ }
+}
