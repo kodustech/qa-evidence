@@ -1,0 +1,55 @@
+{
+ "what": "QA observability_logs_ts, component KodyRuleDetectorCompilerService, ALL orgs, 2026-11-28T21:22:00Z-21:45:00Z, countDocuments with no limit (covers the cleanup merges/deletes until 21:44Z)",
+ "count": 6,
+ "rows": [
+  {
+   "timestamp": "2026-11-28T21:23:30.506Z",
+   "level": "info",
+   "message": "Rule cba16e05-6430-45a4-8eba-d5209f92d947 stays semantic (not-mechanical)",
+   "attributes": {
+    "ruleUuid": "cba16e05-6430-45a4-8eba-d5209f92d947"
+   }
+  },
+  {
+   "timestamp": "2026-11-28T21:25:01.021Z",
+   "level": "info",
+   "message": "Rule cba16e05-6430-45a4-8eba-d5209f92d947 stays semantic (not-mechanical)",
+   "attributes": {
+    "ruleUuid": "cba16e05-6430-45a4-8eba-d5209f92d947"
+   }
+  },
+  {
+   "timestamp": "2026-11-28T21:26:19.112Z",
+   "level": "info",
+   "message": "Compiled T0 detector for rule a75a1601-afce-4c60-b7a7-fefd3e1d4c15",
+   "attributes": {
+    "ruleUuid": "a75a1601-afce-4c60-b7a7-fefd3e1d4c15"
+   }
+  },
+  {
+   "timestamp": "2026-11-28T21:28:39.916Z",
+   "level": "info",
+   "message": "Rule f2a4f600-5498-4e5e-a095-a5af008cdc54 stays semantic (cosmetic)",
+   "attributes": {
+    "ruleUuid": "f2a4f600-5498-4e5e-a095-a5af008cdc54"
+   }
+  },
+  {
+   "timestamp": "2026-11-28T21:29:54.139Z",
+   "level": "info",
+   "message": "Rule ef87ca0d-f93e-42db-961f-52dd2af31cbc stays semantic (not-mechanical)",
+   "attributes": {
+    "ruleUuid": "ef87ca0d-f93e-42db-961f-52dd2af31cbc"
+   }
+  },
+  {
+   "timestamp": "2026-11-28T21:30:13.116Z",
+   "level": "info",
+   "message": "Rule b66af5b9-8b1d-42b2-8c42-fd8b3ad69cbc stays semantic (not-mechanical)",
+   "attributes": {
+    "ruleUuid": "b66af5b9-8b1d-42b2-8c42-fd8b3ad69cbc"
+   }
+  }
+ ],
+ "gap": "A compile whose conditional detector write is rejected returns rule-changed with no log line and no attempt (kody-rule-detector-compiler.service.ts, after updateRuleDetector returns null); such a call would not appear here. No concurrent edits ran during the live steps (20 s apart, compiles finish in ~4 s), and contextNeed.inferredAt / compileAttempt.attemptedAt stayed unchanged on every 0-call step. LiteLLM spend logs were not read (no admin access)."
+}
