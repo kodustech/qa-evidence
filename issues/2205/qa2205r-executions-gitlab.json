@@ -1,0 +1,1482 @@
+[
+ {
+  "prId": "6b0b4dbb0f5fe3f0ff433615",
+  "prNumber": 31,
+  "title": "Add library fine",
+  "status": "open",
+  "merged": false,
+  "reviewMode": "balanced",
+  "reviewRoutingReason": "default",
+  "url": "https://gitlab.com/sartorijr/claude-athena/-/merge_requests/31",
+  "baseBranchRef": "main",
+  "headBranchRef": "qa2205r-l6",
+  "repositoryName": "claude-athena",
+  "repositoryId": "89319162",
+  "openedAt": "2026-11-28T21:55:04.936Z",
+  "closedAt": "",
+  "createdAt": "2026-11-28T21:55:07.177Z",
+  "updatedAt": "2026-11-28T21:55:32.675Z",
+  "provider": "GITLAB",
+  "author": {
+   "id": "1249745",
+   "username": "sartorijr",
+   "name": "Junior Sartori"
+  },
+  "isDraft": false,
+  "reviewedCommitSha": "4f06586a6e4261070bcab9e91060a53a35262290",
+  "recordedReviewedHeadSha": "4f06586a6e4261070bcab9e91060a53a35262290",
+  "reviewedCommitUrl": "https://gitlab.com/sartorijr/claude-athena/-/commit/4f06586a6e4261070bcab9e91060a53a35262290",
+  "compareUrl": "https://gitlab.com/sartorijr/claude-athena/-/compare/main...qa2205r-l6",
+  "executionId": "cbeade54-d1b3-4dd2-a5b2-adfcda18c375",
+  "approvalReasonDeliveryFailure": null,
+  "automationExecution": {
+   "uuid": "cbeade54-d1b3-4dd2-a5b2-adfcda18c375",
+   "status": "error",
+   "errorMessage": "Code review failed: The configured model's context window is too small for this review. `openai_compatible:opencode_go/deepseek-v4.1-flash` has a context window of 6,000 tokens, but this review's fixed prompt alone takes 9,125 tokens, leaving no room for the diff and the answer.\n\n**To resolve, choose one:**\n- **Switch to a recommended model**: pick one of Kodus's recommended models in your BYOK settings (Claude Sonnet 4.6, Claude Opus 4.7, Gemini 3.1 Pro, GPT-5.4, Kimi K2.6 Coding, or GLM 5.1).\n- **Split the PR into smaller ones**: file count drives prompt overhead.\n- **Raise the model's Max input tokens**: only if your deployed model genuinely supports more than the 6,000 tokens our lookup reports (e.g. self-hosted vLLM or Ollama with a custom limit).",
+   "createdAt": "2026-11-28T21:55:08.324Z",
+   "updatedAt": "2026-11-28T21:55:33.335Z",
+   "origin": "System"
+  },
+  "codeReviewTimeline": [
+   {
+    "uuid": "c483fa57-abad-465d-9a89-b25e4aa5a7fa",
+    "createdAt": "2026-11-28T21:55:08.331Z",
+    "updatedAt": "2026-11-28T21:55:08.338Z",
+    "status": "success",
+    "stageName": "Kody Review Started",
+    "stageLabel": "Kody Review Started",
+    "message": "",
+    "metadata": null,
+    "finishedAt": null
+   },
+   {
+    "uuid": "9e6fae78-f669-4ec9-8da8-bdcbe849bb02",
+    "createdAt": "2026-11-28T21:55:08.531Z",
+    "updatedAt": "2026-11-28T21:55:08.579Z",
+    "status": "success",
+    "stageName": "ValidatePrerequisitesStage",
+    "stageLabel": "Checking Prerequisites",
+    "message": "",
+    "metadata": {
+     "label": "Checking Prerequisites",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:55:08.578Z"
+   },
+   {
+    "uuid": "31e1ac4c-7821-4a93-8f3e-364101ddbdd9",
+    "createdAt": "2026-11-28T21:55:08.589Z",
+    "updatedAt": "2026-11-28T21:55:08.819Z",
+    "status": "success",
+    "stageName": "ValidateNewCommitsStage",
+    "stageLabel": "Checking Commits",
+    "message": "",
+    "metadata": {
+     "label": "Checking Commits",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:55:08.818Z"
+   },
+   {
+    "uuid": "2508f903-2543-4570-a9a7-a598c7b66842",
+    "createdAt": "2026-11-28T21:55:08.831Z",
+    "updatedAt": "2026-11-28T21:55:09.785Z",
+    "status": "success",
+    "stageName": "ResolveConfigStage",
+    "stageLabel": "ResolveConfigStage",
+    "message": "",
+    "metadata": {
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:55:09.784Z"
+   },
+   {
+    "uuid": "b7b9a385-2b33-4167-ad5d-98d92d05da52",
+    "createdAt": "2026-11-28T21:55:09.798Z",
+    "updatedAt": "2026-11-28T21:55:09.813Z",
+    "status": "success",
+    "stageName": "ValidateConfigStage",
+    "stageLabel": "Validating Configuration",
+    "message": "",
+    "metadata": {
+     "label": "Validating Configuration",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:55:09.812Z"
+   },
+   {
+    "uuid": "c8c9c61d-034f-4b01-8eb8-9c67b8cd298a",
+    "createdAt": "2026-11-28T21:55:09.825Z",
+    "updatedAt": "2026-11-28T21:55:09.833Z",
+    "status": "success",
+    "stageName": "AssessPrRiskStage",
+    "stageLabel": "Assessing PR risk",
+    "message": "",
+    "metadata": {
+     "label": "Assessing PR risk",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:55:09.832Z"
+   },
+   {
+    "uuid": "7c52b304-4397-42bd-8050-1c51789f9bad",
+    "createdAt": "2026-11-28T21:55:09.845Z",
+    "updatedAt": "2026-11-28T21:55:10.086Z",
+    "status": "success",
+    "stageName": "FetchChangedFilesStage",
+    "stageLabel": "Loading Files Context",
+    "message": "",
+    "metadata": {
+     "label": "Loading Files Context",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:55:10.084Z"
+   },
+   {
+    "uuid": "2be46183-ed98-4e96-af23-f3c97018768f",
+    "createdAt": "2026-11-28T21:55:10.097Z",
+    "updatedAt": "2026-11-28T21:55:10.129Z",
+    "status": "success",
+    "stageName": "LoadExternalContextStage",
+    "stageLabel": "Loading Context",
+    "message": "",
+    "metadata": {
+     "label": "Loading Context",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:55:10.128Z"
+   },
+   {
+    "uuid": "71dfaf06-95d1-4dbb-ad77-7e02e8a5bdff",
+    "createdAt": "2026-11-28T21:55:10.141Z",
+    "updatedAt": "2026-11-28T21:55:10.150Z",
+    "status": "success",
+    "stageName": "LoadCiEvidenceStage",
+    "stageLabel": "Reading CI Results",
+    "message": "",
+    "metadata": {
+     "label": "Reading CI Results",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:55:10.148Z"
+   },
+   {
+    "uuid": "8322d6b2-804c-47a9-afc4-86c873da28e6",
+    "createdAt": "2026-11-28T21:55:10.160Z",
+    "updatedAt": "2026-11-28T21:55:10.378Z",
+    "status": "success",
+    "stageName": "InitialCommentStage",
+    "stageLabel": "Preparing Initial Feedback",
+    "message": "",
+    "metadata": {
+     "label": "Preparing Initial Feedback",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:55:10.377Z"
+   },
+   {
+    "uuid": "c95cf461-cc73-4e54-bfcd-4708217b901f",
+    "createdAt": "2026-11-28T21:55:10.389Z",
+    "updatedAt": "2026-11-28T21:55:10.418Z",
+    "status": "skipped",
+    "stageName": "BusinessLogicValidationStage",
+    "stageLabel": "Validating Business Logic",
+    "message": "Skipped: no reference.",
+    "metadata": {
+     "label": "Validating Business Logic",
+     "visibility": "primary",
+     "businessLogicOutcome": {
+      "kind": "skipped",
+      "reason": "no_reference",
+      "message": "Skipped: no reference."
+     }
+    },
+    "finishedAt": "2026-11-28T21:55:10.417Z"
+   },
+   {
+    "uuid": "e8f26311-c96c-4e3f-ae75-b69db0fce86d",
+    "createdAt": "2026-11-28T21:55:10.430Z",
+    "updatedAt": "2026-11-28T21:55:15.088Z",
+    "status": "success",
+    "stageName": "CreateSandboxStage",
+    "stageLabel": "Preparing Sandbox",
+    "message": "",
+    "metadata": {
+     "label": "Preparing Sandbox",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:55:15.087Z"
+   },
+   {
+    "uuid": "d6c4c58e-1467-4983-b522-9c86b2ba629a",
+    "createdAt": "2026-11-28T21:55:15.100Z",
+    "updatedAt": "2026-11-28T21:55:15.134Z",
+    "status": "success",
+    "stageName": "RunAnalyzersStage",
+    "stageLabel": "Running Deterministic Checks",
+    "message": "",
+    "metadata": {
+     "label": "Running Deterministic Checks",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:55:15.133Z"
+   },
+   {
+    "uuid": "5fbb5246-4dd5-4568-b16d-91bb9f53fb9b",
+    "createdAt": "2026-11-28T21:55:15.146Z",
+    "updatedAt": "2026-11-28T21:55:27.245Z",
+    "status": "error",
+    "stageName": "AgentReviewStage",
+    "stageLabel": "Agent-Based Code Review",
+    "message": "Model 'openai_compatible:opencode_go/deepseek-v4.1-flash' has a context length of 6000 tokens, but the agent's static overhead alone is 9125 tokens, past the sh\u2026",
+    "metadata": {
+     "label": "Agent-Based Code Review",
+     "dedupTrace": {
+      "status": "skipped",
+      "unique": [],
+      "groupsCount": 0,
+      "uniqueCount": 0,
+      "removedCount": 0,
+      "finalOutputCount": 0,
+      "nonKodyInputCount": 0,
+      "nonKodyOutputCount": 0,
+      "totalClassifiedCount": 0,
+      "kodyRulesSkippedCount": 0
+     },
+     "visibility": "primary",
+     "sandboxUsage": {
+      "consumer": "review",
+      "acquiredAt": "2026-11-28T21:55:15.083Z",
+      "lastUsedAt": "2026-11-28T21:55:27.220Z",
+      "releasedAt": "2026-11-28T21:55:27.235Z",
+      "firstUsedAt": "2026-11-28T21:55:15.155Z"
+     },
+     "partialErrors": [
+      {
+       "file": "agent:generalist",
+       "message": "Model 'openai_compatible:opencode_go/deepseek-v4.1-flash' has a context length of 6000 tokens, but the agent's static overhead alone is 9125 tokens, past the share of the window kept for the prompt, leaving no room for the diff and the answer. Choose a model with a larger context window, or raise the model's max input tokens if the deployed model genuinely supports more than the default lookup reports.",
+       "category": "generalist",
+       "prNumber": 31,
+       "agentName": "generalist",
+       "isTimeout": false,
+       "orgOwnedKey": true,
+       "errorCategory": "CONTEXT_OVERFLOW"
+      }
+     ]
+    },
+    "finishedAt": "2026-11-28T21:55:27.244Z"
+   },
+   {
+    "uuid": "667f4318-540e-401d-b247-1d9a3a5f9aca",
+    "createdAt": "2026-11-28T21:55:27.256Z",
+    "updatedAt": "2026-11-28T21:55:27.265Z",
+    "status": "success",
+    "stageName": "CreatePrLevelCommentsStage",
+    "stageLabel": "Posting PR Comments (No suggestions)",
+    "message": "",
+    "metadata": {
+     "label": "Posting PR Comments (No suggestions)",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:55:27.264Z"
+   },
+   {
+    "uuid": "0058a827-f0ca-4cb5-9585-e7ec2ce16ffd",
+    "createdAt": "2026-11-28T21:55:27.276Z",
+    "updatedAt": "2026-11-28T21:55:27.285Z",
+    "status": "success",
+    "stageName": "ValidateSuggestionsStage",
+    "stageLabel": "ValidateSuggestionsStage",
+    "message": "",
+    "metadata": {
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:55:27.284Z"
+   },
+   {
+    "uuid": "b0b41529-cb10-4e75-8ad9-f3ba5591e114",
+    "createdAt": "2026-11-28T21:55:27.299Z",
+    "updatedAt": "2026-11-28T21:55:27.623Z",
+    "status": "success",
+    "stageName": "CreateFileCommentsStage",
+    "stageLabel": "Posting File Comments (No suggestions)",
+    "message": "",
+    "metadata": {
+     "label": "Posting File Comments (No suggestions)",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:55:27.622Z"
+   },
+   {
+    "uuid": "6b2915bf-22d5-4f6a-8253-27bea80ad1f3",
+    "createdAt": "2026-11-28T21:55:27.635Z",
+    "updatedAt": "2026-11-28T21:55:27.644Z",
+    "status": "success",
+    "stageName": "AggregateResultsStage",
+    "stageLabel": "AggregateResultsStage",
+    "message": "",
+    "metadata": {
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:55:27.643Z"
+   },
+   {
+    "uuid": "90bd82e3-d8e0-4caf-82c4-1823d4a6c0a2",
+    "createdAt": "2026-11-28T21:55:27.655Z",
+    "updatedAt": "2026-11-28T21:55:32.736Z",
+    "status": "success",
+    "stageName": "UpdateCommentsAndGenerateSummaryStage",
+    "stageLabel": "Generating Summary",
+    "message": "",
+    "metadata": {
+     "label": "Generating Summary",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:55:32.735Z"
+   },
+   {
+    "uuid": "f85d0ec2-ccd2-4d50-ac58-4181a5bc7dae",
+    "createdAt": "2026-11-28T21:55:32.747Z",
+    "updatedAt": "2026-11-28T21:55:32.756Z",
+    "status": "success",
+    "stageName": "DecidePrApprovalStage",
+    "stageLabel": "Checking approval policies",
+    "message": "",
+    "metadata": {
+     "label": "Checking approval policies",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:55:32.755Z"
+   },
+   {
+    "uuid": "c8443696-71d3-4919-89fc-574aa2f0b491",
+    "createdAt": "2026-11-28T21:55:32.766Z",
+    "updatedAt": "2026-11-28T21:55:32.786Z",
+    "status": "success",
+    "stageName": "RequestChangesOrApproveStage",
+    "stageLabel": "Finalizing Review",
+    "message": "",
+    "metadata": {
+     "label": "Finalizing Review",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:55:32.784Z"
+   },
+   {
+    "uuid": "b149a1ea-0928-425b-8eee-03cdc2db9bc7",
+    "createdAt": "2026-11-28T21:55:33.341Z",
+    "updatedAt": "2026-11-28T21:55:33.341Z",
+    "status": "error",
+    "stageName": "Kody Review Finished",
+    "stageLabel": "Kody Review Finished",
+    "message": "Code review failed: The configured model's context window is too small for this review. `openai_compatible:opencode_go/deepseek-v4.1-flash` has a context window of 6,000 tokens, but this review's fixed prompt alone takes 9,125 tokens, leaving no room for the diff and the answer.\n\n**To resolve, choose one:**\n- **Switch to a recommended model**: pick one of Kodus's recommended models in your BYOK settings (Claude Sonnet 4.6, Claude Opus 4.7, Gemini 3.1 Pro, GPT-5.4, Kimi K2.6 Coding, or GLM 5.1).\n- **Split the PR into smaller ones**: file count drives prompt overhead.\n- **Raise the model's Max input tokens**: only if your deployed model genuinely supports more than the 6,000 tokens our lookup reports (e.g. self-hosted vLLM or Ollama with a custom limit).",
+    "metadata": null,
+    "finishedAt": null
+   }
+  ],
+  "enrichedData": {},
+  "suggestionsCount": {
+   "sent": 0,
+   "filtered": 0,
+   "failed": 0,
+   "replaced": 0,
+   "unresolved": 0,
+   "unresolvedBySeverity": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "bySeverity": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "categories": [],
+   "firstSentSuggestion": null
+  },
+  "firstSentSuggestion": null
+ },
+ {
+  "prId": "6b0b4bea0f5fe3f0ff433451",
+  "prNumber": 30,
+  "title": "Add school services and reference tables",
+  "status": "open",
+  "merged": false,
+  "reviewMode": "balanced",
+  "reviewRoutingReason": "default",
+  "url": "https://gitlab.com/sartorijr/claude-athena/-/merge_requests/30",
+  "baseBranchRef": "main",
+  "headBranchRef": "qa2205r-l4",
+  "repositoryName": "claude-athena",
+  "repositoryId": "89319162",
+  "openedAt": "2026-11-28T21:47:16.938Z",
+  "closedAt": "",
+  "createdAt": "2026-11-28T21:47:22.123Z",
+  "updatedAt": "2026-11-28T21:53:17.256Z",
+  "provider": "GITLAB",
+  "author": {
+   "id": "1249745",
+   "username": "sartorijr",
+   "name": "Junior Sartori"
+  },
+  "isDraft": false,
+  "reviewedCommitSha": "671068c6a6714c18289e34517cf5fef5996385bd",
+  "recordedReviewedHeadSha": "671068c6a6714c18289e34517cf5fef5996385bd",
+  "reviewedCommitUrl": "https://gitlab.com/sartorijr/claude-athena/-/commit/671068c6a6714c18289e34517cf5fef5996385bd",
+  "compareUrl": "https://gitlab.com/sartorijr/claude-athena/-/compare/main...qa2205r-l4",
+  "executionId": "d580cc3a-91de-46b2-a23b-c70a9f1789e1",
+  "approvalReasonDeliveryFailure": null,
+  "automationExecution": {
+   "uuid": "d580cc3a-91de-46b2-a23b-c70a9f1789e1",
+   "status": "success",
+   "errorMessage": null,
+   "createdAt": "2026-11-28T21:47:23.870Z",
+   "updatedAt": "2026-11-28T21:53:16.060Z",
+   "origin": "System"
+  },
+  "codeReviewTimeline": [
+   {
+    "uuid": "43cc3870-978e-444e-8b98-943f0ac332f0",
+    "createdAt": "2026-11-28T21:47:23.876Z",
+    "updatedAt": "2026-11-28T21:47:23.882Z",
+    "status": "success",
+    "stageName": "Kody Review Started",
+    "stageLabel": "Kody Review Started",
+    "message": "",
+    "metadata": null,
+    "finishedAt": null
+   },
+   {
+    "uuid": "0c235430-08aa-4bad-9e5e-5fd8885d9134",
+    "createdAt": "2026-11-28T21:47:24.076Z",
+    "updatedAt": "2026-11-28T21:47:24.135Z",
+    "status": "success",
+    "stageName": "ValidatePrerequisitesStage",
+    "stageLabel": "Checking Prerequisites",
+    "message": "",
+    "metadata": {
+     "label": "Checking Prerequisites",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:47:24.133Z"
+   },
+   {
+    "uuid": "5dab9bb2-213c-4bd3-996d-9dcb067b65bd",
+    "createdAt": "2026-11-28T21:47:24.146Z",
+    "updatedAt": "2026-11-28T21:47:24.339Z",
+    "status": "success",
+    "stageName": "ValidateNewCommitsStage",
+    "stageLabel": "Checking Commits",
+    "message": "",
+    "metadata": {
+     "label": "Checking Commits",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:47:24.338Z"
+   },
+   {
+    "uuid": "423b0f11-b10c-4569-9e70-f933cdd65089",
+    "createdAt": "2026-11-28T21:47:24.350Z",
+    "updatedAt": "2026-11-28T21:47:25.654Z",
+    "status": "success",
+    "stageName": "ResolveConfigStage",
+    "stageLabel": "ResolveConfigStage",
+    "message": "",
+    "metadata": {
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:47:25.653Z"
+   },
+   {
+    "uuid": "712492a5-d342-48da-ac4c-6d769de232cf",
+    "createdAt": "2026-11-28T21:47:25.667Z",
+    "updatedAt": "2026-11-28T21:47:25.680Z",
+    "status": "success",
+    "stageName": "ValidateConfigStage",
+    "stageLabel": "Validating Configuration",
+    "message": "",
+    "metadata": {
+     "label": "Validating Configuration",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:47:25.679Z"
+   },
+   {
+    "uuid": "c0170067-a186-49fe-bf5d-df80ef980314",
+    "createdAt": "2026-11-28T21:47:25.690Z",
+    "updatedAt": "2026-11-28T21:47:25.699Z",
+    "status": "success",
+    "stageName": "AssessPrRiskStage",
+    "stageLabel": "Assessing PR risk",
+    "message": "",
+    "metadata": {
+     "label": "Assessing PR risk",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:47:25.698Z"
+   },
+   {
+    "uuid": "07373e92-3d23-4666-8b06-33d9ad4a9a11",
+    "createdAt": "2026-11-28T21:47:25.710Z",
+    "updatedAt": "2026-11-28T21:47:26.697Z",
+    "status": "success",
+    "stageName": "FetchChangedFilesStage",
+    "stageLabel": "Loading Files Context",
+    "message": "",
+    "metadata": {
+     "label": "Loading Files Context",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:47:26.696Z"
+   },
+   {
+    "uuid": "500f0b0d-7027-4e29-acaa-5d16fef41685",
+    "createdAt": "2026-11-28T21:47:26.708Z",
+    "updatedAt": "2026-11-28T21:47:26.740Z",
+    "status": "success",
+    "stageName": "LoadExternalContextStage",
+    "stageLabel": "Loading Context",
+    "message": "",
+    "metadata": {
+     "label": "Loading Context",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:47:26.739Z"
+   },
+   {
+    "uuid": "9eb69089-a956-46cd-88f2-fd571d9e43f3",
+    "createdAt": "2026-11-28T21:47:26.752Z",
+    "updatedAt": "2026-11-28T21:47:26.761Z",
+    "status": "success",
+    "stageName": "LoadCiEvidenceStage",
+    "stageLabel": "Reading CI Results",
+    "message": "",
+    "metadata": {
+     "label": "Reading CI Results",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:47:26.760Z"
+   },
+   {
+    "uuid": "3f20ec0f-8a9d-4430-bcf6-379abda33e34",
+    "createdAt": "2026-11-28T21:47:26.772Z",
+    "updatedAt": "2026-11-28T21:47:27.105Z",
+    "status": "success",
+    "stageName": "InitialCommentStage",
+    "stageLabel": "Preparing Initial Feedback",
+    "message": "",
+    "metadata": {
+     "label": "Preparing Initial Feedback",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:47:27.104Z"
+   },
+   {
+    "uuid": "61f9e591-d409-455b-8f93-9bcef83af986",
+    "createdAt": "2026-11-28T21:47:27.117Z",
+    "updatedAt": "2026-11-28T21:47:27.146Z",
+    "status": "skipped",
+    "stageName": "BusinessLogicValidationStage",
+    "stageLabel": "Validating Business Logic",
+    "message": "Skipped: no reference.",
+    "metadata": {
+     "label": "Validating Business Logic",
+     "visibility": "primary",
+     "businessLogicOutcome": {
+      "kind": "skipped",
+      "reason": "no_reference",
+      "message": "Skipped: no reference."
+     }
+    },
+    "finishedAt": "2026-11-28T21:47:27.145Z"
+   },
+   {
+    "uuid": "23ebafde-9886-4d78-ace4-86b5d111a9fb",
+    "createdAt": "2026-11-28T21:47:27.158Z",
+    "updatedAt": "2026-11-28T21:47:31.669Z",
+    "status": "success",
+    "stageName": "CreateSandboxStage",
+    "stageLabel": "Preparing Sandbox",
+    "message": "",
+    "metadata": {
+     "label": "Preparing Sandbox",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:47:31.668Z"
+   },
+   {
+    "uuid": "ef9ba352-7d23-4ba1-bf8e-a6301f4f3820",
+    "createdAt": "2026-11-28T21:47:31.683Z",
+    "updatedAt": "2026-11-28T21:47:31.727Z",
+    "status": "success",
+    "stageName": "RunAnalyzersStage",
+    "stageLabel": "Running Deterministic Checks",
+    "message": "",
+    "metadata": {
+     "label": "Running Deterministic Checks",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:47:31.726Z"
+   },
+   {
+    "uuid": "50ff4e4c-2672-46ec-a73d-05a1531160f9",
+    "createdAt": "2026-11-28T21:47:31.740Z",
+    "updatedAt": "2026-11-28T21:52:49.665Z",
+    "status": "success",
+    "stageName": "AgentReviewStage",
+    "stageLabel": "Agent-Based Code Review",
+    "message": "",
+    "metadata": {
+     "label": "Agent-Based Code Review",
+     "dedupTrace": {
+      "groups": [
+       {
+        "keep": {
+         "label": "bug",
+         "severity": "medium",
+         "relevantFile": "qa2205x3/tuition/tuition-service.ts",
+         "relevantLinesEnd": 224,
+         "oneSentenceSummary": "`tuitionPerStudent` divides by `enrolments.length` without guarding the empty case, so a classroom+term with no matching records returns `Math.round(0 / 0)` = `NaN` instead of the documented `0` (see ",
+         "relevantLinesStart": 219
+        },
+        "duplicates": [
+         {
+          "label": "bug",
+          "severity": "medium",
+          "relevantFile": "qa2205r4/tuition/tuition-service.ts",
+          "relevantLinesEnd": 225,
+          "oneSentenceSummary": "When no tuition records match the classroom and term, `enrolments.length` is 0 and `Math.round(total / enrolments.length)` returns `NaN`, breaking the documented contract that an empty classroom avera",
+          "relevantLinesStart": 219
+         },
+         {
+          "label": "bug",
+          "severity": "medium",
+          "relevantFile": "qa2205x1/tuition/tuition-service.ts",
+          "relevantLinesEnd": 224,
+          "oneSentenceSummary": "tuitionPerStudent divides total by enrolments.length without guarding the empty case, so a classroom/term with no records returns Math.round(0/0) = NaN, breaking the documented contract ('a classroom ",
+          "relevantLinesStart": 219
+         },
+         {
+          "label": "bug",
+          "severity": "medium",
+          "relevantFile": "qa2205x1/tuition/tuition-service.ts",
+          "relevantLinesEnd": 230,
+          "oneSentenceSummary": "tuitionPerStudent divides `total` by `enrolments.length` without an empty-array guard. When a classroom/term has zero enrolment records, the division yields NaN and Math.round(NaN) is NaN, so classroo",
+          "relevantLinesStart": 219
+         },
+         {
+          "label": "bug",
+          "severity": "medium",
+          "relevantFile": "qa2205x2/tuition/tuition-service.ts",
+          "relevantLinesEnd": 224,
+          "oneSentenceSummary": "`tuitionPerStudent` divides by `enrolments.length` without guarding the empty case, so a classroom+term with no matching records returns `Math.round(0 / 0)` = `NaN` instead of the documented `0` (cont",
+          "relevantLinesStart": 219
+         }
+        ]
+       },
+       {
+        "keep": {
+         "label": "bug",
+         "severity": "medium",
+         "relevantFile": "qa2205x3/enrollment/enrollment-service.ts",
+         "relevantLinesEnd": 41,
+         "oneSentenceSummary": "`latestFor4` picks `list[list.length - 1]` from `studentRecords4Fallback`, which filters `this.records.values()` without the `createdAt` sort used by every sibling `studentRecords*` method, so it retu",
+         "relevantLinesStart": 35
+        },
+        "duplicates": [
+         {
+          "label": "bug",
+          "severity": "medium",
+          "relevantFile": "qa2205r4/attendance/attendance-service.ts",
+          "relevantLinesEnd": 20,
+          "oneSentenceSummary": "`latestFor1` returns the last element of an unsorted filtered list (Map insertion order), but the sibling `studentRecords*` methods explicitly sort by `createdAt`. When records are saved out of chrono",
+          "relevantLinesStart": 15
+         },
+         {
+          "label": "bug",
+          "severity": "medium",
+          "relevantFile": "qa2205x1/tuition/tuition-service.ts",
+          "relevantLinesEnd": 148,
+          "oneSentenceSummary": "latestFor20 (and the other latestForN variants) reads list[list.length - 1] from studentRecords20Fallback, which filters this.records.values() without sorting, so the returned 'latest' record follows ",
+          "relevantLinesStart": 143
+         }
+        ]
+       }
+      ],
+      "status": "success",
+      "unique": [
+       {
+        "label": "bug",
+        "severity": "medium",
+        "relevantFile": "qa2205x3/attendance/attendance-service.ts",
+        "relevantLinesEnd": 21,
+        "oneSentenceSummary": "`latestFor1` returns `list[list.length - 1]` from `studentRecords1Fallback`, an insertion-ordered, unsorted filter, so it returns the last-written attendance record instead of the newest by `createdAt",
+        "relevantLinesStart": 15
+       },
+       {
+        "label": "bug",
+        "severity": "medium",
+        "relevantFile": "qa2205x2/tuition/tuition-service.ts",
+        "relevantLinesEnd": 103,
+        "oneSentenceSummary": "`latestFor13` derives its result from `studentRecords13Fallback`, which does not sort by `createdAt` (unlike `studentRecords2`/`studentRecords11`), so `list[list.length - 1]` is the most recently inse",
+        "relevantLinesStart": 97
+       }
+      ],
+      "groupsCount": 2,
+      "uniqueCount": 2,
+      "removedCount": 6,
+      "finalOutputCount": 4,
+      "nonKodyInputCount": 10,
+      "nonKodyOutputCount": 4,
+      "totalClassifiedCount": 10,
+      "kodyRulesSkippedCount": 0
+     },
+     "visibility": "primary",
+     "sandboxUsage": {
+      "stopAt": "2026-11-28T21:52:30.632Z",
+      "consumer": "review",
+      "acquiredAt": "2026-11-28T21:47:31.665Z",
+      "lastUsedAt": "2026-11-28T21:51:50.755Z",
+      "releasedAt": "2026-11-28T21:52:00.569Z",
+      "firstUsedAt": "2026-11-28T21:47:31.749Z"
+     }
+    },
+    "finishedAt": "2026-11-28T21:52:49.664Z"
+   },
+   {
+    "uuid": "569900a6-55ff-4a25-9573-17df8f87fa49",
+    "createdAt": "2026-11-28T21:47:43.771Z",
+    "updatedAt": "2026-11-28T21:48:59.362Z",
+    "status": "in_progress",
+    "stageName": "AgentReview::generalist",
+    "stageLabel": "Generalist Agent \u2014 batch 2/3 \u2014 starting (14 files)",
+    "message": "Generalist Agent \u2014 batch 2/3 \u2014 starting (14 files)",
+    "metadata": {
+     "label": "Generalist Agent \u2014 batch 2/3 \u2014 starting (14 files)",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:48:59.210Z"
+   },
+   {
+    "uuid": "8a9389c1-4752-4d01-a177-676d5ef315d6",
+    "createdAt": "2026-11-28T21:48:59.366Z",
+    "updatedAt": "2026-11-28T21:50:15.351Z",
+    "status": "in_progress",
+    "stageName": "AgentReview::generalist",
+    "stageLabel": "Generalist Agent \u2014 batch 2/3 \u2014 4 findings in 76s",
+    "message": "Generalist Agent \u2014 batch 2/3 \u2014 4 findings in 76s",
+    "metadata": {
+     "label": "Generalist Agent \u2014 batch 2/3 \u2014 4 findings in 76s",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:50:15.348Z"
+   },
+   {
+    "uuid": "baf7fb6e-112e-4af2-b960-db23341bc7f0",
+    "createdAt": "2026-11-28T21:50:15.478Z",
+    "updatedAt": "2026-11-28T21:52:00.630Z",
+    "status": "success",
+    "stageName": "AgentReview::generalist",
+    "stageLabel": "Generalist Agent \u2014 11 findings in 257s",
+    "message": "Generalist Agent \u2014 11 findings in 257s",
+    "metadata": {
+     "label": "Generalist Agent \u2014 11 findings in 257s",
+     "agentTrace": {
+      "category": "generalist",
+      "findings": 11,
+      "toolCalls": [],
+      "durationMs": 257282,
+      "toolSummary": {}
+     },
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:52:00.629Z"
+   },
+   {
+    "uuid": "96f766e4-e1e7-4d21-bc9c-e5c5753d1045",
+    "createdAt": "2026-11-28T21:52:49.682Z",
+    "updatedAt": "2026-11-28T21:52:49.694Z",
+    "status": "success",
+    "stageName": "CreatePrLevelCommentsStage",
+    "stageLabel": "Posting PR Comments (No suggestions)",
+    "message": "",
+    "metadata": {
+     "label": "Posting PR Comments (No suggestions)",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:52:49.693Z"
+   },
+   {
+    "uuid": "085741f9-0e73-4c80-a78f-7b51c4f4b93f",
+    "createdAt": "2026-11-28T21:52:49.707Z",
+    "updatedAt": "2026-11-28T21:52:49.718Z",
+    "status": "success",
+    "stageName": "ValidateSuggestionsStage",
+    "stageLabel": "ValidateSuggestionsStage",
+    "message": "",
+    "metadata": {
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:52:49.716Z"
+   },
+   {
+    "uuid": "75a3b81e-1103-4310-aa1a-1d358f5a001d",
+    "createdAt": "2026-11-28T21:52:49.730Z",
+    "updatedAt": "2026-11-28T21:52:53.410Z",
+    "status": "success",
+    "stageName": "CreateFileCommentsStage",
+    "stageLabel": "Posting File Comments (4 comments)",
+    "message": "",
+    "metadata": {
+     "label": "Posting File Comments (4 comments)",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:52:53.408Z"
+   },
+   {
+    "uuid": "eeeef2c9-59ca-42e1-bddb-1542bbdfae1d",
+    "createdAt": "2026-11-28T21:52:53.422Z",
+    "updatedAt": "2026-11-28T21:52:53.433Z",
+    "status": "success",
+    "stageName": "AggregateResultsStage",
+    "stageLabel": "AggregateResultsStage",
+    "message": "",
+    "metadata": {
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:52:53.432Z"
+   },
+   {
+    "uuid": "8ac7a57d-3b41-4987-a1cd-48e58bb4235d",
+    "createdAt": "2026-11-28T21:52:53.444Z",
+    "updatedAt": "2026-11-28T21:53:15.328Z",
+    "status": "success",
+    "stageName": "UpdateCommentsAndGenerateSummaryStage",
+    "stageLabel": "Generating Summary",
+    "message": "",
+    "metadata": {
+     "label": "Generating Summary",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:53:15.326Z"
+   },
+   {
+    "uuid": "e666a1b4-ffdf-47fe-8351-8000ad6eb9ac",
+    "createdAt": "2026-11-28T21:53:15.340Z",
+    "updatedAt": "2026-11-28T21:53:15.351Z",
+    "status": "success",
+    "stageName": "DecidePrApprovalStage",
+    "stageLabel": "Checking approval policies",
+    "message": "",
+    "metadata": {
+     "label": "Checking approval policies",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:53:15.350Z"
+   },
+   {
+    "uuid": "102d663d-35d8-43aa-82b0-c7246bb43a21",
+    "createdAt": "2026-11-28T21:53:15.363Z",
+    "updatedAt": "2026-11-28T21:53:15.373Z",
+    "status": "success",
+    "stageName": "RequestChangesOrApproveStage",
+    "stageLabel": "Finalizing Review",
+    "message": "",
+    "metadata": {
+     "label": "Finalizing Review",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:53:15.371Z"
+   },
+   {
+    "uuid": "7f9ab81c-d2eb-4c91-80b2-57096a5a1e19",
+    "createdAt": "2026-11-28T21:53:16.065Z",
+    "updatedAt": "2026-11-28T21:53:16.065Z",
+    "status": "success",
+    "stageName": "Kody Review Finished",
+    "stageLabel": "Kody Review Finished",
+    "message": "Code review completed successfully",
+    "metadata": null,
+    "finishedAt": null
+   }
+  ],
+  "enrichedData": {},
+  "suggestionsCount": {
+   "sent": 4,
+   "filtered": 1,
+   "failed": 0,
+   "replaced": 0,
+   "unresolved": 4,
+   "unresolvedBySeverity": {
+    "critical": 0,
+    "high": 0,
+    "medium": 4,
+    "low": 0
+   },
+   "bySeverity": {
+    "critical": 0,
+    "high": 0,
+    "medium": 4,
+    "low": 0
+   },
+   "categories": [
+    "bug"
+   ],
+   "firstSentSuggestion": {
+    "id": "b8c3563e-fdf4-4a28-929b-d8377d31aa6b",
+    "filePath": "qa2205x2/tuition/tuition-service.ts"
+   }
+  },
+  "firstSentSuggestion": {
+   "id": "b8c3563e-fdf4-4a28-929b-d8377d31aa6b",
+   "filePath": "qa2205x2/tuition/tuition-service.ts"
+  },
+  "reviewWarnings": [
+   {
+    "kind": "SUGGESTIONS_DROPPED_PATH_MISMATCH",
+    "detail": "kodus-generalist-review-agent: 1 finding(s) dropped because the file they named is not in the pull request",
+    "reason": "path_mismatch",
+    "agentName": "kodus-generalist-review-agent",
+    "modelName": "openai_compatible:opencode_go/deepseek-v4.1-flash",
+    "contextWindowTokens": 0
+   },
+   {
+    "kind": "BAD_FIX_DOWNGRADED",
+    "detail": "1 suggestion(s) were published without their code suggestion because the proposed fix was empty, identical to the existing code, or truncated",
+    "reason": "unusable_fix",
+    "agentName": "agent-review",
+    "modelName": "openai_compatible:opencode_go/deepseek-v4.1-flash",
+    "contextWindowTokens": 0
+   }
+  ]
+ },
+ {
+  "prId": "6b0b4a3e7641962f4e393fab",
+  "prNumber": 29,
+  "title": "Add tuition late fee",
+  "status": "open",
+  "merged": false,
+  "reviewMode": "balanced",
+  "reviewRoutingReason": "default",
+  "url": "https://gitlab.com/sartorijr/claude-athena/-/merge_requests/29",
+  "baseBranchRef": "main",
+  "headBranchRef": "qa2205r-l2",
+  "repositoryName": "claude-athena",
+  "repositoryId": "89319162",
+  "openedAt": "2026-11-28T21:40:11.670Z",
+  "closedAt": "",
+  "createdAt": "2026-11-28T21:40:14.571Z",
+  "updatedAt": "2026-11-28T21:40:59.974Z",
+  "provider": "GITLAB",
+  "author": {
+   "id": "1249745",
+   "username": "sartorijr",
+   "name": "Junior Sartori"
+  },
+  "isDraft": false,
+  "reviewedCommitSha": "18d61df3bc984094261fd3368671e093bdca6208",
+  "recordedReviewedHeadSha": "18d61df3bc984094261fd3368671e093bdca6208",
+  "reviewedCommitUrl": "https://gitlab.com/sartorijr/claude-athena/-/commit/18d61df3bc984094261fd3368671e093bdca6208",
+  "compareUrl": "https://gitlab.com/sartorijr/claude-athena/-/compare/main...qa2205r-l2",
+  "executionId": "87ccb58e-10e6-4552-9004-e24e6d27cbf6",
+  "approvalReasonDeliveryFailure": null,
+  "automationExecution": {
+   "uuid": "87ccb58e-10e6-4552-9004-e24e6d27cbf6",
+   "status": "success",
+   "errorMessage": null,
+   "createdAt": "2026-11-28T21:40:15.133Z",
+   "updatedAt": "2026-11-28T21:40:58.035Z",
+   "origin": "System"
+  },
+  "codeReviewTimeline": [
+   {
+    "uuid": "cbc35127-72c6-4f97-b432-3ea7cef63206",
+    "createdAt": "2026-11-28T21:40:15.141Z",
+    "updatedAt": "2026-11-28T21:40:15.149Z",
+    "status": "success",
+    "stageName": "Kody Review Started",
+    "stageLabel": "Kody Review Started",
+    "message": "",
+    "metadata": null,
+    "finishedAt": null
+   },
+   {
+    "uuid": "be808dc7-6724-4b8e-a2aa-40f166d9d23b",
+    "createdAt": "2026-11-28T21:40:15.323Z",
+    "updatedAt": "2026-11-28T21:40:15.397Z",
+    "status": "success",
+    "stageName": "ValidatePrerequisitesStage",
+    "stageLabel": "Checking Prerequisites",
+    "message": "",
+    "metadata": {
+     "label": "Checking Prerequisites",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:40:15.395Z"
+   },
+   {
+    "uuid": "71662088-50e0-4244-ac73-9ee9f3d328bd",
+    "createdAt": "2026-11-28T21:40:15.409Z",
+    "updatedAt": "2026-11-28T21:40:16.067Z",
+    "status": "success",
+    "stageName": "ValidateNewCommitsStage",
+    "stageLabel": "Checking Commits",
+    "message": "",
+    "metadata": {
+     "label": "Checking Commits",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:40:16.066Z"
+   },
+   {
+    "uuid": "6734271a-0120-473e-84c5-1bda5ebb49c0",
+    "createdAt": "2026-11-28T21:40:16.079Z",
+    "updatedAt": "2026-11-28T21:40:17.054Z",
+    "status": "success",
+    "stageName": "ResolveConfigStage",
+    "stageLabel": "ResolveConfigStage",
+    "message": "",
+    "metadata": {
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:40:17.053Z"
+   },
+   {
+    "uuid": "5895caed-6d82-42ed-9e4e-58839f83bc44",
+    "createdAt": "2026-11-28T21:40:17.067Z",
+    "updatedAt": "2026-11-28T21:40:17.081Z",
+    "status": "success",
+    "stageName": "ValidateConfigStage",
+    "stageLabel": "Validating Configuration",
+    "message": "",
+    "metadata": {
+     "label": "Validating Configuration",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:40:17.080Z"
+   },
+   {
+    "uuid": "b0c1e88b-9a70-420e-8d68-1e29b30ae151",
+    "createdAt": "2026-11-28T21:40:17.092Z",
+    "updatedAt": "2026-11-28T21:40:17.101Z",
+    "status": "success",
+    "stageName": "AssessPrRiskStage",
+    "stageLabel": "Assessing PR risk",
+    "message": "",
+    "metadata": {
+     "label": "Assessing PR risk",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:40:17.100Z"
+   },
+   {
+    "uuid": "21809499-8177-4ee8-9452-bc33114349b8",
+    "createdAt": "2026-11-28T21:40:17.114Z",
+    "updatedAt": "2026-11-28T21:40:17.384Z",
+    "status": "success",
+    "stageName": "FetchChangedFilesStage",
+    "stageLabel": "Loading Files Context",
+    "message": "",
+    "metadata": {
+     "label": "Loading Files Context",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:40:17.383Z"
+   },
+   {
+    "uuid": "b837e4d4-4fd8-46e0-83b5-8ae3b9c85f51",
+    "createdAt": "2026-11-28T21:40:17.396Z",
+    "updatedAt": "2026-11-28T21:40:17.427Z",
+    "status": "success",
+    "stageName": "LoadExternalContextStage",
+    "stageLabel": "Loading Context",
+    "message": "",
+    "metadata": {
+     "label": "Loading Context",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:40:17.426Z"
+   },
+   {
+    "uuid": "4ac4bbc1-d649-4e72-85b0-a67c5eb94fbd",
+    "createdAt": "2026-11-28T21:40:17.438Z",
+    "updatedAt": "2026-11-28T21:40:17.447Z",
+    "status": "success",
+    "stageName": "LoadCiEvidenceStage",
+    "stageLabel": "Reading CI Results",
+    "message": "",
+    "metadata": {
+     "label": "Reading CI Results",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:40:17.446Z"
+   },
+   {
+    "uuid": "aac43bbe-fbb5-4f5f-a9e5-4facc97e62d7",
+    "createdAt": "2026-11-28T21:40:17.458Z",
+    "updatedAt": "2026-11-28T21:40:17.677Z",
+    "status": "success",
+    "stageName": "InitialCommentStage",
+    "stageLabel": "Preparing Initial Feedback",
+    "message": "",
+    "metadata": {
+     "label": "Preparing Initial Feedback",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:40:17.676Z"
+   },
+   {
+    "uuid": "d4841228-d32f-446f-a8f9-90acc552f986",
+    "createdAt": "2026-11-28T21:40:17.688Z",
+    "updatedAt": "2026-11-28T21:40:17.717Z",
+    "status": "skipped",
+    "stageName": "BusinessLogicValidationStage",
+    "stageLabel": "Validating Business Logic",
+    "message": "Skipped: no reference.",
+    "metadata": {
+     "label": "Validating Business Logic",
+     "visibility": "primary",
+     "businessLogicOutcome": {
+      "kind": "skipped",
+      "reason": "no_reference",
+      "message": "Skipped: no reference."
+     }
+    },
+    "finishedAt": "2026-11-28T21:40:17.716Z"
+   },
+   {
+    "uuid": "dbd6c821-ff11-497a-90ef-b4d58b8a55cd",
+    "createdAt": "2026-11-28T21:40:17.729Z",
+    "updatedAt": "2026-11-28T21:40:22.625Z",
+    "status": "success",
+    "stageName": "CreateSandboxStage",
+    "stageLabel": "Preparing Sandbox",
+    "message": "",
+    "metadata": {
+     "label": "Preparing Sandbox",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:40:22.624Z"
+   },
+   {
+    "uuid": "fe8a9be2-7f86-4ea9-b3f2-11d88134fe2d",
+    "createdAt": "2026-11-28T21:40:22.637Z",
+    "updatedAt": "2026-11-28T21:40:22.682Z",
+    "status": "success",
+    "stageName": "RunAnalyzersStage",
+    "stageLabel": "Running Deterministic Checks",
+    "message": "",
+    "metadata": {
+     "label": "Running Deterministic Checks",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:40:22.680Z"
+   },
+   {
+    "uuid": "9ea51648-d051-4e1e-80ff-5dff8c768418",
+    "createdAt": "2026-11-28T21:40:22.693Z",
+    "updatedAt": "2026-11-28T21:40:52.644Z",
+    "status": "success",
+    "stageName": "AgentReviewStage",
+    "stageLabel": "Agent-Based Code Review",
+    "message": "",
+    "metadata": {
+     "label": "Agent-Based Code Review",
+     "dedupTrace": {
+      "status": "skipped",
+      "unique": [
+       {
+        "label": "bug",
+        "severity": "medium",
+        "relevantFile": "qa2205r/tuition/late-fee.ts",
+        "relevantLinesEnd": 5,
+        "oneSentenceSummary": "`Math.max` selects the larger of `daysLate` and 30, so the 30-day cap never applies: a single late day already charges the full 30-day fee (30% of tuition) and invoices 60+ days late are charged 60 da",
+        "relevantLinesStart": 4
+       }
+      ],
+      "groupsCount": 0,
+      "uniqueCount": 1,
+      "removedCount": 0,
+      "finalOutputCount": 1,
+      "nonKodyInputCount": 1,
+      "nonKodyOutputCount": 1,
+      "totalClassifiedCount": 1,
+      "kodyRulesSkippedCount": 0
+     },
+     "visibility": "primary",
+     "sandboxUsage": {
+      "stopAt": "2026-11-28T21:41:10.511Z",
+      "consumer": "review",
+      "acquiredAt": "2026-11-28T21:40:22.621Z",
+      "lastUsedAt": "2026-11-28T21:40:34.562Z",
+      "releasedAt": "2026-11-28T21:40:40.496Z",
+      "firstUsedAt": "2026-11-28T21:40:25.141Z"
+     }
+    },
+    "finishedAt": "2026-11-28T21:40:52.643Z"
+   },
+   {
+    "uuid": "030f2fb6-9e01-406d-b339-e13ff696ea18",
+    "createdAt": "2026-11-28T21:40:22.729Z",
+    "updatedAt": "2026-11-28T21:40:40.514Z",
+    "status": "success",
+    "stageName": "AgentReview::generalist",
+    "stageLabel": "Generalist Agent \u2014 1 findings in 18s",
+    "message": "Generalist Agent \u2014 1 findings in 18s",
+    "metadata": {
+     "label": "Generalist Agent \u2014 1 findings in 18s",
+     "agentTrace": {
+      "steps": 3,
+      "category": "generalist",
+      "coverage": {
+       "warmTotal": 0,
+       "warmPending": 0,
+       "warmTouched": 0,
+       "pendingFiles": [],
+       "totalTargets": 1,
+       "touchedFiles": [
+        "qa2205r/tuition/late-fee.ts"
+       ],
+       "criticalTotal": 0,
+       "optionalTotal": 0,
+       "pendingTargets": 0,
+       "touchedTargets": 1,
+       "criticalPending": 0,
+       "criticalTouched": 0,
+       "optionalPending": 0,
+       "optionalTouched": 0
+      },
+      "findings": 1,
+      "anomalies": {
+       "stepsLe2": false,
+       "lowCoverage": false,
+       "zeroCoverage": false,
+       "zeroToolCalls": false,
+       "lowStrongEvidenceFiles": false,
+       "zeroStrongEvidenceFiles": false
+      },
+      "toolCalls": [
+       {
+        "args": "{\"path\":\"qa2205r/tuition/late-fee.ts\",\"startLine\":1,\"endLine\":6}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"pattern\":\"tuitionLateFeeCents\"}",
+        "tool": "grep"
+       },
+       {
+        "args": "{\"pattern\":\"late-fee|LateFee\",\"namesOnly\":true}",
+        "tool": "grep"
+       },
+       {
+        "args": "{\"reasoning\":\"The only changed file is qa2205r/tuition/late-fee.ts (a new 6-line helper); grep shows",
+        "tool": "submitResult"
+       }
+      ],
+      "durationMs": 17792,
+      "toolSummary": {
+       "grep": 2,
+       "readFile": 1,
+       "submitResult": 1
+      },
+      "totalTokens": 25184,
+      "verification": {
+       "verifyMs": 7975,
+       "decisions": [
+        {
+         "index": 0,
+         "action": "keep",
+         "parseMode": "tool",
+         "rationale": "",
+         "relevantFile": "qa2205r/tuition/late-fee.ts",
+         "verifierEvidence": {
+          "weakFiles": [],
+          "strongFiles": [
+           "qa2205r/tuition/late-fee.ts"
+          ]
+         }
+        }
+       ],
+       "afterCount": 1,
+       "unverified": 0,
+       "beforeCount": 1,
+       "droppedByVerifier": 0,
+       "droppedByEvidenceFilter": 0
+      },
+      "suggestionsPreview": [
+       {
+        "label": "bug",
+        "severity": "medium",
+        "relevantFile": "qa2205r/tuition/late-fee.ts",
+        "relevantLinesEnd": 5,
+        "relevantLinesStart": 4
+       }
+      ]
+     },
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:40:40.513Z"
+   },
+   {
+    "uuid": "dd0f26e0-9990-4654-abda-91847409582c",
+    "createdAt": "2026-11-28T21:40:52.656Z",
+    "updatedAt": "2026-11-28T21:40:52.667Z",
+    "status": "success",
+    "stageName": "CreatePrLevelCommentsStage",
+    "stageLabel": "Posting PR Comments (No suggestions)",
+    "message": "",
+    "metadata": {
+     "label": "Posting PR Comments (No suggestions)",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:40:52.665Z"
+   },
+   {
+    "uuid": "9da1b83a-c201-4092-a6dc-d1af9d52b1d6",
+    "createdAt": "2026-11-28T21:40:52.678Z",
+    "updatedAt": "2026-11-28T21:40:52.688Z",
+    "status": "success",
+    "stageName": "ValidateSuggestionsStage",
+    "stageLabel": "ValidateSuggestionsStage",
+    "message": "",
+    "metadata": {
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:40:52.687Z"
+   },
+   {
+    "uuid": "38263c4d-c0c3-435c-97a9-65f3a81cdbdf",
+    "createdAt": "2026-11-28T21:40:52.700Z",
+    "updatedAt": "2026-11-28T21:40:53.799Z",
+    "status": "success",
+    "stageName": "CreateFileCommentsStage",
+    "stageLabel": "Posting File Comments (1 comments)",
+    "message": "",
+    "metadata": {
+     "label": "Posting File Comments (1 comments)",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:40:53.798Z"
+   },
+   {
+    "uuid": "9a970e2c-2435-4f85-9558-bc71436cda8d",
+    "createdAt": "2026-11-28T21:40:53.810Z",
+    "updatedAt": "2026-11-28T21:40:53.820Z",
+    "status": "success",
+    "stageName": "AggregateResultsStage",
+    "stageLabel": "AggregateResultsStage",
+    "message": "",
+    "metadata": {
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:40:53.819Z"
+   },
+   {
+    "uuid": "f5a337bd-e70c-4c23-9922-b962f2e1fbce",
+    "createdAt": "2026-11-28T21:40:53.831Z",
+    "updatedAt": "2026-11-28T21:40:57.264Z",
+    "status": "success",
+    "stageName": "UpdateCommentsAndGenerateSummaryStage",
+    "stageLabel": "Generating Summary",
+    "message": "",
+    "metadata": {
+     "label": "Generating Summary",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:40:57.263Z"
+   },
+   {
+    "uuid": "61ac03d5-393e-4159-b878-fdfd315fe276",
+    "createdAt": "2026-11-28T21:40:57.275Z",
+    "updatedAt": "2026-11-28T21:40:57.285Z",
+    "status": "success",
+    "stageName": "DecidePrApprovalStage",
+    "stageLabel": "Checking approval policies",
+    "message": "",
+    "metadata": {
+     "label": "Checking approval policies",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:40:57.284Z"
+   },
+   {
+    "uuid": "66d2d981-1872-4fea-8779-c859cb5aa32e",
+    "createdAt": "2026-11-28T21:40:57.295Z",
+    "updatedAt": "2026-11-28T21:40:57.304Z",
+    "status": "success",
+    "stageName": "RequestChangesOrApproveStage",
+    "stageLabel": "Finalizing Review",
+    "message": "",
+    "metadata": {
+     "label": "Finalizing Review",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:40:57.303Z"
+   },
+   {
+    "uuid": "5e775008-ea71-43b9-8b6b-191a4c4d75b8",
+    "createdAt": "2026-11-28T21:40:58.041Z",
+    "updatedAt": "2026-11-28T21:40:58.041Z",
+    "status": "success",
+    "stageName": "Kody Review Finished",
+    "stageLabel": "Kody Review Finished",
+    "message": "Code review completed successfully",
+    "metadata": null,
+    "finishedAt": null
+   }
+  ],
+  "enrichedData": {},
+  "suggestionsCount": {
+   "sent": 1,
+   "filtered": 0,
+   "failed": 0,
+   "replaced": 0,
+   "unresolved": 1,
+   "unresolvedBySeverity": {
+    "critical": 0,
+    "high": 0,
+    "medium": 1,
+    "low": 0
+   },
+   "bySeverity": {
+    "critical": 0,
+    "high": 0,
+    "medium": 1,
+    "low": 0
+   },
+   "categories": [
+    "bug"
+   ],
+   "firstSentSuggestion": {
+    "id": "02cf134f-5ea2-4895-8bbc-a3a2f4633ce6",
+    "filePath": "qa2205r/tuition/late-fee.ts"
+   }
+  },
+  "firstSentSuggestion": {
+   "id": "02cf134f-5ea2-4895-8bbc-a3a2f4633ce6",
+   "filePath": "qa2205r/tuition/late-fee.ts"
+  },
+  "reviewWarnings": [
+   {
+    "kind": "CALLGRAPH_DROPPED",
+    "reason": "small_context_window",
+    "modelName": "openai_compatible:opencode_go/deepseek-v4.1-flash",
+    "contextWindowTokens": 20000
+   },
+   {
+    "kind": "HEAVY_PASSES_SKIPPED",
+    "reason": "small_context_window",
+    "modelName": "openai_compatible:opencode_go/deepseek-v4.1-flash",
+    "contextWindowTokens": 20000
+   },
+   {
+    "kind": "PROMPT_COMPACTED",
+    "reason": "small_context_window",
+    "modelName": "openai_compatible:opencode_go/deepseek-v4.1-flash",
+    "contextWindowTokens": 20000
+   }
+  ]
+ }
+]
