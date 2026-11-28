@@ -1,0 +1,17 @@
+// Formatting rule phrased outside the narrowed gate, model omits `cosmetic`: is a detector armed?
+import { buildStack, newDto, writeOut } from './stack';
+jest.setTimeout(60000);
+it('cosm2', async () => {
+    const s = await buildStack('qa2308_cosm2'); const out: any[] = [];
+    const cases = [
+        { title: 'Ruby style', rule: 'Do not use semicolons at the end of lines in Ruby.', examples: [{ snippet: 'puts "hi";', isCorrect: false }, { snippet: 'puts "hi"', isCorrect: true }], out: { mechanical: true, pattern: ';\\s*$', extensions: ['.rb'], contextNeed: 'diff-only', reason: 'trailing semicolon' } },
+        { title: 'JSX style', rule: 'Prefer double quotes in JSX attribute values', examples: [{ snippet: "<a href='x'>", isCorrect: false }, { snippet: '<a href="x">', isCorrect: true }], out: { mechanical: true, pattern: "=\\s*'", extensions: ['.tsx'], contextNeed: 'diff-only', reason: 'single quote attr' } },
+    ];
+    for (const c of cases) {
+        s.setScript(() => c.out);
+        const c0 = s.ledger.llm.length; const r: any = await s.save('org-qa2308-cosm2', newDto(c.title, c.rule, c.examples)); await s.settle();
+        const got = await s.getRule('org-qa2308-cosm2', r.uuid);
+        out.push({ rule: c.rule, modelCalls: s.ledger.llm.length - c0, detector: got.detector?.pattern ?? null, attempt: got.compileAttempt && { outcome: got.compileAttempt.outcome, declineReason: got.compileAttempt.declineReason, cosmeticSource: got.compileAttempt.cosmeticSource } });
+    }
+    writeOut('COSM2', out); console.log(JSON.stringify(out)); await s.close();
+});
