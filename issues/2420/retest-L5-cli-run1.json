@@ -1,0 +1,50 @@
+{
+  "issues": [
+    {
+      "file": "qa2420/MembershipBilling.cs",
+      "line": 36,
+      "title": "Console.WriteLine logging used instead of ILogger",
+      "ruleId": "726a1e61-172b-4e32-a4ba-9d75deaa09ea",
+      "endLine": 36,
+      "fixable": false,
+      "message": "This file under `qa2420/` writes to the console, which is disallowed. Remove the `Console.WriteLine` call and, if the diagnostic is really needed, emit it through the application logger (`ILogger`) instead — e.g. inject an `ILogger<MembershipBilling>` or pass one into `ComputeMonthlyFee` and call `logger.LogInformation(...)`.\n\n**Also found in:**\n- `qa2420/CheckinReport.cs:17-17`\n\nKody rule violation: [QA2420 no console logging](https://qa.web.kodus.io/settings/code-review/1468014677/kody-rules/726a1e61-172b-4e32-a4ba-9d75deaa09ea?teamId=8aecb3fa-b4e5-46e4-99ea-cdcf7007363d)",
+      "category": "kody_rules",
+      "severity": "high",
+      "suggestion": ""
+    },
+    {
+      "file": "qa2420/AverageDues.cs",
+      "line": 12,
+      "title": "`members.Count` is used as the divisor without checking for an empty list, and integer/decimal…",
+      "endLine": 13,
+      "fixable": false,
+      "message": "`members.Count` is used as the divisor without checking for an empty list, and integer/decimal division by zero throws `DivideByZeroException` at runtime instead of yielding 0, so reporting on a branch with no active members crashes. Return `0m` (or a nullable) when `members.Count == 0` before dividing.",
+      "category": "bug",
+      "severity": "medium"
+    },
+    {
+      "file": "qa2420/AverageDues.cs",
+      "line": 0,
+      "title": "PR title lacks the required [qa2420-file] scope prefix",
+      "ruleId": "291a9189-ebbd-40c6-b636-c1a582569ec3",
+      "fixable": false,
+      "message": "`qa2420/AverageDues.cs` — The PR title is `CLI Review`, which neither starts with the required `[qa2420-file]` marker nor names the changed module. Retitle the pull request as `[qa2420-file] qa2420: add average dues calculation` (or similar) so the scope is clear from the title alone.\n\n**Also found in:**\n- `qa2420/MembershipBilling.cs`\n- `qa2420/CheckinReport.cs`\n\nKody rule violation: [QA2420 clear scoped PR title \\(file scope\\)](https://qa.web.kodus.io/settings/code-review/1468014677/kody-rules/291a9189-ebbd-40c6-b636-c1a582569ec3?teamId=8aecb3fa-b4e5-46e4-99ea-cdcf7007363d)",
+      "category": "kody_rules",
+      "severity": "high"
+    },
+    {
+      "file": "qa2420/AverageDues.cs",
+      "line": 0,
+      "title": "New file under qa2420/ lacks the qa2420_ name prefix",
+      "ruleId": "4de68265-28d6-4be9-95ca-fcd04c76204e",
+      "fixable": false,
+      "message": "`qa2420/AverageDues.cs` — The new file `qa2420/AverageDues.cs` sits under `qa2420/` but its file name does not start with the mandated `qa2420_` prefix. Rename it to something like `qa2420_AverageDues.cs` so it matches the `qa2420_MembershipBilling.cs` convention; there is no line to change.\n\n**Also found in:**\n- `qa2420/CheckinReport.cs`\n- `qa2420/MembershipBilling.cs`\n\nKody rule violation: [QA2420 file name prefix](https://qa.web.kodus.io/settings/code-review/1468014677/kody-rules/4de68265-28d6-4be9-95ca-fcd04c76204e?teamId=8aecb3fa-b4e5-46e4-99ea-cdcf7007363d)",
+      "category": "kody_rules",
+      "severity": "high"
+    }
+  ],
+  "summary": "Found 4 issues in 3 files",
+  "duration": 30842,
+  "filesAnalyzed": 3,
+  "deviceToken": "1eb10bea-86c6-42ca-9e69-7778d37152e9"
+}
