@@ -1,0 +1,130 @@
+### S5 chain: config written by the merge's setup.sh from typed hostile values (S3) -> _common.sh sources it -> provision render (bash 3.2) -> VM .env (Debian bash 5.2)
+--- config as setup.sh wrote it:
+DIGITALOCEAN_TOKEN='dop_fake$x'
+SH_LICENSE_KEY='lic'\''q"&$(touch $HOME/PWNED)'
+GH_DEV_TOKEN=ghp_plain123
+API_LLM_PROVIDER=openai_compatible
+API_LLM_PROVIDER_MODEL=kimi-k2.6
+API_LLM_API_KEY='ab$cd"e`touch $HOME/PWNED2`f'\''g h\i|j&k é'
+API_LLM_BASE_URL='https://x.example/v1?a=1&b=2'
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=sk-proj-abc_DEF-123
+--- 1 REMOTE heredoc(s) in provision.sh (m)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY disabled-for-dev
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER openai_compatible
+    env_set API_LLM_PROVIDER_MODEL kimi-k2.6
+    env_set API_LLM_API_KEY $'ab$cd"e`touch $HOME/PWNED2`f\'g h\\i|j&k \303\251'
+    env_set API_LLM_BASE_URL https://x.example/v1\?a=1\&b=2
+    env_set API_OPEN_AI_API_KEY sk-proj-abc_DEF-123
+    #### LICENSE BLOCK
+    selfhosted_env_set KODUS_LICENSE_KEY lic\'q\"\&\$\(touch\ \$HOME/PWNED\)
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+license block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    API_LLM_API_KEY=ab$cd"e`touch $HOME/PWNED2`f'g h\\i|j&k \xe9
+    API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+    API_LLM_REASONING_EFFORT=old-api_llm_reasoning_effort
+    API_OPEN_AI_API_KEY=sk-proj-abc_DEF-123
+    API_OPENAI_FORCE_BASE_URL=old-api_openai_force_base_url
+    RESEND_API_KEY=disabled-for-dev
+    KODUS_LICENSE_KEY=lic'q"&$(touch $HOME/PWNED)
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    OK   API_LLM_API_KEY: expected 'ab$cd"e`touch $HOME/PWNED2`f\'g h\\i|j&k é' got ['ab$cd"e`touch $HOME/PWNED2`f\'g h\\i|j&k é']
+    OK   API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['https://x.example/v1?a=1&b=2']
+    OK   API_OPEN_AI_API_KEY: expected 'sk-proj-abc_DEF-123' got ['sk-proj-abc_DEF-123']
+    OK   KODUS_LICENSE_KEY: expected 'lic\'q"&$(touch $HOME/PWNED)' got ['lic\'q"&$(touch $HOME/PWNED)']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT PASS
+
+### S5 parent chain: parent setup.sh's config for the same typed values -> parent provision
+--- 1 REMOTE heredoc(s) in provision.sh (p)
+--- render (bash 3.2) exit 0 stderr: <run>/harness/scratch/s2-p-s5chain-1/home/.kodus-dev/config: line 10: hi: command not found
+<run>/harness/scratch/s2-p-s5chain-1/home/.kodus-dev/config: line 10: j: command not found
+<run>/harness/scratch/s2-p-s5chain-1/home/.kodus-dev/config: line 10: k: command not found
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_OPEN_AI_API_KEY "sk-proj-abc_DEF-123"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+no canary file
+bash: line 28: openssl: command not found
+bash: line 29: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    API_LLM_PROVIDER=old-api_llm_provider
+    API_LLM_PROVIDER_MODEL=old-api_llm_provider_model
+    API_LLM_API_KEY=old-api_llm_api_key
+    API_LLM_BASE_URL=old-api_llm_base_url
+    API_LLM_REASONING_EFFORT=old-api_llm_reasoning_effort
+    API_OPEN_AI_API_KEY=sk-proj-abc_DEF-123
+    API_OPENAI_FORCE_BASE_URL=old-api_openai_force_base_url
+    RESEND_API_KEY=disabled-for-dev
+    KODUS_LICENSE_KEY=old-kodus_license_key
+    API_LLM_API_KEY=duplicate-old
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    
+--- compare (expected = config value, byte-exact):
+    FAIL API_LLM_PROVIDER: expected 'openai_compatible' got ['old-api_llm_provider']
+    FAIL API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['old-api_llm_provider_model']
+    FAIL API_LLM_API_KEY: expected 'ab$cd"e`touch $HOME/PWNED2`f\'g h\\i|j&k é' got ['old-api_llm_api_key', 'duplicate-old']
+    FAIL API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['old-api_llm_base_url']
+    OK   API_OPEN_AI_API_KEY: expected 'sk-proj-abc_DEF-123' got ['sk-proj-abc_DEF-123']
+    FAIL KODUS_LICENSE_KEY: expected 'lic\'q"&$(touch $HOME/PWNED)' got ['old-kodus_license_key']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT FAIL
