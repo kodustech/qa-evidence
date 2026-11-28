@@ -1,0 +1,161 @@
+[
+ {
+  "id": "S3",
+  "note": "invalid PAT on github.com",
+  "org": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+  "at": "2026-11-28T19:27:37Z",
+  "secs": 1.4,
+  "request": {
+   "integrationType": "GITHUB",
+   "authMode": "token"
+  },
+  "status": 400,
+  "body": {
+   "statusCode": 400,
+   "timestamp": "2026-11-28T19:27:39.190Z",
+   "path": "/code-management/auth-integration",
+   "error": "Bad Request",
+   "message": "GitHub did not accept the credentials (401). Check the token and try again."
+  }
+ },
+ {
+  "id": "S4",
+  "note": "GHE host stub: /user 200, /user/orgs body null -> TypeError",
+  "org": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+  "at": "2026-11-28T19:27:39Z",
+  "secs": 1.1,
+  "request": {
+   "integrationType": "GITHUB",
+   "authMode": "token",
+   "host": "https://important-designer-promptly-partnerships.trycloudflare.com/gh-orgsnull"
+  },
+  "status": 500,
+  "body": {
+   "statusCode": 500,
+   "timestamp": "2026-11-28T19:27:40.334Z",
+   "path": "/code-management/auth-integration",
+   "error": "Internal Server Error",
+   "message": "An unexpected error occurred"
+  }
+ },
+ {
+  "id": "S5a",
+  "note": "GHE host stub answers 404",
+  "org": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+  "at": "2026-11-28T19:27:40Z",
+  "secs": 0.9,
+  "request": {
+   "integrationType": "GITHUB",
+   "authMode": "token",
+   "host": "https://important-designer-promptly-partnerships.trycloudflare.com/gh-404"
+  },
+  "status": 400,
+  "body": {
+   "statusCode": 400,
+   "timestamp": "2026-11-28T19:27:41.271Z",
+   "path": "/code-management/auth-integration",
+   "error": "Bad Request",
+   "message": "GitHub could not find what the connection points at (404). Check the host, the organization and the installation."
+  }
+ },
+ {
+  "id": "S5b",
+  "note": "GHE host stub answers 403 (no rate-limit headers)",
+  "org": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+  "at": "2026-11-28T19:27:41Z",
+  "secs": 0.9,
+  "request": {
+   "integrationType": "GITHUB",
+   "authMode": "token",
+   "host": "https://important-designer-promptly-partnerships.trycloudflare.com/gh-403"
+  },
+  "status": 400,
+  "body": {
+   "statusCode": 400,
+   "timestamp": "2026-11-28T19:27:42.177Z",
+   "path": "/code-management/auth-integration",
+   "error": "Bad Request",
+   "message": "GitHub refused access with these credentials (403). Check the token's scopes or the app's permissions."
+  }
+ },
+ {
+  "id": "S5c",
+  "note": "GHE host stub answers 403 x-ratelimit-remaining 0",
+  "org": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+  "at": "2026-11-28T19:27:42Z",
+  "secs": 0.9,
+  "request": {
+   "integrationType": "GITHUB",
+   "authMode": "token",
+   "host": "https://important-designer-promptly-partnerships.trycloudflare.com/gh-ratelimit"
+  },
+  "status": 503,
+  "body": {
+   "statusCode": 503,
+   "timestamp": "2026-11-28T19:27:43.074Z",
+   "path": "/code-management/auth-integration",
+   "error": "Service Unavailable",
+   "message": "GitHub is rate-limiting Kodus (403). Try again in a few minutes."
+  }
+ },
+ {
+  "id": "S5d",
+  "note": "GHE host stub answers 500",
+  "org": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+  "at": "2026-11-28T19:27:43Z",
+  "secs": 0.9,
+  "request": {
+   "integrationType": "GITHUB",
+   "authMode": "token",
+   "host": "https://important-designer-promptly-partnerships.trycloudflare.com/gh-500"
+  },
+  "status": 500,
+  "body": {
+   "statusCode": 500,
+   "timestamp": "2026-11-28T19:27:43.975Z",
+   "path": "/code-management/auth-integration",
+   "error": "Internal Server Error",
+   "message": "An unexpected error occurred"
+  }
+ },
+ {
+  "id": "S2a",
+  "note": "App link with garbage state",
+  "org": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+  "at": "2026-11-28T19:27:44Z",
+  "secs": 0.6,
+  "request": {
+   "integrationType": "GITHUB",
+   "authMode": "oauth",
+   "code": "123456789"
+  },
+  "status": 400,
+  "body": {
+   "statusCode": 400,
+   "timestamp": "2026-11-28T19:27:44.602Z",
+   "path": "/code-management/auth-integration",
+   "error": "Bad Request",
+   "message": "The GitHub authorization is missing or invalid. Start the GitHub connection again."
+  }
+ },
+ {
+  "id": "S2b",
+  "note": "App link with valid sealed state + bogus GitHub code",
+  "org": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+  "at": "2026-11-28T19:27:45Z",
+  "secs": 0.8,
+  "request": {
+   "integrationType": "GITHUB",
+   "authMode": "oauth",
+   "code": "123456789"
+  },
+  "status": 400,
+  "body": {
+   "statusCode": 400,
+   "timestamp": "2026-11-28T19:27:45.967Z",
+   "path": "/code-management/auth-integration",
+   "error": "Bad Request",
+   "message": "GitHub did not accept the authorization. Start the GitHub connection again."
+  }
+ }
+]
