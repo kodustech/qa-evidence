@@ -1,0 +1,17 @@
+#!/bin/bash
+R=<run-dir> W=$R/wt; cd $W
+mut() { # name file python-replace(old,new) spec dest
+  name=$1; file=$2; old=$3; new=$4; spec=$5; dest=$6
+  python3 -c "import sys;p,o,n=sys.argv[1:4];s=open(p).read();assert o in s,'pattern missing';open(p,'w').write(s.replace(o,n,1))" "$file" "$old" "$new" || { echo "$name: PATTERN MISSING"; return; }
+  echo "== mutant $name ($file)"; git -C $W diff --stat | tail -1
+  TAG=mut-$name $R/harness/run.sh $spec $dest wt
+  git -C $W checkout -- $file
+}
+mut evidence libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts "(shard.filename === null || !violation.relevantLinesStart)" "shard.filename === null" s1.qa2420.spec.ts libs/code-review/infrastructure/agents/collaborators
+git -C $W show a69f5c89c:libs/code-review/infrastructure/agents/engine/kody-rules-merge.ts > /tmp/null 2>&1
+mut merge-split libs/code-review/infrastructure/agents/engine/kody-rules-merge.ts "!!s.relevantLinesStart &&" "" h1.qa2420.spec.ts libs/code-review/pipeline/stages
+mut claims-branch libs/code-review/infrastructure/agents/engine/repeat-check.ts "        earlier.claims?.some(" "        false && earlier.claims?.some(" h1.qa2420.spec.ts libs/code-review/pipeline/stages
+mut stage-handoff libs/code-review/pipeline/stages/agent-review.stage.ts "...(s.repeatClaim && { repeatClaim: s.repeatClaim })," "" h1.qa2420.spec.ts libs/code-review/pipeline/stages
+mut cli-filter libs/cli-review/pipeline/stages/format-cli-output.stage.ts "s.label === 'kody_rules' && !!s.relevantFile" "s.label === 'kody_rules'" s2.qa2420.spec.ts libs/cli-review/pipeline/stages
+mut azure-threadid libs/code-review/infrastructure/adapters/services/commentManager.service.ts "createdComment.threadId ??" "" h1.qa2420.spec.ts libs/code-review/pipeline/stages
+git -C $W status --porcelain
