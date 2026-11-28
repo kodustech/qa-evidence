@@ -1,0 +1,76 @@
+{
+ "scenario": "S9",
+ "rev": "before",
+ "variant": "one",
+ "run": "S9-one-before-b7b516",
+ "shas": {
+  "F": "30fca33cb8",
+  "I": "c2dfc5f2d3",
+  "J": "5a91d10019"
+ },
+ "merge_results": [
+  {
+   "enqueued": false,
+   "reason": "graph not ready (building)"
+  }
+ ],
+ "repo_during_build": "building\t\t0\t0",
+ "graph": {
+  "nodes": [
+   "src/archive.ts::archiveStudent",
+   "src/billing.ts::lateFee",
+   "src/students.ts::StudentService",
+   "src/students.ts::StudentService.enroll",
+   "src/students.ts::StudentService.totalTuition",
+   "src/unchanged.ts::schoolTerm"
+  ],
+  "edges": 13
+ },
+ "repo_row": "ready\tF\t6\t13",
+ "jobs": [
+  "246bb40d-e033-436c-9d77-7af9a0608766\tAST_GRAPH_BUILD\tCOMPLETED"
+ ],
+ "leases_left": "[]",
+ "sandboxes": {
+  "fk88521x1lomt": "killed"
+ },
+ "timeline": [
+  "2026-11-28T21:54:06.842Z setup#88510 \u00a7 setup.done {\"db\": \"qs9_before_b7b516\", \"repo\": \"dd4b89ad-d172-41d9-b839-4c9a4d25e953\"}",
+  "2026-11-28T21:54:10.153Z W1#88521 \u00a7 ready {\"queues\": \"both\"}",
+  "2026-11-28T21:54:13.119Z enq#88545 debug Workflow job created",
+  "2026-11-28T21:54:13.124Z enq#88545 \u00a7 job.enqueued {\"jobId\": \"246bb40d-e033-436c-9d77-7af9a0608766\", \"type\": \"AST_GRAPH_BUILD\", \"payload\": {}}",
+  "2026-11-28T21:54:13.124Z W1#88521 \u00a7 amqp.delivery {\"q\": \"ast_graph_build\", \"jobId\": \"246bb40d-e033-436c-9d77-7af9a0608766\", \"retry\": 0}",
+  "2026-11-28T21:54:13.140Z W1#88521 info [AST-GRAPH-JOB] Starting build for org/athena",
+  "2026-11-28T21:54:13.150Z W1#88521 info [AST-GRAPH-JOB] Auth resolved for org/athena (1ms)",
+  "2026-11-28T21:54:13.155Z W1#88521 info SandboxLeaseManager: acquire prKey=\"11111111-1111-4111-8111-111111111111:dd4b89ad-d172-41d9-b839-4c9a4d25e953:graph:246bb40d-e033-436c-9d77-7af9a0608766\" consumer=\"graph-build\"",
+  "2026-11-28T21:54:13.173Z W1#88521 info SandboxLeaseManager: creator path \u2014 creating sandbox prKey=\"11111111-1111-4111-8111-111111111111:dd4b89ad-d172-41d9-b839-4c9a4d25e953:graph:246bb40d-e033-436c-9d77-7af9a0608766\" consumer=\"graph-build\"",
+  "2026-11-28T21:54:13.173Z W1#88521 \u00a7 provider.create.start {\"id\": \"fk88521x1lomt\"}",
+  "2026-11-28T21:54:13.230Z W1#88521 \u00a7 provider.create.done {\"id\": \"fk88521x1lomt\", \"head\": \"30fca33cb8\"}",
+  "2026-11-28T21:54:13.244Z W1#88521 info SandboxLeaseManager: sandbox READY prKey=\"11111111-1111-4111-8111-111111111111:dd4b89ad-d172-41d9-b839-4c9a4d25e953:graph:246bb40d-e033-436c-9d77-7af9a0608766\" consumer=\"graph-build\" leaseId=\"526f7e60-a570-42b6-95a7-9a01",
+  "2026-11-28T21:54:13.249Z W1#88521 info [AST-GRAPH-JOB] Sandbox ready for org/athena (95ms)",
+  "2026-11-28T21:54:13.261Z W1#88521 \u00a7 exec {\"id\": \"fk88521x1lomt\", \"cmd\": \"git -C $RUN/sbx/fk88521x1lomt rev-parse HEAD\", \"exit\": 0}",
+  "2026-11-28T21:54:13.262Z W1#88521 info [AST-GRAPH-JOB] HEAD sha resolved: 30fca33c for org/athena",
+  "2026-11-28T21:54:13.265Z W1#88521 info [AST-GRAPH] Starting full build for repo dd4b89ad-d172-41d9-b839-4c9a4d25e953",
+  "2026-11-28T21:54:13.519Z W1#88521 \u00a7 exec {\"id\": \"fk88521x1lomt\", \"cmd\": \"which kodus-graph 2>/dev/null && kodus-graph --version 2>/dev/null || true\", \"exit\": 0}",
+  "2026-11-28T21:54:13.519Z W1#88521 info [KODUS-GRAPH] Version 0.3.0 already installed, skipping",
+  "2026-11-28T21:54:13.519Z W1#88521 info [AST-GRAPH] kodus-graph installed (252ms)",
+  "2026-11-28T21:54:13.519Z W1#88521 \u00a7 cli.parse.start {\"id\": \"fk88521x1lomt\", \"cmd\": \"export PATH=\\\"$HOME/.bun/bin:$PATH\\\" 2>/dev/null || true && cd $RUN/sbx/fk88521x1lomt && mkdir -p '.kodus-graph' && kodus-graph parse --all --repo-dir . --out '.k\"}",
+  "2026-11-28T21:54:13.520Z W1#88521 \u00a7 barrier.reached {\"point\": \"parse\"}",
+  "2026-11-28T21:54:13.578Z orch# \u00a7 fixture.main {\"to\": \"I\", \"sha\": \"c2dfc5f2d3\"}",
+  "2026-11-28T21:54:17.178Z merge1#88592 \u00a7 merge.result {\"pr\": 1, \"result\": {\"enqueued\": false, \"reason\": \"graph not ready (building)\"}}",
+  "2026-11-28T21:54:17.557Z orch# \u00a7 go {\"target\": \"W1\", \"point\": \"parse\"}",
+  "2026-11-28T21:54:17.560Z W1#88521 \u00a7 barrier.released {\"point\": \"parse\"}",
+  "2026-11-28T21:54:17.652Z W1#88521 \u00a7 cli.parse.done {\"id\": \"fk88521x1lomt\", \"exit\": 0}",
+  "2026-11-28T21:54:17.652Z W1#88521 info [AST-GRAPH] Parse completed (4133ms)",
+  "2026-11-28T21:54:17.653Z W1#88521 info [AST-GRAPH] Graph read from sandbox (0ms): 6 nodes, 13 edges",
+  "2026-11-28T21:54:17.688Z W1#88521 info [AST-GRAPH] DB persist completed (34ms)",
+  "2026-11-28T21:54:17.692Z W1#88521 info [AST-GRAPH] Full build COMPLETE for repo dd4b89ad-d172-41d9-b839-4c9a4d25e953 in 4426ms \u2014 6 nodes, 13 edges",
+  "2026-11-28T21:54:17.695Z W1#88521 info [AST-GRAPH-JOB] Build COMPLETED for org/athena in 4556ms",
+  "2026-11-28T21:54:17.696Z W1#88521 info [AST-GRAPH-JOB] Sandbox cleaned up for org/athena",
+  "2026-11-28T21:54:17.699Z W1#88521 \u00a7 amqp.acked {\"jobId\": \"246bb40d-e033-436c-9d77-7af9a0608766\", \"ms\": 4575}",
+  "2026-11-28T21:54:18.653Z W1#88521 info SandboxLeaseManager: release waited for the holder's running commands leaseId=\"526f7e60-a570-42b6-95a7-9a0133d37868\" prKey=\"11111111-1111-4111-8111-111111111111:dd4b89ad-d172-41d9-b839-4c9a4d25e953:graph:246bb40d-e033-43",
+  "2026-11-28T21:54:18.678Z W1#88521 info SandboxLeaseManager: released leaseId=\"526f7e60-a570-42b6-95a7-9a0133d37868\" prKey=\"11111111-1111-4111-8111-111111111111:dd4b89ad-d172-41d9-b839-4c9a4d25e953:graph:246bb40d-e033-436c-9d77-7af9a0608766\" leaseCount=0",
+  "2026-11-28T21:54:18.697Z W1#88521 \u00a7 e2b.kill.ok {\"id\": \"fk88521x1lomt\", \"was\": \"running\", \"stack\": \"at SandboxLeaseManager.giveBack (libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts) < at processTicksAndRejections (node:internal/process/task_queues)\"}",
+  "2026-11-28T21:54:18.708Z W1#88521 info SandboxLeaseManager: killed single-use sandbox immediately sandboxId=\"fk88521x1lomt\" prKey=\"11111111-1111-4111-8111-111111111111:dd4b89ad-d172-41d9-b839-4c9a4d25e953:graph:246bb40d-e033-436c-9d77-7af9a0608766\""
+ ]
+}
