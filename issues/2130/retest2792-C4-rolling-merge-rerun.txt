@@ -1,0 +1,28 @@
+commit=4b7be9b90 (rerun) started=2026-11-28T20:32:14.293Z
+One shared stub host per scenario (one key, one quota). First 20 s: every request 429 "Please retry in <remaining>s". Then at most N admitted per sliding 20 s; excess 429 names the time until a slot frees. No fallback.
+R1 door=oneshot callers=4 limit=2 per 20 s after a 20 s window | FAIL: 2/4 calls exhausted
+   caller 0: THREW (RATE_LIMIT) You exceeded your current quota, please check your plan and  at +20055ms
+   caller 1: OK at +20043ms
+   caller 2: OK at +20044ms
+   caller 3: THREW (RATE_LIMIT) You exceeded your current quota, please check your plan and  at +20046ms
+   requests n=8: +0:429, +26:429, +32:429, +33:429, +20012:200, +20019:200, +20020:429, +20029:429
+R2 door=oneshot callers=6 limit=2 per 20 s after a 20 s window | FAIL: 4/6 calls exhausted
+   caller 0: OK at +20059ms
+   caller 1: OK at +20066ms
+   caller 2: THREW (RATE_LIMIT) You exceeded your current quota, please check your plan and  at +20066ms
+   caller 3: THREW (RATE_LIMIT) You exceeded your current quota, please check your plan and  at +20073ms
+   caller 4: THREW (RATE_LIMIT) You exceeded your current quota, please check your plan and  at +20071ms
+   caller 5: THREW (RATE_LIMIT) You exceeded your current quota, please check your plan and  at +20074ms
+   requests n=12: +0:429, +1:429, +1:429, +1:429, +2:429, +3:429, +20002:200, +20006:200, +20007:429, +20014:429, +20018:429, +20020:429
+R3 door=oneshot callers=4 limit=3 per 20 s after a 20 s window | FAIL: 1/4 calls exhausted
+   caller 0: OK at +20074ms
+   caller 1: OK at +20074ms
+   caller 2: OK at +20075ms
+   caller 3: THREW (RATE_LIMIT) You exceeded your current quota, please check your plan and  at +20075ms
+   requests n=8: +0:429, +1:429, +1:429, +2:429, +20018:200, +20019:200, +20019:200, +20020:429
+R4 door=loop callers=4 limit=2 per 20 s after a 20 s window | all 4 succeeded
+   caller 0: OK at +40083ms
+   caller 1: OK at +40078ms
+   caller 2: OK at +20070ms
+   caller 3: OK at +20071ms
+   requests n=10: +0:429, +1:429, +1:429, +1:429, +20013:200, +20013:200, +20018:429, +20019:429, +40018:200, +40025:200
