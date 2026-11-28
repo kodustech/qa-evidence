@@ -1,0 +1,12 @@
+commit=4b7be9b90+M1 started=2026-11-28T19:47:32.558Z
+Every case runs concurrently on its own stub host. Stub answers 429 while (now - first request) < window, then 200.
+W1: msg-only "Please retry in 20s", window 20 s
+W4: structured body only: RetryInfo retryDelay "20s", PerMinute quotaId, no "retry in" text, window 20 s
+W9: plain 429 "Too many requests", no delay named, window 5 s
+---
+W1 loop | THREW AI_RetryError: Failed after 4 attempts. Last error: AI_APICallError: You exceeded you | cat=RATE_LIMIT | main n=4 [+0:429, +2004:429, +6012:429, +14024:429] | wall=14088ms
+W1 oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +20037:200] | wall=20061ms
+W4 loop | THREW AI_RetryError: Failed after 4 attempts. Last error: AI_APICallError: Resource has bee | cat=RATE_LIMIT | main n=4 [+0:429, +2004:429, +6013:429, +14026:429] | wall=14083ms
+W4 oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +20014:200] | wall=20063ms
+W9 loop | OK "{\"description\":\"Answer after the window cleare | cat=- | main n=3 [+0:429, +2003:429, +6013:200] | wall=6074ms
+W9 oneshot | THREW AI_APICallError: Too many requests | cat=RATE_LIMIT | main n=2 [+0:429, +2394:429] | wall=2449ms
