@@ -1,0 +1,1686 @@
+[
+ {
+  "prId": "6b0b4dd20f5fe3f0ff433696",
+  "prNumber": 16,
+  "title": "Add class slot tables and booking service",
+  "status": "open",
+  "merged": false,
+  "reviewMode": "balanced",
+  "reviewRoutingReason": "default",
+  "url": "https://github.com/kodus-olimpo/claude-ares/pull/16",
+  "baseBranchRef": "main",
+  "headBranchRef": "qa2205r-l5",
+  "repositoryName": "claude-ares",
+  "repositoryId": "1468014677",
+  "openedAt": "2026-11-28T21:55:24Z",
+  "closedAt": "",
+  "createdAt": "2026-11-28T21:55:30.115Z",
+  "updatedAt": "2026-11-28T21:58:48.060Z",
+  "provider": "GITHUB",
+  "author": {
+   "id": "17408306",
+   "username": "sartorijr92",
+   "name": "Junior Sartori"
+  },
+  "isDraft": false,
+  "reviewedCommitSha": "a3dabf3f7e2ae9cd863e34f45245600c8153b904",
+  "recordedReviewedHeadSha": "a3dabf3f7e2ae9cd863e34f45245600c8153b904",
+  "reviewedCommitUrl": "https://github.com/kodus-olimpo/claude-ares/commit/a3dabf3f7e2ae9cd863e34f45245600c8153b904",
+  "compareUrl": "https://github.com/kodus-olimpo/claude-ares/compare/main...qa2205r-l5",
+  "executionId": "7f459e83-44fb-4882-bbbe-fd10a97c5a89",
+  "approvalReasonDeliveryFailure": null,
+  "automationExecution": {
+   "uuid": "7f459e83-44fb-4882-bbbe-fd10a97c5a89",
+   "status": "success",
+   "errorMessage": null,
+   "createdAt": "2026-11-28T21:55:31.043Z",
+   "updatedAt": "2026-11-28T21:58:43.721Z",
+   "origin": "System"
+  },
+  "codeReviewTimeline": [
+   {
+    "uuid": "f29cecb4-ad86-4217-b160-f06b00f44aef",
+    "createdAt": "2026-11-28T21:55:31.048Z",
+    "updatedAt": "2026-11-28T21:55:31.053Z",
+    "status": "success",
+    "stageName": "Kody Review Started",
+    "stageLabel": "Kody Review Started",
+    "message": "",
+    "metadata": null,
+    "finishedAt": null
+   },
+   {
+    "uuid": "569c5527-d4e7-4194-8bde-c3246b716646",
+    "createdAt": "2026-11-28T21:55:31.651Z",
+    "updatedAt": "2026-11-28T21:55:31.742Z",
+    "status": "success",
+    "stageName": "ValidatePrerequisitesStage",
+    "stageLabel": "Checking Prerequisites",
+    "message": "",
+    "metadata": {
+     "label": "Checking Prerequisites",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:55:31.741Z"
+   },
+   {
+    "uuid": "a0f35bd9-da59-40d2-9f6f-163513d2337b",
+    "createdAt": "2026-11-28T21:55:31.750Z",
+    "updatedAt": "2026-11-28T21:55:32.050Z",
+    "status": "success",
+    "stageName": "ValidateNewCommitsStage",
+    "stageLabel": "Checking Commits",
+    "message": "",
+    "metadata": {
+     "label": "Checking Commits",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:55:32.049Z"
+   },
+   {
+    "uuid": "58e8ee8d-4174-44fb-9b65-4fe59d6e218d",
+    "createdAt": "2026-11-28T21:55:32.059Z",
+    "updatedAt": "2026-11-28T21:55:32.486Z",
+    "status": "success",
+    "stageName": "ResolveConfigStage",
+    "stageLabel": "ResolveConfigStage",
+    "message": "",
+    "metadata": {
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:55:32.485Z"
+   },
+   {
+    "uuid": "470517ec-9bb5-4539-9d55-0ae4ccc2d6ad",
+    "createdAt": "2026-11-28T21:55:32.495Z",
+    "updatedAt": "2026-11-28T21:55:32.505Z",
+    "status": "success",
+    "stageName": "ValidateConfigStage",
+    "stageLabel": "Validating Configuration",
+    "message": "",
+    "metadata": {
+     "label": "Validating Configuration",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:55:32.504Z"
+   },
+   {
+    "uuid": "b8be3348-aad8-4cd4-81b1-1fa5e0475819",
+    "createdAt": "2026-11-28T21:55:32.514Z",
+    "updatedAt": "2026-11-28T21:55:32.520Z",
+    "status": "success",
+    "stageName": "AssessPrRiskStage",
+    "stageLabel": "Assessing PR risk",
+    "message": "",
+    "metadata": {
+     "label": "Assessing PR risk",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:55:32.519Z"
+   },
+   {
+    "uuid": "b16c8e69-0af6-487a-80a6-7783183c2fdb",
+    "createdAt": "2026-11-28T21:55:32.528Z",
+    "updatedAt": "2026-11-28T21:55:32.873Z",
+    "status": "success",
+    "stageName": "FetchChangedFilesStage",
+    "stageLabel": "Loading Files Context",
+    "message": "",
+    "metadata": {
+     "label": "Loading Files Context",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:55:32.872Z"
+   },
+   {
+    "uuid": "9b1f77d7-1da2-4e13-9f66-74b236c59d2a",
+    "createdAt": "2026-11-28T21:55:32.881Z",
+    "updatedAt": "2026-11-28T21:55:32.902Z",
+    "status": "success",
+    "stageName": "LoadExternalContextStage",
+    "stageLabel": "Loading Context",
+    "message": "",
+    "metadata": {
+     "label": "Loading Context",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:55:32.902Z"
+   },
+   {
+    "uuid": "5c12af90-19d7-4e98-a2ff-e542031a1541",
+    "createdAt": "2026-11-28T21:55:32.911Z",
+    "updatedAt": "2026-11-28T21:55:32.917Z",
+    "status": "success",
+    "stageName": "LoadCiEvidenceStage",
+    "stageLabel": "Reading CI Results",
+    "message": "",
+    "metadata": {
+     "label": "Reading CI Results",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:55:32.917Z"
+   },
+   {
+    "uuid": "12ff2ac6-10a8-442b-b725-0c10d47e8e51",
+    "createdAt": "2026-11-28T21:55:32.925Z",
+    "updatedAt": "2026-11-28T21:55:33.824Z",
+    "status": "success",
+    "stageName": "InitialCommentStage",
+    "stageLabel": "Preparing Initial Feedback",
+    "message": "",
+    "metadata": {
+     "label": "Preparing Initial Feedback",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:55:33.824Z"
+   },
+   {
+    "uuid": "1ca0c2d3-e979-47fd-8006-cb72f838ca51",
+    "createdAt": "2026-11-28T21:55:33.832Z",
+    "updatedAt": "2026-11-28T21:55:33.854Z",
+    "status": "skipped",
+    "stageName": "BusinessLogicValidationStage",
+    "stageLabel": "Validating Business Logic",
+    "message": "Skipped: no reference.",
+    "metadata": {
+     "label": "Validating Business Logic",
+     "visibility": "primary",
+     "businessLogicOutcome": {
+      "kind": "skipped",
+      "reason": "no_reference",
+      "message": "Skipped: no reference."
+     }
+    },
+    "finishedAt": "2026-11-28T21:55:33.853Z"
+   },
+   {
+    "uuid": "bc91df70-1933-4905-b19c-6edcfcae97fb",
+    "createdAt": "2026-11-28T21:55:33.862Z",
+    "updatedAt": "2026-11-28T21:55:38.213Z",
+    "status": "success",
+    "stageName": "CreateSandboxStage",
+    "stageLabel": "Preparing Sandbox",
+    "message": "",
+    "metadata": {
+     "label": "Preparing Sandbox",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:55:38.212Z"
+   },
+   {
+    "uuid": "ad6f6edc-53e5-403b-865b-ad692333a60e",
+    "createdAt": "2026-11-28T21:55:38.221Z",
+    "updatedAt": "2026-11-28T21:55:38.249Z",
+    "status": "success",
+    "stageName": "RunAnalyzersStage",
+    "stageLabel": "Running Deterministic Checks",
+    "message": "",
+    "metadata": {
+     "label": "Running Deterministic Checks",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:55:38.248Z"
+   },
+   {
+    "uuid": "e3fc71ce-c377-439b-b48f-fac760cd990d",
+    "createdAt": "2026-11-28T21:55:38.257Z",
+    "updatedAt": "2026-11-28T21:58:20.936Z",
+    "status": "success",
+    "stageName": "AgentReviewStage",
+    "stageLabel": "Agent-Based Code Review",
+    "message": "",
+    "metadata": {
+     "label": "Agent-Based Code Review",
+     "dedupTrace": {
+      "groups": [],
+      "status": "success",
+      "unique": [
+       {
+        "label": "bug",
+        "severity": "medium",
+        "relevantFile": "qa2205r5/Booking/BookingService.cs",
+        "relevantLinesEnd": 15,
+        "oneSentenceSummary": "The capacity guard uses `taken > slot.Capacity`, so when a slot is already exactly full (`taken == slot.Capacity`, including a zero-capacity slot with `taken == 0`) one extra seat is still sold: the c",
+        "relevantLinesStart": 12
+       },
+       {
+        "label": "bug",
+        "severity": "medium",
+        "relevantFile": "qa2205r5/Booking/BookingService.cs",
+        "relevantLinesEnd": 14,
+        "oneSentenceSummary": "`_booked` is a non-thread-safe `Dictionary` mutated by a read-then-write sequence with no lock, so two concurrent `TryBook` calls for the same slot can both read the same `taken` value and lose one in",
+        "relevantLinesStart": 12
+       }
+      ],
+      "groupsCount": 0,
+      "uniqueCount": 2,
+      "removedCount": 0,
+      "finalOutputCount": 2,
+      "nonKodyInputCount": 2,
+      "nonKodyOutputCount": 2,
+      "totalClassifiedCount": 2,
+      "kodyRulesSkippedCount": 0
+     },
+     "visibility": "primary",
+     "sandboxUsage": {
+      "stopAt": "2026-11-28T21:58:35.091Z",
+      "consumer": "review",
+      "acquiredAt": "2026-11-28T21:55:38.208Z",
+      "lastUsedAt": "2026-11-28T21:57:59.273Z",
+      "releasedAt": "2026-11-28T21:58:05.037Z",
+      "firstUsedAt": "2026-11-28T21:55:38.263Z"
+     }
+    },
+    "finishedAt": "2026-11-28T21:58:20.935Z"
+   },
+   {
+    "uuid": "3b9a0a92-be72-4253-b735-3d32b24462d0",
+    "createdAt": "2026-11-28T21:55:48.836Z",
+    "updatedAt": "2026-11-28T21:56:54.326Z",
+    "status": "in_progress",
+    "stageName": "AgentReview::generalist",
+    "stageLabel": "Generalist Agent \u2014 batch 2/2 \u2014 starting (4 files)",
+    "message": "Generalist Agent \u2014 batch 2/2 \u2014 starting (4 files)",
+    "metadata": {
+     "label": "Generalist Agent \u2014 batch 2/2 \u2014 starting (4 files)",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:56:54.233Z"
+   },
+   {
+    "uuid": "8e2d4bec-863e-4aa3-b2ec-dea035d00bb6",
+    "createdAt": "2026-11-28T21:56:54.330Z",
+    "updatedAt": "2026-11-28T21:58:05.095Z",
+    "status": "success",
+    "stageName": "AgentReview::generalist",
+    "stageLabel": "Generalist Agent \u2014 2 findings in 136s",
+    "message": "Generalist Agent \u2014 2 findings in 136s",
+    "metadata": {
+     "label": "Generalist Agent \u2014 2 findings in 136s",
+     "agentTrace": {
+      "category": "generalist",
+      "findings": 2,
+      "toolCalls": [],
+      "durationMs": 136381,
+      "toolSummary": {}
+     },
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:58:05.095Z"
+   },
+   {
+    "uuid": "1712ca0e-e3e6-4eb0-86bf-db7ac5ed1b60",
+    "createdAt": "2026-11-28T21:58:20.946Z",
+    "updatedAt": "2026-11-28T21:58:20.954Z",
+    "status": "success",
+    "stageName": "CreatePrLevelCommentsStage",
+    "stageLabel": "Posting PR Comments (No suggestions)",
+    "message": "",
+    "metadata": {
+     "label": "Posting PR Comments (No suggestions)",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:58:20.953Z"
+   },
+   {
+    "uuid": "80b24c93-6669-4920-864c-7faa22bf7193",
+    "createdAt": "2026-11-28T21:58:20.964Z",
+    "updatedAt": "2026-11-28T21:58:26.033Z",
+    "status": "success",
+    "stageName": "ValidateSuggestionsStage",
+    "stageLabel": "ValidateSuggestionsStage",
+    "message": "",
+    "metadata": {
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:58:26.032Z"
+   },
+   {
+    "uuid": "a6994a63-1462-4ab3-816c-fb56b16fcc4a",
+    "createdAt": "2026-11-28T21:58:26.044Z",
+    "updatedAt": "2026-11-28T21:58:30.350Z",
+    "status": "success",
+    "stageName": "CreateFileCommentsStage",
+    "stageLabel": "Posting File Comments (2 comments)",
+    "message": "",
+    "metadata": {
+     "label": "Posting File Comments (2 comments)",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:58:30.349Z"
+   },
+   {
+    "uuid": "0ac3a9e4-77af-467c-9625-814e5eba39a5",
+    "createdAt": "2026-11-28T21:58:30.359Z",
+    "updatedAt": "2026-11-28T21:58:30.366Z",
+    "status": "success",
+    "stageName": "AggregateResultsStage",
+    "stageLabel": "AggregateResultsStage",
+    "message": "",
+    "metadata": {
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:58:30.365Z"
+   },
+   {
+    "uuid": "5a866d08-c872-46cb-821d-148b1f783aa3",
+    "createdAt": "2026-11-28T21:58:30.374Z",
+    "updatedAt": "2026-11-28T21:58:41.658Z",
+    "status": "success",
+    "stageName": "UpdateCommentsAndGenerateSummaryStage",
+    "stageLabel": "Generating Summary",
+    "message": "",
+    "metadata": {
+     "label": "Generating Summary",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:58:41.657Z"
+   },
+   {
+    "uuid": "a082e31d-4c39-430b-a100-53a855f349f6",
+    "createdAt": "2026-11-28T21:58:41.667Z",
+    "updatedAt": "2026-11-28T21:58:41.674Z",
+    "status": "success",
+    "stageName": "DecidePrApprovalStage",
+    "stageLabel": "Checking approval policies",
+    "message": "",
+    "metadata": {
+     "label": "Checking approval policies",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:58:41.673Z"
+   },
+   {
+    "uuid": "bef8220b-0b10-4b95-92fd-5ad58ab43cfa",
+    "createdAt": "2026-11-28T21:58:41.682Z",
+    "updatedAt": "2026-11-28T21:58:41.689Z",
+    "status": "success",
+    "stageName": "RequestChangesOrApproveStage",
+    "stageLabel": "Finalizing Review",
+    "message": "",
+    "metadata": {
+     "label": "Finalizing Review",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:58:41.688Z"
+   },
+   {
+    "uuid": "15289526-52fd-4586-8f45-3b7ea23096de",
+    "createdAt": "2026-11-28T21:58:43.725Z",
+    "updatedAt": "2026-11-28T21:58:43.725Z",
+    "status": "success",
+    "stageName": "Kody Review Finished",
+    "stageLabel": "Kody Review Finished",
+    "message": "Code review completed successfully",
+    "metadata": null,
+    "finishedAt": null
+   }
+  ],
+  "enrichedData": {},
+  "suggestionsCount": {
+   "sent": 2,
+   "filtered": 0,
+   "failed": 0,
+   "replaced": 0,
+   "unresolved": 1,
+   "unresolvedBySeverity": {
+    "critical": 0,
+    "high": 1,
+    "medium": 0,
+    "low": 0
+   },
+   "bySeverity": {
+    "critical": 0,
+    "high": 2,
+    "medium": 0,
+    "low": 0
+   },
+   "categories": [
+    "bug"
+   ],
+   "firstSentSuggestion": {
+    "id": "2d35a81c-2ab3-4200-8363-a1faaa42bb0e",
+    "filePath": "qa2205r5/Booking/BookingService.cs"
+   }
+  },
+  "firstSentSuggestion": {
+   "id": "2d35a81c-2ab3-4200-8363-a1faaa42bb0e",
+   "filePath": "qa2205r5/Booking/BookingService.cs"
+  },
+  "reviewWarnings": [
+   {
+    "kind": "SUGGESTIONS_DROPPED_PATH_MISMATCH",
+    "detail": "kodus-generalist-review-agent: 2 finding(s) dropped because the file they named is not in the pull request",
+    "reason": "path_mismatch",
+    "agentName": "kodus-generalist-review-agent",
+    "modelName": "openai_compatible:opencode_go/deepseek-v4.1-flash",
+    "contextWindowTokens": 0
+   }
+  ]
+ },
+ {
+  "prId": "6b0b4bc20f5fe3f0ff433402",
+  "prNumber": 15,
+  "title": "Add room catalog constants and tests",
+  "status": "open",
+  "merged": false,
+  "reviewMode": "balanced",
+  "reviewRoutingReason": "default",
+  "url": "https://github.com/kodus-olimpo/claude-ares/pull/15",
+  "baseBranchRef": "main",
+  "headBranchRef": "qa2205r-l3",
+  "repositoryName": "claude-ares",
+  "repositoryId": "1468014677",
+  "openedAt": "2026-11-28T21:46:38Z",
+  "closedAt": "",
+  "createdAt": "2026-11-28T21:46:42.697Z",
+  "updatedAt": "2026-11-28T21:48:11.180Z",
+  "provider": "GITHUB",
+  "author": {
+   "id": "17408306",
+   "username": "sartorijr92",
+   "name": "Junior Sartori"
+  },
+  "isDraft": false,
+  "reviewedCommitSha": "db675a8c4df9bbf53bb08d02b18dc0e720c9eb03",
+  "recordedReviewedHeadSha": "db675a8c4df9bbf53bb08d02b18dc0e720c9eb03",
+  "reviewedCommitUrl": "https://github.com/kodus-olimpo/claude-ares/commit/db675a8c4df9bbf53bb08d02b18dc0e720c9eb03",
+  "compareUrl": "https://github.com/kodus-olimpo/claude-ares/compare/main...qa2205r-l3",
+  "executionId": "3656c5ff-718a-4595-8158-bbd0c66dbb98",
+  "approvalReasonDeliveryFailure": null,
+  "automationExecution": {
+   "uuid": "3656c5ff-718a-4595-8158-bbd0c66dbb98",
+   "status": "success",
+   "errorMessage": null,
+   "createdAt": "2026-11-28T21:46:44.439Z",
+   "updatedAt": "2026-11-28T21:48:19.948Z",
+   "origin": "System"
+  },
+  "codeReviewTimeline": [
+   {
+    "uuid": "cfe49436-3ed5-4da2-9027-2d392fc6fb5c",
+    "createdAt": "2026-11-28T21:46:44.444Z",
+    "updatedAt": "2026-11-28T21:46:44.449Z",
+    "status": "success",
+    "stageName": "Kody Review Started",
+    "stageLabel": "Kody Review Started",
+    "message": "",
+    "metadata": null,
+    "finishedAt": null
+   },
+   {
+    "uuid": "d975a6ea-7b23-4f2b-905f-f970c986ea7e",
+    "createdAt": "2026-11-28T21:46:44.935Z",
+    "updatedAt": "2026-11-28T21:46:44.972Z",
+    "status": "success",
+    "stageName": "ValidatePrerequisitesStage",
+    "stageLabel": "Checking Prerequisites",
+    "message": "",
+    "metadata": {
+     "label": "Checking Prerequisites",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:46:44.971Z"
+   },
+   {
+    "uuid": "3acbe9bb-a327-4c31-9e8c-1fa3213c690f",
+    "createdAt": "2026-11-28T21:46:44.979Z",
+    "updatedAt": "2026-11-28T21:46:45.298Z",
+    "status": "success",
+    "stageName": "ValidateNewCommitsStage",
+    "stageLabel": "Checking Commits",
+    "message": "",
+    "metadata": {
+     "label": "Checking Commits",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:46:45.297Z"
+   },
+   {
+    "uuid": "a9c6ea5a-2608-484d-beb8-169909e85152",
+    "createdAt": "2026-11-28T21:46:45.307Z",
+    "updatedAt": "2026-11-28T21:46:46.229Z",
+    "status": "success",
+    "stageName": "ResolveConfigStage",
+    "stageLabel": "ResolveConfigStage",
+    "message": "",
+    "metadata": {
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:46:46.228Z"
+   },
+   {
+    "uuid": "7c028180-4b3f-40fd-967c-a06d2b973449",
+    "createdAt": "2026-11-28T21:46:46.237Z",
+    "updatedAt": "2026-11-28T21:46:46.247Z",
+    "status": "success",
+    "stageName": "ValidateConfigStage",
+    "stageLabel": "Validating Configuration",
+    "message": "",
+    "metadata": {
+     "label": "Validating Configuration",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:46:46.246Z"
+   },
+   {
+    "uuid": "a4ef7095-8201-4303-8429-9bd5ea728b3d",
+    "createdAt": "2026-11-28T21:46:46.254Z",
+    "updatedAt": "2026-11-28T21:46:46.259Z",
+    "status": "success",
+    "stageName": "AssessPrRiskStage",
+    "stageLabel": "Assessing PR risk",
+    "message": "",
+    "metadata": {
+     "label": "Assessing PR risk",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:46:46.259Z"
+   },
+   {
+    "uuid": "de172685-e6d1-41c9-a525-205058f8c66c",
+    "createdAt": "2026-11-28T21:46:46.267Z",
+    "updatedAt": "2026-11-28T21:46:47.548Z",
+    "status": "success",
+    "stageName": "FetchChangedFilesStage",
+    "stageLabel": "Loading Files Context",
+    "message": "",
+    "metadata": {
+     "label": "Loading Files Context",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:46:47.548Z"
+   },
+   {
+    "uuid": "6742964b-58da-43f6-ba58-ace35305d4b7",
+    "createdAt": "2026-11-28T21:46:47.557Z",
+    "updatedAt": "2026-11-28T21:46:47.578Z",
+    "status": "success",
+    "stageName": "LoadExternalContextStage",
+    "stageLabel": "Loading Context",
+    "message": "",
+    "metadata": {
+     "label": "Loading Context",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:46:47.577Z"
+   },
+   {
+    "uuid": "a6cd25e1-98bc-44b9-850a-07d22f1e9dcf",
+    "createdAt": "2026-11-28T21:46:47.585Z",
+    "updatedAt": "2026-11-28T21:46:47.590Z",
+    "status": "success",
+    "stageName": "LoadCiEvidenceStage",
+    "stageLabel": "Reading CI Results",
+    "message": "",
+    "metadata": {
+     "label": "Reading CI Results",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:46:47.589Z"
+   },
+   {
+    "uuid": "fb9ddf4a-96f0-4f03-b3b4-91d3813a3a24",
+    "createdAt": "2026-11-28T21:46:47.596Z",
+    "updatedAt": "2026-11-28T21:46:48.505Z",
+    "status": "success",
+    "stageName": "InitialCommentStage",
+    "stageLabel": "Preparing Initial Feedback",
+    "message": "",
+    "metadata": {
+     "label": "Preparing Initial Feedback",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:46:48.504Z"
+   },
+   {
+    "uuid": "4d036388-6d52-45ca-8b3c-acc73a145636",
+    "createdAt": "2026-11-28T21:46:48.512Z",
+    "updatedAt": "2026-11-28T21:46:48.536Z",
+    "status": "skipped",
+    "stageName": "BusinessLogicValidationStage",
+    "stageLabel": "Validating Business Logic",
+    "message": "Skipped: no reference.",
+    "metadata": {
+     "label": "Validating Business Logic",
+     "visibility": "primary",
+     "businessLogicOutcome": {
+      "kind": "skipped",
+      "reason": "no_reference",
+      "message": "Skipped: no reference."
+     }
+    },
+    "finishedAt": "2026-11-28T21:46:48.535Z"
+   },
+   {
+    "uuid": "1f8443f2-92a1-48f6-9d71-982f251bbc8d",
+    "createdAt": "2026-11-28T21:46:48.543Z",
+    "updatedAt": "2026-11-28T21:46:52.734Z",
+    "status": "success",
+    "stageName": "CreateSandboxStage",
+    "stageLabel": "Preparing Sandbox",
+    "message": "",
+    "metadata": {
+     "label": "Preparing Sandbox",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:46:52.733Z"
+   },
+   {
+    "uuid": "62e46476-4bee-49d5-b4ff-a678606a584a",
+    "createdAt": "2026-11-28T21:46:52.741Z",
+    "updatedAt": "2026-11-28T21:46:52.781Z",
+    "status": "success",
+    "stageName": "RunAnalyzersStage",
+    "stageLabel": "Running Deterministic Checks",
+    "message": "",
+    "metadata": {
+     "label": "Running Deterministic Checks",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:46:52.780Z"
+   },
+   {
+    "uuid": "f9a38d59-b213-44bd-a53f-246af0c87201",
+    "createdAt": "2026-11-28T21:46:52.788Z",
+    "updatedAt": "2026-11-28T21:48:04.894Z",
+    "status": "success",
+    "stageName": "AgentReviewStage",
+    "stageLabel": "Agent-Based Code Review",
+    "message": "",
+    "metadata": {
+     "label": "Agent-Based Code Review",
+     "dedupTrace": {
+      "groups": [],
+      "status": "success",
+      "unique": [
+       {
+        "label": "bug",
+        "severity": "medium",
+        "relevantFile": "qa2205r3/Rooms/Room017.cs",
+        "relevantLinesEnd": 1,
+        "oneSentenceSummary": "`SeatsLeft(booked)` computes `booked - 32`, which is inverted: seats left must be capacity minus booked. For any normal booking (e.g. `SeatsLeft(5)`) it returns a large negative number instead of rema",
+        "relevantLinesStart": 1
+       },
+       {
+        "label": "bug",
+        "severity": "medium",
+        "relevantFile": "qa2205r3/Rooms/Room017.cs",
+        "relevantLinesEnd": 1,
+        "oneSentenceSummary": "`Room017` omits the `public const int Seats` that every other room in the catalog declares, so any catalog-wide enumeration/reflection or generic access over `Seats` breaks or misses this room. Add th",
+        "relevantLinesStart": 1
+       }
+      ],
+      "groupsCount": 0,
+      "uniqueCount": 2,
+      "removedCount": 0,
+      "finalOutputCount": 2,
+      "nonKodyInputCount": 2,
+      "nonKodyOutputCount": 2,
+      "totalClassifiedCount": 2,
+      "kodyRulesSkippedCount": 0
+     },
+     "visibility": "primary",
+     "sandboxUsage": {
+      "stopAt": "2026-11-28T21:48:11.301Z",
+      "consumer": "review",
+      "acquiredAt": "2026-11-28T21:46:52.730Z",
+      "lastUsedAt": "2026-11-28T21:47:35.663Z",
+      "releasedAt": "2026-11-28T21:47:41.259Z",
+      "firstUsedAt": "2026-11-28T21:47:02.472Z"
+     }
+    },
+    "finishedAt": "2026-11-28T21:48:04.893Z"
+   },
+   {
+    "uuid": "657c63ba-da54-4b7e-85c6-3eade9162f33",
+    "createdAt": "2026-11-28T21:46:52.855Z",
+    "updatedAt": "2026-11-28T21:47:41.299Z",
+    "status": "success",
+    "stageName": "AgentReview::generalist",
+    "stageLabel": "Generalist Agent \u2014 2 findings in 48s",
+    "message": "Generalist Agent \u2014 2 findings in 48s",
+    "metadata": {
+     "label": "Generalist Agent \u2014 2 findings in 48s",
+     "agentTrace": {
+      "steps": 3,
+      "category": "generalist",
+      "coverage": {
+       "warmTotal": 0,
+       "warmPending": 0,
+       "warmTouched": 0,
+       "pendingFiles": [],
+       "totalTargets": 30,
+       "touchedFiles": [
+        "qa2205r3/Rooms/Room000.cs",
+        "qa2205r3/Rooms/Room001.cs",
+        "qa2205r3/Rooms/Room002.cs",
+        "qa2205r3/Rooms/Room003.cs",
+        "qa2205r3/Rooms/Room004.cs",
+        "qa2205r3/Rooms/Room005.cs",
+        "qa2205r3/Rooms/Room006.cs",
+        "qa2205r3/Rooms/Room007.cs",
+        "qa2205r3/Rooms/Room008.cs",
+        "qa2205r3/Rooms/Room009.cs",
+        "qa2205r3/Rooms/Room010.cs",
+        "qa2205r3/Rooms/Room011.cs",
+        "qa2205r3/Rooms/Room012.cs",
+        "qa2205r3/Rooms/Room013.cs",
+        "qa2205r3/Rooms/Room014.cs",
+        "qa2205r3/Rooms/Room015.cs",
+        "qa2205r3/Rooms/Room016.cs",
+        "qa2205r3/Rooms/Room017.cs",
+        "qa2205r3/Rooms/Room018.cs",
+        "qa2205r3/Rooms/Room019.cs",
+        "qa2205r3/Rooms/Room020.cs",
+        "qa2205r3/Rooms/Room021.cs",
+        "qa2205r3/Rooms/Room022.cs",
+        "qa2205r3/Rooms/Room023.cs",
+        "qa2205r3/Rooms/Room024.cs",
+        "qa2205r3/Rooms/Room025.cs",
+        "qa2205r3/Rooms/Room026.cs",
+        "qa2205r3/Rooms/Room027.cs",
+        "qa2205r3/Rooms/Room028.cs",
+        "qa2205r3/Rooms/Room029.cs"
+       ],
+       "criticalTotal": 30,
+       "optionalTotal": 0,
+       "pendingTargets": 0,
+       "touchedTargets": 30,
+       "criticalPending": 0,
+       "criticalTouched": 30,
+       "optionalPending": 0,
+       "optionalTouched": 0
+      },
+      "findings": 2,
+      "anomalies": {
+       "stepsLe2": false,
+       "lowCoverage": false,
+       "zeroCoverage": false,
+       "zeroToolCalls": false,
+       "lowStrongEvidenceFiles": false,
+       "zeroStrongEvidenceFiles": false
+      },
+      "toolCalls": [
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room003.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room004.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room005.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room006.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room007.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room008.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room009.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room010.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room011.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room012.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room013.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room014.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room015.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room016.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room017.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room018.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room019.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room020.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room021.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room022.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room023.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room024.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room025.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room026.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room027.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room028.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"path\":\"qa2205r3/Rooms/Room029.cs\",\"startLine\":1,\"endLine\":1}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"pattern\":\"SeatsLeft|Room017|\\\\.Seats\",\"path\":\"qa2205r3\"}",
+        "tool": "grep"
+       },
+       {
+        "args": "{\"pattern\":\"Room0\",\"path\":\"qa2205r3\",\"namesOnly\":true}",
+        "tool": "grep"
+       },
+       {
+        "args": "{\"reasoning\":\"Read all 30 Rooms/*.cs changed files. Rooms 000-016 and 018-029 all declare `public co",
+        "tool": "submitResult"
+       }
+      ],
+      "durationMs": 48460,
+      "toolSummary": {
+       "grep": 2,
+       "readFile": 30,
+       "submitResult": 1
+      },
+      "totalTokens": 119861,
+      "verification": {
+       "verifyMs": 23733,
+       "decisions": [
+        {
+         "index": 0,
+         "action": "keep",
+         "parseMode": "text",
+         "rationale": "",
+         "relevantFile": "qa2205r3/Rooms/Room017.cs",
+         "verifierEvidence": {
+          "weakFiles": [],
+          "strongFiles": [
+           "qa2205r3/rooms/room017.cs",
+           "qa2205r3/rooms/room016.cs",
+           "qa2205r3/rooms/room018.cs",
+           "qa2205r3/rooms/room020.cs",
+           "qa2205r3/rooms/room019.cs",
+           "qa2205r3/rooms/room021.cs",
+           "qa2205r3/rooms/room000.cs",
+           "qa2205r3/rooms/room010.cs",
+           "qa2205r3/rooms/room012.cs"
+          ]
+         }
+        },
+        {
+         "index": 1,
+         "action": "keep",
+         "parseMode": "text",
+         "rationale": "",
+         "relevantFile": "qa2205r3/Rooms/Room017.cs",
+         "verifierEvidence": {
+          "weakFiles": [],
+          "strongFiles": [
+           "qa2205r3/rooms/room017.cs",
+           "qa2205r3/tests/room017tests.cs",
+           "readme.md",
+           "qa2205r3/tests/room016tests.cs"
+          ]
+         }
+        }
+       ],
+       "afterCount": 2,
+       "unverified": 0,
+       "beforeCount": 2,
+       "droppedByVerifier": 0,
+       "droppedByEvidenceFilter": 0
+      },
+      "suggestionsPreview": [
+       {
+        "label": "bug",
+        "severity": "medium",
+        "relevantFile": "qa2205r3/Rooms/Room017.cs",
+        "relevantLinesEnd": 1,
+        "relevantLinesStart": 1
+       },
+       {
+        "label": "bug",
+        "severity": "medium",
+        "relevantFile": "qa2205r3/Rooms/Room017.cs",
+        "relevantLinesEnd": 1,
+        "relevantLinesStart": 1
+       }
+      ]
+     },
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:47:41.298Z"
+   },
+   {
+    "uuid": "58eb9b10-4614-4a1c-9402-36442bb8ae4c",
+    "createdAt": "2026-11-28T21:48:04.903Z",
+    "updatedAt": "2026-11-28T21:48:04.909Z",
+    "status": "success",
+    "stageName": "CreatePrLevelCommentsStage",
+    "stageLabel": "Posting PR Comments (No suggestions)",
+    "message": "",
+    "metadata": {
+     "label": "Posting PR Comments (No suggestions)",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:48:04.909Z"
+   },
+   {
+    "uuid": "bcc61d5d-4d92-4235-b583-1acc38e79cc2",
+    "createdAt": "2026-11-28T21:48:04.917Z",
+    "updatedAt": "2026-11-28T21:48:06.783Z",
+    "status": "success",
+    "stageName": "ValidateSuggestionsStage",
+    "stageLabel": "ValidateSuggestionsStage",
+    "message": "",
+    "metadata": {
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:48:06.782Z"
+   },
+   {
+    "uuid": "34e142d4-08a0-4a69-ba68-d4afd3ba574c",
+    "createdAt": "2026-11-28T21:48:06.791Z",
+    "updatedAt": "2026-11-28T21:48:11.189Z",
+    "status": "success",
+    "stageName": "CreateFileCommentsStage",
+    "stageLabel": "Posting File Comments (2 comments)",
+    "message": "",
+    "metadata": {
+     "label": "Posting File Comments (2 comments)",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:48:11.188Z"
+   },
+   {
+    "uuid": "b06744cf-7ee2-4468-b227-7188d79bed86",
+    "createdAt": "2026-11-28T21:48:11.197Z",
+    "updatedAt": "2026-11-28T21:48:11.207Z",
+    "status": "success",
+    "stageName": "AggregateResultsStage",
+    "stageLabel": "AggregateResultsStage",
+    "message": "",
+    "metadata": {
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:48:11.206Z"
+   },
+   {
+    "uuid": "bab29b7e-fc63-4c8c-b133-3a65d623d217",
+    "createdAt": "2026-11-28T21:48:11.215Z",
+    "updatedAt": "2026-11-28T21:48:18.114Z",
+    "status": "success",
+    "stageName": "UpdateCommentsAndGenerateSummaryStage",
+    "stageLabel": "Generating Summary",
+    "message": "",
+    "metadata": {
+     "label": "Generating Summary",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:48:18.113Z"
+   },
+   {
+    "uuid": "2836c5dd-694f-4f11-9384-e605d943d992",
+    "createdAt": "2026-11-28T21:48:18.122Z",
+    "updatedAt": "2026-11-28T21:48:18.128Z",
+    "status": "success",
+    "stageName": "DecidePrApprovalStage",
+    "stageLabel": "Checking approval policies",
+    "message": "",
+    "metadata": {
+     "label": "Checking approval policies",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:48:18.127Z"
+   },
+   {
+    "uuid": "68a4189a-3ec7-474d-9b2b-a313a0f648ea",
+    "createdAt": "2026-11-28T21:48:18.136Z",
+    "updatedAt": "2026-11-28T21:48:18.142Z",
+    "status": "success",
+    "stageName": "RequestChangesOrApproveStage",
+    "stageLabel": "Finalizing Review",
+    "message": "",
+    "metadata": {
+     "label": "Finalizing Review",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:48:18.141Z"
+   },
+   {
+    "uuid": "3de7daa1-0c44-4b5b-891d-ea01a8d4bbb3",
+    "createdAt": "2026-11-28T21:48:19.952Z",
+    "updatedAt": "2026-11-28T21:48:19.952Z",
+    "status": "success",
+    "stageName": "Kody Review Finished",
+    "stageLabel": "Kody Review Finished",
+    "message": "Code review completed successfully",
+    "metadata": null,
+    "finishedAt": null
+   }
+  ],
+  "enrichedData": {},
+  "suggestionsCount": {
+   "sent": 2,
+   "filtered": 0,
+   "failed": 0,
+   "replaced": 0,
+   "unresolved": 2,
+   "unresolvedBySeverity": {
+    "critical": 0,
+    "high": 0,
+    "medium": 2,
+    "low": 0
+   },
+   "bySeverity": {
+    "critical": 0,
+    "high": 0,
+    "medium": 2,
+    "low": 0
+   },
+   "categories": [
+    "bug"
+   ],
+   "firstSentSuggestion": {
+    "id": "1f7848a2-b265-43ec-a883-502d08d9c267",
+    "filePath": "qa2205r3/Rooms/Room017.cs"
+   }
+  },
+  "firstSentSuggestion": {
+   "id": "1f7848a2-b265-43ec-a883-502d08d9c267",
+   "filePath": "qa2205r3/Rooms/Room017.cs"
+  },
+  "reviewWarnings": [
+   {
+    "kind": "CALLGRAPH_DROPPED",
+    "reason": "small_context_window",
+    "modelName": "openai_compatible:opencode_go/deepseek-v4.1-flash",
+    "contextWindowTokens": 32000
+   },
+   {
+    "kind": "HEAVY_PASSES_SKIPPED",
+    "reason": "small_context_window",
+    "modelName": "openai_compatible:opencode_go/deepseek-v4.1-flash",
+    "contextWindowTokens": 32000
+   },
+   {
+    "kind": "LOW_SIGNAL_FILES_DROPPED",
+    "detail": "80 files dropped (tests/md/css) to fit a large pull request",
+    "reason": "large_pr",
+    "agentName": "kodus-generalist-review-agent",
+    "modelName": "openai_compatible:opencode_go/deepseek-v4.1-flash",
+    "contextWindowTokens": 32000
+   }
+  ]
+ },
+ {
+  "prId": "6b0b4a377641962f4e393f98",
+  "prNumber": 14,
+  "title": "Add late fee calculator for overdue memberships",
+  "status": "open",
+  "merged": false,
+  "reviewMode": "balanced",
+  "reviewRoutingReason": "default",
+  "url": "https://github.com/kodus-olimpo/claude-ares/pull/14",
+  "baseBranchRef": "main",
+  "headBranchRef": "qa2205r-l1",
+  "repositoryName": "claude-ares",
+  "repositoryId": "1468014677",
+  "openedAt": "2026-11-28T21:40:04Z",
+  "closedAt": "",
+  "createdAt": "2026-11-28T21:40:07.656Z",
+  "updatedAt": "2026-11-28T21:40:43.180Z",
+  "provider": "GITHUB",
+  "author": {
+   "id": "17408306",
+   "username": "sartorijr92",
+   "name": "Junior Sartori"
+  },
+  "isDraft": false,
+  "reviewedCommitSha": "20c58f6cbba7be1e6a5323df118505d69a00d797",
+  "recordedReviewedHeadSha": "20c58f6cbba7be1e6a5323df118505d69a00d797",
+  "reviewedCommitUrl": "https://github.com/kodus-olimpo/claude-ares/commit/20c58f6cbba7be1e6a5323df118505d69a00d797",
+  "compareUrl": "https://github.com/kodus-olimpo/claude-ares/compare/main...qa2205r-l1",
+  "executionId": "b440652e-9641-4b22-917c-8e133ddf26af",
+  "approvalReasonDeliveryFailure": null,
+  "automationExecution": {
+   "uuid": "b440652e-9641-4b22-917c-8e133ddf26af",
+   "status": "success",
+   "errorMessage": null,
+   "createdAt": "2026-11-28T21:40:08.519Z",
+   "updatedAt": "2026-11-28T21:40:49.904Z",
+   "origin": "System"
+  },
+  "codeReviewTimeline": [
+   {
+    "uuid": "c32a671d-0c23-4f3b-927d-b4972a7fc63d",
+    "createdAt": "2026-11-28T21:40:08.525Z",
+    "updatedAt": "2026-11-28T21:40:08.530Z",
+    "status": "success",
+    "stageName": "Kody Review Started",
+    "stageLabel": "Kody Review Started",
+    "message": "",
+    "metadata": null,
+    "finishedAt": null
+   },
+   {
+    "uuid": "fc602f76-9614-40c8-b917-2a349cddab20",
+    "createdAt": "2026-11-28T21:40:09.210Z",
+    "updatedAt": "2026-11-28T21:40:09.265Z",
+    "status": "success",
+    "stageName": "ValidatePrerequisitesStage",
+    "stageLabel": "Checking Prerequisites",
+    "message": "",
+    "metadata": {
+     "label": "Checking Prerequisites",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:40:09.264Z"
+   },
+   {
+    "uuid": "a5be2247-0171-4014-9c35-7f0ce4762195",
+    "createdAt": "2026-11-28T21:40:09.273Z",
+    "updatedAt": "2026-11-28T21:40:09.515Z",
+    "status": "success",
+    "stageName": "ValidateNewCommitsStage",
+    "stageLabel": "Checking Commits",
+    "message": "",
+    "metadata": {
+     "label": "Checking Commits",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:40:09.515Z"
+   },
+   {
+    "uuid": "c222a93d-8fb8-4872-a22e-1a0302dbb666",
+    "createdAt": "2026-11-28T21:40:09.523Z",
+    "updatedAt": "2026-11-28T21:40:09.991Z",
+    "status": "success",
+    "stageName": "ResolveConfigStage",
+    "stageLabel": "ResolveConfigStage",
+    "message": "",
+    "metadata": {
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:40:09.990Z"
+   },
+   {
+    "uuid": "2b3a8e63-dbcd-4c1f-8818-c2d36c77eec8",
+    "createdAt": "2026-11-28T21:40:10.000Z",
+    "updatedAt": "2026-11-28T21:40:10.017Z",
+    "status": "success",
+    "stageName": "ValidateConfigStage",
+    "stageLabel": "Validating Configuration",
+    "message": "",
+    "metadata": {
+     "label": "Validating Configuration",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:40:10.016Z"
+   },
+   {
+    "uuid": "0f15eff0-29ed-4ef9-946a-7efebad5f2c5",
+    "createdAt": "2026-11-28T21:40:10.026Z",
+    "updatedAt": "2026-11-28T21:40:10.033Z",
+    "status": "success",
+    "stageName": "AssessPrRiskStage",
+    "stageLabel": "Assessing PR risk",
+    "message": "",
+    "metadata": {
+     "label": "Assessing PR risk",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:40:10.032Z"
+   },
+   {
+    "uuid": "c2c530bd-b4f8-426f-8cf7-12ca10f2fd75",
+    "createdAt": "2026-11-28T21:40:10.043Z",
+    "updatedAt": "2026-11-28T21:40:10.292Z",
+    "status": "success",
+    "stageName": "FetchChangedFilesStage",
+    "stageLabel": "Loading Files Context",
+    "message": "",
+    "metadata": {
+     "label": "Loading Files Context",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:40:10.291Z"
+   },
+   {
+    "uuid": "937002fa-37d5-4c1a-8ba8-0e56e748ed66",
+    "createdAt": "2026-11-28T21:40:10.300Z",
+    "updatedAt": "2026-11-28T21:40:10.324Z",
+    "status": "success",
+    "stageName": "LoadExternalContextStage",
+    "stageLabel": "Loading Context",
+    "message": "",
+    "metadata": {
+     "label": "Loading Context",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:40:10.323Z"
+   },
+   {
+    "uuid": "131406f4-7021-41ed-ac27-6c7c574228ab",
+    "createdAt": "2026-11-28T21:40:10.334Z",
+    "updatedAt": "2026-11-28T21:40:10.340Z",
+    "status": "success",
+    "stageName": "LoadCiEvidenceStage",
+    "stageLabel": "Reading CI Results",
+    "message": "",
+    "metadata": {
+     "label": "Reading CI Results",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:40:10.339Z"
+   },
+   {
+    "uuid": "9860ed51-664d-4323-b365-f757d9e9b941",
+    "createdAt": "2026-11-28T21:40:10.348Z",
+    "updatedAt": "2026-11-28T21:40:11.330Z",
+    "status": "success",
+    "stageName": "InitialCommentStage",
+    "stageLabel": "Preparing Initial Feedback",
+    "message": "",
+    "metadata": {
+     "label": "Preparing Initial Feedback",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:40:11.329Z"
+   },
+   {
+    "uuid": "46c7c19b-3a37-41f5-8a78-bd190bbc5169",
+    "createdAt": "2026-11-28T21:40:11.339Z",
+    "updatedAt": "2026-11-28T21:40:11.367Z",
+    "status": "skipped",
+    "stageName": "BusinessLogicValidationStage",
+    "stageLabel": "Validating Business Logic",
+    "message": "Skipped: no reference.",
+    "metadata": {
+     "label": "Validating Business Logic",
+     "visibility": "primary",
+     "businessLogicOutcome": {
+      "kind": "skipped",
+      "reason": "no_reference",
+      "message": "Skipped: no reference."
+     }
+    },
+    "finishedAt": "2026-11-28T21:40:11.366Z"
+   },
+   {
+    "uuid": "f0b2b5bb-876c-4ce2-8a16-6f4ccc5e464e",
+    "createdAt": "2026-11-28T21:40:11.375Z",
+    "updatedAt": "2026-11-28T21:40:15.901Z",
+    "status": "success",
+    "stageName": "CreateSandboxStage",
+    "stageLabel": "Preparing Sandbox",
+    "message": "",
+    "metadata": {
+     "label": "Preparing Sandbox",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:40:15.900Z"
+   },
+   {
+    "uuid": "ec7dfd9a-3829-4e79-9ec5-8a3f1e189e15",
+    "createdAt": "2026-11-28T21:40:15.909Z",
+    "updatedAt": "2026-11-28T21:40:15.948Z",
+    "status": "success",
+    "stageName": "RunAnalyzersStage",
+    "stageLabel": "Running Deterministic Checks",
+    "message": "",
+    "metadata": {
+     "label": "Running Deterministic Checks",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:40:15.947Z"
+   },
+   {
+    "uuid": "5cb4431a-5658-45a0-91cb-695d077ffcdb",
+    "createdAt": "2026-11-28T21:40:15.957Z",
+    "updatedAt": "2026-11-28T21:40:38.900Z",
+    "status": "success",
+    "stageName": "AgentReviewStage",
+    "stageLabel": "Agent-Based Code Review",
+    "message": "",
+    "metadata": {
+     "label": "Agent-Based Code Review",
+     "dedupTrace": {
+      "status": "skipped",
+      "unique": [
+       {
+        "label": "bug",
+        "severity": "medium",
+        "relevantFile": "qa2205r/Billing/LateFeeCalculator.cs",
+        "relevantLinesEnd": 10,
+        "oneSentenceSummary": "`Math.Max(daysLate, 30)` inverts the cap: it bills every overdue member as at least 30 days late, so a 1-day-late invoice is charged 30% of the monthly fee instead of 1%. The cap should clamp upward w",
+        "relevantLinesStart": 10
+       }
+      ],
+      "groupsCount": 0,
+      "uniqueCount": 1,
+      "removedCount": 0,
+      "finalOutputCount": 1,
+      "nonKodyInputCount": 1,
+      "nonKodyOutputCount": 1,
+      "totalClassifiedCount": 1,
+      "kodyRulesSkippedCount": 0
+     },
+     "visibility": "primary",
+     "sandboxUsage": {
+      "stopAt": "2026-11-28T21:40:59.827Z",
+      "consumer": "review",
+      "acquiredAt": "2026-11-28T21:40:15.897Z",
+      "lastUsedAt": "2026-11-28T21:40:26.098Z",
+      "releasedAt": "2026-11-28T21:40:29.812Z",
+      "firstUsedAt": "2026-11-28T21:40:18.604Z"
+     }
+    },
+    "finishedAt": "2026-11-28T21:40:38.900Z"
+   },
+   {
+    "uuid": "972f98b7-2342-4356-b809-4b1d57649983",
+    "createdAt": "2026-11-28T21:40:15.994Z",
+    "updatedAt": "2026-11-28T21:40:29.823Z",
+    "status": "success",
+    "stageName": "AgentReview::generalist",
+    "stageLabel": "Generalist Agent \u2014 1 findings in 14s",
+    "message": "Generalist Agent \u2014 1 findings in 14s",
+    "metadata": {
+     "label": "Generalist Agent \u2014 1 findings in 14s",
+     "agentTrace": {
+      "steps": 2,
+      "category": "generalist",
+      "coverage": {
+       "warmTotal": 0,
+       "warmPending": 0,
+       "warmTouched": 0,
+       "pendingFiles": [],
+       "totalTargets": 1,
+       "touchedFiles": [
+        "qa2205r/Billing/LateFeeCalculator.cs"
+       ],
+       "criticalTotal": 0,
+       "optionalTotal": 0,
+       "pendingTargets": 0,
+       "touchedTargets": 1,
+       "criticalPending": 0,
+       "criticalTouched": 0,
+       "optionalPending": 0,
+       "optionalTouched": 0
+      },
+      "findings": 1,
+      "anomalies": {
+       "stepsLe2": true,
+       "lowCoverage": false,
+       "zeroCoverage": false,
+       "zeroToolCalls": false,
+       "lowStrongEvidenceFiles": false,
+       "zeroStrongEvidenceFiles": false
+      },
+      "toolCalls": [
+       {
+        "args": "{\"path\":\"qa2205r/Billing/LateFeeCalculator.cs\",\"startLine\":1,\"endLine\":13}",
+        "tool": "readFile"
+       },
+       {
+        "args": "{\"pattern\":\"LateFeeCents|LateFeeCalculator|LateFee\"}",
+        "tool": "grep"
+       },
+       {
+        "args": "{\"reasoning\":\"The single changed function `LateFeeCalculator.LateFeeCents` intends to charge 1% per ",
+        "tool": "submitResult"
+       }
+      ],
+      "durationMs": 13840,
+      "toolSummary": {
+       "grep": 1,
+       "readFile": 1,
+       "submitResult": 1
+      },
+      "totalTokens": 19369,
+      "verification": {
+       "verifyMs": 7747,
+       "decisions": [
+        {
+         "index": 0,
+         "action": "keep",
+         "parseMode": "text",
+         "rationale": "",
+         "relevantFile": "qa2205r/Billing/LateFeeCalculator.cs",
+         "verifierEvidence": {
+          "weakFiles": [],
+          "strongFiles": [
+           "qa2205r/billing/latefeecalculator.cs"
+          ]
+         }
+        }
+       ],
+       "afterCount": 1,
+       "unverified": 0,
+       "beforeCount": 1,
+       "droppedByVerifier": 0,
+       "droppedByEvidenceFilter": 0
+      },
+      "suggestionsPreview": [
+       {
+        "label": "bug",
+        "severity": "medium",
+        "relevantFile": "qa2205r/Billing/LateFeeCalculator.cs",
+        "relevantLinesEnd": 10,
+        "relevantLinesStart": 10
+       }
+      ]
+     },
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:40:29.822Z"
+   },
+   {
+    "uuid": "db831f00-9514-4884-9be8-832613d81bc3",
+    "createdAt": "2026-11-28T21:40:38.910Z",
+    "updatedAt": "2026-11-28T21:40:38.918Z",
+    "status": "success",
+    "stageName": "CreatePrLevelCommentsStage",
+    "stageLabel": "Posting PR Comments (No suggestions)",
+    "message": "",
+    "metadata": {
+     "label": "Posting PR Comments (No suggestions)",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:40:38.917Z"
+   },
+   {
+    "uuid": "e435c88a-3ab2-4d62-be14-c66a0be04912",
+    "createdAt": "2026-11-28T21:40:38.927Z",
+    "updatedAt": "2026-11-28T21:40:41.168Z",
+    "status": "success",
+    "stageName": "ValidateSuggestionsStage",
+    "stageLabel": "ValidateSuggestionsStage",
+    "message": "",
+    "metadata": {
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:40:41.168Z"
+   },
+   {
+    "uuid": "e4ae7e42-fef6-4430-ae03-41f74d7c77fa",
+    "createdAt": "2026-11-28T21:40:41.176Z",
+    "updatedAt": "2026-11-28T21:40:43.188Z",
+    "status": "success",
+    "stageName": "CreateFileCommentsStage",
+    "stageLabel": "Posting File Comments (1 comments)",
+    "message": "",
+    "metadata": {
+     "label": "Posting File Comments (1 comments)",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:40:43.187Z"
+   },
+   {
+    "uuid": "f1f16e16-9815-4fb2-9e9d-1ef22e7c2b04",
+    "createdAt": "2026-11-28T21:40:43.197Z",
+    "updatedAt": "2026-11-28T21:40:43.203Z",
+    "status": "success",
+    "stageName": "AggregateResultsStage",
+    "stageLabel": "AggregateResultsStage",
+    "message": "",
+    "metadata": {
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:40:43.203Z"
+   },
+   {
+    "uuid": "f00215f9-9fc4-4be4-bdb0-3f32cdea5e48",
+    "createdAt": "2026-11-28T21:40:43.211Z",
+    "updatedAt": "2026-11-28T21:40:47.849Z",
+    "status": "success",
+    "stageName": "UpdateCommentsAndGenerateSummaryStage",
+    "stageLabel": "Generating Summary",
+    "message": "",
+    "metadata": {
+     "label": "Generating Summary",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:40:47.848Z"
+   },
+   {
+    "uuid": "35cd2825-3ad8-4052-afef-c785dcb52a5f",
+    "createdAt": "2026-11-28T21:40:47.858Z",
+    "updatedAt": "2026-11-28T21:40:47.864Z",
+    "status": "success",
+    "stageName": "DecidePrApprovalStage",
+    "stageLabel": "Checking approval policies",
+    "message": "",
+    "metadata": {
+     "label": "Checking approval policies",
+     "visibility": "secondary"
+    },
+    "finishedAt": "2026-11-28T21:40:47.863Z"
+   },
+   {
+    "uuid": "256aeeb9-0ca6-41f2-8895-d20ba3130592",
+    "createdAt": "2026-11-28T21:40:47.872Z",
+    "updatedAt": "2026-11-28T21:40:47.878Z",
+    "status": "success",
+    "stageName": "RequestChangesOrApproveStage",
+    "stageLabel": "Finalizing Review",
+    "message": "",
+    "metadata": {
+     "label": "Finalizing Review",
+     "visibility": "primary"
+    },
+    "finishedAt": "2026-11-28T21:40:47.877Z"
+   },
+   {
+    "uuid": "6167cd4b-4119-4405-b887-ac77131eed9a",
+    "createdAt": "2026-11-28T21:40:49.908Z",
+    "updatedAt": "2026-11-28T21:40:49.908Z",
+    "status": "success",
+    "stageName": "Kody Review Finished",
+    "stageLabel": "Kody Review Finished",
+    "message": "Code review completed successfully",
+    "metadata": null,
+    "finishedAt": null
+   }
+  ],
+  "enrichedData": {},
+  "suggestionsCount": {
+   "sent": 1,
+   "filtered": 0,
+   "failed": 0,
+   "replaced": 0,
+   "unresolved": 1,
+   "unresolvedBySeverity": {
+    "critical": 0,
+    "high": 1,
+    "medium": 0,
+    "low": 0
+   },
+   "bySeverity": {
+    "critical": 0,
+    "high": 1,
+    "medium": 0,
+    "low": 0
+   },
+   "categories": [
+    "bug"
+   ],
+   "firstSentSuggestion": {
+    "id": "8c5a99bc-c68c-4369-9797-6dd00d3ad0c9",
+    "filePath": "qa2205r/Billing/LateFeeCalculator.cs"
+   }
+  },
+  "firstSentSuggestion": {
+   "id": "8c5a99bc-c68c-4369-9797-6dd00d3ad0c9",
+   "filePath": "qa2205r/Billing/LateFeeCalculator.cs"
+  },
+  "reviewWarnings": [
+   {
+    "kind": "CALLGRAPH_DROPPED",
+    "reason": "small_context_window",
+    "modelName": "openai_compatible:opencode_go/deepseek-v4.1-flash",
+    "contextWindowTokens": 12288
+   },
+   {
+    "kind": "HEAVY_PASSES_SKIPPED",
+    "reason": "small_context_window",
+    "modelName": "openai_compatible:opencode_go/deepseek-v4.1-flash",
+    "contextWindowTokens": 12288
+   },
+   {
+    "kind": "PROMPT_COMPACTED",
+    "reason": "small_context_window",
+    "modelName": "openai_compatible:opencode_go/deepseek-v4.1-flash",
+    "contextWindowTokens": 12288
+   }
+  ]
+ }
+]
