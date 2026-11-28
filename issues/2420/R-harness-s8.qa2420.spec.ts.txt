@@ -1,0 +1,20 @@
+/* QA #2420 retest S8: real mergeKodyRuleFindings on regression shapes. */
+import * as fs from 'fs';
+import { mergeKodyRuleFindings } from './kody-rules-merge';
+const r = (rule: string, o: any = {}) => ({ label: 'kody_rules', brokenKodyRulesIds: [rule], suggestionContent: `${rule} ${o.relevantFile ?? 'pr'} ${o.relevantLinesStart ?? ''}`, ...o });
+const cases: Record<string, any[]> = {
+    'no-file PR rule x2': [r('T'), r('T', { suggestionContent: 'T longer claim text here' })],
+    'lined x2 same rule': [r('L', { relevantFile: 'a.ts', relevantLinesStart: 1, relevantLinesEnd: 2 }), r('L', { relevantFile: 'b.ts', relevantLinesStart: 5, relevantLinesEnd: 5 })],
+    'file-anchored x2 same file + 1 other file': [r('F', { relevantFile: 'a.ts', relevantLinesStart: 120, fileAnchored: true }), r('F', { relevantFile: 'a.ts', relevantLinesStart: 200, fileAnchored: true }), r('F', { relevantFile: 'b.ts', relevantLinesStart: 9, fileAnchored: true })],
+    'line-less on 3 files + 1 lined same rule': [r('E', { relevantFile: 'a.ts' }), r('E', { relevantFile: 'b.ts' }), r('E', { relevantFile: 'c.ts' }), r('E', { relevantFile: 'd.ts', relevantLinesStart: 3 })],
+    'single line-less': [r('S', { relevantFile: 'a.ts' })],
+    'line-less + no-file same rule': [r('X', { relevantFile: 'a.ts' }), r('X')],
+};
+it('S8', () => {
+    const out: any = {};
+    for (const [k, v] of Object.entries(cases)) {
+        const merges: any[] = [];
+        out[k] = { result: mergeKodyRuleFindings(v as any, (e: any) => merges.push(e)).map((s: any) => ({ file: s.relevantFile, start: s.relevantLinesStart, anchored: s.fileAnchored, other: s.kodyRuleOtherLocations, content: s.suggestionContent })), merges };
+    }
+    fs.writeFileSync(`${process.env.QA_OUTDIR}/s8-${process.env.QA_TREE}.json`, JSON.stringify(out, null, 2));
+});
