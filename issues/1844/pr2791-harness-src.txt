@@ -1,0 +1,386 @@
+===== table.spec.ts
+// S1 / S4 / S5 / S6 (static shapes): every row goes through the real
+// classifyLLMError + shouldFailoverToNextModel, and the real failure-comment
+// builder (buildReviewErrorMessage -> generatePullRequestFinishSummaryMarkdown).
+// Shapes are built the way Node 22 fetch + undici + @ai-sdk/provider-utils build
+// them (TypeError('fetch failed', {cause}) -> APICallError "Cannot connect to API: <cause.message>").
+jest.mock('@libs/common/utils/crypto', () => ({ decrypt: (v: string) => v, encrypt: (v: string) => v }));
+import * as fs from 'fs';
+import { APICallError, JSONParseError, TypeValidationError } from '@ai-sdk/provider';
+import { RetryError, NoObjectGeneratedError } from 'ai';
+import { errors as undiciErrors } from 'undici';
+import * as classifier from '@libs/llm/error-classifier';
+import { shouldFailoverToNextModel } from '@libs/llm/model-failover';
+import { buildReviewErrorMessage } from '@libs/llm/review-error-diagnostics';
+import { CommentManagerService } from '@libs/code-review/infrastructure/adapters/services/commentManager.service';
+
+const OUT = process.env.QA_OUT as string;
+const { classifyLLMError, getClassification, isAbortOrHardTimeout } = classifier as any;
+const isConnectTimeout: ((e: unknown) => boolean) | undefined = (classifier as any).isConnectTimeout;
+const URL_ = 'https://llm.customer.example/v1/chat/completions';
+
+const svc = new CommentManagerService({} as any, {} as any, {} as any, {} as any, {} as any, {} as any);
+(svc as any).generateConfigReviewMarkdown = async () => '';
+
+const sdkWrap = (cause: any) =>
+    new APICallError({ message: `Cannot connect to API: ${cause.message}`, url: URL_, requestBodyValues: {}, cause, isRetryable: true } as any);
+const api = (statusCode: number | undefined, message: string, cause?: unknown) =>
+    new APICallError({ message, url: URL_, requestBodyValues: {}, statusCode, cause, isRetryable: true } as any);
+const retry = (errors: any[]) =>
+    new RetryError({ message: `Failed after ${errors.length} attempts. Last error: ${errors[errors.length - 1].message}`, reason: 'maxRetriesExceeded', errors });
+const cto = (addr = 'llm.customer.example:443') => new (undiciErrors as any).ConnectTimeoutError(`Connect Timeout Error (attempted address: ${addr}, timeout: 10000ms)`);
+const ctoMulti = () => new (undiciErrors as any).ConnectTimeoutError('Connect Timeout Error (attempted addresses: 192.0.2.1:443, [2001:db8::1]:443, timeout: 10000ms)');
+const sock = (code: string, syscall: string, address: string, port = 443) =>
+    Object.assign(new Error(`${syscall} ${code} ${address}:${port}`), { code, syscall, address, port, errno: -60 });
+const dual = () => { const a: any = new AggregateError([sock('ETIMEDOUT', 'connect', '192.0.2.1'), sock('ETIMEDOUT', 'connect', '2001:db8::1')], ''); a.code = 'ETIMEDOUT'; return a; };
+const hdr = () => Object.assign(new Error('Headers Timeout Error'), { name: 'HeadersTimeoutError', code: 'UND_ERR_HEADERS_TIMEOUT' });
+const QUOTE = 'Cannot connect to API: Connect Timeout Error (attempted address: 10.0.0.9:443, timeout: 10000ms)';
+const QUOTE2 = 'Cannot connect to API: connect ETIMEDOUT 10.0.0.9:443';
+
+const rows: [string, string, () => any][] = [
+    // S1: connect timeouts (F1)
+    ['S1', 'undici ConnectTimeoutError, SDK-wrapped (maxRetries 0)', () => sdkWrap(cto())],
+    ['S1', 'RetryError(3) of the SDK-wrapped connect timeout', () => retry([sdkWrap(cto()), sdkWrap(cto()), sdkWrap(cto())])],
+    ['S1', 'RetryError(4) of connect timeout to two addresses (autoSelectFamily)', () => retry([1, 2, 3, 4].map(() => sdkWrap(ctoMulti())))],
+    ['S1', 'kernel connect ETIMEDOUT (syscall connect), SDK-wrapped', () => sdkWrap(sock('ETIMEDOUT', 'connect', '10.0.0.9'))],
+    ['S1', 'kernel connect ETIMEDOUT RetryError(3) (the issue: 3 x ~127 s)', () => retry([1, 2, 3].map(() => sdkWrap(sock('ETIMEDOUT', 'connect', '10.0.0.9'))))],
+    ['S1', 'dual-stack AggregateError of connect ETIMEDOUT, SDK-wrapped', () => sdkWrap(dual())],
+    ['S1', 'text only: Error("Cannot connect to API: Connect Timeout Error") (agent runner keeps name+message)', () => new Error('Cannot connect to API: Connect Timeout Error')],
+    ['S1', 'text only: RetryError text "Failed after 4 attempts. Last error: Cannot connect to API: connect ETIMEDOUT 10.0.0.9:443"', () => new Error('Failed after 4 attempts. Last error: Cannot connect to API: connect ETIMEDOUT 10.0.0.9:443')],
+    // the issue's literal shape (not changed by design, PR body)
+    ['S1', "issue: RetryError(3) over status-less APICallError '<none>'", () => retry([1, 2, 3].map(() => api(undefined, '<none>')))],
+    ['S1', "issue: RetryError(3) over status-less APICallError ''", () => retry([1, 2, 3].map(() => api(undefined, '')))],
+    ['S1', 'issue: plain Error "Failed after 3 attempts. Last error: AI_APICallError: <none>"', () => new Error('Failed after 3 attempts. Last error: AI_APICallError: <none>')],
+    // S5: latency / cancel must not fail over
+    ['S5', 'headers timeout, SDK-wrapped', () => sdkWrap(hdr())],
+    ['S5', 'RetryError [connectTimeout, connectTimeout, headersTimeout]', () => retry([sdkWrap(cto()), sdkWrap(cto()), sdkWrap(hdr())])],
+    ['S5', 'read ETIMEDOUT (syscall read), SDK-wrapped', () => sdkWrap(sock('ETIMEDOUT', 'read', '10.0.0.9'))],
+    ['S5', 'AggregateError ETIMEDOUT with no members (no syscall)', () => { const a: any = new AggregateError([], ''); a.code = 'ETIMEDOUT'; return sdkWrap(a); }],
+    ['S5', 'AbortError', () => Object.assign(new Error('This operation was aborted'), { name: 'AbortError' })],
+    ['S5', 'AbortError whose cause is a connect timeout', () => Object.assign(new Error('This operation was aborted'), { name: 'AbortError', cause: cto() })],
+    ['S5', '[HARD-TIMEOUT] text', () => new Error('[HARD-TIMEOUT] LLM call exceeded 1200000ms')],
+    ['S5', 'RetryError [503, connectTimeout] (final = connect timeout)', () => retry([api(503, 'Service Unavailable'), sdkWrap(cto())])],
+    ['S5', 'RetryError [connectTimeout, connectTimeout, 503]', () => retry([sdkWrap(cto()), sdkWrap(cto()), api(503, 'Service Unavailable')])],
+    ['S5', '504 whose body says "Cannot connect to API: connect ETIMEDOUT 10.0.0.9:443" (proxy upstream)', () => api(504, QUOTE2)],
+    // S6: model output that quotes the phrase must not read as a connect timeout
+    ['S6', 'JSONParseError, model text quotes undici connect timeout', () => new JSONParseError({ text: `The diff logs "${QUOTE}" on retry`, cause: new SyntaxError('Unexpected token T') })],
+    ['S6', 'TypeValidationError, value quotes connect ETIMEDOUT', () => new TypeValidationError({ value: { description: `Handles ${QUOTE2}` }, cause: new Error('Required') } as any)],
+    ['S6', 'NoObjectGeneratedError with text quoting the phrase', () => new NoObjectGeneratedError({ message: 'No object generated: could not parse the response.', text: QUOTE, response: { id: 'x', timestamp: new Date(), modelId: 'm' }, usage: {} as any, finishReason: 'stop' } as any)],
+    ['S6', 'plain Error("Failed to parse model output: <text quoting phrase>")', () => new Error(`Failed to parse model output: ${QUOTE}`)],
+    ['S6', 'control (#2700): plain Error quoting ENOTFOUND', () => new Error('Failed to parse model output: Cannot connect to API: getaddrinfo ENOTFOUND api.foo.com')],
+];
+
+async function reason(err: any) {
+    const c = getClassification(err) ?? classifyLLMError(err, 'openai_compatible');
+    const msg = buildReviewErrorMessage({ friendlyMessage: c.friendlyMessage, provider: c.provider ?? 'openai_compatible', model: 'customer-model', httpStatus: c.httpStatus, providerMessage: c.providerMessage, agentName: 'generalist' } as any);
+    const body = await (svc as any).generatePullRequestFinishSummaryMarkdown({ organizationId: 'org-qa', teamId: 'team-qa' }, 1, [], { languageResultPrompt: 'en-US' }, [], true, msg, false, undefined, undefined, [], false);
+    return { c, r: String(body.split('**Reason:** ')[1]?.split('\n\nAfter fixing')[0] ?? body).replace(/\n/g, ' ') };
+}
+
+it('qa #1844 table', async () => {
+    const lines: string[] = [`isConnectTimeout exported: ${typeof isConnectTimeout === 'function'}`];
+    for (const [id, label, mk] of rows) {
+        const e = mk();
+        let fo: any; try { fo = shouldFailoverToNextModel(e); } catch (x: any) { fo = 'THROW ' + x.message; }
+        const { c, r } = await reason(e);
+        lines.push(`[${id}] ${label}\n    category=${c.category} failover=${fo} hardTimeout=${isAbortOrHardTimeout(e)} connectTimeout=${isConnectTimeout ? isConnectTimeout(e) : 'n/a'}\n    Reason: ${r}`);
+    }
+    fs.writeFileSync(OUT, lines.join('\n') + '\n');
+});
+===== wire.spec.ts
+// S2 / S3 / S5-wire / S6-wire: real LLM.run through the real BYOK transport
+// (buildModelFromSlot -> gatewayGuardedFetch -> undici Agent + buildConnector,
+// default 10 s connect timeout). The main slot is a black-holed documentation
+// address (192.0.2.x, allowed by the guard); nothing on the main path is stubbed.
+// The fallback is a local OpenAI-compatible server on 127.0.0.1, opened with the
+// operator allowance API_ALLOWED_PRIVATE_HOSTS=127.0.0.1 (set by run.sh).
+// The only shim on globalThis.fetch counts requests per host and re-throws Node's
+// fetch TypeError in the test realm (Jest vm realm; production is one realm).
+jest.mock('@libs/common/utils/crypto', () => ({ decrypt: (v: string) => v, encrypt: (v: string) => v }));
+import * as fs from 'fs';
+import * as http from 'http';
+import * as net from 'net';
+import { z } from 'zod';
+import { LLM } from '@libs/llm/llm';
+import '@libs/llm/providers';
+import { classifyLLMError } from '@libs/llm/error-classifier';
+import { shouldFailoverToNextModel } from '@libs/llm/model-failover';
+import { CommentManagerService } from '@libs/code-review/infrastructure/adapters/services/commentManager.service';
+import { PlatformType } from '@libs/core/domain/enums/platform-type.enum';
+
+jest.setTimeout(900000);
+const OUT = process.env.QA_OUT as string;
+const ONLY = process.env.QA_ONLY ?? '';
+const lines: string[] = [];
+const p = (s: string) => lines.push(s);
+
+const realFetch = globalThis.fetch;
+const hostHits: Record<string, number> = {};
+const pathHits: Record<string, string[]> = {};
+let port = 0;
+let server: http.Server;
+const QUOTE = 'Cannot connect to API: Connect Timeout Error (attempted address: 10.0.0.9:443, timeout: 10000ms)';
+const completion = (content: string) => ({ id: 'fb', object: 'chat.completion', created: 0, model: 'fallback-model', choices: [{ index: 0, message: { role: 'assistant', content }, finish_reason: 'stop' }], usage: { prompt_tokens: 10, completion_tokens: 5, total_tokens: 15 } });
+
+beforeAll(async () => {
+    (globalThis as any).AI_SDK_LOG_WARNINGS = false;
+    server = http.createServer((req, res) => {
+        let raw = '';
+        req.on('data', (c) => (raw += c));
+        req.on('end', () => {
+            const tag = req.url!.split('/')[1];
+            const text = raw;
+            const m = text.match(/This is chunk (\d) of (\d)/);
+            const kind = m ? `chunk ${m[1]}/${m[2]}` : /partial pull request summaries/.test(text) ? 'consolidation' : 'call';
+            (pathHits[tag] ??= []).push(kind);
+            let content = JSON.stringify({ description: `Written by the FALLBACK (${tag}, ${kind}).` });
+            if (tag.startsWith('quote-main')) content = `I could not finish. The diff logs "${QUOTE}" when the upstream is down.`;
+            res.writeHead(200, { 'content-type': 'application/json' });
+            res.end(JSON.stringify(completion(content)));
+        });
+    });
+    await new Promise<void>((r) => server.listen(0, '127.0.0.1', () => r()));
+    port = (server.address() as net.AddressInfo).port;
+    globalThis.fetch = (async (input: any, init?: any) => {
+        const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url);
+        hostHits[url.host] = (hostHits[url.host] ?? 0) + 1;
+        try { return await realFetch(input, init); } catch (e: any) {
+            if (e?.message === 'fetch failed') throw new TypeError('fetch failed', { cause: e.cause });
+            throw e;
+        }
+    }) as typeof fetch;
+    // dual stack for one name, answered by the system resolver seam the guard reads at call time
+    const dnsMod = require('dns');
+    const realLookup = dnsMod.lookup;
+    dnsMod.lookup = (host: string, opts: any, cb: any) => {
+        if (host === 'blackhole-v4v4.qa1844.test') {
+            const c = typeof opts === 'function' ? opts : cb;
+            const all = [{ address: '192.0.2.8', family: 4 }, { address: '192.0.2.9', family: 4 }];
+            return process.nextTick(() => (opts?.all ? c(null, all) : c(null, all[0].address, 4)));
+        }
+        if (host === 'blackhole-dual.qa1844.test') {
+            const c = typeof opts === 'function' ? opts : cb;
+            const all = [{ address: '192.0.2.7', family: 4 }, { address: '2001:db8::7', family: 6 }];
+            return process.nextTick(() => (opts?.all ? c(null, all) : c(null, all[0].address, 4)));
+        }
+        return (realLookup as any)(host, opts, cb);
+    };
+});
+afterAll(async () => {
+    globalThis.fetch = realFetch;
+    await new Promise<void>((r) => server.close(() => r()));
+    fs.writeFileSync(OUT, lines.join('\n') + '\n');
+});
+
+const fb = (tag: string) => ({ provider: 'openai_compatible', model: 'fallback-model', apiKey: 'fbk', baseURL: `http://127.0.0.1:${port}/${tag}/v1`, maxInputTokens: 8000, maxOutputTokens: 1000 });
+const main = (host: string, withFb?: string) => ({ provider: 'openai_compatible', model: 'main-model', apiKey: 'fake123', baseURL: `https://${host}/v1`, maxInputTokens: 8000, maxOutputTokens: 1000, ...(withFb ? { fallback: fb(withFb) } : {}) }) as any;
+const schema = z.object({ description: z.string() });
+
+async function door(kind: string, slot: any, signal?: AbortSignal) {
+    if (kind === 'loop') return LLM.run({ byokConfig: slot, messages: [{ role: 'user', content: 'review' }], loop: { tools: {}, maxSteps: 1 }, runName: 'qa1844-loop', signal } as any);
+    if (kind === 'text') return LLM.run({ byokConfig: slot, user: 'ping', runName: 'qa1844-text', signal } as any);
+    return LLM.run({ schema, byokConfig: slot, system: 's', user: 'u', runName: 'generateSummaryPR', signal } as any);
+}
+async function outcome(id: string, kind: string, mainHost: string, fbTag: string | undefined, signal?: AbortSignal) {
+    const t0 = Date.now();
+    let res: string;
+    try {
+        const r = await door(kind, main(mainHost, fbTag), signal);
+        res = `OK ${JSON.stringify(r).slice(0, 90)}`;
+    } catch (e: any) {
+        const c = classifyLLMError(e, 'openai_compatible');
+        const cause = e?.lastError?.cause ?? e?.cause;
+        res = `THROW ${e?.name}: ${String(e?.message).slice(0, 110).replace(/\n/g, ' ')} | cause.code=${cause?.code ?? cause?.cause?.code} | ${c.category} failover=${shouldFailoverToNextModel(e)} | msg=${JSON.stringify(c.friendlyMessage)}`;
+    }
+    const mainKey = Object.keys(hostHits).find((h) => h.startsWith(mainHost)) ?? mainHost;
+    p(`[${id}] door=${kind} main=${mainHost} fallback=${fbTag ? 'yes' : 'no'} wall=${((Date.now() - t0) / 1000).toFixed(1)}s mainRequests=${hostHits[mainKey] ?? 0} fallbackRequests=${fbTag ? (pathHits[fbTag] ?? []).length : '-'}\n    ${res}`);
+}
+
+it('S2/S5/S6 LLM.run on the real transport', async () => {
+    if (ONLY && ONLY !== 'llm') return;
+    await Promise.all([
+        outcome('S2a', 'schema', '192.0.2.1', 'fb-a'),
+        outcome('S2b', 'schema', '192.0.2.2', undefined),
+        outcome('S2c', 'text', '192.0.2.3', 'fb-c'),
+        outcome('S2d', 'loop', '192.0.2.4', 'fb-d'),
+        outcome('S2e', 'loop', '192.0.2.5', undefined),
+        outcome('S2f dual-stack name', 'schema', 'blackhole-dual.qa1844.test', 'fb-f'),
+        outcome('S2g two IPv4 black holes for one name', 'schema', 'blackhole-v4v4.qa1844.test', 'fb-h'),
+        outcome('S5w abort 3 s while connecting', 'schema', '192.0.2.6', 'fb-g', AbortSignal.timeout(3000)),
+    ]);
+    // S6 wire: main answers 200 with non-JSON text quoting a connect timeout; fallback valid
+    const t0 = Date.now();
+    let res: string;
+    const slot = { ...main(`127.0.0.1:${port}/quote-main`, 'fb-q'), baseURL: `http://127.0.0.1:${port}/quote-main/v1` };
+    try { res = `OK ${JSON.stringify(await door('schema', slot)).slice(0, 120)}`; }
+    catch (e: any) { const c = classifyLLMError(e, 'openai_compatible'); res = `THROW ${e?.name}: ${String(e?.message).slice(0, 200)} | ${c.category} failover=${shouldFailoverToNextModel(e)} | msg=${JSON.stringify(c.friendlyMessage)}`; }
+    p(`[S6w] door=schema main=200 non-JSON quoting "${QUOTE}" wall=${((Date.now() - t0) / 1000).toFixed(1)}s mainRequests=${(pathHits['quote-main'] ?? []).length} fallbackRequests=${(pathHits['fb-q'] ?? []).length}\n    ${res}`);
+    {
+        const t1 = Date.now();
+        let r2: string;
+        const solo = { ...main('x'), baseURL: `http://127.0.0.1:${port}/quote-main-solo/v1` };
+        try { r2 = `OK ${JSON.stringify(await door('schema', solo)).slice(0, 120)}`; }
+        catch (e: any) { const c = classifyLLMError(e, 'openai_compatible'); r2 = `THROW ${e?.name}: ${String(e?.message).slice(0, 200)} | ${c.category} failover=${shouldFailoverToNextModel(e)} | msg=${JSON.stringify(c.friendlyMessage)}`; }
+        p(`[S6w-nofb] door=schema main=200 non-JSON quoting the phrase, no fallback wall=${((Date.now() - t1) / 1000).toFixed(1)}s mainRequests=${(pathHits['quote-main-solo'] ?? []).length}\n    ${r2}`);
+    }
+});
+
+it('S3 real generateSummaryPR, main black-holed', async () => {
+    if (ONLY && ONLY !== 'summary') return;
+    const run = async (id: string, files: number, mainHost: string, fbTag?: string) => {
+        const slot: any = main(mainHost, fbTag);
+        const perm = { resolveTaskSlot: async () => slot, validateBasicLicense: async () => ({ allowed: true }) };
+        const svc = new CommentManagerService({} as any, {} as any, {} as any, perm as any, {} as any, {} as any);
+        const logs: string[] = [];
+        const cap = (lvl: string) => (o: any) => logs.push(`${lvl}: ${String(o?.message).slice(0, 160)}${o?.error ? ` | error=${String(o.error?.message ?? o.error).slice(0, 140)}` : ''}`);
+        (svc as any).logger = { log: cap('log'), warn: cap('warn'), error: cap('error'), debug: cap('debug'), verbose: cap('verbose') };
+        const line = (i: number, j: number) => `+    const value${j} = computeSomething(input${j}, options.${['alpha', 'beta', 'gamma', 'delta'][j % 4]}) // file ${i}`;
+        const changedFiles = Array.from({ length: files }, (_, i) => ({ filename: `src/module${i}/service${i}.ts`, status: 'modified', additions: 60, deletions: 0, patch: `@@ -1,0 +1,60 @@\n${Array.from({ length: 60 }, (_, j) => line(i, j)).join('\n')}` }));
+        const t0 = Date.now();
+        let result: any; let thrown: any;
+        try {
+            result = await svc.generateSummaryPR({ number: 7, title: 'QA PR', body: '', head: { ref: 'feat', repo: { fullName: 'qa/repo' } }, base: { ref: 'main' } }, { name: 'repo', id: 'r1' }, changedFiles as any, { organizationId: 'org-qa', teamId: 'team-qa' } as any, 'en-US', { generatePRSummary: true } as any, false, false, undefined, PlatformType.GITHUB, [], [], undefined);
+        } catch (e) { thrown = e; }
+        p(`[${id}] files=${files} main=${mainHost} fallback=${fbTag ? 'yes' : 'no'} wall=${((Date.now() - t0) / 1000).toFixed(1)}s mainRequests=${hostHits[mainHost] ?? 0} fallbackRequests=${fbTag ? `${(pathHits[fbTag] ?? []).length} (${(pathHits[fbTag] ?? []).join(', ')})` : '-'} thrown=${thrown ? String(thrown?.message).slice(0, 140) : 'none'}`);
+        p(`    chunked=${logs.some((l) => /Generating PR summary in \d chunks/.test(l)) ? 'YES' : 'NO'} | logs: ${logs.filter((l) => /warn|error/.test(l.slice(0, 6))).slice(0, 4).join(' || ')}`);
+        p(`    RESULT: ${String(result).slice(0, 300).replace(/\n/g, ' ')}`);
+    };
+    await Promise.all([
+        run('S3a single', 1, '192.0.2.11', 'fb-s3a'),
+        run('S3b chunked', 6, '192.0.2.12', 'fb-s3b'),
+        run('S3c single, no fallback', 1, '192.0.2.13'),
+    ]);
+});
+===== run-node.ts
+// Runs a harness spec outside Jest (single realm, as in production): Jest's vm
+// realm makes Node's internal fetch flatten undici's ConnectTimeoutError into
+// "ConnectTimeoutError: ..." with no code, a shape production never sees.
+const tests: [string, () => Promise<void>][] = [];
+const before: (() => Promise<void>)[] = [];
+const after: (() => Promise<void>)[] = [];
+const g = globalThis as any;
+g.it = (n: string, f: any) => tests.push([n, f]);
+g.beforeAll = (f: any) => before.push(f);
+g.afterAll = (f: any) => after.push(f);
+g.jest = { mock() {}, setTimeout() {} };
+process.env.API_CRYPTO_KEY ??= '0'.repeat(64);
+process.env.CODE_MANAGEMENT_SECRET ??= '0'.repeat(64);
+process.env.CODE_MANAGEMENT_WEBHOOK_TOKEN ??= 'test-webhook-token';
+process.env.API_LOG_LEVEL ??= 'error';
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const crypto = require('@libs/common/utils/crypto');
+crypto.decrypt = (v: string) => v;
+crypto.encrypt = (v: string) => v;
+require(require("path").resolve(process.argv[2]));
+(async () => {
+    for (const f of before) await f();
+    for (const [n, f] of tests) { const t = Date.now(); await f(); console.log(`ok ${n} ${Date.now() - t}ms`); }
+    for (const f of after) await f();
+    process.exit(0);
+})().catch((e) => { console.error('HARNESS FAIL', e); process.exit(1); });
+===== network.spec.ts
+import * as fs from 'fs';
+import * as http from 'http';
+import * as net from 'net';
+import { generateText } from 'ai';
+import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
+import { classifyLLMError, isAbortOrHardTimeout } from '@libs/llm/error-classifier';
+import { shouldFailoverToNextModel } from '@libs/llm/model-failover';
+
+jest.setTimeout(120000);
+const OUT = process.env.QA_OUT as string;
+
+async function closedPort(): Promise<number> {
+    const s = net.createServer();
+    await new Promise<void>((r) => s.listen(0, '127.0.0.1', () => r()));
+    const p = (s.address() as net.AddressInfo).port;
+    await new Promise<void>((r) => s.close(() => r()));
+    return p;
+}
+
+it('qa network table', async () => {
+    const server = http.createServer((req, res) => {
+        let b = '';
+        req.on('data', (c) => (b += c));
+        req.on('end', () => {
+            if (req.url!.startsWith('/ok')) {
+                res.writeHead(200, { 'content-type': 'application/json' });
+                res.end(JSON.stringify({ id: 'x', object: 'chat.completion', created: 1, model: 'm', choices: [{ index: 0, message: { role: 'assistant', content: 'The diff mentions getaddrinfo ENOTFOUND api.foo.com and ECONNREFUSED 127.0.0.1:1' }, finish_reason: 'stop' }], usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2 } }));
+            } else {
+                res.writeHead(400, { 'content-type': 'application/json' });
+                res.end(JSON.stringify({ error: { message: 'Cannot connect to API: getaddrinfo ENOTFOUND api.foo.com (quoted from the diff)', type: 'invalid_request_error' } }));
+            }
+        });
+    });
+    await new Promise<void>((r) => server.listen(0, '127.0.0.1', () => r()));
+    const sp = (server.address() as net.AddressInfo).port;
+    const cp = await closedPort();
+
+    const targets: [string, string][] = [
+        ['unresolvable .invalid', 'https://kodus-qa-1844-unreachable.invalid/v1?api_key=fake123'],
+        ['ECONNREFUSED closed port', `http://127.0.0.1:${cp}/v1?api_key=fake123`],
+        ['TEST-NET 192.0.2.1 (4s abort)', 'http://192.0.2.1/v1?api_key=fake123'],
+    ];
+    const lines: string[] = [];
+    // Jest runs tests in a vm realm: Node's fetch TypeError is not `instanceof TypeError`
+    // there, so provider-utils skips its APICallError("Cannot connect to API") wrap.
+    // Re-throw in the test realm to reproduce the production (single-realm) shape.
+    const realmFetch: typeof fetch = async (...a: any[]) => {
+        try { return await (fetch as any)(...a); } catch (e: any) {
+            if (e?.message === 'fetch failed') throw new TypeError('fetch failed', { cause: e.cause });
+            throw e;
+        }
+    };
+    const record = (id: string, e: any) => {
+        const c = classifyLLMError(e, 'openai_compatible');
+        let fo: any; try { fo = shouldFailoverToNextModel(e); } catch (x: any) { fo = 'THROW'; }
+        const leak = /fake123|api_key/.test(c.friendlyMessage) ? ' LEAK!' : '';
+        lines.push([id, `err=${e?.name}:${String(e?.message).slice(0, 90).replace(/\n/g, ' ')}`, c.category, `failover=${fo}`, `hard=${isAbortOrHardTimeout(e)}`, `msg=${JSON.stringify(c.friendlyMessage)}${leak}`].join(' | '));
+    };
+    for (const [label, baseURL] of targets) {
+        for (const [maxRetries, realm] of [[0, false], [2, false], [0, true], [2, true]] as const) {
+            const provider = createOpenAICompatible({ name: 'qa', baseURL, apiKey: 'fake123', ...(realm ? { fetch: realmFetch } : {}) });
+            const signal = label.startsWith('TEST-NET') ? AbortSignal.timeout(4000) : undefined;
+            try {
+                await generateText({ model: provider.chatModel('m'), prompt: 'hi', maxRetries, abortSignal: signal });
+                lines.push(`${label} sdk maxRetries=${maxRetries} realmFix=${realm} | NO ERROR`);
+            } catch (e) { record(`${label} sdk maxRetries=${maxRetries} realmFix=${realm}`, e); }
+        }
+        try {
+            await fetch(baseURL, { signal: label.startsWith('TEST-NET') ? AbortSignal.timeout(4000) : undefined });
+            lines.push(`${label} fetch | NO ERROR`);
+        } catch (e) { record(`${label} plain fetch`, e); }
+    }
+    // undici's own connect timeout (10s) against a black-holed address, prod realm shape
+    {
+        const provider = createOpenAICompatible({ name: 'qa', baseURL: 'http://192.0.2.1/v1', apiKey: 'fake123', fetch: realmFetch });
+        try { await generateText({ model: provider.chatModel('m'), prompt: 'hi', maxRetries: 0, abortSignal: AbortSignal.timeout(25000) }); lines.push('TEST-NET undici connect-timeout | NO ERROR'); }
+        catch (e: any) { record(`TEST-NET undici connect-timeout (no abort, realmFix) cause.code=${e?.cause?.code}`, e); }
+        try { await generateText({ model: provider.chatModel('m'), prompt: 'hi', maxRetries: 2, abortSignal: AbortSignal.timeout(60000) }); }
+        catch (e: any) { record(`TEST-NET undici connect-timeout maxRetries=2 realmFix`, e); }
+    }
+    // quoted text rows
+    const okProv = createOpenAICompatible({ name: 'qa', baseURL: `http://127.0.0.1:${sp}/ok`, apiKey: 'k' });
+    const r = await generateText({ model: okProv.chatModel('m'), prompt: 'hi', maxRetries: 0 });
+    // model text quoting ENOTFOUND, wrapped as a parse-like failure
+    record('200 body quotes ENOTFOUND -> Error(text)', new Error(`Failed to parse model output: ${r.text}`));
+    const bad = createOpenAICompatible({ name: 'qa', baseURL: `http://127.0.0.1:${sp}/bad`, apiKey: 'k' });
+    try { await generateText({ model: bad.chatModel('m'), prompt: 'hi', maxRetries: 0 }); lines.push('400 quoted | NO ERROR'); }
+    catch (e) { record('400 body says "Cannot connect to API"', e); }
+    try { await generateText({ model: bad.chatModel('m'), prompt: 'hi', maxRetries: 2 }); }
+    catch (e) { record('400 body says "Cannot connect to API" maxRetries=2', e); }
+    server.close();
+    fs.writeFileSync(OUT, lines.join('\n') + '\n');
+});
+===== run-node.sh
+#!/bin/bash
+# usage: run-node.sh <m|p> <spec basename> <out file> [extra env...]
+R=<path>
+source $R/harness/wts.txt
+W=$M; [ "$1" = p ] && W=$P
+export PATH=<path>
+mkdir -p $W/libs/llm/__qa1844__
+cp $R/harness/src/*.ts $W/libs/llm/__qa1844__/
+cd $W
+shift; SPEC=$1; OUT=$2; shift 2
+env QA_OUT=$OUT API_NODE_ENV=test TS_NODE_TRANSPILE_ONLY=1 TS_NODE_PROJECT=tsconfig.json "$@" node -r ts-node/register -r tsconfig-paths/register libs/llm/__qa1844__/run-node.ts ./libs/llm/__qa1844__/$SPEC 2>&1 | tail -15
