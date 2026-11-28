@@ -1,8 +1,12 @@
 {
- "window_from": "2026-11-28T14:21:43Z",
- "sweep_component_filter": {
+ "window": [
+  "2026-11-28T17:17:06.000Z",
+  "2026-11-28T18:03:25.000Z"
+ ],
+ "rows": 28,
+ "counts": {
   "releasedUnknown": 0,
-  "releasedAny": 0,
+  "releasedAny": 4,
   "unknownLeaseId": 0,
   "waited": 0,
   "gaveUp": 0,
@@ -16,24 +20,30 @@
   "cronHolderJoined": 0,
   "givingUp": 0,
   "usedAfterRelease": 0,
-  "killedIdle": 0,
-  "scheduledIdleKill": 0
+  "killedIdle": 3,
+  "scheduledIdleKill": 4
  },
- "sweep_rows": 0,
- "regex_SandboxLeaseManager_or_SANDBOX_IDLE_KILL_last_70min_at_15:23Z": 0,
- "last_lease_release_line_before_window": "2026-11-28T00:42:57Z",
- "service_restarts": [
-  "2026-11-28T15:17:02.249Z",
-  "2026-11-28T15:16:52.805Z",
-  "2026-11-28T14:21:43.894Z",
-  "2026-11-28T14:21:34.571Z",
-  "2026-11-28T13:36:22.113Z",
-  "2026-11-28T13:36:12.981Z"
- ],
- "qa_backend_deploy_now": {
-  "headSha": "0dec26ae3a5d15ceff5004b5e4a641e6eb44132a",
-  "status": "queued",
-  "createdAt": "2026-11-28T15:03:16Z"
+ "releasedByConsumer": {
+  "conversation:n": 2,
+  "review:n": 2
  },
- "note": "No SandboxLeaseManager / idle-kill line on QA since the deploy of 2054af231: no review or conversation used a sandbox in the window. 0dec26ae3 (#2784, contains 2348b48c6, touches none of the #2778 files) restarted the services at 15:16:52Z/15:17:02Z."
+ "waitedMs": [],
+ "warnAndError": [],
+ "firstSampleOfEach": {
+  "releasedAny": {
+   "t": "2026-11-28T17:30:47.106Z",
+   "level": "info",
+   "message": "SandboxLeaseManager: released leaseId=\"92a4525f-b470-4dcc-8459-e739ddd879a9\" prKey=\"<org:jr-claude-gitlab>:89319162:23\" leaseCount=0"
+  },
+  "scheduledIdleKill": {
+   "t": "2026-11-28T17:30:47.111Z",
+   "level": "info",
+   "message": "SandboxLeaseManager: scheduled idle-kill at 2026-11-28T17:35:47.106Z for sandboxId=\"ijv1t6pnfj38hl2r0l7js\""
+  },
+  "killedIdle": {
+   "t": "2026-11-28T17:39:00.568Z",
+   "level": "info",
+   "message": "[SANDBOX-IDLE-KILL] Killed idle sandbox"
+  }
+ }
 }
