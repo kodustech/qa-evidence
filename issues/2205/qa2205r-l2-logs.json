@@ -1,0 +1,86 @@
+{
+ "org": "jr-claude-gitlab",
+ "organizationId": "4c73f172-aa70-4ad5-87a3-819a915c23e2",
+ "from": "2026-11-28T21:39:30Z",
+ "to": "2026-11-28T21:45:00Z",
+ "lines": [
+  {
+   "t": "2026-11-28T21:40:15.118Z",
+   "l": "info",
+   "c": "RunCodeReviewAutomationUseCase",
+   "m": "RunCodeReviewAutomationUseCase PR#29"
+  },
+  {
+   "t": "2026-11-28T21:40:15.315Z",
+   "l": "info",
+   "c": "PipelineExecutor",
+   "m": "Starting pipeline: CodeReviewPipeline (ID: 461afab4-c81d-48f4-92cc-e25adc7dc6d4)"
+  },
+  {
+   "t": "2026-11-28T21:40:17.077Z",
+   "l": "info",
+   "c": "ValidateConfigStage",
+   "m": "Branch Review Validation"
+  },
+  {
+   "t": "2026-11-28T21:40:22.704Z",
+   "l": "info",
+   "c": "GeneralistAgentProvider",
+   "m": "[AGENT] Generalist finder settings for openai_compatible:opencode_go/deepseek-v4.1-flash: family=deepseek, maxSteps=20, synthesisRescue=true"
+  },
+  {
+   "t": "2026-11-28T21:40:22.704Z",
+   "l": "info",
+   "c": "CodeReviewAgent",
+   "m": "[AGENT] kodus-generalist-review-agent context window: 20000 tokens for openai_compatible:opencode_go/deepseek-v4.1-flash"
+  },
+  {
+   "t": "2026-11-28T21:40:40.492Z",
+   "l": "info",
+   "c": "review-funnel",
+   "m": "review recall funnel (verify gate)"
+  },
+  {
+   "t": "2026-11-28T21:40:40.495Z",
+   "l": "info",
+   "c": "ReviewOrchestratorService",
+   "m": "[AGENT] generalist returned 1 suggestions in 17792ms"
+  },
+  {
+   "t": "2026-11-28T21:40:49.397Z",
+   "l": "info",
+   "c": "AgentReviewStage",
+   "m": "[AGENT] Reclassified severity for 1 suggestions (0 left unclassified, default kept)"
+  },
+  {
+   "t": "2026-11-28T21:40:50.973Z",
+   "l": "info",
+   "c": "AgentReviewStage",
+   "m": "[AGENT] Titled 1 suggestions (from summary 1, from body 0, over the ceiling 0, empty 0)"
+  },
+  {
+   "t": "2026-11-28T21:40:52.636Z",
+   "l": "info",
+   "c": "AgentReviewStage",
+   "m": "[AGENT] Formatted 1/1 suggestion contents"
+  },
+  {
+   "t": "2026-11-28T21:40:52.637Z",
+   "l": "info",
+   "c": "AgentReviewStage",
+   "m": "[AGENT] Shaped 1 suggestion bodies (fences removed 0, title repeat dropped 0, capped 0, titles rewritten 0, titles cut 0)"
+  },
+  {
+   "t": "2026-11-28T21:40:52.649Z",
+   "l": "info",
+   "c": "PipelineExecutor",
+   "m": "Stage 'AgentReviewStage' completed in 29962ms: 461afab4-c81d-48f4-92cc-e25adc7dc6d4"
+  },
+  {
+   "t": "2026-11-28T21:40:57.309Z",
+   "l": "info",
+   "c": "PipelineExecutor",
+   "m": "Finished pipeline: CodeReviewPipeline (ID: 461afab4-c81d-48f4-92cc-e25adc7dc6d4)"
+  }
+ ]
+}
