@@ -1,82 +1,82 @@
-L1 stub A (OpenAI-compatible proxy to LiteLLM DeepSeek V4.1 Flash; QA holds a fake key). Each call class = first 60 chars of the system prompt; 429 (Google message-only per-minute, "Please retry in 20s") for 20 s from the class first request, then proxied.
-Rows 20:15:11-20:15:35 = rule compile at Kody Rule save; from 20:16:21 = review of claude-ares#10.
+L1 stub A (OpenAI-compatible proxy to LiteLLM DeepSeek V4.1 Flash; QA holds a fake key). Each call class = first 60 chars of the system prompt; every request within 20 s of the class first request gets an injected 429 (Google message-only per-minute, "Please retry in 20s"), then it is proxied.
+Columns: arrival (= when the request reached the stub; for proxied rows = finish ts - upstream ms), finish, status, injected, class. Rows 20:15:11-20:15:35 = rule compile at Kody Rule save; from 20:16:21 = review of claude-ares#10.
 
-20:15:11.607 A POST /a/v1/chat/completions status=429 INJECTED sinceClassFirst=0ms effort=low ruleMarker=True sys="You compile a team code-review rule into a deterministi"
-20:15:11.660 A POST /a/v1/chat/completions status=429 INJECTED sinceClassFirst=0ms effort=low ruleMarker=True sys="You are an expert at analyzing coding rules to identify"
-20:15:33.667 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=True sys="You are an expert at analyzing coding rules to identify"
-20:15:35.524 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=True sys="You compile a team code-review rule into a deterministi"
-20:16:21.168 A POST /a/v1/chat/completions status=429 INJECTED sinceClassFirst=0ms effort=low ruleMarker=False sys="<CodeReviewAgent> <Date>28/11/2026</Date> <Role> You ar"
-20:16:21.172 A POST /a/v1/chat/completions status=429 INJECTED sinceClassFirst=0ms effort=low ruleMarker=True sys="You check a set of team rules against the diff of a SIN"
-20:16:43.565 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=True sys="You check a set of team rules against the diff of a SIN"
-20:16:43.760 A POST /a/v1/chat/completions status=429 INJECTED sinceClassFirst=0ms effort=None ruleMarker=True sys="Investigate a single Kody Rule candidate. The claim, me"
-20:16:43.770 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="<CodeReviewAgent> <Date>28/11/2026</Date> <Role> You ar"
-20:16:52.006 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="<CodeReviewAgent> <Date>28/11/2026</Date> <Role> You ar"
-20:16:56.584 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="<CodeReviewAgent> <Date>28/11/2026</Date> <Role> You ar"
-20:16:56.778 A POST /a/v1/chat/completions status=429 INJECTED sinceClassFirst=0ms effort=low ruleMarker=False sys="Return ONLY a JSON object that conforms EXACTLY to this"
-20:17:05.878 A POST /a/v1/chat/completions status=200  effort=None ruleMarker=True sys="Investigate a single Kody Rule candidate. The claim, me"
-20:17:07.715 A POST /a/v1/chat/completions status=200  effort=None ruleMarker=True sys="Investigate a single Kody Rule candidate. The claim, me"
-20:17:10.559 A POST /a/v1/chat/completions status=200  effort=None ruleMarker=True sys="Investigate a single Kody Rule candidate. The claim, me"
-20:17:14.512 A POST /a/v1/chat/completions status=200  effort=None ruleMarker=True sys="Investigate a single Kody Rule candidate. The claim, me"
-20:17:16.806 A POST /a/v1/chat/completions status=200  effort=None ruleMarker=True sys="Investigate a single Kody Rule candidate. The claim, me"
-20:17:16.997 A POST /a/v1/chat/completions status=429 INJECTED sinceClassFirst=0ms effort=None ruleMarker=True sys="Decide whether the code violates the stated rule using "
-20:17:20.824 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="Return ONLY a JSON object that conforms EXACTLY to this"
-20:17:21.037 A POST /a/v1/chat/completions status=429 INJECTED sinceClassFirst=0ms effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:17:21.050 A POST /a/v1/chat/completions status=429 INJECTED sinceClassFirst=13ms effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:17:21.077 A POST /a/v1/chat/completions status=429 INJECTED sinceClassFirst=40ms effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:17:21.090 A POST /a/v1/chat/completions status=429 INJECTED sinceClassFirst=53ms effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:17:39.657 A POST /a/v1/chat/completions status=200  effort=None ruleMarker=True sys="Decide whether the code violates the stated rule using "
-20:17:42.569 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:17:42.859 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:17:42.923 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:17:43.347 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:17:44.533 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:17:44.724 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:17:45.021 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:17:46.074 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:17:47.834 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:17:47.914 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:17:48.474 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:17:48.914 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:17:49.565 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:17:50.399 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:17:52.540 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:17:54.343 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:17:54.367 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:17:56.521 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:17:56.829 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:17:59.816 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:18:03.275 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
-20:18:05.111 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="Return ONLY a JSON object that conforms EXACTLY to this"
-20:18:24.951 A POST /a/v1/chat/completions status=429 INJECTED sinceClassFirst=0ms effort=low ruleMarker=True sys=""""
-20:19:14.460 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=True sys=""""
-20:19:14.672 A POST /a/v1/chat/completions status=429 INJECTED sinceClassFirst=0ms effort=low ruleMarker=False sys="You complete a code-review finding so it can be posted "
-20:19:14.689 A POST /a/v1/chat/completions status=429 INJECTED sinceClassFirst=16ms effort=low ruleMarker=False sys="You complete a code-review finding so it can be posted "
-20:19:14.694 A POST /a/v1/chat/completions status=429 INJECTED sinceClassFirst=22ms effort=low ruleMarker=False sys="You complete a code-review finding so it can be posted "
-20:19:36.739 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You complete a code-review finding so it can be posted "
-20:19:36.904 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You complete a code-review finding so it can be posted "
-20:19:38.096 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You complete a code-review finding so it can be posted "
-20:19:40.224 A POST /a/v1/chat/completions status=200  effort=None ruleMarker=True sys=""""
-20:19:40.466 A POST /a/v1/chat/completions status=429 INJECTED sinceClassFirst=0ms effort=low ruleMarker=False sys="You are an expert code reviewer. Your task is to analyz"
-20:19:40.467 A POST /a/v1/chat/completions status=429 INJECTED sinceClassFirst=1ms effort=low ruleMarker=False sys="You are an expert code reviewer. Your task is to analyz"
-20:19:40.471 A POST /a/v1/chat/completions status=429 INJECTED sinceClassFirst=5ms effort=low ruleMarker=False sys="You are an expert code reviewer. Your task is to analyz"
-20:19:40.498 A POST /a/v1/chat/completions status=429 INJECTED sinceClassFirst=32ms effort=low ruleMarker=False sys="You are an expert code reviewer. Your task is to analyz"
-20:20:02.646 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are an expert code reviewer. Your task is to analyz"
-20:20:02.869 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are an expert code reviewer. Your task is to analyz"
-20:20:03.555 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are an expert code reviewer. Your task is to analyz"
-20:20:03.705 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You are an expert code reviewer. Your task is to analyz"
-20:20:14.769 A POST /a/v1/chat/completions status=429 INJECTED sinceClassFirst=0ms effort=low ruleMarker=False sys="You write pull request descriptions. Put only the reque"
-20:20:42.120 A POST /a/v1/chat/completions status=200  effort=low ruleMarker=False sys="You write pull request descriptions. Put only the reque"
+arrival=20:15:11.607 finish=20:15:11.607 status=429 INJECTED effort=low ruleMarker=True sys="You compile a team code-review rule into a deterministi"
+arrival=20:15:11.660 finish=20:15:11.660 status=429 INJECTED effort=low ruleMarker=True sys="You are an expert at analyzing coding rules to identify"
+arrival=20:15:31.847 finish=20:15:33.667 status=200 proxied ms=1820 effort=low ruleMarker=True sys="You are an expert at analyzing coding rules to identify"
+arrival=20:15:31.796 finish=20:15:35.524 status=200 proxied ms=3728 effort=low ruleMarker=True sys="You compile a team code-review rule into a deterministi"
+arrival=20:16:21.168 finish=20:16:21.168 status=429 INJECTED effort=low ruleMarker=False sys="<CodeReviewAgent> <Date>28/11/2026</Date> <Role> You ar"
+arrival=20:16:21.172 finish=20:16:21.172 status=429 INJECTED effort=low ruleMarker=True sys="You check a set of team rules against the diff of a SIN"
+arrival=20:16:41.451 finish=20:16:43.565 status=200 proxied ms=2114 effort=low ruleMarker=True sys="You check a set of team rules against the diff of a SIN"
+arrival=20:16:43.760 finish=20:16:43.760 status=429 INJECTED effort=None ruleMarker=True sys="Investigate a single Kody Rule candidate. The claim, me"
+arrival=20:16:41.398 finish=20:16:43.770 status=200 proxied ms=2372 effort=low ruleMarker=False sys="<CodeReviewAgent> <Date>28/11/2026</Date> <Role> You ar"
+arrival=20:16:44.148 finish=20:16:52.006 status=200 proxied ms=7858 effort=low ruleMarker=False sys="<CodeReviewAgent> <Date>28/11/2026</Date> <Role> You ar"
+arrival=20:16:52.246 finish=20:16:56.584 status=200 proxied ms=4338 effort=low ruleMarker=False sys="<CodeReviewAgent> <Date>28/11/2026</Date> <Role> You ar"
+arrival=20:16:56.778 finish=20:16:56.778 status=429 INJECTED effort=low ruleMarker=False sys="Return ONLY a JSON object that conforms EXACTLY to this"
+arrival=20:17:03.938 finish=20:17:05.878 status=200 proxied ms=1940 effort=None ruleMarker=True sys="Investigate a single Kody Rule candidate. The claim, me"
+arrival=20:17:06.172 finish=20:17:07.715 status=200 proxied ms=1543 effort=None ruleMarker=True sys="Investigate a single Kody Rule candidate. The claim, me"
+arrival=20:17:08.008 finish=20:17:10.559 status=200 proxied ms=2551 effort=None ruleMarker=True sys="Investigate a single Kody Rule candidate. The claim, me"
+arrival=20:17:10.751 finish=20:17:14.512 status=200 proxied ms=3761 effort=None ruleMarker=True sys="Investigate a single Kody Rule candidate. The claim, me"
+arrival=20:17:14.703 finish=20:17:16.806 status=200 proxied ms=2103 effort=None ruleMarker=True sys="Investigate a single Kody Rule candidate. The claim, me"
+arrival=20:17:16.997 finish=20:17:16.997 status=429 INJECTED effort=None ruleMarker=True sys="Decide whether the code violates the stated rule using "
+arrival=20:17:16.961 finish=20:17:20.824 status=200 proxied ms=3863 effort=low ruleMarker=False sys="Return ONLY a JSON object that conforms EXACTLY to this"
+arrival=20:17:21.037 finish=20:17:21.037 status=429 INJECTED effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:21.050 finish=20:17:21.050 status=429 INJECTED effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:21.077 finish=20:17:21.077 status=429 INJECTED effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:21.090 finish=20:17:21.090 status=429 INJECTED effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:37.183 finish=20:17:39.657 status=200 proxied ms=2474 effort=None ruleMarker=True sys="Decide whether the code violates the stated rule using "
+arrival=20:17:41.245 finish=20:17:42.569 status=200 proxied ms=1324 effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:41.232 finish=20:17:42.859 status=200 proxied ms=1627 effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:41.264 finish=20:17:42.923 status=200 proxied ms=1659 effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:41.415 finish=20:17:43.347 status=200 proxied ms=1932 effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:42.871 finish=20:17:44.533 status=200 proxied ms=1662 effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:43.706 finish=20:17:44.724 status=200 proxied ms=1018 effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:43.317 finish=20:17:45.021 status=200 proxied ms=1704 effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:43.304 finish=20:17:46.074 status=200 proxied ms=2770 effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:44.810 finish=20:17:47.834 status=200 proxied ms=3024 effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:46.270 finish=20:17:47.914 status=200 proxied ms=1644 effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:44.925 finish=20:17:48.474 status=200 proxied ms=3549 effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:45.290 finish=20:17:48.914 status=200 proxied ms=3624 effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:48.018 finish=20:17:49.565 status=200 proxied ms=1547 effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:48.681 finish=20:17:50.399 status=200 proxied ms=1718 effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:49.275 finish=20:17:52.540 status=200 proxied ms=3265 effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:52.747 finish=20:17:54.343 status=200 proxied ms=1596 effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:52.738 finish=20:17:54.367 status=200 proxied ms=1629 effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:54.776 finish=20:17:56.521 status=200 proxied ms=1745 effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:54.904 finish=20:17:56.829 status=200 proxied ms=1925 effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:56.809 finish=20:17:59.816 status=200 proxied ms=3007 effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:17:57.127 finish=20:18:03.275 status=200 proxied ms=6148 effort=low ruleMarker=False sys="You are a surgical code review verifier. Your task is t"
+arrival=20:18:03.531 finish=20:18:05.111 status=200 proxied ms=1580 effort=low ruleMarker=False sys="Return ONLY a JSON object that conforms EXACTLY to this"
+arrival=20:18:24.951 finish=20:18:24.951 status=429 INJECTED effort=low ruleMarker=True sys=""""
+arrival=20:18:45.149 finish=20:19:14.460 status=200 proxied ms=29311 effort=low ruleMarker=True sys=""""
+arrival=20:19:14.672 finish=20:19:14.672 status=429 INJECTED effort=low ruleMarker=False sys="You complete a code-review finding so it can be posted "
+arrival=20:19:14.689 finish=20:19:14.689 status=429 INJECTED effort=low ruleMarker=False sys="You complete a code-review finding so it can be posted "
+arrival=20:19:14.694 finish=20:19:14.694 status=429 INJECTED effort=low ruleMarker=False sys="You complete a code-review finding so it can be posted "
+arrival=20:19:34.853 finish=20:19:36.739 status=200 proxied ms=1886 effort=low ruleMarker=False sys="You complete a code-review finding so it can be posted "
+arrival=20:19:34.878 finish=20:19:36.904 status=200 proxied ms=2026 effort=low ruleMarker=False sys="You complete a code-review finding so it can be posted "
+arrival=20:19:34.873 finish=20:19:38.096 status=200 proxied ms=3223 effort=low ruleMarker=False sys="You complete a code-review finding so it can be posted "
+arrival=20:19:38.290 finish=20:19:40.224 status=200 proxied ms=1934 effort=None ruleMarker=True sys=""""
+arrival=20:19:40.466 finish=20:19:40.466 status=429 INJECTED effort=low ruleMarker=False sys="You are an expert code reviewer. Your task is to analyz"
+arrival=20:19:40.467 finish=20:19:40.467 status=429 INJECTED effort=low ruleMarker=False sys="You are an expert code reviewer. Your task is to analyz"
+arrival=20:19:40.471 finish=20:19:40.471 status=429 INJECTED effort=low ruleMarker=False sys="You are an expert code reviewer. Your task is to analyz"
+arrival=20:19:40.498 finish=20:19:40.498 status=429 INJECTED effort=low ruleMarker=False sys="You are an expert code reviewer. Your task is to analyz"
+arrival=20:20:00.664 finish=20:20:02.646 status=200 proxied ms=1982 effort=low ruleMarker=False sys="You are an expert code reviewer. Your task is to analyz"
+arrival=20:20:00.689 finish=20:20:02.869 status=200 proxied ms=2180 effort=low ruleMarker=False sys="You are an expert code reviewer. Your task is to analyz"
+arrival=20:20:00.665 finish=20:20:03.555 status=200 proxied ms=2890 effort=low ruleMarker=False sys="You are an expert code reviewer. Your task is to analyz"
+arrival=20:20:00.662 finish=20:20:03.705 status=200 proxied ms=3043 effort=low ruleMarker=False sys="You are an expert code reviewer. Your task is to analyz"
+arrival=20:20:14.769 finish=20:20:14.769 status=429 INJECTED effort=low ruleMarker=False sys="You write pull request descriptions. Put only the reque"
+arrival=20:20:34.955 finish=20:20:42.120 status=200 proxied ms=7165 effort=low ruleMarker=False sys="You write pull request descriptions. Put only the reque"
 
-Per call class: first 429 -> first 200 after it
-  'You compile a team code-review rule into a deterministi': 429s=1 first429=20:15:11.607 first200=20:15:35.524 gap=23.917s
-  'You are an expert at analyzing coding rules to identify': 429s=1 first429=20:15:11.660 first200=20:15:33.667 gap=22.007s
-  '<CodeReviewAgent> <Date>28/11/2026</Date> <Role> You ar': 429s=1 first429=20:16:21.168 first200=20:16:43.770 gap=22.602s
-  'You check a set of team rules against the diff of a SIN': 429s=1 first429=20:16:21.172 first200=20:16:43.565 gap=22.393s
-  'Investigate a single Kody Rule candidate. The claim, me': 429s=1 first429=20:16:43.760 first200=20:17:05.878 gap=22.118s
-  'Return ONLY a JSON object that conforms EXACTLY to this': 429s=1 first429=20:16:56.778 first200=20:17:20.824 gap=24.046s
-  'Decide whether the code violates the stated rule using ': 429s=1 first429=20:17:16.997 first200=20:17:39.657 gap=22.66s
-  'You are a surgical code review verifier. Your task is t': 429s=4 first429=20:17:21.037 first200=20:17:42.569 gap=21.532s
-  '""': 429s=1 first429=20:18:24.951 first200=20:19:14.460 gap=49.509s
-  'You complete a code-review finding so it can be posted ': 429s=3 first429=20:19:14.672 first200=20:19:36.739 gap=22.067s
-  'You are an expert code reviewer. Your task is to analyz': 429s=4 first429=20:19:40.466 first200=20:20:02.646 gap=22.18s
-  'You write pull request descriptions. Put only the reque': 429s=1 first429=20:20:14.769 first200=20:20:42.120 gap=27.351s
+Per call class: injected 429s (= concurrent callers in the class), arrival of the first request after the window, measured from the class first 429
+  'You compile a team code-review rule into a deterministi': injected 429s=1, later 429s=0, first post-window arrival at +20.19 s
+  'You are an expert at analyzing coding rules to identify': injected 429s=1, later 429s=0, first post-window arrival at +20.19 s
+  '<CodeReviewAgent> <Date>28/11/2026</Date> <Role> You ar': injected 429s=1, later 429s=0, first post-window arrival at +20.23 s
+  'You check a set of team rules against the diff of a SIN': injected 429s=1, later 429s=0, first post-window arrival at +20.28 s
+  'Investigate a single Kody Rule candidate. The claim, me': injected 429s=1, later 429s=0, first post-window arrival at +20.18 s
+  'Return ONLY a JSON object that conforms EXACTLY to this': injected 429s=1, later 429s=0, first post-window arrival at +20.18 s
+  'Decide whether the code violates the stated rule using ': injected 429s=1, later 429s=0, first post-window arrival at +20.19 s
+  'You are a surgical code review verifier. Your task is t': injected 429s=4, later 429s=0, first post-window arrival at +20.20 s
+  '""': injected 429s=1, later 429s=0, first post-window arrival at +20.20 s
+  'You complete a code-review finding so it can be posted ': injected 429s=3, later 429s=0, first post-window arrival at +20.18 s
+  'You are an expert code reviewer. Your task is to analyz': injected 429s=4, later 429s=0, first post-window arrival at +20.20 s
+  'You write pull request descriptions. Put only the reque': injected 429s=1, later 429s=0, first post-window arrival at +20.19 s
