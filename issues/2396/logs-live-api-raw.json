@@ -1,0 +1,1108 @@
+[
+ {
+  "_id": "6b0b2b2b9cfe72687f837ee2",
+  "timestamp": "2026-11-28T19:27:39.188Z",
+  "level": "warn",
+  "message": "GitHub integration refused",
+  "component": "GithubService",
+  "correlationId": "627ab1b6-fe06-45b1-9010-1ed21e4b686b",
+  "correlationIdSynthetic": true,
+  "tenantId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "GithubService",
+   "level": "warn",
+   "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+   "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7",
+   "tenantId": "f19f7388-cbe8-4766-929e-49276ac97b9a"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+    "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7"
+   },
+   "authMode": "token",
+   "host": null,
+   "reason": "GitHub did not accept the credentials (401). Check the token and try again.",
+   "component": "GithubService",
+   "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+   "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-11-28T19:27:39.188Z"
+ },
+ {
+  "_id": "6b0b2b2b9cfe72687f837ee3",
+  "timestamp": "2026-11-28T19:27:39.190Z",
+  "level": "warn",
+  "message": "[400] Bad Request: GitHub did not accept the credentials (401). Check the token and try again.",
+  "component": "ExceptionsFilter",
+  "correlationId": "d4db099c-fe7b-4e19-bbd0-758c8cc207dd",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "warn",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 400,
+   "requestId": "107e817e-c4e9-42f6-a2f4-62cd6bb12e26",
+   "exceptionType": "BadRequestException",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "BadRequestException",
+   "message": "GitHub did not accept the credentials (401). Check the token and try again.",
+   "stack": "BadRequestException: GitHub did not accept the credentials (401). Check the token and try again.\n    at toIntegrationLinkError (/usr/src/app/libs/platform/infrastructure/adapters/services/integration-link-error.ts:227:22)\n    at GithubService.authenticateWithToken (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:1000:41)\n    at GithubService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:609:23)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T19:27:39.190Z"
+ },
+ {
+  "_id": "6b0b2b2e9cfe72687f837efa",
+  "timestamp": "2026-11-28T19:27:40.331Z",
+  "level": "error",
+  "message": "Failed to create GitHub integration",
+  "component": "GithubService",
+  "correlationId": "27e85ca8-7b3a-499e-833b-881dbefd77a9",
+  "correlationIdSynthetic": true,
+  "tenantId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "GithubService",
+   "level": "error",
+   "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+   "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7",
+   "tenantId": "f19f7388-cbe8-4766-929e-49276ac97b9a"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+    "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7"
+   },
+   "authMode": "token",
+   "host": "https://important-designer-promptly-partnerships.trycloudflare.com/gh-orgsnull",
+   "component": "GithubService",
+   "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+   "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading '0')",
+   "stack": "TypeError: Cannot read properties of null (reading '0')\n    at GithubService.authenticateWithToken (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:958:44)\n    at GithubService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:609:23)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T19:27:40.331Z"
+ },
+ {
+  "_id": "6b0b2b2e9cfe72687f837efd",
+  "timestamp": "2026-11-28T19:27:40.333Z",
+  "level": "error",
+  "message": "[500] Internal Server Error: An unexpected error occurred",
+  "component": "ExceptionsFilter",
+  "correlationId": "a08c582e-50b1-4f5b-9e20-deffee28133b",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "error",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 500,
+   "requestId": "3b31eb8b-9e42-4255-9b62-f50fb56b8d62",
+   "exceptionType": "TypeError",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading '0')",
+   "stack": "TypeError: Cannot read properties of null (reading '0')\n    at GithubService.authenticateWithToken (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:958:44)\n    at GithubService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:609:23)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T19:27:40.333Z"
+ },
+ {
+  "_id": "6b0b2b2e9cfe72687f837efb",
+  "timestamp": "2026-11-28T19:27:41.269Z",
+  "level": "warn",
+  "message": "GitHub integration refused",
+  "component": "GithubService",
+  "correlationId": "2b4b11e6-ddd9-4b15-affb-f8bbdedd6e22",
+  "correlationIdSynthetic": true,
+  "tenantId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "GithubService",
+   "level": "warn",
+   "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+   "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7",
+   "tenantId": "f19f7388-cbe8-4766-929e-49276ac97b9a"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+    "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7"
+   },
+   "authMode": "token",
+   "host": "https://important-designer-promptly-partnerships.trycloudflare.com/gh-404",
+   "reason": "GitHub could not find what the connection points at (404). Check the host, the organization and the installation.",
+   "component": "GithubService",
+   "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+   "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-11-28T19:27:41.269Z"
+ },
+ {
+  "_id": "6b0b2b2e9cfe72687f837efe",
+  "timestamp": "2026-11-28T19:27:41.271Z",
+  "level": "warn",
+  "message": "[400] Bad Request: GitHub could not find what the connection points at (404). Check the host, the organization and the installation.",
+  "component": "ExceptionsFilter",
+  "correlationId": "554ce3bc-bff3-4af1-ad18-2ea6dccf680a",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "warn",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 400,
+   "requestId": "7b508e9f-bae5-47f5-ac48-aa42a27f9df1",
+   "exceptionType": "BadRequestException",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "BadRequestException",
+   "message": "GitHub could not find what the connection points at (404). Check the host, the organization and the installation.",
+   "stack": "BadRequestException: GitHub could not find what the connection points at (404). Check the host, the organization and the installation.\n    at toIntegrationLinkError (/usr/src/app/libs/platform/infrastructure/adapters/services/integration-link-error.ts:227:22)\n    at GithubService.authenticateWithToken (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:1000:41)\n    at GithubService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:609:23)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T19:27:41.271Z"
+ },
+ {
+  "_id": "6b0b2b2e9cfe72687f837efc",
+  "timestamp": "2026-11-28T19:27:42.173Z",
+  "level": "warn",
+  "message": "GitHub integration refused",
+  "component": "GithubService",
+  "correlationId": "ff72f8d6-d9de-4fa5-b0db-a1c92eb9bbb8",
+  "correlationIdSynthetic": true,
+  "tenantId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "GithubService",
+   "level": "warn",
+   "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+   "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7",
+   "tenantId": "f19f7388-cbe8-4766-929e-49276ac97b9a"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+    "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7"
+   },
+   "authMode": "token",
+   "host": "https://important-designer-promptly-partnerships.trycloudflare.com/gh-403",
+   "reason": "GitHub refused access with these credentials (403). Check the token's scopes or the app's permissions.",
+   "component": "GithubService",
+   "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+   "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-11-28T19:27:42.173Z"
+ },
+ {
+  "_id": "6b0b2b2e9cfe72687f837eff",
+  "timestamp": "2026-11-28T19:27:42.177Z",
+  "level": "warn",
+  "message": "[400] Bad Request: GitHub refused access with these credentials (403). Check the token's scopes or the app's permissions.",
+  "component": "ExceptionsFilter",
+  "correlationId": "0665b7b4-1e94-445e-8a63-4258ea90c5a3",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "warn",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 400,
+   "requestId": "9159c7bd-eb8f-4b1c-a567-b1c1b108fdd6",
+   "exceptionType": "BadRequestException",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "BadRequestException",
+   "message": "GitHub refused access with these credentials (403). Check the token's scopes or the app's permissions.",
+   "stack": "BadRequestException: GitHub refused access with these credentials (403). Check the token's scopes or the app's permissions.\n    at toIntegrationLinkError (/usr/src/app/libs/platform/infrastructure/adapters/services/integration-link-error.ts:227:22)\n    at GithubService.authenticateWithToken (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:1000:41)\n    at GithubService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:609:23)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T19:27:42.177Z"
+ },
+ {
+  "_id": "6b0b2b319cfe72687f837f00",
+  "timestamp": "2026-11-28T19:27:43.073Z",
+  "level": "error",
+  "message": "Failed to create GitHub integration",
+  "component": "GithubService",
+  "correlationId": "b89352f2-ae67-4617-9439-c1b80663471b",
+  "correlationIdSynthetic": true,
+  "tenantId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "GithubService",
+   "level": "error",
+   "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+   "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7",
+   "tenantId": "f19f7388-cbe8-4766-929e-49276ac97b9a"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+    "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7"
+   },
+   "authMode": "token",
+   "host": "https://important-designer-promptly-partnerships.trycloudflare.com/gh-ratelimit",
+   "component": "GithubService",
+   "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+   "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "ServiceUnavailableException",
+   "message": "GitHub is rate-limiting Kodus (403). Try again in a few minutes.",
+   "stack": "ServiceUnavailableException: GitHub is rate-limiting Kodus (403). Try again in a few minutes.\n    at toIntegrationLinkError (/usr/src/app/libs/platform/infrastructure/adapters/services/integration-link-error.ts:218:16)\n    at GithubService.authenticateWithToken (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:1000:41)\n    at GithubService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:609:23)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T19:27:43.073Z"
+ },
+ {
+  "_id": "6b0b2b319cfe72687f837f03",
+  "timestamp": "2026-11-28T19:27:43.074Z",
+  "level": "error",
+  "message": "[503] Service Unavailable: GitHub is rate-limiting Kodus (403). Try again in a few minutes.",
+  "component": "ExceptionsFilter",
+  "correlationId": "c458f6e2-17f4-4260-9f35-b74866e2cb65",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "error",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 503,
+   "requestId": "399eda70-6fad-4825-ba9e-31e01e6ec33e",
+   "exceptionType": "ServiceUnavailableException",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "ServiceUnavailableException",
+   "message": "GitHub is rate-limiting Kodus (403). Try again in a few minutes.",
+   "stack": "ServiceUnavailableException: GitHub is rate-limiting Kodus (403). Try again in a few minutes.\n    at toIntegrationLinkError (/usr/src/app/libs/platform/infrastructure/adapters/services/integration-link-error.ts:218:16)\n    at GithubService.authenticateWithToken (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:1000:41)\n    at GithubService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:609:23)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T19:27:43.074Z"
+ },
+ {
+  "_id": "6b0b2b319cfe72687f837f01",
+  "timestamp": "2026-11-28T19:27:43.974Z",
+  "level": "error",
+  "message": "Failed to create GitHub integration",
+  "component": "GithubService",
+  "correlationId": "f325a734-0aee-4f53-85f7-0af465233ffa",
+  "correlationIdSynthetic": true,
+  "tenantId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "GithubService",
+   "level": "error",
+   "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+   "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7",
+   "tenantId": "f19f7388-cbe8-4766-929e-49276ac97b9a"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+    "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7"
+   },
+   "authMode": "token",
+   "host": "https://important-designer-promptly-partnerships.trycloudflare.com/gh-500",
+   "component": "GithubService",
+   "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+   "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "HttpError",
+   "message": "Internal stub error",
+   "stack": "HttpError: Internal stub error\n    at fetchWrapper (file:///usr/src/app/node_modules/@octokit/request/dist-bundle/index.js:124:11)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at requestWithGraphqlErrorHandling (file:///usr/src/app/node_modules/@octokit/plugin-retry/dist-bundle/index.js:39:20)\n    at Job.doExecute (/usr/src/app/node_modules/bottleneck/light.js:405:18)"
+  },
+  "createdAt": "2026-11-28T19:27:43.974Z"
+ },
+ {
+  "_id": "6b0b2b319cfe72687f837f04",
+  "timestamp": "2026-11-28T19:27:43.974Z",
+  "level": "error",
+  "message": "[500] Internal Server Error: An unexpected error occurred",
+  "component": "ExceptionsFilter",
+  "correlationId": "f03de81e-702f-4d8e-86c9-9fee5f9581f0",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "error",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 500,
+   "requestId": "7a307c5b-bc5b-4b70-9220-566a1659515b",
+   "exceptionType": "RequestError",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "HttpError",
+   "message": "Internal stub error",
+   "stack": "HttpError: Internal stub error\n    at fetchWrapper (file:///usr/src/app/node_modules/@octokit/request/dist-bundle/index.js:124:11)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at requestWithGraphqlErrorHandling (file:///usr/src/app/node_modules/@octokit/plugin-retry/dist-bundle/index.js:39:20)\n    at Job.doExecute (/usr/src/app/node_modules/bottleneck/light.js:405:18)"
+  },
+  "createdAt": "2026-11-28T19:27:43.974Z"
+ },
+ {
+  "_id": "6b0b2b319cfe72687f837f02",
+  "timestamp": "2026-11-28T19:27:44.600Z",
+  "level": "warn",
+  "message": "GitHub App installation link refused",
+  "component": "GithubService",
+  "correlationId": "d11cb4fa-3770-40cb-9bb0-6dcc3e52a18f",
+  "correlationIdSynthetic": true,
+  "tenantId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "GithubService",
+   "level": "warn",
+   "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+   "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7",
+   "tenantId": "f19f7388-cbe8-4766-929e-49276ac97b9a"
+  },
+  "attributes": {
+   "step": "open-state",
+   "installationId": "123456789",
+   "organizationAndTeamData": {
+    "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+    "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7"
+   },
+   "userId": "afa4cc77-3a88-46ad-b173-8659a92ba19f",
+   "targetType": null,
+   "hasAccount": null,
+   "githubStatus": 400,
+   "reason": "The GitHub authorization is missing or invalid. Start the GitHub connection again.",
+   "component": "GithubService",
+   "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+   "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-11-28T19:27:44.600Z"
+ },
+ {
+  "_id": "6b0b2b319cfe72687f837f05",
+  "timestamp": "2026-11-28T19:27:44.602Z",
+  "level": "warn",
+  "message": "[400] Bad Request: The GitHub authorization is missing or invalid. Start the GitHub connection again.",
+  "component": "ExceptionsFilter",
+  "correlationId": "8e2ac0e6-1d59-4a31-8de4-0ffc7b9a3f18",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "warn",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 400,
+   "requestId": "d9ab66d7-0dbc-4140-a066-42df89fe8ce9",
+   "exceptionType": "BadRequestException",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "BadRequestException",
+   "message": "The GitHub authorization is missing or invalid. Start the GitHub connection again.",
+   "stack": "BadRequestException: The GitHub authorization is missing or invalid. Start the GitHub connection again.\n    at GithubService.assertCanLinkInstallation (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:712:23)\n    at GithubService.authenticateWithCodeOauth (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:800:24)\n    at GithubService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:607:34)\n    at CodeManagementService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/codeManagement.service.ts:528:38)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:57)\n    at CodeManagementController.authIntegrationToken (/usr/src/app/apps/api/src/controllers/codeManagement.controller.ts:208:46)\n    at /usr/src/app/node_modules/@nestjs/core/router/router-execution-context.js:38:29\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)"
+  },
+  "createdAt": "2026-11-28T19:27:44.602Z"
+ },
+ {
+  "_id": "6b0b2b349cfe72687f837f0e",
+  "timestamp": "2026-11-28T19:27:45.966Z",
+  "level": "warn",
+  "message": "GitHub App installation link refused",
+  "component": "GithubService",
+  "correlationId": "887a2bc1-4167-470c-b113-fdb1610af900",
+  "correlationIdSynthetic": true,
+  "tenantId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "GithubService",
+   "level": "warn",
+   "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+   "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7",
+   "tenantId": "f19f7388-cbe8-4766-929e-49276ac97b9a"
+  },
+  "attributes": {
+   "step": "exchange-user-code",
+   "installationId": "123456789",
+   "organizationAndTeamData": {
+    "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+    "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7"
+   },
+   "userId": "afa4cc77-3a88-46ad-b173-8659a92ba19f",
+   "targetType": null,
+   "hasAccount": null,
+   "githubStatus": 400,
+   "reason": "GitHub did not accept the authorization. Start the GitHub connection again.",
+   "component": "GithubService",
+   "organizationId": "f19f7388-cbe8-4766-929e-49276ac97b9a",
+   "teamId": "569519cd-43b2-49e8-8d91-d7233e54eec7",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-11-28T19:27:45.966Z"
+ },
+ {
+  "_id": "6b0b2b349cfe72687f837f0f",
+  "timestamp": "2026-11-28T19:27:45.967Z",
+  "level": "warn",
+  "message": "[400] Bad Request: GitHub did not accept the authorization. Start the GitHub connection again.",
+  "component": "ExceptionsFilter",
+  "correlationId": "52db8c00-d178-41c6-ad06-fff2829bbad3",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "warn",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 400,
+   "requestId": "8b8722c7-d5d9-4b37-bf27-3564e50aa048",
+   "exceptionType": "BadRequestException",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "BadRequestException",
+   "message": "GitHub did not accept the authorization. Start the GitHub connection again.",
+   "stack": "BadRequestException: GitHub did not accept the authorization. Start the GitHub connection again.\n    at GithubService.assertCanLinkInstallation (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:742:19)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at GithubService.authenticateWithCodeOauth (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:800:13)\n    at GithubService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:607:23)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T19:27:45.967Z"
+ },
+ {
+  "_id": "6b0b2b379cfe72687f837f10",
+  "timestamp": "2026-11-28T19:27:50.878Z",
+  "level": "warn",
+  "message": "GitLab integration refused",
+  "component": "GitlabService",
+  "correlationId": "b828055a-6ad2-4f32-8ced-59d8ac03772e",
+  "correlationIdSynthetic": true,
+  "tenantId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "GitlabService",
+   "level": "warn",
+   "organizationId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+   "teamId": "4d61523c-ae5d-417d-a77b-c2f82dd00472",
+   "tenantId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "organizationId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+    "teamId": "4d61523c-ae5d-417d-a77b-c2f82dd00472"
+   },
+   "authMode": "token",
+   "host": null,
+   "reason": "GitLab did not accept the credentials (401). Check the token and try again.",
+   "component": "GitlabService",
+   "organizationId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+   "teamId": "4d61523c-ae5d-417d-a77b-c2f82dd00472",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-11-28T19:27:50.878Z"
+ },
+ {
+  "_id": "6b0b2b379cfe72687f837f12",
+  "timestamp": "2026-11-28T19:27:50.880Z",
+  "level": "warn",
+  "message": "[400] Bad Request: GitLab did not accept the credentials (401). Check the token and try again.",
+  "component": "ExceptionsFilter",
+  "correlationId": "a61ba6b7-851d-417b-b122-f68e86abc0b4",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "warn",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 400,
+   "requestId": "88ce859f-c3e3-4e26-babe-23f3618f1b07",
+   "exceptionType": "BadRequestException",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "BadRequestException",
+   "message": "GitLab did not accept the credentials (401). Check the token and try again.",
+   "stack": "BadRequestException: GitLab did not accept the credentials (401). Check the token and try again.\n    at toIntegrationLinkError (/usr/src/app/libs/platform/infrastructure/adapters/services/integration-link-error.ts:227:22)\n    at GitlabService.authenticateWithToken (/usr/src/app/libs/platform/infrastructure/adapters/services/gitlab.service.ts:1545:41)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at GitlabService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/gitlab.service.ts:1371:23)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T19:27:50.880Z"
+ },
+ {
+  "_id": "6b0b2b379cfe72687f837f11",
+  "timestamp": "2026-11-28T19:27:51.555Z",
+  "level": "warn",
+  "message": "GitLab integration refused",
+  "component": "GitlabService",
+  "correlationId": "bb3687ff-4d8d-4e4a-b7c7-b3a3081a7cb2",
+  "correlationIdSynthetic": true,
+  "tenantId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "GitlabService",
+   "level": "warn",
+   "organizationId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+   "teamId": "4d61523c-ae5d-417d-a77b-c2f82dd00472",
+   "tenantId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "organizationId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+    "teamId": "4d61523c-ae5d-417d-a77b-c2f82dd00472"
+   },
+   "authMode": "oauth",
+   "host": null,
+   "reason": "GitLab did not accept the authorization. Start the GitLab connection again.",
+   "component": "GitlabService",
+   "organizationId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+   "teamId": "4d61523c-ae5d-417d-a77b-c2f82dd00472",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-11-28T19:27:51.555Z"
+ },
+ {
+  "_id": "6b0b2b379cfe72687f837f13",
+  "timestamp": "2026-11-28T19:27:51.557Z",
+  "level": "warn",
+  "message": "[400] Bad Request: GitLab did not accept the authorization. Start the GitLab connection again.",
+  "component": "ExceptionsFilter",
+  "correlationId": "a9c28afe-b4d6-46f2-959c-82cf188ab412",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "warn",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 400,
+   "requestId": "b939d1d4-1d4a-4f0f-a3ed-6a134c6c557e",
+   "exceptionType": "BadRequestException",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "BadRequestException",
+   "message": "GitLab did not accept the authorization. Start the GitLab connection again.",
+   "stack": "BadRequestException: GitLab did not accept the authorization. Start the GitLab connection again.\n    at /usr/src/app/libs/platform/infrastructure/adapters/services/gitlab.service.ts:1430:31\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at GitlabService.authenticateWithCodeOauth (/usr/src/app/libs/platform/infrastructure/adapters/services/gitlab.service.ts:1403:35)\n    at GitlabService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/gitlab.service.ts:1369:23)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T19:27:51.557Z"
+ },
+ {
+  "_id": "6b0b2b3a9cfe72687f837f19",
+  "timestamp": "2026-11-28T19:27:52.397Z",
+  "level": "error",
+  "message": "Failed to create GitLab integration",
+  "component": "GitlabService",
+  "correlationId": "d57af112-3220-4dcd-aaaa-5a7769ef85f7",
+  "correlationIdSynthetic": true,
+  "tenantId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "GitlabService",
+   "level": "error",
+   "organizationId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+   "teamId": "4d61523c-ae5d-417d-a77b-c2f82dd00472",
+   "tenantId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "organizationId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+    "teamId": "4d61523c-ae5d-417d-a77b-c2f82dd00472"
+   },
+   "authMode": "token",
+   "host": "https://important-designer-promptly-partnerships.trycloudflare.com/gl-500",
+   "component": "GitlabService",
+   "organizationId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+   "teamId": "4d61523c-ae5d-417d-a77b-c2f82dd00472",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "AxiosError",
+   "message": "Request failed with status code 500",
+   "stack": "AxiosError: Request failed with status code 500\n    at settle (/usr/src/app/node_modules/axios/dist/node/axios.cjs:2090:12)\n    at IncomingMessage.handleStreamEnd (/usr/src/app/node_modules/axios/dist/node/axios.cjs:3788:11)\n    at IncomingMessage.emit (node:events:531:35)\n    at endReadableNT (node:internal/streams/readable:1698:12)\n    at processTicksAndRejections (node:internal/process/task_queues:89:21)\n    at Axios.request (/usr/src/app/node_modules/axios/dist/node/axios.cjs:5133:41)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at GitlabService.authenticateWithToken (/usr/src/app/libs/platform/infrastructure/adapters/services/gitlab.service.ts:1500:34)\n    at GitlabService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/gitlab.service.ts:1371:23)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T19:27:52.397Z"
+ },
+ {
+  "_id": "6b0b2b3a9cfe72687f837f1e",
+  "timestamp": "2026-11-28T19:27:52.398Z",
+  "level": "error",
+  "message": "[500] Internal Server Error: An unexpected error occurred",
+  "component": "ExceptionsFilter",
+  "correlationId": "ad5bb36f-0fb3-4211-ab0b-d59474a6bb69",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "error",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 500,
+   "requestId": "75cb6a7d-8cff-48ff-9230-94af54b2332c",
+   "exceptionType": "AxiosError",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "AxiosError",
+   "message": "Request failed with status code 500",
+   "stack": "AxiosError: Request failed with status code 500\n    at settle (/usr/src/app/node_modules/axios/dist/node/axios.cjs:2090:12)\n    at IncomingMessage.handleStreamEnd (/usr/src/app/node_modules/axios/dist/node/axios.cjs:3788:11)\n    at IncomingMessage.emit (node:events:531:35)\n    at endReadableNT (node:internal/streams/readable:1698:12)\n    at processTicksAndRejections (node:internal/process/task_queues:89:21)\n    at Axios.request (/usr/src/app/node_modules/axios/dist/node/axios.cjs:5133:41)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at GitlabService.authenticateWithToken (/usr/src/app/libs/platform/infrastructure/adapters/services/gitlab.service.ts:1500:34)\n    at GitlabService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/gitlab.service.ts:1371:23)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T19:27:52.398Z"
+ },
+ {
+  "_id": "6b0b2b3a9cfe72687f837f1a",
+  "timestamp": "2026-11-28T19:27:53.270Z",
+  "level": "warn",
+  "message": "GitLab integration refused",
+  "component": "GitlabService",
+  "correlationId": "188688e2-a19b-4032-936f-141e4e11a3e4",
+  "correlationIdSynthetic": true,
+  "tenantId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "GitlabService",
+   "level": "warn",
+   "organizationId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+   "teamId": "4d61523c-ae5d-417d-a77b-c2f82dd00472",
+   "tenantId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "organizationId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+    "teamId": "4d61523c-ae5d-417d-a77b-c2f82dd00472"
+   },
+   "authMode": "token",
+   "host": "https://important-designer-promptly-partnerships.trycloudflare.com/gl-403",
+   "reason": "GitLab refused access with these credentials (403). Check the token's scopes or the app's permissions.",
+   "component": "GitlabService",
+   "organizationId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+   "teamId": "4d61523c-ae5d-417d-a77b-c2f82dd00472",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-11-28T19:27:53.270Z"
+ },
+ {
+  "_id": "6b0b2b3a9cfe72687f837f20",
+  "timestamp": "2026-11-28T19:27:53.272Z",
+  "level": "warn",
+  "message": "[400] Bad Request: GitLab refused access with these credentials (403). Check the token's scopes or the app's permissions.",
+  "component": "ExceptionsFilter",
+  "correlationId": "403167bb-a71e-4f3e-a571-8d10774b1dcb",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "warn",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 400,
+   "requestId": "447fc6f6-b414-40b0-8f05-c6b94bae39a6",
+   "exceptionType": "BadRequestException",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "BadRequestException",
+   "message": "GitLab refused access with these credentials (403). Check the token's scopes or the app's permissions.",
+   "stack": "BadRequestException: GitLab refused access with these credentials (403). Check the token's scopes or the app's permissions.\n    at toIntegrationLinkError (/usr/src/app/libs/platform/infrastructure/adapters/services/integration-link-error.ts:227:22)\n    at GitlabService.authenticateWithToken (/usr/src/app/libs/platform/infrastructure/adapters/services/gitlab.service.ts:1545:41)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at GitlabService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/gitlab.service.ts:1371:23)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T19:27:53.272Z"
+ },
+ {
+  "_id": "6b0b2b3a9cfe72687f837f1b",
+  "timestamp": "2026-11-28T19:27:54.145Z",
+  "level": "warn",
+  "message": "GitLab integration refused",
+  "component": "GitlabService",
+  "correlationId": "b3a8c0a1-b2a2-4b0b-8ee0-69ddd5bf4136",
+  "correlationIdSynthetic": true,
+  "tenantId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "GitlabService",
+   "level": "warn",
+   "organizationId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+   "teamId": "4d61523c-ae5d-417d-a77b-c2f82dd00472",
+   "tenantId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "organizationId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+    "teamId": "4d61523c-ae5d-417d-a77b-c2f82dd00472"
+   },
+   "authMode": "token",
+   "host": "https://important-designer-promptly-partnerships.trycloudflare.com/gl-404",
+   "reason": "GitLab could not find what the connection points at (404). Check the host, the organization and the installation.",
+   "component": "GitlabService",
+   "organizationId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+   "teamId": "4d61523c-ae5d-417d-a77b-c2f82dd00472",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-11-28T19:27:54.145Z"
+ },
+ {
+  "_id": "6b0b2b3a9cfe72687f837f21",
+  "timestamp": "2026-11-28T19:27:54.147Z",
+  "level": "warn",
+  "message": "[400] Bad Request: GitLab could not find what the connection points at (404). Check the host, the organization and the installation.",
+  "component": "ExceptionsFilter",
+  "correlationId": "7e44eb5e-5de4-4131-b928-0b3737ce2448",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "warn",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 400,
+   "requestId": "d0c2935e-20eb-414a-a533-22a601cf9be9",
+   "exceptionType": "BadRequestException",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "BadRequestException",
+   "message": "GitLab could not find what the connection points at (404). Check the host, the organization and the installation.",
+   "stack": "BadRequestException: GitLab could not find what the connection points at (404). Check the host, the organization and the installation.\n    at toIntegrationLinkError (/usr/src/app/libs/platform/infrastructure/adapters/services/integration-link-error.ts:227:22)\n    at GitlabService.authenticateWithToken (/usr/src/app/libs/platform/infrastructure/adapters/services/gitlab.service.ts:1545:41)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at GitlabService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/gitlab.service.ts:1371:23)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T19:27:54.147Z"
+ },
+ {
+  "_id": "6b0b2b3d9cfe72687f837f33",
+  "timestamp": "2026-11-28T19:27:54.773Z",
+  "level": "warn",
+  "message": "GitLab integration refused",
+  "component": "GitlabService",
+  "correlationId": "0a997817-e08b-4fdf-b8e6-1e190fa59c9b",
+  "correlationIdSynthetic": true,
+  "tenantId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "GitlabService",
+   "level": "warn",
+   "organizationId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+   "teamId": "4d61523c-ae5d-417d-a77b-c2f82dd00472",
+   "tenantId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "organizationId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+    "teamId": "4d61523c-ae5d-417d-a77b-c2f82dd00472"
+   },
+   "authMode": "token",
+   "host": "https://qa2396-does-not-exist.invalid",
+   "reason": "Kodus could not reach the GitLab host (ENOTFOUND). Check the URL and that the host is reachable from Kodus.",
+   "component": "GitlabService",
+   "organizationId": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+   "teamId": "4d61523c-ae5d-417d-a77b-c2f82dd00472",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-11-28T19:27:54.773Z"
+ },
+ {
+  "_id": "6b0b2b3d9cfe72687f837f3a",
+  "timestamp": "2026-11-28T19:27:54.775Z",
+  "level": "warn",
+  "message": "[400] Bad Request: Kodus could not reach the GitLab host (ENOTFOUND). Check the URL and that the host is reachable from Kodus.",
+  "component": "ExceptionsFilter",
+  "correlationId": "48caa61a-5ff1-4835-8739-30e8f441cbe6",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "warn",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 400,
+   "requestId": "2123210b-3e27-4d6d-b051-51f5ed9e56ab",
+   "exceptionType": "BadRequestException",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "BadRequestException",
+   "message": "Kodus could not reach the GitLab host (ENOTFOUND). Check the URL and that the host is reachable from Kodus.",
+   "stack": "BadRequestException: Kodus could not reach the GitLab host (ENOTFOUND). Check the URL and that the host is reachable from Kodus.\n    at toIntegrationLinkError (/usr/src/app/libs/platform/infrastructure/adapters/services/integration-link-error.ts:199:16)\n    at GitlabService.authenticateWithToken (/usr/src/app/libs/platform/infrastructure/adapters/services/gitlab.service.ts:1545:41)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at GitlabService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/gitlab.service.ts:1371:23)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T19:27:54.775Z"
+ },
+ {
+  "_id": "6b0b2b3d9cfe72687f837f39",
+  "timestamp": "2026-11-28T19:27:57.275Z",
+  "level": "warn",
+  "message": "Forgejo integration refused",
+  "component": "ForgejoService",
+  "correlationId": "c8637072-5b34-4125-81cf-0fa3e7ddb542",
+  "correlationIdSynthetic": true,
+  "tenantId": "ab995e55-0840-4938-9444-0cf053f8a772",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ForgejoService",
+   "level": "warn",
+   "organizationId": "ab995e55-0840-4938-9444-0cf053f8a772",
+   "teamId": "9c72f229-476f-48ae-9bc3-cc0e8a12ac90",
+   "tenantId": "ab995e55-0840-4938-9444-0cf053f8a772"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "organizationId": "ab995e55-0840-4938-9444-0cf053f8a772",
+    "teamId": "9c72f229-476f-48ae-9bc3-cc0e8a12ac90"
+   },
+   "host": null,
+   "reason": "Forgejo host URL is required",
+   "component": "ForgejoService",
+   "organizationId": "ab995e55-0840-4938-9444-0cf053f8a772",
+   "teamId": "9c72f229-476f-48ae-9bc3-cc0e8a12ac90",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-11-28T19:27:57.275Z"
+ },
+ {
+  "_id": "6b0b2b3d9cfe72687f837f3b",
+  "timestamp": "2026-11-28T19:27:57.276Z",
+  "level": "warn",
+  "message": "[400] Bad Request: Forgejo host URL is required",
+  "component": "ExceptionsFilter",
+  "correlationId": "4b17fb77-c412-45b9-817a-b55bc8361bc5",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "warn",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 400,
+   "requestId": "7b8719e5-cab7-423c-b4c5-dd32214e35e7",
+   "exceptionType": "BadRequestException",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "BadRequestException",
+   "message": "Forgejo host URL is required",
+   "stack": "BadRequestException: Forgejo host URL is required\n    at ForgejoService.authenticateWithToken (/usr/src/app/libs/platform/infrastructure/adapters/services/forgejo.service.ts:1134:23)\n    at ForgejoService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/forgejo.service.ts:1122:21)\n    at CodeManagementService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/codeManagement.service.ts:528:38)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:57)\n    at CodeManagementController.authIntegrationToken (/usr/src/app/apps/api/src/controllers/codeManagement.controller.ts:208:46)\n    at /usr/src/app/node_modules/@nestjs/core/router/router-execution-context.js:38:29\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)"
+  },
+  "createdAt": "2026-11-28T19:27:57.276Z"
+ },
+ {
+  "_id": "6b0b2b409cfe72687f837f40",
+  "timestamp": "2026-11-28T19:27:57.894Z",
+  "level": "warn",
+  "message": "Forgejo integration refused",
+  "component": "ForgejoService",
+  "correlationId": "ace240fa-decc-42d4-a418-c5044614cf8d",
+  "correlationIdSynthetic": true,
+  "tenantId": "ab995e55-0840-4938-9444-0cf053f8a772",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ForgejoService",
+   "level": "warn",
+   "organizationId": "ab995e55-0840-4938-9444-0cf053f8a772",
+   "teamId": "9c72f229-476f-48ae-9bc3-cc0e8a12ac90",
+   "tenantId": "ab995e55-0840-4938-9444-0cf053f8a772"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "organizationId": "ab995e55-0840-4938-9444-0cf053f8a772",
+    "teamId": "9c72f229-476f-48ae-9bc3-cc0e8a12ac90"
+   },
+   "host": "https://codeberg.org",
+   "reason": "Forgejo access token is required",
+   "component": "ForgejoService",
+   "organizationId": "ab995e55-0840-4938-9444-0cf053f8a772",
+   "teamId": "9c72f229-476f-48ae-9bc3-cc0e8a12ac90",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-11-28T19:27:57.894Z"
+ },
+ {
+  "_id": "6b0b2b409cfe72687f837f49",
+  "timestamp": "2026-11-28T19:27:57.895Z",
+  "level": "warn",
+  "message": "[400] Bad Request: Forgejo access token is required",
+  "component": "ExceptionsFilter",
+  "correlationId": "94cf1d15-dba2-4221-b849-28dd94ef0bf0",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "warn",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 400,
+   "requestId": "8230e086-1ed3-4015-8f4e-0816bf24ac1a",
+   "exceptionType": "BadRequestException",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "BadRequestException",
+   "message": "Forgejo access token is required",
+   "stack": "BadRequestException: Forgejo access token is required\n    at ForgejoService.authenticateWithToken (/usr/src/app/libs/platform/infrastructure/adapters/services/forgejo.service.ts:1137:23)\n    at ForgejoService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/forgejo.service.ts:1122:21)\n    at CodeManagementService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/codeManagement.service.ts:528:38)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:57)\n    at CodeManagementController.authIntegrationToken (/usr/src/app/apps/api/src/controllers/codeManagement.controller.ts:208:46)\n    at /usr/src/app/node_modules/@nestjs/core/router/router-execution-context.js:38:29\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)"
+  },
+  "createdAt": "2026-11-28T19:27:57.895Z"
+ }
+]
