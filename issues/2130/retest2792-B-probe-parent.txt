@@ -1,0 +1,24 @@
+commit=1f0cef92b
+id | what | HTTP | review (LLM.run one-shot) category | Test result (ok, code) | Test message (first 70)
+B1 | Google per-minute, message only ("retry in 17.32s") | 429 | RATE_LIMIT | ok=true code=rate_limit httpStatus=429 | Rate-limited — the key works but the provider is throttling right now. | stub hits=3
+B2 | same, OpenAI-compatible wire | 429 | RATE_LIMIT | ok=true code=rate_limit httpStatus=429 | Rate-limited — the key works but the provider is throttling right now. | stub hits=3
+B3 | Google structured PerMinute quotaId + RetryInfo, no delay text | 429 | RATE_LIMIT | ok=true code=rate_limit httpStatus=429 | Rate-limited — the key works but the provider is throttling right now. | stub hits=3
+B4 | Google billing, no delay (spent key) | 429 | QUOTA_EXCEEDED | ok=true code=rate_limit httpStatus=429 | Rate-limited — the key works but the provider is throttling right now. | stub hits=2
+B5 | Google "retry in 61s" | 429 | QUOTA_EXCEEDED | ok=true code=rate_limit httpStatus=429 | Rate-limited — the key works but the provider is throttling right now. | stub hits=2
+B6 | Google structured PerDay quotaId | 429 | QUOTA_EXCEEDED | ok=true code=rate_limit httpStatus=429 | Rate-limited — the key works but the provider is throttling right now. | stub hits=2
+B7 | OpenAI insufficient_quota 429 | 429 | QUOTA_EXCEEDED | ok=true code=rate_limit httpStatus=429 | Rate-limited — the key works but the provider is throttling right now. | stub hits=2
+B8 | Z.AI 1113 insufficient balance 429 | 429 | QUOTA_EXCEEDED | ok=true code=rate_limit httpStatus=429 | Rate-limited — the key works but the provider is throttling right now. | stub hits=2
+B9 | plain 429, no delay | 429 | RATE_LIMIT | ok=true code=rate_limit httpStatus=429 | Rate-limited — the key works but the provider is throttling right now. | stub hits=3
+B10 | Anthropic 400 credit balance | 400 | QUOTA_EXCEEDED | ok=false code=bad_request httpStatus=400 | The provider rejected the request format. The key may be valid but the | stub hits=2
+B11 | Anthropic 400 spend cap | 400 | QUOTA_EXCEEDED | ok=false code=bad_request httpStatus=400 | The provider rejected the request format. The key may be valid but the | stub hits=2
+B12 | OpenRouter 403 key limit | 403 | QUOTA_EXCEEDED | ok=false code=auth httpStatus=403 | The provider rejected this API key. Double-check it was copied in full | stub hits=2
+B13 | Anthropic 400 context overflow (not money) | 400 | CONTEXT_OVERFLOW | ok=false code=bad_request httpStatus=400 | The provider rejected the request format. The key may be valid but the | stub hits=2
+B14 | Google 400 bad key (not money) | 400 | AUTH_INVALID | ok=false code=bad_request httpStatus=400 | The provider rejected the request format. The key may be valid but the | stub hits=2
+B15 | Google 400 location (not money) | 400 | REQUEST_REJECTED | ok=false code=bad_request httpStatus=400 | The provider rejected the request format. The key may be valid but the | stub hits=2
+B16 | Google 403 API disabled (not money) | 403 | AUTH_INVALID | ok=false code=auth httpStatus=403 | The provider rejected this API key. Double-check it was copied in full | stub hits=2
+B17 | OpenRouter 403 region (not money) | 403 | AUTH_INVALID | ok=false code=auth httpStatus=403 | The provider rejected this API key. Double-check it was copied in full | stub hits=2
+B18 | OpenAI 400 context (not money) | 400 | CONTEXT_OVERFLOW | ok=false code=bad_request httpStatus=400 | The provider rejected the request format. The key may be valid but the | stub hits=2
+B19 | OpenAI 403 org not verified (not money) | 403 | AUTH_INVALID | ok=false code=auth httpStatus=403 | The provider rejected this API key. Double-check it was copied in full | stub hits=2
+B20 | DeepSeek 402 (unchanged path) | 402 | QUOTA_EXCEEDED | ok=false code=payment httpStatus=402 | The provider account has insufficient credits or a blocked billing sta | stub hits=2
+B22 | Google billing words, per-minute only in body quotaId (no delay text), real-length body >500 chars | 429 | RATE_LIMIT | ok=true code=rate_limit httpStatus=429 | Rate-limited — the key works but the provider is throttling right now. | stub hits=3
+B21 | 403 carrying billing words (wrong key or spent?) | 403 | AUTH_INVALID | ok=false code=auth httpStatus=403 | The provider rejected this API key. Double-check it was copied in full | stub hits=2
