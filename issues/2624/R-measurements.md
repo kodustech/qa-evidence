@@ -40,3 +40,26 @@ Clamped by the column's scroll range; with an emulated browser pan of the visual
 ## Desktop
 
 1024x768, 1280x800, 1440x900, 1920x1080, both steps: 0 x/y/w/h differences vs pre-fix CSS and vs the previous QA run's boxes (build 637a3cb). 768x1024: form 350 -> 326 px wide (x 394 -> 406), no overflow.
+
+## WebKit 26.4, iPhone 13 profile (audit rerun)
+
+Layout-viewport shrink (S3/S4), handler present vs handler dropped:
+
+| case | handler: field after / visible px | handler dropped: field after / visible px |
+|---|---|---|
+| 375x812 -> 400, Confirm | 336-384 / 40 of 48 (scrollTop 0 -> 279) | 615-663 / 0 |
+| 390x844 -> 500, Confirm | 436-484 / 40 | 615-663 / 0 |
+| 320x568 -> 350, Name above | 16-64 / 40 | -41-7 / 0 |
+| 320x568 -> 250, Email step 1 | 186.5-234.5 / 39.5 | 451.5-499.5 / 0 |
+| focus on eye button, shrink | no scroll | no scroll |
+
+Visual viewport only (keyboard model), Confirm focused:
+
+| viewport, keyboard | handler: scrollTop (= max) / covered px | handler dropped: covered px |
+|---|---|---|
+| 375x812, 300 | 118 / 33 | 151 |
+| 390x844, 330 | 86 / 63 | 149 |
+| 414x896, 330 | 34 / 63 | 97 |
+| 320x568, 260 | 389 / 0 | 382 |
+
+Focus auto-zoom: WebKit emulation keeps visualViewport.scale 1 and fires no resize when a 14px input is tapped (viewport meta `width=device-width, initial-scale=1`, no maximum-scale); iOS zoom cannot be reproduced here.
