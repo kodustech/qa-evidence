@@ -1,0 +1,15 @@
+### X1: the VM .env written by the merge (S2 nasty case) read by docker compose env_file, as kodus-installer's docker-compose.yml does (env_file: .env). docker compose 5.1.2, 'docker compose config', no container run, process env HOME=/home/operator
+--- .env:
+RESEND_API_KEY=re_$x"y`z`'w&
+API_LLM_PROVIDER_MODEL=model$HOME
+API_LLM_API_KEY=ab$cd"ef`id`g'h\i|j&k%l;m é $(touch /opt/kodus-installer/PWNED)
+API_LLM_BASE_URL=https://x.example/v1?a=1&b=2|c\d
+API_OPEN_AI_API_KEY=sk tick`touch /opt/kodus-installer/PWNED2`y z
+KODUS_LICENSE_KEY=lic$(touch /opt/kodus-installer/PWNED3)'"&|\x
+--- compose-resolved environment:
+DIFF RESEND_API_KEY | .env: 're_$x"y`z`\'w&' | container gets: 're_"y`z`\'w&'
+DIFF API_LLM_PROVIDER_MODEL | .env: 'model$HOME' | container gets: 'model/home/operator'
+DIFF API_LLM_API_KEY | .env: 'ab$cd"ef`id`g\'h\\i|j&k%l;m é $(touch /opt/kodus-installer/PWNED)' | container gets: 'ab"ef`id`g\'h\\i|j&k%l;m é $(touch /opt/kodus-installer/PWNED)'
+SAME API_LLM_BASE_URL | .env: 'https://x.example/v1?a=1&b=2|c\\d' | container gets: 'https://x.example/v1?a=1&b=2|c\\d'
+SAME API_OPEN_AI_API_KEY | .env: 'sk tick`touch /opt/kodus-installer/PWNED2`y z' | container gets: 'sk tick`touch /opt/kodus-installer/PWNED2`y z'
+SAME KODUS_LICENSE_KEY | .env: 'lic$(touch /opt/kodus-installer/PWNED3)\'"&|\\x' | container gets: 'lic$(touch /opt/kodus-installer/PWNED3)\'"&|\\x'
