@@ -1,0 +1,24 @@
+import { isCosmeticRule } from '@libs/code-review/infrastructure/agents/collaborators/kody-rules-detector.compiler';
+import { writeOut } from './stack';
+const CASES: [string, string][] = [
+    ['Semicolons', 'Ruby does not require semicolons'],
+    ['No semicolons', 'Do not use semicolons at the end of lines in Ruby.'],
+    ['Quotes', 'Use single quotes for strings'],
+    ['Quote style', 'Prefer double quotes in JSX attribute values'],
+    ['Indentation', 'Indent with 2 spaces'],
+    ['Indentation', 'Code must be indented with two spaces, never tabs.'],
+    ['Trailing whitespace', 'Remove trailing whitespace'],
+    ['Line length', 'Keep lines under 120 characters.'],
+    ['Blank lines', 'Leave exactly one blank line between methods.'],
+    ['Max line length', 'Limit line length to 100'],
+    ['Trailing commas', 'Always use trailing commas in multiline object literals.'],
+    ['Brace style', 'Opening braces go on the same line as the declaration.'],
+    ['Logger', 'Do not call console.log in qa2308 files; use the injected logger.'],
+    ['Security', 'Never interpolate user input into SQL; use parameters.'],
+    ['Logger indentation', 'Do not call console.log; it breaks the indentation of the log viewer.'],
+];
+it('cosmetic gate', () => {
+    const rows = CASES.map(([t, rule], i) => { const title = process.env.QA2308_NEUTRAL ? 'Team style rule ' + i : t; return { title, rule, cosmetic: isCosmeticRule({ title, rule }) }; });
+    writeOut(process.env.QA2308_NEUTRAL ? 'COSM-neutral' : 'COSM', rows);
+    console.log(JSON.stringify(rows.map((r) => `${r.cosmetic ? 'C' : '-'} ${r.title} | ${r.rule}`), null, 1));
+});
