@@ -1,0 +1,197 @@
+{
+ "prNumber": 233,
+ "title": "qa2191r S3 deep two agents quota",
+ "provider": "AZURE_REPOS",
+ "reviewedCommitSha": "1b8db55cac717207e0198e2ba0a0d1bb2269738b",
+ "automationExecution": {
+  "uuid": "7326d239-d767-4bc1-ad60-47effc29b410",
+  "status": "error",
+  "errorMessage": "Code review failed: The configured API key (openai_compatible) is out of credits or has hit its billing limit. Top up the account or adjust the plan.",
+  "createdAt": "2026-11-28T21:54:30.480Z",
+  "updatedAt": "2026-11-28T21:56:25.851Z",
+  "origin": "System"
+ },
+ "codeReviewTimeline": [
+  {
+   "createdAt": "2026-11-28T21:54:30.486Z",
+   "status": "success",
+   "stageName": "Kody Review Started",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:30.507Z",
+   "status": "success",
+   "stageName": "ValidatePrerequisitesStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:30.583Z",
+   "status": "success",
+   "stageName": "ValidateNewCommitsStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:31.465Z",
+   "status": "success",
+   "stageName": "ResolveConfigStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:32.836Z",
+   "status": "success",
+   "stageName": "ValidateConfigStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:32.863Z",
+   "status": "success",
+   "stageName": "AssessPrRiskStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:32.885Z",
+   "status": "success",
+   "stageName": "FetchChangedFilesStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:33.224Z",
+   "status": "success",
+   "stageName": "LoadExternalContextStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:33.268Z",
+   "status": "success",
+   "stageName": "LoadCiEvidenceStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:33.288Z",
+   "status": "success",
+   "stageName": "InitialCommentStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:33.538Z",
+   "status": "skipped",
+   "stageName": "BusinessLogicValidationStage",
+   "message": "Skipped: no reference."
+  },
+  {
+   "createdAt": "2026-11-28T21:54:33.725Z",
+   "status": "success",
+   "stageName": "CreateSandboxStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:38.826Z",
+   "status": "success",
+   "stageName": "RunAnalyzersStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:38.879Z",
+   "status": "error",
+   "stageName": "AgentReviewStage",
+   "message": "The configured API key (openai_compatible) is out of credits or has hit its billing limit. Top up the account or adjust the plan. (+1 more issue)",
+   "partialErrors": [
+    {
+     "file": "agent:security",
+     "message": "Insufficient balance",
+     "category": "security",
+     "prNumber": 233,
+     "agentName": "security",
+     "isTimeout": false,
+     "orgOwnedKey": true,
+     "errorCategory": "QUOTA_EXCEEDED"
+    },
+    {
+     "file": "agent:performance",
+     "message": "Insufficient balance",
+     "category": "performance",
+     "prNumber": 233,
+     "agentName": "performance",
+     "isTimeout": false,
+     "orgOwnedKey": true,
+     "errorCategory": "QUOTA_EXCEEDED"
+    },
+    {
+     "file": "agent:bug",
+     "message": "Agent \"bug\" could not verify 4 finding(s) \u2014 they were not posted and the review did not complete",
+     "category": "bug",
+     "prNumber": 233,
+     "agentName": "bug",
+     "isTimeout": false,
+     "unverifiedCount": 4
+    }
+   ]
+  },
+  {
+   "createdAt": "2026-11-28T21:54:47.362Z",
+   "status": "success",
+   "stageName": "AgentReview::bug",
+   "message": "Bug Agent \u2014 4 findings in 69s"
+  },
+  {
+   "createdAt": "2026-11-28T21:54:47.365Z",
+   "status": "error",
+   "stageName": "AgentReview::security",
+   "message": "Security Agent \u2014 failed in 1s \u2014 The configured API key (openai_compatible) is out of credits or has hit its billing limit. Top up the account or adjust the plan."
+  },
+  {
+   "createdAt": "2026-11-28T21:54:47.367Z",
+   "status": "error",
+   "stageName": "AgentReview::performance",
+   "message": "Performance Agent \u2014 failed in 1s \u2014 The configured API key (openai_compatible) is out of credits or has hit its billing limit. Top up the account or adjust the plan."
+  },
+  {
+   "createdAt": "2026-11-28T21:56:16.635Z",
+   "status": "success",
+   "stageName": "CreatePrLevelCommentsStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:56:16.655Z",
+   "status": "success",
+   "stageName": "ValidateSuggestionsStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:56:16.676Z",
+   "status": "success",
+   "stageName": "CreateFileCommentsStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:56:18.307Z",
+   "status": "success",
+   "stageName": "AggregateResultsStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:56:18.327Z",
+   "status": "success",
+   "stageName": "UpdateCommentsAndGenerateSummaryStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:56:25.604Z",
+   "status": "success",
+   "stageName": "DecidePrApprovalStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:56:25.623Z",
+   "status": "success",
+   "stageName": "RequestChangesOrApproveStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:56:25.856Z",
+   "status": "error",
+   "stageName": "Kody Review Finished",
+   "message": "Code review failed: The configured API key (openai_compatible) is out of credits or has hit its billing limit. Top up the account or adjust the plan."
+  }
+ ]
+}
