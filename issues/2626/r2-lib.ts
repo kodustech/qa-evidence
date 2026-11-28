@@ -138,7 +138,8 @@ export const fakeProvider: any = {
         note('provider.create.done', { id, head: head.slice(0, 10) });
         return {
             sandboxId: id, type: 'e2b', repoDir: '/home/user/repo', baseBranch: params?.branch, privilegesDropped: true,
-            run: (cmd: string, o?: any) => execIn(id, cmd, o),
+            // E2B_THROW=1: like runE2BCommand on real E2B, a non-zero exit rejects with CommandExitError
+            run: async (cmd: string, o?: any) => { const r = await execIn(id, cmd, o); if (process.env.E2B_THROW === '1' && r.exitCode) { note('exec.CommandExitError', { id, exit: r.exitCode, cmd: cmd.replace(RUN, '$RUN').slice(0, 120) }); const e: any = new Error(`exit status ${r.exitCode}`); e.name = 'CommandExitError'; e.exitCode = r.exitCode; e.stdout = r.stdout; e.stderr = r.stderr; throw e; } return r; },
             readFile: (p: string) => readIn(id, p),
             writeFile: async (p: string, c: string) => fs.writeFileSync(path.isAbsolute(p) ? rewrite(p, id) : path.join(sbxDir(id), p), c),
             cleanup: async () => {},
