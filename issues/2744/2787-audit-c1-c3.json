@@ -1,0 +1,307 @@
+{
+ "note": "Audit C1/C3 rerun. merge 5c13e3a39 (m), first parent 1a3904bb1 (p). Real BoundedMemoryStore with GLOBAL_CACHE_BOUNDS (200k / 2 GB at --max-old-space-size=8192), real GlobalCacheModule+CacheService. dropExpired timed on its own by wrapping the real method; event loop sampled with setImmediate yields; GC from --trace-gc (raw lines summarised) and a gc PerformanceObserver.",
+ "c1-sweep-m": {
+  "200k entries, 1 expired (scan only)": {
+   "heldMb": 11,
+   "sweep": {
+    "ms": 11.06,
+    "entriesBefore": 200001,
+    "dropped": 1,
+    "gcDuring": 0
+   },
+   "wholeSetMs": 11.33,
+   "entriesAfter": 200000,
+   "gc": {
+    "count": 0,
+    "totalMs": 0,
+    "maxMs": 0,
+    "majorCount": 0,
+    "majorMaxMs": 0
+   }
+  },
+  "200k entries, all expired, small values": {
+   "heldMb": 11,
+   "sweep": {
+    "ms": 73.99,
+    "entriesBefore": 200001,
+    "dropped": 200000,
+    "gcDuring": 0
+   },
+   "wholeSetMs": 74.06,
+   "entriesAfter": 1,
+   "gc": {
+    "count": 0,
+    "totalMs": 0,
+    "maxMs": 0,
+    "majorCount": 0,
+    "majorMaxMs": 0
+   }
+  },
+  "120k entries, all expired, 16 KB values (~1.9 GB held, near budget)": {
+   "heldMb": 1832,
+   "sweep": {
+    "ms": 73.56,
+    "entriesBefore": 120001,
+    "dropped": 120000,
+    "gcDuring": 0
+   },
+   "wholeSetMs": 73.73,
+   "entriesAfter": 1,
+   "gc": {
+    "count": 0,
+    "totalMs": 0,
+    "maxMs": 0,
+    "majorCount": 0,
+    "majorMaxMs": 0
+   }
+  }
+ },
+ "c1-perfYield-m": {
+  "scenario": "400000 small writes TTL 1.5 s, setImmediate every 500 writes",
+  "totalMs": 4828,
+  "eventLoopMaxMs": 43.8,
+  "eventLoopP99Ms": 16.6,
+  "sweeps": 2,
+  "sweepMaxMs": 27.38,
+  "sweepMaxDropped": 125639,
+  "worstSweep": {
+   "ms": 27.38,
+   "entriesBefore": 200001,
+   "dropped": 125639,
+   "gcDuring": 0
+  },
+  "gc": {
+   "count": 152,
+   "totalMs": 65,
+   "maxMs": 2.1,
+   "majorCount": 3,
+   "majorMaxMs": 2.1
+  }
+ },
+ "c1-perfYield-p": {
+  "scenario": "400000 small writes TTL 1.5 s, setImmediate every 500 writes",
+  "totalMs": 6383,
+  "eventLoopMaxMs": 37.7,
+  "eventLoopP99Ms": 35.8,
+  "sweeps": 0,
+  "sweepMaxMs": 0,
+  "sweepMaxDropped": 0,
+  "gc": {
+   "count": 147,
+   "totalMs": 62.7,
+   "maxMs": 2.4,
+   "majorCount": 2,
+   "majorMaxMs": 2.4
+  }
+ },
+ "c3-bytesGc-m": {
+  "scenario": "200000 x 16 KB values (2 GB budget), then 60 s steady churn at the full budget",
+  "heapLimitMb": 8240,
+  "maxBytesMb": 2048,
+  "heldMb": 2048,
+  "entries": 127220,
+  "fillMs": 17485,
+  "fill": {
+   "eventLoop": {
+    "max": 133.5,
+    "p99": 32.9
+   },
+   "gc": {
+    "count": 1141,
+    "totalMs": 2402.2,
+    "maxMs": 89.3,
+    "majorCount": 10,
+    "majorMaxMs": 12.1
+   }
+  },
+  "steady": {
+   "ops": 336755,
+   "eventLoopMaxMs": 400.3,
+   "eventLoopP99Ms": 67.4,
+   "gc": {
+    "count": 2024,
+    "totalMs": 11260.3,
+    "maxMs": 334.2,
+    "majorCount": 4,
+    "majorMaxMs": 28.1
+   }
+  },
+  "heapUsedMb": 2332,
+  "rssMb": 3011
+ },
+ "c3-trace-gc": {
+  "events": 3163,
+  "top10": [
+   {
+    "pauseMs": 205.46,
+    "kind": "Scavenge (interleaved)",
+    "atMs": 65499.0,
+    "heapBeforeMb": 5150.4,
+    "heapAfterMb": 5140.7
+   },
+   {
+    "pauseMs": 137.0,
+    "kind": "Scavenge (interleaved)",
+    "atMs": 30607.0,
+    "heapBeforeMb": 3084.2,
+    "heapAfterMb": 3073.9
+   },
+   {
+    "pauseMs": 89.29,
+    "kind": "Scavenge (interleaved)",
+    "atMs": 13991.0,
+    "heapBeforeMb": 2911.9,
+    "heapAfterMb": 2902.3
+   },
+   {
+    "pauseMs": 83.79,
+    "kind": "Scavenge (interleaved)",
+    "atMs": 75743.0,
+    "heapBeforeMb": 3135.0,
+    "heapAfterMb": 3125.2
+   },
+   {
+    "pauseMs": 45.96,
+    "kind": "Scavenge (interleaved)",
+    "atMs": 8139.0,
+    "heapBeforeMb": 1932.0,
+    "heapAfterMb": 1922.3
+   },
+   {
+    "pauseMs": 39.5,
+    "kind": "Scavenge (interleaved)",
+    "atMs": 21505.0,
+    "heapBeforeMb": 2841.4,
+    "heapAfterMb": 2830.3
+   },
+   {
+    "pauseMs": 28.08,
+    "kind": "Mark-Compact",
+    "atMs": 65543.0,
+    "heapBeforeMb": 5140.8,
+    "heapAfterMb": 2101.1
+   },
+   {
+    "pauseMs": 17.62,
+    "kind": "Mark-Compact",
+    "atMs": 75767.0,
+    "heapBeforeMb": 3128.9,
+    "heapAfterMb": 2106.9
+   },
+   {
+    "pauseMs": 14.79,
+    "kind": "Mark-Compact",
+    "atMs": 30636.0,
+    "heapBeforeMb": 3078.3,
+    "heapAfterMb": 2107.3
+   },
+   {
+    "pauseMs": 13.54,
+    "kind": "Scavenge (interleaved)",
+    "atMs": 75609.0,
+    "heapBeforeMb": 3132.1,
+    "heapAfterMb": 3122.3
+   }
+  ],
+  "markCompact": [
+   {
+    "pauseMs": 28.08,
+    "kind": "Mark-Compact",
+    "atMs": 65543.0,
+    "heapBeforeMb": 5140.8,
+    "heapAfterMb": 2101.1
+   },
+   {
+    "pauseMs": 17.62,
+    "kind": "Mark-Compact",
+    "atMs": 75767.0,
+    "heapBeforeMb": 3128.9,
+    "heapAfterMb": 2106.9
+   },
+   {
+    "pauseMs": 14.79,
+    "kind": "Mark-Compact",
+    "atMs": 30636.0,
+    "heapBeforeMb": 3078.3,
+    "heapAfterMb": 2107.3
+   },
+   {
+    "pauseMs": 12.04,
+    "kind": "Mark-Compact",
+    "atMs": 14015.0,
+    "heapBeforeMb": 2908.1,
+    "heapAfterMb": 2106.1
+   },
+   {
+    "pauseMs": 7.88,
+    "kind": "Mark-Compact",
+    "atMs": 21516.0,
+    "heapBeforeMb": 2832.0,
+    "heapAfterMb": 2103.8
+   },
+   {
+    "pauseMs": 4.62,
+    "kind": "Mark-Compact",
+    "atMs": 8147.0,
+    "heapBeforeMb": 1925.5,
+    "heapAfterMb": 1920.7
+   },
+   {
+    "pauseMs": 3.71,
+    "kind": "Mark-Compact",
+    "atMs": 3443.0,
+    "heapBeforeMb": 851.4,
+    "heapAfterMb": 845.2
+   },
+   {
+    "pauseMs": 3.17,
+    "kind": "Mark-Compact",
+    "atMs": 5577.0,
+    "heapBeforeMb": 1366.1,
+    "heapAfterMb": 1351.5
+   },
+   {
+    "pauseMs": 1.88,
+    "kind": "Mark-Compact",
+    "atMs": 2355.0,
+    "heapBeforeMb": 590.1,
+    "heapAfterMb": 579.1
+   },
+   {
+    "pauseMs": 1.75,
+    "kind": "Mark-Compact",
+    "atMs": 1579.0,
+    "heapBeforeMb": 393.9,
+    "heapAfterMb": 388.4
+   },
+   {
+    "pauseMs": 1.17,
+    "kind": "Mark-Compact",
+    "atMs": 310.0,
+    "heapBeforeMb": 71.9,
+    "heapAfterMb": 67.6
+   },
+   {
+    "pauseMs": 1.04,
+    "kind": "Mark-Compact",
+    "atMs": 1076.0,
+    "heapBeforeMb": 258.2,
+    "heapAfterMb": 256.1
+   },
+   {
+    "pauseMs": 0.75,
+    "kind": "Mark-Compact",
+    "atMs": 638.0,
+    "heapBeforeMb": 152.4,
+    "heapAfterMb": 146.5
+   },
+   {
+    "pauseMs": 0.62,
+    "kind": "Mark-Compact",
+    "atMs": 107.0,
+    "heapBeforeMb": 16.0,
+    "heapAfterMb": 14.3
+   }
+  ]
+ }
+}
