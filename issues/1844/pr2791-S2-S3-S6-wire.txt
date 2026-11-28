@@ -1,0 +1,66 @@
+#1844 retest, PR #2791. S2/S3/S6 wire: real LLM.run and real CommentManagerService.generateSummaryPR through the real BYOK transport (gatewayGuardedFetch, undici Agent + buildConnector, 10 s connect timeout).
+Main slot = black-holed documentation address 192.0.2.x (allowed by the address guard); nothing on the main path is stubbed. Fallback = local OpenAI-compatible server on 127.0.0.1 (API_ALLOWED_PRIVATE_HOSTS=127.0.0.1).
+Run as a plain Node 22.23.4 process (ts-node), single realm as in production. Under Jest's vm realm Node's internal fetch flattens undici's ConnectTimeoutError into 'ConnectTimeoutError: ...' with no code, a shape production never produces (shown at the end).
+Note S5w: one-shot LLM.run ignores req.signal by design (llm.ts:72, loop path only), so that row is a plain connect timeout; abort-while-connecting is covered by the S7 '4s abort' rows.
+
+=== MERGE 684d57c54 ===
+[S2f dual-stack name] door=schema main=blackhole-dual.qa1844.test fallback=yes wall=0.3s mainRequests=1 fallbackRequests=1
+    OK {"description":"Written by the FALLBACK (fb-f, call)."}
+[S2b] door=schema main=192.0.2.2 fallback=no wall=10.6s mainRequests=1 fallbackRequests=-
+    THROW AI_APICallError: Cannot connect to API: Connect Timeout Error (attempted address: 192.0.2.2:443, timeout: 10000ms) | cause.code=UND_ERR_CONNECT_TIMEOUT | TRANSIENT failover=true | msg="Couldn't connect to the provider (openai_compatible): the connection to 192.0.2.2:443 timed out after 10 s. If it keeps failing, check the base URL."
+[S2a] door=schema main=192.0.2.1 fallback=yes wall=10.6s mainRequests=1 fallbackRequests=1
+    OK {"description":"Written by the FALLBACK (fb-a, call)."}
+[S5w abort 3 s while connecting] door=schema main=192.0.2.6 fallback=yes wall=10.6s mainRequests=1 fallbackRequests=1
+    OK {"description":"Written by the FALLBACK (fb-g, call)."}
+[S2g two IPv4 black holes for one name] door=schema main=blackhole-v4v4.qa1844.test fallback=yes wall=10.6s mainRequests=1 fallbackRequests=1
+    OK {"description":"Written by the FALLBACK (fb-h, call)."}
+[S2c] door=text main=192.0.2.3 fallback=yes wall=10.6s mainRequests=1 fallbackRequests=1
+    OK "{\"description\":\"Written by the FALLBACK (fb-c, call).\"}"
+[S2e] door=loop main=192.0.2.5 fallback=no wall=56.1s mainRequests=4 fallbackRequests=-
+    THROW AI_RetryError: Failed after 4 attempts. Last error: AI_APICallError: Cannot connect to API: Connect Timeout Error (attempted  | cause.code=UND_ERR_CONNECT_TIMEOUT | TRANSIENT failover=true | msg="Couldn't connect to the provider (openai_compatible): the connection to 192.0.2.5:443 timed out after 10 s. If it keeps failing, check the base URL."
+[S2d] door=loop main=192.0.2.4 fallback=yes wall=56.1s mainRequests=4 fallbackRequests=1
+    OK {"initialResponseMessages":[],"steps":[{"callId":"call-GLzOVFXrOjiMAYQpe48DD3mu","stepNumb
+[S6w] door=schema main=200 non-JSON quoting "Cannot connect to API: Connect Timeout Error (attempted address: 10.0.0.9:443, timeout: 10000ms)" wall=0.0s mainRequests=2 fallbackRequests=1
+    OK {"description":"Written by the FALLBACK (fb-q, call)."}
+[S6w-nofb] door=schema main=200 non-JSON quoting the phrase, no fallback wall=0.0s mainRequests=2
+    THROW AI_NoObjectGeneratedError: No object generated: could not parse the response. | TRANSIENT failover=true | msg="Transient error reaching the provider (openai_compatible). Try again."
+[S3a single] files=1 main=192.0.2.11 fallback=yes wall=10.5s mainRequests=1 fallbackRequests=1 (call) thrown=none
+    chunked=NO | logs: 
+    RESULT: <!-- kody-pr-summary:start --> Written by the FALLBACK (fb-s3a, call). <!-- kody-pr-summary:end -->
+[S3c single, no fallback] files=1 main=192.0.2.13 fallback=no wall=21.0s mainRequests=2 fallbackRequests=- thrown=Cannot connect to API: Connect Timeout Error (attempted address: 192.0.2.13:443, timeout: 10000ms)
+    chunked=NO | logs: error: Error generateOverallComment pull request: PR#7 | error=Cannot connect to API: Connect Timeout Error (attempted address: 192.0.2.13:443, timeout: 10000ms) || error: Error generateOverallComment pull request: PR#7 | error=Cannot connect to API: Connect Timeout Error (attempted address: 192.0.2.13:443, timeout: 10000ms) || error: Error generateOverallComment pull request. Max retries exceeded: PR#7 | error=Cannot connect to API: Connect Timeout Error (attempted address: 192.0.2.13:443, timeout: 10000ms)
+    RESULT: undefined
+[S3b chunked] files=6 main=192.0.2.12 fallback=yes wall=21.0s mainRequests=3 fallbackRequests=3 (chunk 1/2, chunk 2/2, consolidation) thrown=none
+    chunked=YES | logs: 
+    RESULT: <!-- kody-pr-summary:start --> Written by the FALLBACK (fb-s3b, consolidation). <!-- kody-pr-summary:end -->
+
+=== PARENT 0dec26ae3 ===
+[S2f dual-stack name] door=schema main=blackhole-dual.qa1844.test fallback=yes wall=0.3s mainRequests=1 fallbackRequests=0
+    THROW AI_APICallError: Cannot connect to API: Connect Timeout Error (attempted addresses: 192.0.2.7:443, 2001:db8::7:443, timeout: 10 | cause.code=UND_ERR_CONNECT_TIMEOUT | TRANSIENT failover=false | msg="Couldn't connect to the provider (openai_compatible): ENETUNREACH 2001:db8::7:443. If it keeps failing, check the base URL."
+[S2a] door=schema main=192.0.2.1 fallback=yes wall=10.5s mainRequests=1 fallbackRequests=0
+    THROW AI_APICallError: Cannot connect to API: Connect Timeout Error (attempted address: 192.0.2.1:443, timeout: 10000ms) | cause.code=UND_ERR_CONNECT_TIMEOUT | TRANSIENT failover=false | msg="Couldn't connect to the provider (openai_compatible): the connection failed. If it keeps failing, check the base URL."
+[S5w abort 3 s while connecting] door=schema main=192.0.2.6 fallback=yes wall=10.5s mainRequests=1 fallbackRequests=0
+    THROW AI_APICallError: Cannot connect to API: Connect Timeout Error (attempted address: 192.0.2.6:443, timeout: 10000ms) | cause.code=UND_ERR_CONNECT_TIMEOUT | TRANSIENT failover=false | msg="Couldn't connect to the provider (openai_compatible): the connection failed. If it keeps failing, check the base URL."
+[S2g two IPv4 black holes for one name] door=schema main=blackhole-v4v4.qa1844.test fallback=yes wall=10.5s mainRequests=1 fallbackRequests=0
+    THROW AI_APICallError: Cannot connect to API: Connect Timeout Error (attempted addresses: 192.0.2.8:443, 192.0.2.9:443, timeout: 1000 | cause.code=UND_ERR_CONNECT_TIMEOUT | TRANSIENT failover=false | msg="Couldn't connect to the provider (openai_compatible): the connection failed. If it keeps failing, check the base URL."
+[S2c] door=text main=192.0.2.3 fallback=yes wall=10.5s mainRequests=1 fallbackRequests=0
+    THROW AI_APICallError: Cannot connect to API: Connect Timeout Error (attempted address: 192.0.2.3:443, timeout: 10000ms) | cause.code=UND_ERR_CONNECT_TIMEOUT | TRANSIENT failover=false | msg="Couldn't connect to the provider (openai_compatible): the connection failed. If it keeps failing, check the base URL."
+[S2b] door=schema main=192.0.2.2 fallback=no wall=10.5s mainRequests=1 fallbackRequests=-
+    THROW AI_APICallError: Cannot connect to API: Connect Timeout Error (attempted address: 192.0.2.2:443, timeout: 10000ms) | cause.code=UND_ERR_CONNECT_TIMEOUT | TRANSIENT failover=false | msg="Couldn't connect to the provider (openai_compatible): the connection failed. If it keeps failing, check the base URL."
+[S2d] door=loop main=192.0.2.4 fallback=yes wall=56.0s mainRequests=4 fallbackRequests=0
+    THROW AI_RetryError: Failed after 4 attempts. Last error: AI_APICallError: Cannot connect to API: Connect Timeout Error (attempted  | cause.code=UND_ERR_CONNECT_TIMEOUT | TRANSIENT failover=false | msg="Couldn't connect to the provider (openai_compatible): the connection failed. If it keeps failing, check the base URL."
+[S2e] door=loop main=192.0.2.5 fallback=no wall=56.0s mainRequests=4 fallbackRequests=-
+    THROW AI_RetryError: Failed after 4 attempts. Last error: AI_APICallError: Cannot connect to API: Connect Timeout Error (attempted  | cause.code=UND_ERR_CONNECT_TIMEOUT | TRANSIENT failover=false | msg="Couldn't connect to the provider (openai_compatible): the connection failed. If it keeps failing, check the base URL."
+[S6w] door=schema main=200 non-JSON quoting "Cannot connect to API: Connect Timeout Error (attempted address: 10.0.0.9:443, timeout: 10000ms)" wall=0.0s mainRequests=2 fallbackRequests=1
+    OK {"description":"Written by the FALLBACK (fb-q, call)."}
+[S6w-nofb] door=schema main=200 non-JSON quoting the phrase, no fallback wall=0.0s mainRequests=2
+    THROW AI_NoObjectGeneratedError: No object generated: could not parse the response. | TRANSIENT failover=true | msg="Transient error reaching the provider (openai_compatible). Try again."
+[S3c single, no fallback] files=1 main=192.0.2.13 fallback=no wall=20.9s mainRequests=2 fallbackRequests=- thrown=Cannot connect to API: Connect Timeout Error (attempted address: 192.0.2.13:443, timeout: 10000ms)
+    chunked=NO | logs: error: Error generateOverallComment pull request: PR#7 | error=Cannot connect to API: Connect Timeout Error (attempted address: 192.0.2.13:443, timeout: 10000ms) || error: Error generateOverallComment pull request: PR#7 | error=Cannot connect to API: Connect Timeout Error (attempted address: 192.0.2.13:443, timeout: 10000ms) || error: Error generateOverallComment pull request. Max retries exceeded: PR#7 | error=Cannot connect to API: Connect Timeout Error (attempted address: 192.0.2.13:443, timeout: 10000ms)
+    RESULT: undefined
+[S3b chunked] files=6 main=192.0.2.12 fallback=yes wall=20.9s mainRequests=4 fallbackRequests=0 () thrown=No result returned from generateSummaryPR
+    chunked=YES | logs: warn: Chunk 1/2 failed for generateSummaryPR: PR#7 | error=Cannot connect to API: Connect Timeout Error (attempted address: 192.0.2.12:443, timeout: 10000ms) || warn: Chunk 2/2 failed for generateSummaryPR: PR#7 | error=Cannot connect to API: Connect Timeout Error (attempted address: 192.0.2.12:443, timeout: 10000ms) || error: All chunks returned empty for generateSummaryPR: PR#7 || error: Error generateOverallComment pull request: PR#7 | error=No result returned from generateSummaryPR
+    RESULT: undefined
+[S3a single] files=1 main=192.0.2.11 fallback=yes wall=21.0s mainRequests=2 fallbackRequests=0 () thrown=Cannot connect to API: Connect Timeout Error (attempted address: 192.0.2.11:443, timeout: 10000ms)
+    chunked=NO | logs: error: Error generateOverallComment pull request: PR#7 | error=Cannot connect to API: Connect Timeout Error (attempted address: 192.0.2.11:443, timeout: 10000ms) || error: Error generateOverallComment pull request: PR#7 | error=Cannot connect to API: Connect Timeout Error (attempted address: 192.0.2.11:443, timeout: 10000ms) || error: Error generateOverallComment pull request. Max retries exceeded: PR#7 | error=Cannot connect to API: Connect Timeout Error (attempted address: 192.0.2.11:443, timeout: 10000ms)
+    RESULT: undefined
