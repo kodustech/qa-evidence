@@ -1,0 +1,806 @@
+{
+ "raw-qa2570-graph-1927.json": [
+  {
+   "_id": "6b0b2b2e6304eb65905699c0",
+   "timestamp": "2026-11-28T19:27:41.312Z",
+   "level": "info",
+   "message": "[AST-GRAPH-JOB] Starting build for QA2570/qa2570-alpha",
+   "component": "AstGraphBuildJobProcessor",
+   "metadata": {
+    "component": "AstGraphBuildJobProcessor",
+    "level": "info",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b2e6304eb65905699c1",
+   "timestamp": "2026-11-28T19:27:41.354Z",
+   "level": "info",
+   "message": "[AST-GRAPH-JOB] Auth resolved for QA2570/qa2570-alpha (28ms)",
+   "component": "AstGraphBuildJobProcessor",
+   "metadata": {
+    "component": "AstGraphBuildJobProcessor",
+    "level": "info",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b2e6304eb65905699c2",
+   "timestamp": "2026-11-28T19:27:41.364Z",
+   "level": "info",
+   "message": "SandboxLeaseManager: acquire prKey=\"53995f0f-\u2026:e9250ae3-\u2026:graph:7e55af54-\u2026\" consumer=\"graph-build\"",
+   "component": "SandboxLeaseManager",
+   "metadata": {
+    "component": "SandboxLeaseManager",
+    "level": "info",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b2e6304eb65905699c3",
+   "timestamp": "2026-11-28T19:27:41.374Z",
+   "level": "info",
+   "message": "SandboxLeaseManager: creator path \u2014 creating sandbox prKey=\"53995f0f-\u2026:e9250ae3-\u2026:graph:7e55af54-\u2026\" consumer=\"graph-build\"",
+   "component": "SandboxLeaseManager",
+   "metadata": {
+    "component": "SandboxLeaseManager",
+    "level": "info",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b2e6304eb65905699c4",
+   "timestamp": "2026-11-28T19:27:41.375Z",
+   "level": "info",
+   "message": "[DEBUG] Creating E2B sandbox for PR#? branch=master",
+   "component": "E2BSandboxService",
+   "metadata": {
+    "component": "E2BSandboxService",
+    "level": "info",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b2e6304eb65905699c5",
+   "timestamp": "2026-11-28T19:27:41.777Z",
+   "level": "info",
+   "message": "[DEBUG] E2B sandbox created (template=true, id=iq2x6djiixnrsombf7gb0)",
+   "component": "E2BSandboxService",
+   "metadata": {
+    "component": "E2BSandboxService",
+    "level": "info",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b2e6304eb65905699c6",
+   "timestamp": "2026-11-28T19:27:41.783Z",
+   "level": "info",
+   "message": "[DEBUG] No E2B_PROXY_HOST configured, skipping proxy setup",
+   "component": "E2BSandboxService",
+   "metadata": {
+    "component": "E2BSandboxService",
+    "level": "info",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b2e6304eb65905699bb",
+   "timestamp": "2026-11-28T19:27:41.783Z",
+   "level": "info",
+   "message": "[egress] route=fixed_ip (rollout_off)",
+   "component": "E2BSandboxService",
+   "metadata": {
+    "component": "E2BSandboxService",
+    "level": "info",
+    "organizationId": "53995f0f-\u2026",
+    "teamId": "b4b48107-\u2026",
+    "tenantId": "53995f0f-\u2026"
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b316304eb65905699c9",
+   "timestamp": "2026-11-28T19:27:42.482Z",
+   "level": "info",
+   "message": "[DEBUG] Git clone starting: refspec=refs/heads/master localRef=cli-head cloneUrl=https://kodustech.github.io/qa-evidence/issues/2570/dc-ok/scm/qa2570/qa2570-alpha.git",
+   "component": "E2BSandboxService",
+   "metadata": {
+    "component": "E2BSandboxService",
+    "level": "info",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b316304eb65905699ca",
+   "timestamp": "2026-11-28T19:27:43.145Z",
+   "level": "error",
+   "message": "[AST-GRAPH-JOB] Build FAILED for QA2570/qa2570-alpha after 1778ms",
+   "component": "AstGraphBuildJobProcessor",
+   "metadata": {
+    "component": "AstGraphBuildJobProcessor",
+    "level": "error",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": {
+    "name": "CommandExitError",
+    "message": "exit status 128",
+    "stack": "CommandExitError: exit status 128\n    at CommandHandle.wait (/usr/src/app/node_modules/e2b/src/sandbox/commands/commandHandle.ts:178:13)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at E2BSandboxService.cloneRepository (/usr/src/app/libs/sandbox/infrastructure/providers/e2b-sandbox.service.ts:1463:29)\n    at E2BSandboxService.cloneWithEgressFallback (/usr/src/app/libs/sandbox/infrastructure/providers/e2b-sandbox.service.ts:1017:13)\n    at E2BSandboxService.createSandboxWithRepo (/usr/src/app/libs/sandbox/infrastructure/providers/e2b-sandbox.service.ts:1244:13)\n    at SandboxLeaseManager.createWithRetry (/usr/src/app/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts:1461:21)\n    at SandboxLeaseManager.handleCreatorPath (/usr/src/app/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts:1277:27)\n    at SandboxLeaseManager.acquire (/usr/src/app/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts:330:32)\n    at raceWithAbortSignal (/usr/src/app/libs/core/workflow/infrastructure/abort-signal-race.ts:50:16)"
+   }
+  },
+  {
+   "_id": "6b0b2b316304eb65905699cb",
+   "timestamp": "2026-11-28T19:27:43.175Z",
+   "level": "error",
+   "message": "Requeueing workflow job with its existing status",
+   "component": "WorkflowJobConsumer",
+   "metadata": {
+    "component": "WorkflowJobConsumer",
+    "level": "error",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": {
+    "name": "Error",
+    "message": "Repository graph build failed temporarily",
+    "stack": "Error: Repository graph build failed temporarily\n    at AstGraphBuildJobProcessor.process (/usr/src/app/libs/code-review/workflow/ast-graph-build-job.processor.ts:403:23)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at runWithTimeout (/usr/src/app/libs/core/workflow/infrastructure/run-with-timeout.ts:39:16)\n    at JobProcessorRouterService.process (/usr/src/app/libs/core/workflow/infrastructure/job-processor-router.service.ts:87:20)\n    at runActivity (/usr/src/app/libs/core/infrastructure/activity/activity-registry.ts:86:16)\n    at observability.runInSpan.workflow.component (/usr/src/app/libs/core/workflow/infrastructure/workflow-job-consumer.service.ts:282:21)\n    at /usr/src/app/libs/core/log/observability.service.ts:409:24\n    at /usr/src/app/libs/core/observability/telemetry.ts:193:30\n    at TelemetrySystem.withSpan (/usr/src/app/libs/core/observability/telemetry.ts:174:16)\n    at WorkflowJobConsumer.processWorkflowJob (/usr/src/app/libs/core/workflow/infrastructure/workflow-job-consumer.service.ts:269:16)\n    at WorkflowJobConsumer.handleWorkflowJob (/usr/src/app/libs/core/workflow/infrastructure/workflow-job-consumer.service.ts:123:20)\n    at target (/usr/src/app/node_modules/@nestjs/core/helpers/external-context-creator.js:74:28)\n    at /usr/src/app/node_modules/@nestjs/core/helpers/external-proxy.js:9:24\n    at /usr/src/app/node_modules/@golevelup/nestjs-rabbitmq/src/amqp/connection.ts:598:28"
+   }
+  },
+  {
+   "_id": "6b0b2b316304eb65905699cf",
+   "timestamp": "2026-11-28T19:27:43.236Z",
+   "level": "warn",
+   "message": "Message processing failed, retrying (1/5)",
+   "component": "RabbitMQErrorHandler",
+   "metadata": {
+    "component": "RabbitMQErrorHandler",
+    "level": "warn",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b436304eb65905699d6",
+   "timestamp": "2026-11-28T19:28:02.463Z",
+   "level": "info",
+   "message": "[AST-GRAPH-JOB] Starting build for QA2570/qa2570-alpha",
+   "component": "AstGraphBuildJobProcessor",
+   "metadata": {
+    "component": "AstGraphBuildJobProcessor",
+    "level": "info",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b436304eb65905699d7",
+   "timestamp": "2026-11-28T19:28:02.503Z",
+   "level": "info",
+   "message": "[AST-GRAPH-JOB] Auth resolved for QA2570/qa2570-alpha (25ms)",
+   "component": "AstGraphBuildJobProcessor",
+   "metadata": {
+    "component": "AstGraphBuildJobProcessor",
+    "level": "info",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b436304eb65905699d8",
+   "timestamp": "2026-11-28T19:28:02.510Z",
+   "level": "info",
+   "message": "SandboxLeaseManager: acquire prKey=\"5b57738c-\u2026:e9250ae3-\u2026:graph:07b7fb8a-\u2026\" consumer=\"graph-build\"",
+   "component": "SandboxLeaseManager",
+   "metadata": {
+    "component": "SandboxLeaseManager",
+    "level": "info",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b436304eb65905699d9",
+   "timestamp": "2026-11-28T19:28:02.519Z",
+   "level": "info",
+   "message": "SandboxLeaseManager: creator path \u2014 creating sandbox prKey=\"5b57738c-\u2026:e9250ae3-\u2026:graph:07b7fb8a-\u2026\" consumer=\"graph-build\"",
+   "component": "SandboxLeaseManager",
+   "metadata": {
+    "component": "SandboxLeaseManager",
+    "level": "info",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b436304eb65905699da",
+   "timestamp": "2026-11-28T19:28:02.520Z",
+   "level": "info",
+   "message": "[DEBUG] Creating E2B sandbox for PR#? branch=master",
+   "component": "E2BSandboxService",
+   "metadata": {
+    "component": "E2BSandboxService",
+    "level": "info",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b436304eb65905699db",
+   "timestamp": "2026-11-28T19:28:02.935Z",
+   "level": "info",
+   "message": "[DEBUG] E2B sandbox created (template=true, id=i5x6cyk6ark5hw3dh61lm)",
+   "component": "E2BSandboxService",
+   "metadata": {
+    "component": "E2BSandboxService",
+    "level": "info",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b436304eb65905699d1",
+   "timestamp": "2026-11-28T19:28:02.936Z",
+   "level": "info",
+   "message": "[egress] route=fixed_ip (rollout_off)",
+   "component": "E2BSandboxService",
+   "metadata": {
+    "component": "E2BSandboxService",
+    "level": "info",
+    "organizationId": "5b57738c-\u2026",
+    "teamId": "eafa0c44-\u2026",
+    "tenantId": "5b57738c-\u2026"
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b436304eb65905699dc",
+   "timestamp": "2026-11-28T19:28:02.936Z",
+   "level": "info",
+   "message": "[DEBUG] No E2B_PROXY_HOST configured, skipping proxy setup",
+   "component": "E2BSandboxService",
+   "metadata": {
+    "component": "E2BSandboxService",
+    "level": "info",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b466304eb65905699df",
+   "timestamp": "2026-11-28T19:28:04.398Z",
+   "level": "info",
+   "message": "[DEBUG] Git clone starting: refspec=refs/heads/master localRef=cli-head cloneUrl=https://kodustech.github.io/qa-evidence/issues/2570/dc-ok/scm/qa2570/qa2570-alpha.git",
+   "component": "E2BSandboxService",
+   "metadata": {
+    "component": "E2BSandboxService",
+    "level": "info",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b466304eb65905699e0",
+   "timestamp": "2026-11-28T19:28:05.445Z",
+   "level": "error",
+   "message": "[AST-GRAPH-JOB] Build FAILED for QA2570/qa2570-alpha after 2981ms",
+   "component": "AstGraphBuildJobProcessor",
+   "metadata": {
+    "component": "AstGraphBuildJobProcessor",
+    "level": "error",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": {
+    "name": "CommandExitError",
+    "message": "exit status 128",
+    "stack": "CommandExitError: exit status 128\n    at CommandHandle.wait (/usr/src/app/node_modules/e2b/src/sandbox/commands/commandHandle.ts:178:13)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at E2BSandboxService.cloneRepository (/usr/src/app/libs/sandbox/infrastructure/providers/e2b-sandbox.service.ts:1463:29)\n    at E2BSandboxService.cloneWithEgressFallback (/usr/src/app/libs/sandbox/infrastructure/providers/e2b-sandbox.service.ts:1017:13)\n    at E2BSandboxService.createSandboxWithRepo (/usr/src/app/libs/sandbox/infrastructure/providers/e2b-sandbox.service.ts:1244:13)\n    at SandboxLeaseManager.createWithRetry (/usr/src/app/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts:1461:21)\n    at SandboxLeaseManager.handleCreatorPath (/usr/src/app/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts:1277:27)\n    at SandboxLeaseManager.acquire (/usr/src/app/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts:330:32)\n    at raceWithAbortSignal (/usr/src/app/libs/core/workflow/infrastructure/abort-signal-race.ts:50:16)"
+   }
+  },
+  {
+   "_id": "6b0b2b466304eb65905699e1",
+   "timestamp": "2026-11-28T19:28:05.463Z",
+   "level": "error",
+   "message": "Requeueing workflow job with its existing status",
+   "component": "WorkflowJobConsumer",
+   "metadata": {
+    "component": "WorkflowJobConsumer",
+    "level": "error",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": {
+    "name": "Error",
+    "message": "Repository graph build failed temporarily",
+    "stack": "Error: Repository graph build failed temporarily\n    at AstGraphBuildJobProcessor.process (/usr/src/app/libs/code-review/workflow/ast-graph-build-job.processor.ts:403:23)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at runWithTimeout (/usr/src/app/libs/core/workflow/infrastructure/run-with-timeout.ts:39:16)\n    at JobProcessorRouterService.process (/usr/src/app/libs/core/workflow/infrastructure/job-processor-router.service.ts:87:20)\n    at runActivity (/usr/src/app/libs/core/infrastructure/activity/activity-registry.ts:86:16)\n    at observability.runInSpan.workflow.component (/usr/src/app/libs/core/workflow/infrastructure/workflow-job-consumer.service.ts:282:21)\n    at /usr/src/app/libs/core/log/observability.service.ts:409:24\n    at /usr/src/app/libs/core/observability/telemetry.ts:193:30\n    at TelemetrySystem.withSpan (/usr/src/app/libs/core/observability/telemetry.ts:174:16)\n    at WorkflowJobConsumer.processWorkflowJob (/usr/src/app/libs/core/workflow/infrastructure/workflow-job-consumer.service.ts:269:16)\n    at WorkflowJobConsumer.handleWorkflowJob (/usr/src/app/libs/core/workflow/infrastructure/workflow-job-consumer.service.ts:123:20)\n    at target (/usr/src/app/node_modules/@nestjs/core/helpers/external-context-creator.js:74:28)\n    at /usr/src/app/node_modules/@nestjs/core/helpers/external-proxy.js:9:24\n    at /usr/src/app/node_modules/@golevelup/nestjs-rabbitmq/src/amqp/connection.ts:598:28"
+   }
+  },
+  {
+   "_id": "6b0b2b466304eb65905699e5",
+   "timestamp": "2026-11-28T19:28:05.517Z",
+   "level": "warn",
+   "message": "Message processing failed, retrying (1/5)",
+   "component": "RabbitMQErrorHandler",
+   "metadata": {
+    "component": "RabbitMQErrorHandler",
+    "level": "warn",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": null
+  }
+ ],
+ "raw-1927-all.json": [
+  {
+   "_id": "6b0b2b316304eb65905699c9",
+   "timestamp": "2026-11-28T19:27:42.482Z",
+   "level": "info",
+   "message": "[DEBUG] Git clone starting: refspec=refs/heads/master localRef=cli-head cloneUrl=https://kodustech.github.io/qa-evidence/issues/2570/dc-ok/scm/qa2570/qa2570-alpha.git",
+   "component": "E2BSandboxService",
+   "metadata": {
+    "component": "E2BSandboxService",
+    "level": "info",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "attributes": {
+    "refspec": "refs/heads/master",
+    "localRef": "cli-head",
+    "cloneUrl": "https://kodustech.github.io/qa-evidence/issues/2570/dc-ok/scm/qa2570/qa2570-alpha.git",
+    "platform": "BITBUCKET",
+    "hasProxy": false,
+    "hasAuth": true,
+    "component": "E2BSandboxService",
+    "originalCorrelationId": null
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b319cfe72687f837f00",
+   "timestamp": "2026-11-28T19:27:43.073Z",
+   "level": "error",
+   "message": "Failed to create GitHub integration",
+   "component": "GithubService",
+   "metadata": {
+    "component": "GithubService",
+    "level": "error",
+    "organizationId": "f19f7388-\u2026",
+    "teamId": "569519cd-\u2026",
+    "tenantId": "f19f7388-\u2026"
+   },
+   "attributes": {
+    "organizationAndTeamData": {
+     "organizationId": "f19f7388-\u2026",
+     "teamId": "569519cd-\u2026"
+    },
+    "authMode": "token",
+    "host": "https://important-designer-promptly-partnerships.trycloudflare.com/gh-ratelimit",
+    "component": "GithubService",
+    "organizationId": "f19f7388-\u2026",
+    "teamId": "569519cd-\u2026",
+    "originalCorrelationId": null
+   },
+   "error": {
+    "name": "ServiceUnavailableException",
+    "message": "GitHub is rate-limiting Kodus (403). Try again in a few minutes.",
+    "stack": "ServiceUnavailableException: GitHub is rate-limiting Kodus (403). Try again in a few minutes.\n    at toIntegrationLinkError (/usr/src/app/libs/platform/infrastructure/adapters/services/integration-link-error.ts:218:16)\n    at GithubService.authenticateWithToken (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:1000:41)\n    at GithubService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:609:23)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+   }
+  },
+  {
+   "_id": "6b0b2b319cfe72687f837f03",
+   "timestamp": "2026-11-28T19:27:43.074Z",
+   "level": "error",
+   "message": "[503] Service Unavailable: GitHub is rate-limiting Kodus (403). Try again in a few minutes.",
+   "component": "ExceptionsFilter",
+   "metadata": {
+    "component": "ExceptionsFilter",
+    "level": "error",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "attributes": {
+    "path": "/code-management/auth-integration",
+    "method": "POST",
+    "status": 503,
+    "requestId": "399eda70-\u2026",
+    "exceptionType": "ServiceUnavailableException",
+    "component": "ExceptionsFilter",
+    "originalCorrelationId": null
+   },
+   "error": {
+    "name": "ServiceUnavailableException",
+    "message": "GitHub is rate-limiting Kodus (403). Try again in a few minutes.",
+    "stack": "ServiceUnavailableException: GitHub is rate-limiting Kodus (403). Try again in a few minutes.\n    at toIntegrationLinkError (/usr/src/app/libs/platform/infrastructure/adapters/services/integration-link-error.ts:218:16)\n    at GithubService.authenticateWithToken (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:1000:41)\n    at GithubService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:609:23)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+   }
+  },
+  {
+   "_id": "6b0b2b316304eb65905699ca",
+   "timestamp": "2026-11-28T19:27:43.145Z",
+   "level": "error",
+   "message": "[AST-GRAPH-JOB] Build FAILED for QA2570/qa2570-alpha after 1778ms",
+   "component": "AstGraphBuildJobProcessor",
+   "metadata": {
+    "component": "AstGraphBuildJobProcessor",
+    "level": "error",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "attributes": {
+    "jobId": "7e55af54-\u2026",
+    "repositoryId": "e9250ae3-\u2026",
+    "sandboxId": null,
+    "durationMs": 1778,
+    "classification": "RETRYABLE",
+    "component": "AstGraphBuildJobProcessor",
+    "originalCorrelationId": null
+   },
+   "error": {
+    "name": "CommandExitError",
+    "message": "exit status 128",
+    "stack": "CommandExitError: exit status 128\n    at CommandHandle.wait (/usr/src/app/node_modules/e2b/src/sandbox/commands/commandHandle.ts:178:13)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at E2BSandboxService.cloneRepository (/usr/src/app/libs/sandbox/infrastructure/providers/e2b-sandbox.service.ts:1463:29)\n    at E2BSandboxService.cloneWithEgressFallback (/usr/src/app/libs/sandbox/infrastructure/providers/e2b-sandbox.service.ts:1017:13)\n    at E2BSandboxService.createSandboxWithRepo (/usr/src/app/libs/sandbox/infrastructure/providers/e2b-sandbox.service.ts:1244:13)\n    at SandboxLeaseManager.createWithRetry (/usr/src/app/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts:1461:21)\n    at SandboxLeaseManager.handleCreatorPath (/usr/src/app/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts:1277:27)\n    at SandboxLeaseManager.acquire (/usr/src/app/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts:330:32)\n    at raceWithAbortSignal (/usr/src/app/libs/core/workflow/infrastructure/abort-signal-race.ts:50:16)"
+   }
+  },
+  {
+   "_id": "6b0b2b316304eb65905699cb",
+   "timestamp": "2026-11-28T19:27:43.175Z",
+   "level": "error",
+   "message": "Requeueing workflow job with its existing status",
+   "component": "WorkflowJobConsumer",
+   "metadata": {
+    "component": "WorkflowJobConsumer",
+    "level": "error",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "attributes": {
+    "messageId": "290469bc-\u2026",
+    "jobId": "7e55af54-\u2026",
+    "correlationId": "b4b48107-\u2026",
+    "queueName": "workflow.jobs.ast_graph_build.queue",
+    "component": "WorkflowJobConsumer",
+    "originalCorrelationId": "b4b48107-\u2026"
+   },
+   "error": {
+    "name": "Error",
+    "message": "Repository graph build failed temporarily",
+    "stack": "Error: Repository graph build failed temporarily\n    at AstGraphBuildJobProcessor.process (/usr/src/app/libs/code-review/workflow/ast-graph-build-job.processor.ts:403:23)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at runWithTimeout (/usr/src/app/libs/core/workflow/infrastructure/run-with-timeout.ts:39:16)\n    at JobProcessorRouterService.process (/usr/src/app/libs/core/workflow/infrastructure/job-processor-router.service.ts:87:20)\n    at runActivity (/usr/src/app/libs/core/infrastructure/activity/activity-registry.ts:86:16)\n    at observability.runInSpan.workflow.component (/usr/src/app/libs/core/workflow/infrastructure/workflow-job-consumer.service.ts:282:21)\n    at /usr/src/app/libs/core/log/observability.service.ts:409:24\n    at /usr/src/app/libs/core/observability/telemetry.ts:193:30\n    at TelemetrySystem.withSpan (/usr/src/app/libs/core/observability/telemetry.ts:174:16)\n    at WorkflowJobConsumer.processWorkflowJob (/usr/src/app/libs/core/workflow/infrastructure/workflow-job-consumer.service.ts:269:16)\n    at WorkflowJobConsumer.handleWorkflowJob (/usr/src/app/libs/core/workflow/infrastructure/workflow-job-consumer.service.ts:123:20)\n    at target (/usr/src/app/node_modules/@nestjs/core/helpers/external-context-creator.js:74:28)\n    at /usr/src/app/node_modules/@nestjs/core/helpers/external-proxy.js:9:24\n    at /usr/src/app/node_modules/@golevelup/nestjs-rabbitmq/src/amqp/connection.ts:598:28"
+   }
+  },
+  {
+   "_id": "6b0b2b316304eb65905699cc",
+   "timestamp": "2026-11-28T19:27:43.186Z",
+   "level": "info",
+   "message": "[TRACE] workflow.job.consume",
+   "component": "observability",
+   "metadata": {
+    "component": "observability",
+    "level": "info",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "attributes": {
+    "traceId": "trace_mx0qps62_00p0oc",
+    "spanId": "span_mx0syebc_0.5jmjv3xzh9a",
+    "duration": "1882ms",
+    "status": "error",
+    "component": "observability",
+    "originalCorrelationId": null
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b316304eb65905699cd",
+   "timestamp": "2026-11-28T19:27:43.234Z",
+   "level": "info",
+   "message": "Task protection disabled",
+   "component": "KodusApp",
+   "metadata": {
+    "component": "KodusApp",
+    "level": "info",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "attributes": {
+    "component": "KodusApp",
+    "originalCorrelationId": null
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b316304eb65905699ce",
+   "timestamp": "2026-11-28T19:27:43.235Z",
+   "level": "error",
+   "message": "Error processing message on handler [handleAstGraphBuildJob]",
+   "component": "KodusApp",
+   "metadata": {
+    "component": "KodusApp",
+    "level": "error",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "attributes": {
+    "component": "KodusApp",
+    "originalCorrelationId": null
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b316304eb65905699cf",
+   "timestamp": "2026-11-28T19:27:43.236Z",
+   "level": "warn",
+   "message": "Message processing failed, retrying (1/5)",
+   "component": "RabbitMQErrorHandler",
+   "metadata": {
+    "component": "RabbitMQErrorHandler",
+    "level": "warn",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "attributes": {
+    "messageId": "290469bc-\u2026",
+    "routingKey": "workflow.jobs.created.AST_GRAPH_BUILD",
+    "retryCount": 1,
+    "delayMs": 1879,
+    "error": "Repository graph build failed temporarily",
+    "component": "RabbitMQErrorHandler",
+    "originalCorrelationId": null
+   },
+   "error": null
+  }
+ ],
+ "raw-graphproc-since-deploy.json": [
+  {
+   "_id": "6b0b2b2e6304eb65905699c0",
+   "timestamp": "2026-11-28T19:27:41.312Z",
+   "level": "info",
+   "message": "[AST-GRAPH-JOB] Starting build for QA2570/qa2570-alpha",
+   "component": "AstGraphBuildJobProcessor"
+  },
+  {
+   "_id": "6b0b2b2e6304eb65905699c1",
+   "timestamp": "2026-11-28T19:27:41.354Z",
+   "level": "info",
+   "message": "[AST-GRAPH-JOB] Auth resolved for QA2570/qa2570-alpha (28ms)",
+   "component": "AstGraphBuildJobProcessor"
+  },
+  {
+   "_id": "6b0b2b316304eb65905699ca",
+   "timestamp": "2026-11-28T19:27:43.145Z",
+   "level": "error",
+   "message": "[AST-GRAPH-JOB] Build FAILED for QA2570/qa2570-alpha after 1778ms",
+   "component": "AstGraphBuildJobProcessor"
+  },
+  {
+   "_id": "6b0b2b436304eb65905699d6",
+   "timestamp": "2026-11-28T19:28:02.463Z",
+   "level": "info",
+   "message": "[AST-GRAPH-JOB] Starting build for QA2570/qa2570-alpha",
+   "component": "AstGraphBuildJobProcessor"
+  },
+  {
+   "_id": "6b0b2b436304eb65905699d7",
+   "timestamp": "2026-11-28T19:28:02.503Z",
+   "level": "info",
+   "message": "[AST-GRAPH-JOB] Auth resolved for QA2570/qa2570-alpha (25ms)",
+   "component": "AstGraphBuildJobProcessor"
+  },
+  {
+   "_id": "6b0b2b466304eb65905699e0",
+   "timestamp": "2026-11-28T19:28:05.445Z",
+   "level": "error",
+   "message": "[AST-GRAPH-JOB] Build FAILED for QA2570/qa2570-alpha after 2981ms",
+   "component": "AstGraphBuildJobProcessor"
+  },
+  {
+   "_id": "6b0b31be6304eb6590569b4e",
+   "timestamp": "2026-11-28T19:55:40.357Z",
+   "level": "info",
+   "message": "[AST-GRAPH-JOB] Starting build for QA2570/qa2570-alpha",
+   "component": "AstGraphBuildJobProcessor"
+  },
+  {
+   "_id": "6b0b31be6304eb6590569b4f",
+   "timestamp": "2026-11-28T19:55:40.390Z",
+   "level": "info",
+   "message": "[AST-GRAPH-JOB] Auth resolved for QA2570/qa2570-alpha (21ms)",
+   "component": "AstGraphBuildJobProcessor"
+  },
+  {
+   "_id": "6b0b31be6304eb6590569b59",
+   "timestamp": "2026-11-28T19:55:42.068Z",
+   "level": "error",
+   "message": "[AST-GRAPH-JOB] Build FAILED for QA2570/qa2570-alpha after 1709ms",
+   "component": "AstGraphBuildJobProcessor"
+  }
+ ],
+ "raw-consumer-1927-1956.json": [
+  {
+   "_id": "6b0b2b316304eb65905699cb",
+   "timestamp": "2026-11-28T19:27:43.175Z",
+   "level": "error",
+   "message": "Requeueing workflow job with its existing status",
+   "component": "WorkflowJobConsumer",
+   "metadata": {
+    "component": "WorkflowJobConsumer",
+    "level": "error",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": {
+    "name": "Error",
+    "message": "Repository graph build failed temporarily",
+    "stack": "Error: Repository graph build failed temporarily\n    at AstGraphBuildJobProcessor.process (/usr/src/app/libs/code-review/workflow/ast-graph-build-job.processor.ts:403:23)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at runWithTimeout (/usr/src/app/libs/core/workflow/infrastructure/run-with-timeout.ts:39:16)\n    at JobProcessorRouterService.process (/usr/src/app/libs/core/workflow/infrastructure/job-processor-router.service.ts:87:20)\n    at runActivity (/usr/src/app/libs/core/infrastructure/activity/activity-registry.ts:86:16)\n    at observability.runInSpan.workflow.component (/usr/src/app/libs/core/workflow/infrastructure/workflow-job-consumer.service.ts:282:21)\n    at /usr/src/app/libs/core/log/observability.service.ts:409:24\n    at /usr/src/app/libs/core/observability/telemetry.ts:193:30\n    at TelemetrySystem.withSpan (/usr/src/app/libs/core/observability/telemetry.ts:174:16)\n    at WorkflowJobConsumer.processWorkflowJob (/usr/src/app/libs/core/workflow/infrastructure/workflow-job-consumer.service.ts:269:16)\n    at WorkflowJobConsumer.handleWorkflowJob (/usr/src/app/libs/core/workflow/infrastructure/workflow-job-consumer.service.ts:123:20)\n    at target (/usr/src/app/node_modules/@nestjs/core/helpers/external-context-creator.js:74:28)\n    at /usr/src/app/node_modules/@nestjs/core/helpers/external-proxy.js:9:24\n    at /usr/src/app/node_modules/@golevelup/nestjs-rabbitmq/src/amqp/connection.ts:598:28"
+   }
+  },
+  {
+   "_id": "6b0b2b316304eb65905699cf",
+   "timestamp": "2026-11-28T19:27:43.236Z",
+   "level": "warn",
+   "message": "Message processing failed, retrying (1/5)",
+   "component": "RabbitMQErrorHandler",
+   "metadata": {
+    "component": "RabbitMQErrorHandler",
+    "level": "warn",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b2b466304eb65905699e1",
+   "timestamp": "2026-11-28T19:28:05.463Z",
+   "level": "error",
+   "message": "Requeueing workflow job with its existing status",
+   "component": "WorkflowJobConsumer",
+   "metadata": {
+    "component": "WorkflowJobConsumer",
+    "level": "error",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": {
+    "name": "Error",
+    "message": "Repository graph build failed temporarily",
+    "stack": "Error: Repository graph build failed temporarily\n    at AstGraphBuildJobProcessor.process (/usr/src/app/libs/code-review/workflow/ast-graph-build-job.processor.ts:403:23)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at runWithTimeout (/usr/src/app/libs/core/workflow/infrastructure/run-with-timeout.ts:39:16)\n    at JobProcessorRouterService.process (/usr/src/app/libs/core/workflow/infrastructure/job-processor-router.service.ts:87:20)\n    at runActivity (/usr/src/app/libs/core/infrastructure/activity/activity-registry.ts:86:16)\n    at observability.runInSpan.workflow.component (/usr/src/app/libs/core/workflow/infrastructure/workflow-job-consumer.service.ts:282:21)\n    at /usr/src/app/libs/core/log/observability.service.ts:409:24\n    at /usr/src/app/libs/core/observability/telemetry.ts:193:30\n    at TelemetrySystem.withSpan (/usr/src/app/libs/core/observability/telemetry.ts:174:16)\n    at WorkflowJobConsumer.processWorkflowJob (/usr/src/app/libs/core/workflow/infrastructure/workflow-job-consumer.service.ts:269:16)\n    at WorkflowJobConsumer.handleWorkflowJob (/usr/src/app/libs/core/workflow/infrastructure/workflow-job-consumer.service.ts:123:20)\n    at target (/usr/src/app/node_modules/@nestjs/core/helpers/external-context-creator.js:74:28)\n    at /usr/src/app/node_modules/@nestjs/core/helpers/external-proxy.js:9:24\n    at /usr/src/app/node_modules/@golevelup/nestjs-rabbitmq/src/amqp/connection.ts:598:28"
+   }
+  },
+  {
+   "_id": "6b0b2b466304eb65905699e5",
+   "timestamp": "2026-11-28T19:28:05.517Z",
+   "level": "warn",
+   "message": "Message processing failed, retrying (1/5)",
+   "component": "RabbitMQErrorHandler",
+   "metadata": {
+    "component": "RabbitMQErrorHandler",
+    "level": "warn",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b31be6304eb6590569b5a",
+   "timestamp": "2026-11-28T19:55:42.093Z",
+   "level": "error",
+   "message": "Requeueing workflow job with its existing status",
+   "component": "WorkflowJobConsumer",
+   "metadata": {
+    "component": "WorkflowJobConsumer",
+    "level": "error",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": {
+    "name": "Error",
+    "message": "Repository graph build failed temporarily",
+    "stack": "Error: Repository graph build failed temporarily\n    at AstGraphBuildJobProcessor.process (/usr/src/app/libs/code-review/workflow/ast-graph-build-job.processor.ts:403:23)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at runWithTimeout (/usr/src/app/libs/core/workflow/infrastructure/run-with-timeout.ts:39:16)\n    at JobProcessorRouterService.process (/usr/src/app/libs/core/workflow/infrastructure/job-processor-router.service.ts:87:20)\n    at runActivity (/usr/src/app/libs/core/infrastructure/activity/activity-registry.ts:86:16)\n    at observability.runInSpan.workflow.component (/usr/src/app/libs/core/workflow/infrastructure/workflow-job-consumer.service.ts:282:21)\n    at /usr/src/app/libs/core/log/observability.service.ts:409:24\n    at /usr/src/app/libs/core/observability/telemetry.ts:193:30\n    at TelemetrySystem.withSpan (/usr/src/app/libs/core/observability/telemetry.ts:174:16)\n    at WorkflowJobConsumer.processWorkflowJob (/usr/src/app/libs/core/workflow/infrastructure/workflow-job-consumer.service.ts:269:16)\n    at WorkflowJobConsumer.handleWorkflowJob (/usr/src/app/libs/core/workflow/infrastructure/workflow-job-consumer.service.ts:123:20)\n    at target (/usr/src/app/node_modules/@nestjs/core/helpers/external-context-creator.js:74:28)\n    at /usr/src/app/node_modules/@nestjs/core/helpers/external-proxy.js:9:24\n    at /usr/src/app/node_modules/@golevelup/nestjs-rabbitmq/src/amqp/connection.ts:598:28"
+   }
+  },
+  {
+   "_id": "6b0b31be6304eb6590569b5e",
+   "timestamp": "2026-11-28T19:55:42.152Z",
+   "level": "warn",
+   "message": "Message processing failed, retrying (1/5)",
+   "component": "RabbitMQErrorHandler",
+   "metadata": {
+    "component": "RabbitMQErrorHandler",
+    "level": "warn",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b31cd20b358087737ea95",
+   "timestamp": "2026-11-28T19:55:57.092Z",
+   "level": "info",
+   "message": "Shutdown signal SIGTERM received. Waiting for active jobs...",
+   "component": "WorkflowJobConsumer",
+   "metadata": {
+    "component": "WorkflowJobConsumer",
+    "level": "info",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": null
+  },
+  {
+   "_id": "6b0b31cd20b358087737ea96",
+   "timestamp": "2026-11-28T19:55:57.093Z",
+   "level": "info",
+   "message": "All active jobs drained before shutdown timeout",
+   "component": "WorkflowJobConsumer",
+   "metadata": {
+    "component": "WorkflowJobConsumer",
+    "level": "info",
+    "organizationId": "unknown",
+    "teamId": "unknown",
+    "tenantId": "unknown"
+   },
+   "error": null
+  }
+ ],
+ "note": "Read-only QA observability_logs_ts queries, 2026-11-28 (UUIDs truncated). Graph jobs since the 18:24Z deploy: 3 AST_GRAPH_BUILD (another QA item, unreachable Bitbucket DC clone URL), all FAILED RETRYABLE, retry (1/5) published, inbox rows READY attempts=1, no second Starting build afterwards."
+}
