@@ -1,0 +1,85 @@
+{
+ "steps": [
+  {
+   "label": "creating-workspace",
+   "url": "/setup/creating-workspace",
+   "docSW": 375,
+   "rootSW": 375,
+   "header": 375,
+   "ovf": 0,
+   "cta": {
+    "inX": true,
+    "inY": true,
+    "hit": true,
+    "disabled": false
+   }
+  },
+  {
+   "label": "marketing-survey",
+   "url": "/setup/marketing-survey",
+   "docSW": 375,
+   "rootSW": 375,
+   "header": 375,
+   "ovf": 0,
+   "cta": {
+    "inX": true,
+    "inY": true,
+    "hit": true,
+    "disabled": false
+   }
+  },
+  {
+   "label": "connecting-git-tool",
+   "url": "/setup/connecting-git-tool",
+   "docSW": 375,
+   "rootSW": 375,
+   "header": 375,
+   "ovf": 0,
+   "cta": {
+    "inX": true,
+    "inY": true,
+    "hit": true,
+    "disabled": false
+   }
+  },
+  {
+   "label": "no-repositories",
+   "docSW": 375,
+   "rootSW": 375,
+   "header": 375,
+   "ovf": 0,
+   "cta": {
+    "inX": true,
+    "hit": true
+   }
+  },
+  {
+   "label": "organization-account-required",
+   "docSW": 375,
+   "rootSW": 375,
+   "header": 375,
+   "ovf": 0,
+   "cta": {
+    "inX": true,
+    "hit": true
+   }
+  }
+ ],
+ "creatingSaves": [
+  "PATCH /api/proxy/api/organization/update-infos 200",
+  "POST /api/proxy/api/organization-parameters/create-or-update 201"
+ ],
+ "marketingSaves": [
+  "PATCH /api/proxy/api/user/marketing-survey 204"
+ ],
+ "console": [
+  {
+   "type": "warning",
+   "text": "[PostHog.js] Events are being dropped because the user agent looks like a bot. Set `opt_out_useragent_filter: true` to capture them, e.g. in end-to-end tests. Note that logs from `captureLog` are not subject to this filter."
+  },
+  {
+   "type": "warning",
+   "text": "The resource https://qa.web.kodus.io/_next/static/chunks/3qlgxpcc3ulk8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+  }
+ ]
+}
