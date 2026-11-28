@@ -1,0 +1,13 @@
+Parent 2348b48c6 with the merge's two spec files copied in. Command: npx jest <controller spec> <handler spec> --verbose
+Test Suites: 2 failed, 2 total
+Tests:       10 failed, 79 passed, 89 total
+  ● CodeReviewConfigLogHandler — deterministic units › resolveAgainstParent › fills a key the delta leaves out from the parent, not the defaults
+  ● CodeReviewConfigLogHandler — deterministic units › resolveAgainstParent › overlays the delta on top of the defaults (nested merge preserved)
+  ● CodeReviewConfigLogHandler — deterministic units › resolveAgainstParent › returns the defaults unchanged when the delta is null
+  ● CodeReviewConfigLogHandler › general settings › does not log a repository override equal to its parent
+  ● CodeReviewConfigLogHandler › general settings › logs a repository toggle while the global level is off
+  ● ParametersController › createOrUpdate with code_review_config › rejects "false" and saves nothing
+  ● ParametersController › createOrUpdate with code_review_config › rejects "off" and saves nothing
+  ● ParametersController › createOrUpdate with code_review_config › rejects [false] and saves nothing
+  ● ParametersController › createOrUpdate with code_review_config › rejects a string block and saves nothing
+  ● ParametersController › createOrUpdate with code_review_config › rejects an unknown key and saves nothing
