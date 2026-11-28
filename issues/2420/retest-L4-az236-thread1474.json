@@ -1,0 +1,20 @@
+{
+ "threadId": 1474,
+ "comments": [
+  {
+   "id": 1,
+   "parentCommentId": 0,
+   "content": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n**PR title is not scoped with the [qa2420-file] prefix and module**\n\n`/qa2420/MembershipBilling.cs` \u2014 \"update\" does not identify the module or the change. Retitle it to start with the required prefix and module, e.g. `[qa2420-file] billing: add monthly fee, check-in summary and average dues`.\n\n**Also found in:**\n- `/qa2420/AverageDues.cs`\n\nKody rule violation: [QA2420 clear scoped PR title \\(file scope\\)](https://qa.web.kodus.io/settings/code-review/2007810a-9897-407b-accc-6d8498dc36bb/kody-rules/87393f42-23e6-4000-a27b-2453162b96cc?teamId=1da33d1a-4549-4f9b-9460-f1e6aa2538d0)\n\n<details>\n<summary>Prompt for LLM</summary>\n\n````text\nPR title is not scoped with the [qa2420-file] prefix and module\n\n`/qa2420/MembershipBilling.cs` \u2014 The PR title is \"update\", which does not identify the module or the change. Retitle it to start with the required prefix followed by the module, e.g. `[qa2420-file] billing: add monthly fee, check-in summary and average dues`.\n\n**Also found in:**\n- `/qa2420/AverageDues.cs`\n\nKody rule violation: [QA2420 clear scoped PR title \\(file scope\\)](https://qa.web.kodus.io/settings/code-review/2007810a-9897-407b-accc-6d8498dc36bb/kody-rules/87393f42-23e6-4000-a27b-2453162b96cc?teamId=1da33d1a-4549-4f9b-9460-f1e6aa2538d0)\n````\n\n</details>\n\n<!-- kody-codereview -->\n&#8203;"
+  },
+  {
+   "id": 2,
+   "parentCommentId": 1,
+   "content": "@kody which Kody Rule is this comment about, and what is its rule id?"
+  },
+  {
+   "id": 3,
+   "parentCommentId": 0,
+   "content": "The comment is tied to this rule:\n\n**Rule:** QA2420 clear scoped PR title (file scope)\n**Rule ID:** `87393f42-23e6-4000-a27b-2453162b96cc`\n**Severity:** high \u2014 **Scope:** file \u2014 **Status:** active\n**Path:** `qa2420/**` (therefore it fires against files like `/qa2420/MembershipBilling.cs` and `/qa2420/AverageDues.cs`)\n\nRule text: *\"Write a clear, scoped PR title: the pull request title must start with `[qa2420-file]` followed by the module it changes (for example `[qa2420-file] billing: add dues average`). A title like `update` violates this rule. This is about the PR title, not about any line of code.\"*\n\nLink to it:\n\nOne thing worth flagging while I was looking it up: there is a second, overlapping rule in this repo \u2014 **\"QA2420 PR title prefix\"** (`e6aafe5a-a15f-48f9-9640-ea3d588ddee2`), pull-request scope, which requires the title to start with `[qa2420]` instead of `[qa2420-file]`. So the two rules demand different prefixes for the same title, and the current PR title (\"update\") fails both.\n\n<!-- kody-codereview -->\n<!-- kody-conversation -->"
+  }
+ ]
+}
