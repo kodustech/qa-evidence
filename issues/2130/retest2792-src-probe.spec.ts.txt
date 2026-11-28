@@ -1,0 +1,80 @@
+// #2130 retest, harness B: the BYOK connection Test (real TestByokConnectionUseCase.execute
+// -> real probeSlotCall -> real provider adapter) against the same stub body the review
+// sees (real LLM.run one-shot, no fallback). Same stub host per row, so both surfaces read
+// the same HTTP response. Only DNS (URL guard) and the transport are stubbed.
+jest.mock('@libs/common/utils/crypto', () => ({ decrypt: (v: string) => v, encrypt: (v: string) => v }));
+jest.mock('dns/promises', () => ({ lookup: jest.fn().mockResolvedValue([{ address: '203.0.113.10', family: 4 }]) }));
+import * as fs from 'fs';
+import { z } from 'zod';
+import { LLM } from '@libs/llm/llm';
+import { classifyLLMError } from '@libs/llm/error-classifier';
+import '@libs/llm/providers';
+import { TestByokConnectionUseCase } from '@libs/organization/application/use-cases/organizationParameters/test-byok-connection.use-case';
+import * as stub from './stub';
+
+jest.setTimeout(300_000);
+const OUT = process.env.QA_OUT as string;
+const out: string[] = [];
+const schema = z.object({ description: z.string() });
+const g = (code: number, status: string, message: string, details?: any[]) => ({ error: { code, message, status, ...(details ? { details } : {}) } });
+const gq = (quotaId: string) => [{ '@type': 'type.googleapis.com/google.rpc.QuotaFailure', violations: [{ quotaMetric: 'generativelanguage.googleapis.com/generate_content_paid_tier_input_token_count', quotaId }] }];
+const ant = (message: string) => ({ type: 'error', error: { type: 'invalid_request_error', message } });
+const oai = (message: string, type = 'invalid_request_error', code: string | null = null) => ({ error: { message, type, code } });
+const GOOGLE_PM = 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_paid_tier_input_token_count, limit: 2000000, model: gemini-3.8-flash\nPlease retry in 17.32s.';
+
+type Row = { id: string; provider: 'openai_compatible' | 'google_gemini' | 'anthropic'; status: number; body: any; what: string };
+const ROWS: Row[] = [
+    { id: 'B1', provider: 'google_gemini', status: 429, body: g(429, 'RESOURCE_EXHAUSTED', GOOGLE_PM), what: 'Google per-minute, message only ("retry in 17.32s")' },
+    { id: 'B2', provider: 'openai_compatible', status: 429, body: g(429, 'RESOURCE_EXHAUSTED', GOOGLE_PM), what: 'same, OpenAI-compatible wire' },
+    { id: 'B3', provider: 'google_gemini', status: 429, body: g(429, 'RESOURCE_EXHAUSTED', 'Resource has been exhausted (e.g. check quota).', [...gq('GenerateContentPaidTierInputTokensPerModelPerMinute'), { '@type': 'type.googleapis.com/google.rpc.RetryInfo', retryDelay: '20s' }]), what: 'Google structured PerMinute quotaId + RetryInfo, no delay text' },
+    { id: 'B4', provider: 'google_gemini', status: 429, body: g(429, 'RESOURCE_EXHAUSTED', 'You exceeded your current quota, please check your plan and billing details.'), what: 'Google billing, no delay (spent key)' },
+    { id: 'B5', provider: 'google_gemini', status: 429, body: g(429, 'RESOURCE_EXHAUSTED', 'You exceeded your current quota, please check your plan and billing details. Please retry in 61s.'), what: 'Google "retry in 61s"' },
+    { id: 'B6', provider: 'google_gemini', status: 429, body: g(429, 'RESOURCE_EXHAUSTED', 'Quota exceeded for quota metric', gq('GenerateRequestsPerDayPerProjectPerModel')), what: 'Google structured PerDay quotaId' },
+    { id: 'B7', provider: 'openai_compatible', status: 429, body: oai('You exceeded your current quota, please check your plan and billing details.', 'insufficient_quota', 'insufficient_quota'), what: 'OpenAI insufficient_quota 429' },
+    { id: 'B8', provider: 'openai_compatible', status: 429, body: oai('Insufficient balance or no resource package. Please recharge.', 'error', '1113'), what: 'Z.AI 1113 insufficient balance 429' },
+    { id: 'B9', provider: 'openai_compatible', status: 429, body: oai('Too many requests', 'rate_limit_error'), what: 'plain 429, no delay' },
+    { id: 'B10', provider: 'anthropic', status: 400, body: ant('Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'), what: 'Anthropic 400 credit balance' },
+    { id: 'B11', provider: 'anthropic', status: 400, body: ant('You have reached your specified API usage limits. You will regain access on 2026-12-01 at 00:00 UTC.'), what: 'Anthropic 400 spend cap' },
+    { id: 'B12', provider: 'openai_compatible', status: 403, body: { error: { message: 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/settings/keys', code: 403 } }, what: 'OpenRouter 403 key limit' },
+    { id: 'B13', provider: 'anthropic', status: 400, body: ant('prompt is too long: 250000 tokens > 200000 maximum'), what: 'Anthropic 400 context overflow (not money)' },
+    { id: 'B14', provider: 'google_gemini', status: 400, body: g(400, 'INVALID_ARGUMENT', 'API key not valid. Please pass a valid API key.'), what: 'Google 400 bad key (not money)' },
+    { id: 'B15', provider: 'google_gemini', status: 400, body: g(400, 'FAILED_PRECONDITION', 'User location is not supported for the API use.'), what: 'Google 400 location (not money)' },
+    { id: 'B16', provider: 'google_gemini', status: 403, body: g(403, 'PERMISSION_DENIED', 'Generative Language API has not been used in project 123 before or it is disabled.'), what: 'Google 403 API disabled (not money)' },
+    { id: 'B17', provider: 'openai_compatible', status: 403, body: { error: { message: 'This model is not available in your region.', code: 403 } }, what: 'OpenRouter 403 region (not money)' },
+    { id: 'B18', provider: 'openai_compatible', status: 400, body: oai("This model's maximum context length is 128000 tokens."), what: 'OpenAI 400 context (not money)' },
+    { id: 'B19', provider: 'openai_compatible', status: 403, body: oai('Your organization must be verified to use the model `o3`.', 'invalid_request_error'), what: 'OpenAI 403 org not verified (not money)' },
+    { id: 'B20', provider: 'openai_compatible', status: 402, body: oai('Insufficient Balance', 'unknown_error'), what: 'DeepSeek 402 (unchanged path)' },
+    { id: 'B22', provider: 'google_gemini', status: 429, body: g(429, 'RESOURCE_EXHAUSTED', 'You exceeded your current quota, please check your plan and billing details.', [...gq('GenerateContentPaidTierInputTokensPerModelPerMinute'), { '@type': 'type.googleapis.com/google.rpc.Help', links: [{ description: 'Learn more about Gemini API quotas', url: 'https://ai.google.dev/gemini-api/docs/rate-limits' }, { description: 'Monitor your current usage', url: 'https://ai.dev/rate-limit' }] }]), what: 'Google billing words, per-minute only in body quotaId (no delay text), real-length body >500 chars' },
+    { id: 'B21', provider: 'openai_compatible', status: 403, body: oai('You exceeded your current quota, please check your plan and billing details.', 'insufficient_quota', 'insufficient_quota'), what: '403 carrying billing words (wrong key or spent?)' },
+];
+
+const model = (p: Row['provider']) => (p === 'anthropic' ? 'claude-sonnet-4-5' : 'gemini-3.8-flash');
+const base = (p: Row['provider'], host: string) => (p === 'google_gemini' ? `https://${host}.kodus.test/v1beta` : `https://${host}.kodus.test/v1`);
+
+beforeAll(async () => { (globalThis as any).AI_SDK_LOG_WARNINGS = false; await stub.start(); });
+afterAll(async () => { await stub.stop(); fs.writeFileSync(OUT, out.join('\n') + '\n'); });
+
+it('Test probe vs review category, same body', async () => {
+    out.push(`commit=${process.env.QA_COMMIT}`);
+    out.push('id | what | HTTP | review (LLM.run one-shot) category | Test result (ok, code) | Test message (first 70)');
+    const uc = new TestByokConnectionUseCase({ isProviderSupported: () => true } as any, { isEnabledFor: async () => true } as any);
+    for (const r of ROWS) {
+        const host = `probe-${r.id.toLowerCase()}`;
+        stub.on(host, () => ({ status: r.status, body: r.body }));
+        let reviewCat = '-';
+        try {
+            await LLM.run({ schema, byokConfig: { provider: r.provider, model: model(r.provider), apiKey: 'fake123', baseURL: base(r.provider, host) } as any, system: 's', user: 'u', runName: 'qa-2130-probe-review', organizationId: 'org-qa' } as any);
+            reviewCat = 'NO ERROR';
+        } catch (e: any) {
+            reviewCat = classifyLLMError(e, r.provider).category;
+        }
+        let t: any;
+        try {
+            t = await uc.execute({ provider: r.provider, apiKey: 'fake123', baseURL: base(r.provider, host), model: model(r.provider) } as any, 'org-qa');
+        } catch (e: any) {
+            t = { ok: 'THREW', code: e?.message };
+        }
+        const hits = stub.hits(host).length;
+        out.push(`${r.id} | ${r.what} | ${r.status} | ${reviewCat} | ok=${t.ok} code=${t.code} httpStatus=${t.httpStatus} | ${String(t.message ?? '').slice(0, 70)} | stub hits=${hits}`);
+    }
+});
