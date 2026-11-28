@@ -1,0 +1,36 @@
+[
+ {
+  "_id": "6b0b3381fdde263605aff40d",
+  "timestamp": "2026-11-28T20:03:11.855Z",
+  "level": "error",
+  "message": "Failed to list repositories when creating integration",
+  "component": "AzureReposService",
+  "correlationId": "e3e00022-5367-4e14-8596-f1eabaffc455",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "AzureReposService",
+   "level": "error",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "params": {
+    "token": "[REDACTED]",
+    "orgUrl": null,
+    "orgName": "qa2396-no-such-azure-org-zz"
+   },
+   "component": "AzureReposService",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "AxiosError",
+   "message": "Request failed with status code 404",
+   "stack": "AxiosError: Request failed with status code 404\n    at settle (/usr/src/app/node_modules/axios/dist/node/axios.cjs:2090:12)\n    at IncomingMessage.handleStreamEnd (/usr/src/app/node_modules/axios/dist/node/axios.cjs:3788:11)\n    at IncomingMessage.emit (node:events:531:35)\n    at endReadableNT (node:internal/streams/readable:1698:12)\n    at processTicksAndRejections (node:internal/process/task_queues:89:21)\n    at Axios.request (/usr/src/app/node_modules/axios/dist/node/axios.cjs:5133:41)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at AzureReposRequestHelper.getProjects (/usr/src/app/libs/platform/infrastructure/adapters/services/azureRepos/azure-repos-request-helper.ts:93:30)\n    at AzureReposService.checkRepositoryPermissions (/usr/src/app/libs/platform/infrastructure/adapters/services/azureRepos/azureRepos.service.ts:3305:30)\n    at AzureReposService.authenticateWithToken (/usr/src/app/libs/platform/infrastructure/adapters/services/azureRepos/azureRepos.service.ts:3219:32)\n    at AzureReposService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/azureRepos/azureRepos.service.ts:3179:29)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T20:03:11.855Z"
+ }
+]
