@@ -1,0 +1,213 @@
+{
+ "M": {
+  "no-file PR rule x2": {
+   "result": [
+    {
+     "content": "T longer claim text here"
+    }
+   ],
+   "merges": [
+    {
+     "ruleUuid": "T",
+     "scope": "pr",
+     "collapsed": 2,
+     "otherLocations": 0
+    }
+   ]
+  },
+  "lined x2 same rule": {
+   "result": [
+    {
+     "file": "a.ts",
+     "start": 1,
+     "other": [
+      "b.ts:5-5"
+     ],
+     "content": "L a.ts 1"
+    }
+   ],
+   "merges": [
+    {
+     "ruleUuid": "L",
+     "scope": "file",
+     "collapsed": 2,
+     "otherLocations": 1
+    }
+   ]
+  },
+  "file-anchored x2 same file + 1 other file": {
+   "result": [
+    {
+     "file": "a.ts",
+     "start": 120,
+     "anchored": true,
+     "other": [
+      "a.ts:200-200"
+     ],
+     "content": "F a.ts 120"
+    },
+    {
+     "file": "b.ts",
+     "start": 9,
+     "anchored": true,
+     "content": "F b.ts 9"
+    }
+   ],
+   "merges": [
+    {
+     "ruleUuid": "F",
+     "scope": "pr",
+     "collapsed": 2,
+     "otherLocations": 1
+    }
+   ]
+  },
+  "line-less on 3 files + 1 lined same rule": {
+   "result": [
+    {
+     "file": "d.ts",
+     "start": 3,
+     "content": "E d.ts 3"
+    },
+    {
+     "file": "a.ts",
+     "other": [
+      "b.ts",
+      "c.ts"
+     ],
+     "content": "E a.ts "
+    }
+   ],
+   "merges": [
+    {
+     "ruleUuid": "E",
+     "scope": "pr",
+     "collapsed": 3,
+     "otherLocations": 2
+    }
+   ]
+  },
+  "single line-less": {
+   "result": [
+    {
+     "file": "a.ts",
+     "content": "S a.ts "
+    }
+   ],
+   "merges": []
+  },
+  "line-less + no-file same rule": {
+   "result": [
+    {
+     "file": "a.ts",
+     "content": "X a.ts "
+    },
+    {
+     "content": "X pr "
+    }
+   ],
+   "merges": []
+  }
+ },
+ "P": {
+  "no-file PR rule x2": {
+   "result": [
+    {
+     "content": "T longer claim text here"
+    }
+   ],
+   "merges": [
+    {
+     "ruleUuid": "T",
+     "scope": "pr",
+     "collapsed": 2,
+     "otherLocations": 0
+    }
+   ]
+  },
+  "lined x2 same rule": {
+   "result": [
+    {
+     "file": "a.ts",
+     "start": 1,
+     "other": [
+      "b.ts:5-5"
+     ],
+     "content": "L a.ts 1"
+    }
+   ],
+   "merges": [
+    {
+     "ruleUuid": "L",
+     "scope": "file",
+     "collapsed": 2,
+     "otherLocations": 1
+    }
+   ]
+  },
+  "file-anchored x2 same file + 1 other file": {
+   "result": [
+    {
+     "file": "a.ts",
+     "start": 120,
+     "anchored": true,
+     "other": [
+      "a.ts:200-200",
+      "b.ts:9-9"
+     ],
+     "content": "F a.ts 120"
+    }
+   ],
+   "merges": [
+    {
+     "ruleUuid": "F",
+     "scope": "file",
+     "collapsed": 3,
+     "otherLocations": 2
+    }
+   ]
+  },
+  "line-less on 3 files + 1 lined same rule": {
+   "result": [
+    {
+     "file": "d.ts",
+     "start": 3,
+     "content": "E d.ts 3"
+    }
+   ],
+   "merges": [
+    {
+     "ruleUuid": "E",
+     "scope": "file",
+     "collapsed": 4,
+     "otherLocations": 0
+    }
+   ]
+  },
+  "single line-less": {
+   "result": [
+    {
+     "file": "a.ts",
+     "content": "S a.ts "
+    }
+   ],
+   "merges": []
+  },
+  "line-less + no-file same rule": {
+   "result": [
+    {
+     "file": "a.ts",
+     "content": "X a.ts "
+    }
+   ],
+   "merges": [
+    {
+     "ruleUuid": "X",
+     "scope": "pr",
+     "collapsed": 2,
+     "otherLocations": 0
+    }
+   ]
+  }
+ }
+}
