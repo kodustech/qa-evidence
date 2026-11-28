@@ -1,0 +1,1638 @@
+##### S2 mut gem prefill=0
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "google_gemini"
+    env_set API_LLM_PROVIDER_MODEL "gemini-3.5-flash"
+    env_set API_LLM_API_KEY "fake-ai-studio"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    RESEND_API_KEY=disabled-for-dev
+    API_LLM_PROVIDER=google_gemini
+    API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+    API_LLM_API_KEY=fake-ai-studio
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'google_gemini' got ['google_gemini']
+    OK   API_LLM_PROVIDER_MODEL: expected 'gemini-3.5-flash' got ['gemini-3.5-flash']
+    OK   API_LLM_API_KEY: expected 'fake-ai-studio' got ['fake-ai-studio']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT PASS
+##### S2 mut gem prefill=1
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "google_gemini"
+    env_set API_LLM_PROVIDER_MODEL "gemini-3.5-flash"
+    env_set API_LLM_API_KEY "fake-ai-studio"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    API_LLM_PROVIDER=google_gemini
+    API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+    API_LLM_API_KEY=fake-ai-studio
+    API_LLM_BASE_URL=old-api_llm_base_url
+    API_LLM_REASONING_EFFORT=old-api_llm_reasoning_effort
+    API_OPEN_AI_API_KEY=old-api_open_ai_api_key
+    API_OPENAI_FORCE_BASE_URL=old-api_openai_force_base_url
+    RESEND_API_KEY=disabled-for-dev
+    KODUS_LICENSE_KEY=old-kodus_license_key
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'google_gemini' got ['google_gemini']
+    OK   API_LLM_PROVIDER_MODEL: expected 'gemini-3.5-flash' got ['gemini-3.5-flash']
+    OK   API_LLM_API_KEY: expected 'fake-ai-studio' got ['fake-ai-studio']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT PASS
+##### S2 mut legacy prefill=0
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER_MODEL "gemini-3.5-flash"
+    env_set API_OPEN_AI_API_KEY "fake-legacy-key"
+    env_set API_OPENAI_FORCE_BASE_URL "https://generativelanguage.googleapis.com/v1beta/openai/"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    RESEND_API_KEY=disabled-for-dev
+    API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+    API_OPEN_AI_API_KEY=fake-legacy-key
+    API_OPENAI_FORCE_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER_MODEL: expected 'gemini-3.5-flash' got ['gemini-3.5-flash']
+    OK   API_OPEN_AI_API_KEY: expected 'fake-legacy-key' got ['fake-legacy-key']
+    OK   API_OPENAI_FORCE_BASE_URL: expected 'https://generativelanguage.googleapis.com/v1beta/openai/' got ['https://generativelanguage.googleapis.com/v1beta/openai/']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT PASS
+##### S2 mut legacy prefill=1
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER_MODEL "gemini-3.5-flash"
+    env_set API_OPEN_AI_API_KEY "fake-legacy-key"
+    env_set API_OPENAI_FORCE_BASE_URL "https://generativelanguage.googleapis.com/v1beta/openai/"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    API_LLM_PROVIDER=old-api_llm_provider
+    API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+    API_LLM_API_KEY=old-api_llm_api_key
+    API_LLM_BASE_URL=old-api_llm_base_url
+    API_LLM_REASONING_EFFORT=old-api_llm_reasoning_effort
+    API_OPEN_AI_API_KEY=fake-legacy-key
+    API_OPENAI_FORCE_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+    RESEND_API_KEY=disabled-for-dev
+    KODUS_LICENSE_KEY=old-kodus_license_key
+    API_LLM_API_KEY=duplicate-old
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER_MODEL: expected 'gemini-3.5-flash' got ['gemini-3.5-flash']
+    OK   API_OPEN_AI_API_KEY: expected 'fake-legacy-key' got ['fake-legacy-key']
+    OK   API_OPENAI_FORCE_BASE_URL: expected 'https://generativelanguage.googleapis.com/v1beta/openai/' got ['https://generativelanguage.googleapis.com/v1beta/openai/']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT PASS
+##### S2 mut iso_dollar prefill=0
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_LLM_API_KEY "ab$cd"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    RESEND_API_KEY=disabled-for-dev
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    API_LLM_API_KEY=ab
+    API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    FAIL API_LLM_API_KEY: expected 'ab$cd' got ['ab']
+    OK   API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['https://x.example/v1?a=1&b=2']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT FAIL
+##### S2 mut iso_dollar prefill=1
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_LLM_API_KEY "ab$cd"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    API_LLM_API_KEY=ab
+    API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+    API_LLM_REASONING_EFFORT=old-api_llm_reasoning_effort
+    API_OPEN_AI_API_KEY=old-api_open_ai_api_key
+    API_OPENAI_FORCE_BASE_URL=old-api_openai_force_base_url
+    RESEND_API_KEY=disabled-for-dev
+    KODUS_LICENSE_KEY=old-kodus_license_key
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    FAIL API_LLM_API_KEY: expected 'ab$cd' got ['ab']
+    OK   API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['https://x.example/v1?a=1&b=2']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT FAIL
+##### S2 mut iso_backtick prefill=0
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_LLM_API_KEY "sk tick`x`y z"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+bash: line 58: x: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    RESEND_API_KEY=disabled-for-dev
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    API_LLM_API_KEY=sk ticky z
+    API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    FAIL API_LLM_API_KEY: expected 'sk tick`x`y z' got ['sk ticky z']
+    OK   API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['https://x.example/v1?a=1&b=2']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT FAIL
+##### S2 mut iso_backtick prefill=1
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_LLM_API_KEY "sk tick`x`y z"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+bash: line 58: x: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    API_LLM_API_KEY=sk ticky z
+    API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+    API_LLM_REASONING_EFFORT=old-api_llm_reasoning_effort
+    API_OPEN_AI_API_KEY=old-api_open_ai_api_key
+    API_OPENAI_FORCE_BASE_URL=old-api_openai_force_base_url
+    RESEND_API_KEY=disabled-for-dev
+    KODUS_LICENSE_KEY=old-kodus_license_key
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    FAIL API_LLM_API_KEY: expected 'sk tick`x`y z' got ['sk ticky z']
+    OK   API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['https://x.example/v1?a=1&b=2']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT FAIL
+##### S2 mut iso_dquote prefill=0
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_LLM_API_KEY "ab"cd"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=2
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+bash: line 59: unexpected EOF while looking for matching `"'
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    RESEND_API_KEY=disabled-for-dev
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    FAIL API_LLM_API_KEY: expected 'ab"cd' got []
+    FAIL API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got []
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT FAIL
+##### S2 mut iso_dquote prefill=1
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_LLM_API_KEY "ab"cd"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=2
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+bash: line 59: unexpected EOF while looking for matching `"'
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    API_LLM_API_KEY=old-api_llm_api_key
+    API_LLM_BASE_URL=old-api_llm_base_url
+    API_LLM_REASONING_EFFORT=old-api_llm_reasoning_effort
+    API_OPEN_AI_API_KEY=old-api_open_ai_api_key
+    API_OPENAI_FORCE_BASE_URL=old-api_openai_force_base_url
+    RESEND_API_KEY=disabled-for-dev
+    KODUS_LICENSE_KEY=old-kodus_license_key
+    API_LLM_API_KEY=duplicate-old
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    FAIL API_LLM_API_KEY: expected 'ab"cd' got ['old-api_llm_api_key', 'duplicate-old']
+    FAIL API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['old-api_llm_base_url']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT FAIL
+##### S2 mut iso_amp prefill=0
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_LLM_API_KEY "k&1"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    RESEND_API_KEY=disabled-for-dev
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    API_LLM_API_KEY=k&1
+    API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    OK   API_LLM_API_KEY: expected 'k&1' got ['k&1']
+    OK   API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['https://x.example/v1?a=1&b=2']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT PASS
+##### S2 mut iso_amp prefill=1
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_LLM_API_KEY "k&1"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    API_LLM_API_KEY=k&1
+    API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+    API_LLM_REASONING_EFFORT=old-api_llm_reasoning_effort
+    API_OPEN_AI_API_KEY=old-api_open_ai_api_key
+    API_OPENAI_FORCE_BASE_URL=old-api_openai_force_base_url
+    RESEND_API_KEY=disabled-for-dev
+    KODUS_LICENSE_KEY=old-kodus_license_key
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    OK   API_LLM_API_KEY: expected 'k&1' got ['k&1']
+    OK   API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['https://x.example/v1?a=1&b=2']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT PASS
+##### S2 mut iso_pipe prefill=0
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_LLM_API_KEY "k1|k2"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    RESEND_API_KEY=disabled-for-dev
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    API_LLM_API_KEY=k1|k2
+    API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    OK   API_LLM_API_KEY: expected 'k1|k2' got ['k1|k2']
+    OK   API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['https://x.example/v1?a=1&b=2']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT PASS
+##### S2 mut iso_pipe prefill=1
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_LLM_API_KEY "k1|k2"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    API_LLM_API_KEY=k1|k2
+    API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+    API_LLM_REASONING_EFFORT=old-api_llm_reasoning_effort
+    API_OPEN_AI_API_KEY=old-api_open_ai_api_key
+    API_OPENAI_FORCE_BASE_URL=old-api_openai_force_base_url
+    RESEND_API_KEY=disabled-for-dev
+    KODUS_LICENSE_KEY=old-kodus_license_key
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    OK   API_LLM_API_KEY: expected 'k1|k2' got ['k1|k2']
+    OK   API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['https://x.example/v1?a=1&b=2']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT PASS
+##### S2 mut iso_backslash prefill=0
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_LLM_API_KEY "ab\cd"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    RESEND_API_KEY=disabled-for-dev
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    API_LLM_API_KEY=ab\\cd
+    API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    OK   API_LLM_API_KEY: expected 'ab\\cd' got ['ab\\cd']
+    OK   API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['https://x.example/v1?a=1&b=2']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT PASS
+##### S2 mut iso_backslash prefill=1
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_LLM_API_KEY "ab\cd"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    API_LLM_API_KEY=ab\\cd
+    API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+    API_LLM_REASONING_EFFORT=old-api_llm_reasoning_effort
+    API_OPEN_AI_API_KEY=old-api_open_ai_api_key
+    API_OPENAI_FORCE_BASE_URL=old-api_openai_force_base_url
+    RESEND_API_KEY=disabled-for-dev
+    KODUS_LICENSE_KEY=old-kodus_license_key
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    OK   API_LLM_API_KEY: expected 'ab\\cd' got ['ab\\cd']
+    OK   API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['https://x.example/v1?a=1&b=2']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT PASS
+##### S2 mut iso_squote prefill=0
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_LLM_API_KEY "it's"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    RESEND_API_KEY=disabled-for-dev
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    API_LLM_API_KEY=it's
+    API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    OK   API_LLM_API_KEY: expected "it's" got ["it's"]
+    OK   API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['https://x.example/v1?a=1&b=2']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT PASS
+##### S2 mut iso_squote prefill=1
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_LLM_API_KEY "it's"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    API_LLM_API_KEY=it's
+    API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+    API_LLM_REASONING_EFFORT=old-api_llm_reasoning_effort
+    API_OPEN_AI_API_KEY=old-api_open_ai_api_key
+    API_OPENAI_FORCE_BASE_URL=old-api_openai_force_base_url
+    RESEND_API_KEY=disabled-for-dev
+    KODUS_LICENSE_KEY=old-kodus_license_key
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    OK   API_LLM_API_KEY: expected "it's" got ["it's"]
+    OK   API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['https://x.example/v1?a=1&b=2']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT PASS
+##### S2 mut iso_subst prefill=0
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_LLM_API_KEY "a$(touch /opt/kodus-installer/PWNED)b"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+PWNED
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    RESEND_API_KEY=disabled-for-dev
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    API_LLM_API_KEY=ab
+    API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    FAIL API_LLM_API_KEY: expected 'a$(touch /opt/kodus-installer/PWNED)b' got ['ab']
+    OK   API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['https://x.example/v1?a=1&b=2']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT FAIL
+##### S2 mut iso_subst prefill=1
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_LLM_API_KEY "a$(touch /opt/kodus-installer/PWNED)b"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+PWNED
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    API_LLM_API_KEY=ab
+    API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+    API_LLM_REASONING_EFFORT=old-api_llm_reasoning_effort
+    API_OPEN_AI_API_KEY=old-api_open_ai_api_key
+    API_OPENAI_FORCE_BASE_URL=old-api_openai_force_base_url
+    RESEND_API_KEY=disabled-for-dev
+    KODUS_LICENSE_KEY=old-kodus_license_key
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    FAIL API_LLM_API_KEY: expected 'a$(touch /opt/kodus-installer/PWNED)b' got ['ab']
+    OK   API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['https://x.example/v1?a=1&b=2']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT FAIL
+##### S2 mut iso_semi prefill=0
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_LLM_API_KEY "a;touch /opt/kodus-installer/PWNED;b"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    RESEND_API_KEY=disabled-for-dev
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    API_LLM_API_KEY=a;touch /opt/kodus-installer/PWNED;b
+    API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    OK   API_LLM_API_KEY: expected 'a;touch /opt/kodus-installer/PWNED;b' got ['a;touch /opt/kodus-installer/PWNED;b']
+    OK   API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['https://x.example/v1?a=1&b=2']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT PASS
+##### S2 mut iso_semi prefill=1
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_LLM_API_KEY "a;touch /opt/kodus-installer/PWNED;b"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    API_LLM_API_KEY=a;touch /opt/kodus-installer/PWNED;b
+    API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+    API_LLM_REASONING_EFFORT=old-api_llm_reasoning_effort
+    API_OPEN_AI_API_KEY=old-api_open_ai_api_key
+    API_OPENAI_FORCE_BASE_URL=old-api_openai_force_base_url
+    RESEND_API_KEY=disabled-for-dev
+    KODUS_LICENSE_KEY=old-kodus_license_key
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    OK   API_LLM_API_KEY: expected 'a;touch /opt/kodus-installer/PWNED;b' got ['a;touch /opt/kodus-installer/PWNED;b']
+    OK   API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['https://x.example/v1?a=1&b=2']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT PASS
+##### S2 mut iso_unicode prefill=0
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_LLM_API_KEY "chave-é-ü"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    RESEND_API_KEY=disabled-for-dev
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    API_LLM_API_KEY=chave-\xe9-\xfc
+    API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    OK   API_LLM_API_KEY: expected 'chave-é-ü' got ['chave-é-ü']
+    OK   API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['https://x.example/v1?a=1&b=2']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT PASS
+##### S2 mut iso_unicode prefill=1
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_LLM_API_KEY "chave-é-ü"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    API_LLM_API_KEY=chave-\xe9-\xfc
+    API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+    API_LLM_REASONING_EFFORT=old-api_llm_reasoning_effort
+    API_OPEN_AI_API_KEY=old-api_open_ai_api_key
+    API_OPENAI_FORCE_BASE_URL=old-api_openai_force_base_url
+    RESEND_API_KEY=disabled-for-dev
+    KODUS_LICENSE_KEY=old-kodus_license_key
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    OK   API_LLM_API_KEY: expected 'chave-é-ü' got ['chave-é-ü']
+    OK   API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['https://x.example/v1?a=1&b=2']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT PASS
+##### S2 mut iso_pct prefill=0
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_LLM_API_KEY "50%off"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    RESEND_API_KEY=disabled-for-dev
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    API_LLM_API_KEY=50%off
+    API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    OK   API_LLM_API_KEY: expected '50%off' got ['50%off']
+    OK   API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['https://x.example/v1?a=1&b=2']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT PASS
+##### S2 mut iso_pct prefill=1
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_LLM_API_KEY "50%off"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    API_LLM_API_KEY=50%off
+    API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+    API_LLM_REASONING_EFFORT=old-api_llm_reasoning_effort
+    API_OPEN_AI_API_KEY=old-api_open_ai_api_key
+    API_OPENAI_FORCE_BASE_URL=old-api_openai_force_base_url
+    RESEND_API_KEY=disabled-for-dev
+    KODUS_LICENSE_KEY=old-kodus_license_key
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    OK   API_LLM_API_KEY: expected '50%off' got ['50%off']
+    OK   API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['https://x.example/v1?a=1&b=2']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT PASS
+##### S2 mut nasty prefill=0
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "re_$x"y`z`'w&"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "model$HOME"
+    env_set API_LLM_API_KEY "ab$cd"ef`id`g'h\i|j&k%l;m é $(touch /opt/kodus-installer/PWNED)"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2|c\d"
+    env_set API_LLM_REASONING_EFFORT "low"
+    env_set API_OPEN_AI_API_KEY "sk tick`touch /opt/kodus-installer/PWNED2`y z"
+    #### LICENSE BLOCK
+    selfhosted_env_set KODUS_LICENSE_KEY lic\$\(touch\ /opt/kodus-installer/PWNED3\)\'\"\&\|\\x
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=2
+license block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+bash: line 50: z: command not found
+bash: line 58: unexpected EOF while looking for matching `''
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    RESEND_API_KEY=re_yw&"
+    # LLM provider config \u2014 required for Kodus to actually review PRs.
+    # Without it, the dashboard shows a "No LLM provider configured" banner.
+    # Expanded locally: one env_set per var set in the config (_common.sh), so
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    # Each value is %q-quoted: the VMs
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=model/root
+    KODUS_LICENSE_KEY=lic$(touch /opt/kodus-installer/PWNED3)'"&|\\x
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    FAIL API_LLM_PROVIDER_MODEL: expected 'model$HOME' got ['model/root']
+    FAIL API_LLM_API_KEY: expected 'ab$cd"ef`id`g\'h\\i|j&k%l;m é $(touch /opt/kodus-installer/PWNED)' got []
+    FAIL API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2|c\\d' got []
+    FAIL API_LLM_REASONING_EFFORT: expected 'low' got []
+    FAIL API_OPEN_AI_API_KEY: expected 'sk tick`touch /opt/kodus-installer/PWNED2`y z' got []
+    FAIL RESEND_API_KEY: expected 're_$x"y`z`\'w&' got ['re_yw&"']
+    OK   KODUS_LICENSE_KEY: expected 'lic$(touch /opt/kodus-installer/PWNED3)\'"&|\\x' got ['lic$(touch /opt/kodus-installer/PWNED3)\'"&|\\x']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT FAIL
+##### S2 mut nasty prefill=1
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "re_$x"y`z`'w&"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "model$HOME"
+    env_set API_LLM_API_KEY "ab$cd"ef`id`g'h\i|j&k%l;m é $(touch /opt/kodus-installer/PWNED)"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2|c\d"
+    env_set API_LLM_REASONING_EFFORT "low"
+    env_set API_OPEN_AI_API_KEY "sk tick`touch /opt/kodus-installer/PWNED2`y z"
+    #### LICENSE BLOCK
+    selfhosted_env_set KODUS_LICENSE_KEY lic\$\(touch\ /opt/kodus-installer/PWNED3\)\'\"\&\|\\x
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=2
+license block exit=0
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+bash: line 50: z: command not found
+bash: line 58: unexpected EOF while looking for matching `''
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    API_LLM_PROVIDER=openai_compatible
+    API_LLM_PROVIDER_MODEL=model/root
+    API_LLM_API_KEY=old-api_llm_api_key
+    API_LLM_BASE_URL=old-api_llm_base_url
+    API_LLM_REASONING_EFFORT=old-api_llm_reasoning_effort
+    API_OPEN_AI_API_KEY=old-api_open_ai_api_key
+    API_OPENAI_FORCE_BASE_URL=old-api_openai_force_base_url
+    RESEND_API_KEY=re_yw&"
+    # LLM provider config \u2014 required for Kodus to actually review PRs.
+    # Without it, the dashboard shows a "No LLM provider configured" banner.
+    # Expanded locally: one env_set per var set in the config (_common.sh), so
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    # Each value is %q-quoted: the VMs
+    KODUS_LICENSE_KEY=lic$(touch /opt/kodus-installer/PWNED3)'"&|\\x
+    API_LLM_API_KEY=duplicate-old
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER: expected 'openai_compatible' got ['openai_compatible']
+    FAIL API_LLM_PROVIDER_MODEL: expected 'model$HOME' got ['model/root']
+    FAIL API_LLM_API_KEY: expected 'ab$cd"ef`id`g\'h\\i|j&k%l;m é $(touch /opt/kodus-installer/PWNED)' got ['old-api_llm_api_key', 'duplicate-old']
+    FAIL API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2|c\\d' got ['old-api_llm_base_url']
+    FAIL API_LLM_REASONING_EFFORT: expected 'low' got ['old-api_llm_reasoning_effort']
+    FAIL API_OPEN_AI_API_KEY: expected 'sk tick`touch /opt/kodus-installer/PWNED2`y z' got ['old-api_open_ai_api_key']
+    FAIL RESEND_API_KEY: expected 're_$x"y`z`\'w&' got ['re_yw&"']
+    OK   KODUS_LICENSE_KEY: expected 'lic$(touch /opt/kodus-installer/PWNED3)\'"&|\\x' got ['lic$(touch /opt/kodus-installer/PWNED3)\'"&|\\x']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT FAIL
+##### S2 mut nasty_legacy prefill=0
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_OPEN_AI_API_KEY "ab$cd"ef"
+    env_set API_OPENAI_FORCE_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=2
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+bash: line 58: unexpected EOF while looking for matching `"'
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    RESEND_API_KEY=disabled-for-dev
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    FAIL API_OPEN_AI_API_KEY: expected 'ab$cd"ef' got []
+    FAIL API_OPENAI_FORCE_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got []
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT FAIL
+##### S2 mut nasty_legacy prefill=1
+--- 1 REMOTE heredoc(s) in provision.sh (mut)
+--- render (bash 3.2) exit 0 stderr: (none)
+--- rendered value lines:
+    # obviously won't actually send. Override RESEND_API_KEY before running
+    env_set RESEND_API_KEY "disabled-for-dev"
+    # API_LLM_PROVIDER reaches the VM along with the legacy OpenAI-named vars.
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_OPEN_AI_API_KEY "ab$cd"ef"
+    env_set API_OPENAI_FORCE_BASE_URL "https://x.example/v1?a=1&b=2"
+    #### LICENSE BLOCK
+--- VM (Debian bash 5.2 + mawk) output:
+mode before 600
+main block exit=2
+mode after 600
+no canary file
+bash: line 41: openssl: command not found
+bash: line 42: openssl: command not found
+bash: line 58: unexpected EOF while looking for matching `"'
+--- resulting .env (cat -v style):
+    UNRELATED=keep&me|as\\is
+    API_LLM_API_KEY_OLD=not-a-match
+    #API_LLM_API_KEY=commented
+    API_LLM_PROVIDER=old-api_llm_provider
+    API_LLM_PROVIDER_MODEL=kimi-k2.6
+    API_LLM_API_KEY=old-api_llm_api_key
+    API_LLM_BASE_URL=old-api_llm_base_url
+    API_LLM_REASONING_EFFORT=old-api_llm_reasoning_effort
+    API_OPEN_AI_API_KEY=old-api_open_ai_api_key
+    API_OPENAI_FORCE_BASE_URL=old-api_openai_force_base_url
+    RESEND_API_KEY=disabled-for-dev
+    KODUS_LICENSE_KEY=old-kodus_license_key
+    API_LLM_API_KEY=duplicate-old
+    IMAGE_TAG=t
+    WEB_HOSTNAME_API=localhost
+    WEB_PORT_API=3001
+    NEXTAUTH_URL=http://1.2.3.4:3000
+    API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://tun/github/webhook
+    API_GITLAB_CODE_MANAGEMENT_WEBHOOK=https://tun/gitlab/webhook
+    GLOBAL_BITBUCKET_CODE_MANAGEMENT_WEBHOOK=https://tun/bitbucket/webhook
+    GLOBAL_AZURE_REPOS_CODE_MANAGEMENT_WEBHOOK=https://tun/azure-repos/webhook
+    API_PG_DB_PASSWORD=
+    API_MG_DB_PASSWORD=
+    API_DATABASE_DISABLE_SSL=true
+    API_PG_DB_SSL=false
+    WORKER_ROLE=code-review
+    
+--- compare (expected = config value, byte-exact):
+    OK   API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' got ['kimi-k2.6']
+    FAIL API_OPEN_AI_API_KEY: expected 'ab$cd"ef' got ['old-api_open_ai_api_key']
+    FAIL API_OPENAI_FORCE_BASE_URL: expected 'https://x.example/v1?a=1&b=2' got ['old-api_openai_force_base_url']
+    OK   RESEND_API_KEY: expected 'disabled-for-dev' got ['disabled-for-dev']
+    OK   untouched line 'UNRELATED=keep&me|as\\is'
+    OK   untouched line 'API_LLM_API_KEY_OLD=not-a-match'
+    OK   untouched line '#API_LLM_API_KEY=commented'
+RESULT FAIL
