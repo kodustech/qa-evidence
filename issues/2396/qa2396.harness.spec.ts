@@ -38,10 +38,35 @@ const CONFIG: Record<string, string> = {
     API_FRONTEND_URL: 'https://app.example.test',
 };
 
+/** Every own property of errors (config, request, cause...), depth-limited. */
+function deepDump(v: any): string {
+    const seen = new WeakSet();
+    const walk = (x: any, d: number): any => {
+        if (x === null || typeof x !== 'object') return typeof x === 'function' ? '[fn]' : x;
+        if (seen.has(x) || d > 6) return '[..]';
+        seen.add(x);
+        const out: any = {};
+        for (const k of Object.getOwnPropertyNames(x)) {
+            try { out[k] = walk(x[k], d + 1); } catch { out[k] = '[err]'; }
+        }
+        return out;
+    };
+    return JSON.stringify(walk(v, 0));
+}
+
+/** DB/cache repository stub: named methods as given, any other method resolves { uuid }. */
+function autoStub(named: Record<string, any>) {
+    return new Proxy(named, {
+        get: (t, k: string) => (k in t ? t[k] : (t[k] = jest.fn().mockResolvedValue({ uuid: `stub-${String(k)}` }))),
+    });
+}
+
 function make(Service: any, extra: Record<string, unknown> = {}) {
     const svc: any = Object.create(Service.prototype);
     const logs: any[] = [];
-    const rec = (level: string) => (entry: any) =>
+    const rawLogs: string[] = [];
+    const rec = (level: string) => (entry: any) => {
+        rawLogs.push(deepDump(entry));
         logs.push({
             level,
             message: entry?.message,
@@ -57,6 +82,7 @@ function make(Service: any, extra: Record<string, unknown> = {}) {
                   }
                 : undefined,
         });
+    };
     svc.logger = {
         log: rec('info'),
         warn: rec('warn'),
@@ -64,8 +90,10 @@ function make(Service: any, extra: Record<string, unknown> = {}) {
         debug: () => {},
     };
     svc.configService = { get: (k: string) => CONFIG[k] };
-    svc.integrationService = { findOne: jest.fn().mockResolvedValue(null) };
-    svc.authIntegrationService = { find: jest.fn().mockResolvedValue([]) };
+    svc.integrationService = autoStub({ findOne: jest.fn().mockResolvedValue(null), saveCodeManagementAuth: jest.fn().mockResolvedValue({ uuid: 'int-1' }) });
+    svc.authIntegrationService = autoStub({ find: jest.fn().mockResolvedValue([]) });
+    svc.integrationConfigService = autoStub({ findOne: jest.fn().mockResolvedValue(null) });
+    svc.cacheService = autoStub({ getFromCache: jest.fn().mockResolvedValue(null) });
     svc.mcpManagerService = undefined;
     if (Service === GithubService) {
         // Constructor field initialisers, rebuilt as github.service.ts:256-262.
@@ -73,7 +101,7 @@ function make(Service: any, extra: Record<string, unknown> = {}) {
         svc.enterpriseOctokit = Octokit.plugin(enterpriseServer313, retry, throttling);
     }
     Object.assign(svc, extra);
-    return { svc, logs };
+    return { svc, logs, rawLogs };
 }
 
 /** What the client gets: the real ExceptionsFilter's response. */
@@ -105,7 +133,7 @@ function filtered(err: unknown) {
     return { status, message: body?.message };
 }
 
-async function run(id: string, made: { svc: any; logs: any[] }, params: any) {
+async function run(id: string, made: { svc: any; logs: any[]; rawLogs?: string[] }, params: any) {
     let outcome: any;
     try {
         const r = await made.svc.createAuthIntegration({
@@ -120,14 +148,22 @@ async function run(id: string, made: { svc: any; logs: any[] }, params: any) {
         };
     }
     const line = { id, ...outcome, logs: made.logs };
-    const text = JSON.stringify(line);
+    const text = JSON.stringify(line) + (made as any).rawLogs.join('\n');
     const leaks = [PAT, 'qa2396-client-secret', 'ghu_qa2396', 'ghs_qa2396'].filter(
         (s) => text.includes(s),
     );
+    const leakPaths: string[] = [];
+    const findPath = (x: any, path: string) => {
+        if (typeof x === 'string') { if (leaks.some((l) => x.includes(l))) leakPaths.push(path); return; }
+        if (x && typeof x === 'object') for (const k of Object.keys(x)) findPath(x[k], `${path}.${k}`);
+    };
+    ((made as any).rawLogs || []).forEach((r: string, i: number) => findPath(JSON.parse(r), `log[${i}]`));
     // eslint-disable-next-line no-console
-    console.log(`QA2396 ${JSON.stringify({ ...line, leaks })}`);
+    console.log(`QA2396 ${JSON.stringify({ ...line, leaks, leakPaths })}`);
     return line;
 }
+
+jest.setTimeout(90000);
 
 describe('QA #2396 link errors through real clients', () => {
     beforeAll(() => nock.disableNetConnect());
@@ -262,6 +298,7 @@ describe('QA #2396 link errors through real clients', () => {
         nock('https://api.bitbucket.org').get(/\/2\.0\/repositories\/.*/).times(5).reply(200, { values: [{ slug: 'r', uuid: '{r}', name: 'r', full_name: 'w/r', workspace: { slug: 'w', uuid: '{w}' } }], pagelen: 10 });
         const m = make(BitbucketCloudService);
         m.svc.integrationService.findOne = jest.fn().mockRejectedValue(new TypeError("Cannot read properties of null (reading 'id')"));
+        m.svc.integrationService.saveCodeManagementAuth = jest.fn().mockRejectedValue(new TypeError("Cannot read properties of null (reading 'id')"));
         await run('H6d-bitbucket-cloud-internal-typeerror', m, { authMode: 'token', token: PAT, username: 'dev', email: 'dev@example.test' });
     });
 
@@ -301,5 +338,61 @@ describe('QA #2396 link errors through real clients', () => {
     it('H9b Bitbucket DC: host 401', async () => {
         nock('https://bitbucket.example.com').get(/.*/).times(3).reply(401, { errors: [{ message: 'Authentication failed' }] });
         await run('H9b-bbdc-401', make(BitbucketDataCenterService), { authMode: 'token', token: PAT, host: 'https://bitbucket.example.com' });
+    });
+    it('H6e Bitbucket Cloud: basic auth (plain refusal)', async () => {
+        await run('H6e-bitbucket-cloud-basic', make(BitbucketCloudService), { authMode: 'basic', token: PAT, username: 'dev' });
+    });
+
+    it('H9c Bitbucket DC: host ok, saveCodeManagementAuth fails (TypeError)', async () => {
+        nock('https://bitbucket.example.com').get(/\/rest\/api\/1\.0\/repos.*/).reply(200, { values: [] }, { 'x-auserid': '1' });
+        const m = make(BitbucketDataCenterService);
+        m.svc.integrationService.saveCodeManagementAuth = jest.fn().mockRejectedValue(new TypeError("Cannot read properties of null (reading 'id')"));
+        await run('H9c-bbdc-internal-typeerror', m, { authMode: 'token', token: PAT, host: 'https://bitbucket.example.com' });
+    });
+
+    it('H9d Bitbucket DC: host without scheme', async () => {
+        await run('H9d-bbdc-no-scheme', make(BitbucketDataCenterService), { authMode: 'token', token: PAT, host: 'bitbucket.example.com' });
+    });
+
+    for (const code of (process.env.QA_NET_CODES || 'ECONNRESET,ETIMEDOUT,ECONNREFUSED,CERT_HAS_EXPIRED').split(',')) {
+        it(`N GitLab PAT network ${code}`, async () => {
+            nock('https://gitlab.com').get('/api/v4/user').replyWithError({ code, message: `qa2396 ${code}` });
+            await run(`N-gitlab-${code}`, make(GitlabService), { authMode: 'token', token: PAT });
+        });
+        it(`N GitHub PAT network ${code}`, async () => {
+            nock('https://api.github.com').get('/user').replyWithError({ code, message: `qa2396 ${code}` });
+            await run(`N-github-${code}`, make(GithubService), { authMode: 'token', token: PAT });
+        });
+        it(`N Azure PAT network ${code}`, async () => {
+            nock('https://dev.azure.com').get(/.*/).replyWithError({ code, message: `qa2396 ${code}` });
+            await run(`N-azure-${code}`, make(AzureReposService, { azureReposRequestHelper: new AzureReposRequestHelper() }), { authMode: 'token', token: PAT, orgName: 'qa2396org', orgUrl: 'https://dev.azure.com/qa2396org' });
+        });
+        it(`N Bitbucket DC network ${code}`, async () => {
+            nock('https://bitbucket.example.com').get(/.*/).replyWithError({ code, message: `qa2396 ${code}` });
+            await run(`N-bbdc-${code}`, make(BitbucketDataCenterService), { authMode: 'token', token: PAT, host: 'https://bitbucket.example.com' });
+        });
+    }
+
+    it('H10 GitHub App link happy path (reconnect of an installation)', async () => {
+        const installationId = '4245';
+        const userId = 'user-qa2396';
+        nock('https://github.com').post('/login/oauth/access_token').reply(200, { access_token: 'ghu_qa2396usertoken', token_type: 'bearer', scope: '' });
+        nock('https://api.github.com').get('/user/installations').query(true).reply(200, { total_count: 1, installations: [{ id: 4245 }] });
+        nock('https://api.github.com').post(`/app/installations/${installationId}/access_tokens`).times(3).reply(201, {
+            token: 'ghs_qa2396insttoken', expires_at: new Date(Date.now() + 3600e3).toISOString(),
+            permissions: { contents: 'read' }, repository_selection: 'selected', repositories: [{ id: 11, name: 'claude-ares' }],
+        });
+        nock('https://api.github.com').get(`/app/installations/${installationId}`).reply(200, { id: 4245, account: { login: 'acme' }, target_type: 'Organization' });
+        nock('https://api.github.com').get('/orgs/acme/repos').query(true).times(2).reply(200, [{ id: 11, name: 'claude-ares', full_name: 'acme/claude-ares', private: true, permissions: { admin: true, push: true, pull: true } }]);
+        nock('https://api.github.com').get('/installation/repositories').query(true).times(2).reply(200, { total_count: 1, repositories: [{ id: 11, name: 'claude-ares', full_name: 'acme/claude-ares', private: true }] });
+        const m = make(GithubService);
+        // A previous link exists for this team: the reconnect path (update).
+        m.svc.integrationService.findOne = jest.fn().mockResolvedValue({ uuid: 'int-1', authIntegration: { uuid: 'auth-1' } });
+        await run('H10-github-oauth-link-success', m, {
+            authMode: 'oauth', code: installationId, userId, githubCode: 'qa2396-code',
+            githubState: sealInstallationState({ installationId, userId, organizationId: ORG.organizationId }),
+        });
+        // eslint-disable-next-line no-console
+        console.log(`QA2396 ${JSON.stringify({ id: 'H10-pending-mocks', pending: nock.pendingMocks() })}`);
     });
 });
