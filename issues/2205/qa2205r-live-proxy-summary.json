@@ -1,0 +1,112 @@
+{
+ "note": "Recording proxy in front of LiteLLM (QA held a fake key + tunnel URL). prompt_tokens = provider usage. L1/L2 ran through one untagged proxy; their finder calls are attributed by PR title in the first user message; verify/enrich calls of L1/L2 are pooled.",
+ "summary": {
+  "smoke": {
+   "requests": 1,
+   "max_prompt_tokens": 32,
+   "finder_first_calls": []
+  },
+  "L1": {
+   "requests": 2,
+   "max_prompt_tokens": 4259,
+   "finder_first_calls": [
+    {
+     "t": "2026-11-28T21:40:16.267Z",
+     "prompt_tokens": 3708,
+     "status": 200
+    }
+   ],
+   "window": 12288,
+   "budget55": 6758
+  },
+  "L1/L2 (shared proxy, untagged)": {
+   "requests": 16,
+   "max_prompt_tokens": 3895,
+   "finder_first_calls": []
+  },
+  "L2": {
+   "requests": 3,
+   "max_prompt_tokens": 4088,
+   "finder_first_calls": [
+    {
+     "t": "2026-11-28T21:40:22.817Z",
+     "prompt_tokens": 3471,
+     "status": 200
+    }
+   ],
+   "window": 20000,
+   "budget55": 11000
+  },
+  "L3": {
+   "requests": 23,
+   "max_prompt_tokens": 16762,
+   "finder_first_calls": [
+    {
+     "t": "2026-11-28T21:46:53.114Z",
+     "prompt_tokens": 11899,
+     "status": 200
+    }
+   ],
+   "window": 32000,
+   "budget55": 17600
+  },
+  "L4": {
+   "requests": 98,
+   "max_prompt_tokens": 116312,
+   "finder_first_calls": [
+    {
+     "t": "2026-11-28T21:47:44.103Z",
+     "prompt_tokens": 68651,
+     "status": 200
+    },
+    {
+     "t": "2026-11-28T21:48:22.435Z",
+     "prompt_tokens": 69673,
+     "status": 200
+    },
+    {
+     "t": "2026-11-28T21:48:59.461Z",
+     "prompt_tokens": 69217,
+     "status": 200
+    },
+    {
+     "t": "2026-11-28T21:50:15.578Z",
+     "prompt_tokens": 53542,
+     "status": 200
+    }
+   ],
+   "window": 128000,
+   "budget55": 70400
+  },
+  "L6": {
+   "requests": 1,
+   "max_prompt_tokens": 498,
+   "finder_first_calls": [],
+   "window": 6000,
+   "budget55": 3300
+  },
+  "L5": {
+   "requests": 41,
+   "max_prompt_tokens": 46224,
+   "finder_first_calls": [
+    {
+     "t": "2026-11-28T21:55:48.915Z",
+     "prompt_tokens": null,
+     "status": 429
+    },
+    {
+     "t": "2026-11-28T21:56:15.076Z",
+     "prompt_tokens": 32768,
+     "status": 200
+    },
+    {
+     "t": "2026-11-28T21:56:54.383Z",
+     "prompt_tokens": 32274,
+     "status": 200
+    }
+   ],
+   "window": 64000,
+   "budget55": 35200
+  }
+ }
+}
