@@ -1,0 +1,81 @@
+// #2130 retest, harness A: does each call door wait out a Google per-minute 429
+// window and continue? Real LLM.run (loop door = generalist agent loop via
+// agent-loop-call; schema door = one-shot structured-review-call) -> real
+// byok-model-wrapper -> local HTTP stub. Only the transport is stubbed.
+jest.mock('@libs/common/utils/crypto', () => ({ decrypt: (v: string) => v, encrypt: (v: string) => v }));
+import * as fs from 'fs';
+import { z } from 'zod';
+import { tool } from 'ai';
+import { LLM } from '@libs/llm/llm';
+import { classifyLLMError } from '@libs/llm/error-classifier';
+import '@libs/llm/providers';
+import * as stub from './stub';
+
+jest.setTimeout(1_200_000);
+const OUT = process.env.QA_OUT as string;
+const ONLY = process.env.QA_ONLY ? new Set(process.env.QA_ONLY.split(',')) : undefined;
+const out: string[] = [];
+const schema = z.object({ description: z.string() });
+const tools = { readFile: tool({ description: 'Read a file of the PR', inputSchema: z.object({ path: z.string() }), execute: async () => 'content' }) };
+const ok = () => ({ status: 200, body: stub.completion(JSON.stringify({ description: 'Answer after the window cleared.' })) });
+const billing = { error: { code: 429, message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.', status: 'RESOURCE_EXHAUSTED' } };
+const plain = { error: { code: 429, message: 'Too many requests', status: 'RESOURCE_EXHAUSTED' } };
+
+type Case = { id: string; what: string; behave: stub.Behaviour; fallback?: boolean };
+// window = time from the first request during which the stub answers 429
+const win = (ms: number, body: any, headers?: Record<string, string>): stub.Behaviour => ({ sinceFirstMs }) =>
+    sinceFirstMs < ms ? { status: 429, body, headers } : ok();
+const always = (body: any): stub.Behaviour => () => ({ status: 429, body });
+
+const CASES: Case[] = [
+    { id: 'W1', what: 'msg-only "Please retry in 20s", window 20 s', behave: win(20_000, stub.googleWindow429('20s')) },
+    { id: 'W2', what: 'msg-only "Please retry in 37.5s" (issue max), window 37.5 s', behave: win(37_500, stub.googleWindow429('37.5s')) },
+    { id: 'W3', what: 'msg-only "Please retry in 17.32s" (issue text), window 17.32 s', behave: win(17_320, stub.googleWindow429('17.32s')) },
+    { id: 'W4', what: 'structured body only: RetryInfo retryDelay "20s", PerMinute quotaId, no "retry in" text, window 20 s', behave: win(20_000, stub.googleNoText429('20s')) },
+    { id: 'W5', what: '"Please retry in 60s", window 60 s (59,999 ms cap)', behave: win(60_000, stub.googleWindow429('60s')) },
+    { id: 'W6', what: '"Please retry in 1m30s" (90 s > 60 s cap), always 429', behave: always(stub.googleWindow429('1m30s')) },
+    { id: 'W7', what: 'provider understates: says 17s, window 19 s', behave: win(19_000, stub.googleWindow429('17s')) },
+    { id: 'W8', what: 'header Retry-After: 3 + body "retry in 20s", window 3 s (header wins)', behave: win(3_000, stub.googleWindow429('20s'), { 'retry-after': '3' }) },
+    { id: 'W9', what: 'plain 429 "Too many requests", no delay named, window 5 s', behave: win(5_000, plain) },
+    { id: 'W10', what: 'billing 429, no delay (spent key), always 429', behave: always(billing) },
+    { id: 'W11', what: '"Please retry in 61s" (daily), always 429', behave: always(stub.googleWindow429('61s')) },
+    { id: 'F1', what: 'always 429 "Please retry in 37.5s" WITH fallback slot: time until the fallback serves', behave: always(stub.googleWindow429('37.5s')), fallback: true },
+    { id: 'F2', what: 'always billing 429 WITH fallback slot (no wait expected)', behave: always(billing), fallback: true },
+];
+
+beforeAll(async () => { (globalThis as any).AI_SDK_LOG_WARNINGS = false; await stub.start(); });
+afterAll(async () => { await stub.stop(); fs.writeFileSync(OUT, out.join('\n') + '\n'); });
+
+async function runOne(c: Case, door: 'loop' | 'oneshot') {
+    const host = `${c.id.toLowerCase()}-${door}`;
+    const fbHost = `${host}-fb`;
+    stub.on(host, c.behave);
+    if (c.fallback) stub.on(fbHost, () => ({ status: 200, body: stub.completion(JSON.stringify({ description: 'Served by the fallback.' })) }));
+    const s: any = stub.slot(host);
+    if (c.fallback) s.fallback = stub.slot(fbHost, { model: 'fallback-model' });
+    const t0 = Date.now();
+    let outcome = ''; let cat = '-';
+    try {
+        const r: any = door === 'loop'
+            ? await LLM.run({ byokConfig: s, system: 'You review code.', messages: [{ role: 'user', content: 'review this PR' }], loop: { tools, maxSteps: 3 }, runName: 'qa-2130-generalist', organizationId: 'org-qa' } as any)
+            : await LLM.run({ schema, byokConfig: s, system: 's', user: 'u', runName: 'qa-2130-structured', organizationId: 'org-qa' } as any);
+        outcome = `OK ${JSON.stringify(door === 'loop' ? r.text : r).slice(0, 50)}`;
+    } catch (e: any) {
+        cat = classifyLLMError(e, 'openai_compatible').category;
+        outcome = `THREW ${e?.name}: ${String(e?.message).slice(0, 70).replace(/\n/g, ' ')}`;
+    }
+    const h = stub.hits(host);
+    const f = h[0]?.t ?? t0;
+    const fb = stub.hits(fbHost);
+    return `${c.id} ${door} | ${outcome} | cat=${cat} | main n=${h.length} [${h.map((x) => `+${x.t - f}:${x.status}`).join(', ')}]${c.fallback ? ` | fallback n=${fb.length}${fb[0] ? ` first at +${fb[0].t - f}` : ''}` : ''} | wall=${Date.now() - t0}ms`;
+}
+
+it('per-minute 429 windows on both doors', async () => {
+    out.push(`commit=${process.env.QA_COMMIT} started=${new Date().toISOString()}`);
+    out.push('Every case runs concurrently on its own stub host. Stub answers 429 while (now - first request) < window, then 200.');
+    const cases = CASES.filter((c) => !ONLY || ONLY.has(c.id));
+    for (const c of cases) out.push(`${c.id}: ${c.what}`);
+    out.push('---');
+    const rows = await Promise.all(cases.flatMap((c) => (['loop', 'oneshot'] as const).map((d) => runOne(c, d))));
+    out.push(...rows);
+});
