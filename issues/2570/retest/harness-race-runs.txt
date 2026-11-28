@@ -65,3 +65,5 @@ auth_integrations|4
 19:23:47.815|19:23:47.815
 19:23:47.815|19:23:47.815
 
+
+NOTE (audit round): the two timestamps printed per row are integrations."createdAt" | auth_integrations."updatedAt". Both are Postgres now(), i.e. the start time of the writing transaction (BEGIN precedes the lock wait), so equal values do not show write order. The "last finisher wins" statement comes from decrypting the stored appPassword of the merge-dc4 org: "qa2570-race-tok-1", the token of process 82671, which finished last (11.032Z).
