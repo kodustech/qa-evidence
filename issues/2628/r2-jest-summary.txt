@@ -1,0 +1,62 @@
+# #2628 retest 2 — jest + typecheck at 2348b48c6 (cand)
+
+## jest: libs/sandbox, agents/adapters, agents/core, agents/providers, agent-review stage, create-sandbox stage
+Test Suites: 89 passed, 89 total
+Tests:       4 skipped, 1752 passed, 1756 total
+
+## PR specs alone (finder-tools.adapter.spec.ts + sandbox-lease-manager.spec.ts)
+Test Suites: 2 passed, 2 total
+Tests:       110 passed, 110 total
+
+## tsc --noEmit -p apps/worker/tsconfig.json
+cand (2348b48c6): 67 errors; ctrl (ff1973999): 67 errors
+identical error sets (pre-existing on main); none in sandbox-lease-manager.service.ts, finder-tools.adapter.ts, collectCrossFileContexts.service.ts: 0 matches
+
+## harness runs (jest summaries)
+== orch-cand-run1
+  failed: R30 X5 custom-agent astGrep: orchestrator gives up while the rule file is read from the target branch (>1 s, n
+  failed: S9 wrapping keeps tool schemas, token overhead, strict and the read cache
+Tests:       2 failed, 11 passed, 13 total
+== orch-ctrl-run1
+  failed: S1 run1 X5 registry-wired astGrep: rule read 6 s, orchestrator gives up
+  failed: S1 run2 X5 registry-wired astGrep: rule read 6 s, orchestrator gives up
+  failed: S1b X5 provider-wired: real buildCustomAgentTools + finderRunEnvironment registry
+Tests:       5 failed, 8 passed, 13 total
+== orch-cand-run2
+Tests:       1 failed, 8 skipped, 4 passed, 13 total
+== orch-ctrl-run2
+Tests:       1 failed, 8 skipped, 4 passed, 13 total
+== lease-cand-run1
+  failed: R31 X5 custom-agent astGrep on E2B (stub): release during the >1 s target-branch read
+Tests:       1 failed, 17 skipped, 3 passed, 21 total
+== lease-ctrl-run1
+  failed: S3 X5 custom-agent astGrep on E2B (stub) through the finder registry: release during the 2 s rule read
+Tests:       2 failed, 17 skipped, 2 passed, 21 total
+== s9-cand
+Tests:       1 failed, 12 skipped, 13 total
+== s9-ctrl
+Tests:       12 skipped, 1 passed, 13 total
+== s5c-cand
+Tests:       21 skipped, 1 passed, 22 total
+== s5c-ctrl
+  failed: S5c a registry tool that throws (not caught by the tool) inside hold: the release still drains
+Tests:       1 failed, 21 skipped, 22 total
+== s6-cand
+Tests:       20 skipped, 1 passed, 21 total
+== mut-MA-orch
+Tests:       1 failed, 12 skipped, 13 total
+== mut-MA-lease
+Tests:       1 failed, 20 skipped, 21 total
+== mut-MB-orch
+Tests:       12 skipped, 1 passed, 13 total
+== mut-MB-lease
+Tests:       1 failed, 21 skipped, 22 total
+== mut-MC-orch
+Tests:       1 failed, 12 skipped, 13 total
+== mut-MD-orch
+  failed: R12b X5: two sandbox reads 50 ms apart (a tool with a short non-sandbox await between them); the release lands
+Tests:       1 failed, 11 skipped, 1 passed, 13 total
+== mut-ME-orch
+Tests:       2 failed, 11 skipped, 13 total
+== mut-MF-orch
+Tests:       1 failed, 12 skipped, 13 total
