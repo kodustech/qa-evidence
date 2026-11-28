@@ -1,0 +1,525 @@
+{
+ "what": "Worker-process harness: API process (HTTP+ValidationPipe+real use case) and backfill worker process on shared Mongo; M28 10 concurrent severity saves vs 400 backfill loops; M26 SIGKILL mid-compile; M29 edit B held, edit C answered, B released last; N2 severity save during held compile",
+ "merge": {
+  "seedLostContext": 0,
+  "settleBackfill": [
+   {
+    "t": "2026-11-28T20:31:32.934Z",
+    "pid": 46023,
+    "tag": "settle1",
+    "ev": "backfill.start",
+    "i": 0
+   },
+   {
+    "t": "2026-11-28T20:31:32.973Z",
+    "pid": 46023,
+    "tag": "settle1",
+    "ev": "backfill.end",
+    "i": 0,
+    "total": 12,
+    "processed": 0,
+    "skipped": 12,
+    "llmCalls": 0
+   }
+  ],
+  "afterSettleAllCurrent": true,
+  "M28": {
+   "httpStatuses": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "windows": [
+    [
+     "2026-11-28T20:31:46.702Z",
+     "2026-11-28T20:31:46.748Z"
+    ],
+    [
+     "2026-11-28T20:31:46.712Z",
+     "2026-11-28T20:31:46.754Z"
+    ],
+    [
+     "2026-11-28T20:31:46.713Z",
+     "2026-11-28T20:31:46.745Z"
+    ],
+    [
+     "2026-11-28T20:31:46.714Z",
+     "2026-11-28T20:31:46.750Z"
+    ],
+    [
+     "2026-11-28T20:31:46.716Z",
+     "2026-11-28T20:31:46.754Z"
+    ],
+    [
+     "2026-11-28T20:31:46.715Z",
+     "2026-11-28T20:31:46.745Z"
+    ],
+    [
+     "2026-11-28T20:31:46.719Z",
+     "2026-11-28T20:31:46.755Z"
+    ],
+    [
+     "2026-11-28T20:31:46.720Z",
+     "2026-11-28T20:31:46.745Z"
+    ],
+    [
+     "2026-11-28T20:31:46.724Z",
+     "2026-11-28T20:31:46.757Z"
+    ],
+    [
+     "2026-11-28T20:31:46.733Z",
+     "2026-11-28T20:31:46.754Z"
+    ]
+   ],
+   "backfillRuns": 400,
+   "backfillWindow": [
+    "2026-11-28T20:31:46.521Z",
+    "2026-11-28T20:32:02.999Z"
+   ],
+   "backfillCallsTotal": 0,
+   "backfillProcessedMax": 0,
+   "severitiesPersisted": true,
+   "attemptsUnchanged": true,
+   "llmCallsDuring": 0,
+   "docRules": {
+    "n": 12,
+    "u": 12
+   }
+  },
+  "m26post": [
+   201,
+   {
+    "uuid": "f7e8b49c-a7cc-44f7-81ea-8bf8e262aded",
+    "start": "2026-11-28T20:32:16.722Z",
+    "end": "2026-11-28T20:32:16.729Z"
+   }
+  ],
+  "M26_killExit": -9,
+  "M26": {
+   "afterKill": {
+    "rule": "ct an invalid student id. Edited (kill).",
+    "attemptHash": "",
+    "attemptedAt": null,
+    "outcome": null,
+    "detector": null,
+    "caCurrent": false,
+    "cnCurrent": false,
+    "gateWouldSkip": false
+   },
+   "afterRetry": {
+    "rule": "ct an invalid student id. Edited (kill).",
+    "attemptHash": "1e960ebeaa01",
+    "attemptedAt": "2026-11-28T20:32:19.168Z",
+    "outcome": "declined",
+    "detector": null,
+    "caCurrent": true,
+    "cnCurrent": true,
+    "gateWouldSkip": true
+   },
+   "afterThird": {
+    "rule": "ct an invalid student id. Edited (kill).",
+    "attemptHash": "1e960ebeaa01",
+    "attemptedAt": "2026-11-28T20:32:19.168Z",
+    "outcome": "declined",
+    "detector": null,
+    "caCurrent": true,
+    "cnCurrent": true,
+    "gateWouldSkip": true
+   },
+   "calls": {
+    "killed": 1,
+    "api2Total": 1
+   }
+  },
+  "m29B": [
+   201,
+   {
+    "uuid": "d9dbb2a9-a574-4d5c-bca3-852be52bdb72",
+    "start": "2026-11-28T20:32:29.543Z",
+    "end": "2026-11-28T20:32:29.547Z"
+   }
+  ],
+  "m29C": [
+   201,
+   {
+    "uuid": "d9dbb2a9-a574-4d5c-bca3-852be52bdb72",
+    "start": "2026-11-28T20:32:31.593Z",
+    "end": "2026-11-28T20:32:31.597Z"
+   }
+  ],
+  "M29": {
+   "afterC": {
+    "text": ". Variant C.",
+    "detector": "console\\.log\\("
+   },
+   "afterBReleased": {
+    "text": ". Variant C.",
+    "detector": "console\\.log\\(",
+    "gate": {
+     "rule": "les; use the injected logger. Variant C.",
+     "attemptHash": "586ceac2d31c",
+     "attemptedAt": "2026-11-28T20:32:31.603Z",
+     "outcome": "compiled",
+     "detector": "console\\.log\\(",
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   },
+   "heal": {
+    "calls": 0,
+    "detector": "console\\.log\\(",
+    "gate": {
+     "rule": "les; use the injected logger. Variant C.",
+     "attemptHash": "586ceac2d31c",
+     "attemptedAt": "2026-11-28T20:32:31.603Z",
+     "outcome": "compiled",
+     "detector": "console\\.log\\(",
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   },
+   "nextCalls": 0
+  },
+  "N2_seed": {
+   "rule": "Grade export must include the campus id.",
+   "attemptHash": "86b4a74313ea",
+   "attemptedAt": "2026-11-28T20:32:48.228Z",
+   "outcome": "declined",
+   "detector": null,
+   "caCurrent": true,
+   "cnCurrent": true,
+   "gateWouldSkip": true
+  },
+  "n2edit": [
+   201,
+   {
+    "uuid": "cb36115f-8001-4d8a-8606-8618c5432034",
+    "start": "2026-11-28T20:32:52.975Z",
+    "end": "2026-11-28T20:32:52.979Z"
+   }
+  ],
+  "n2sev": [
+   201,
+   {
+    "uuid": "cb36115f-8001-4d8a-8606-8618c5432034",
+    "start": "2026-11-28T20:32:55.314Z",
+    "end": "2026-11-28T20:32:55.318Z"
+   }
+  ],
+  "N2": {
+   "midText": "Edited N2.",
+   "final": {
+    "severity": "critical",
+    "text": "Edited N2.",
+    "contextNeed": {
+     "need": "diff-only",
+     "sourceHash": "80e677d41344f8e5e4441f351b04f72b774486f8cb6830bc9989c9dc661f77cf",
+     "source": "compiler",
+     "inferredAt": "2026-11-28T20:32:52.981Z",
+     "model": "byok"
+    },
+    "fileScope": {
+     "extensions": [
+      ".ts",
+      ".js"
+     ],
+     "sourceHash": "afa798249d98b1a0b3bf6e14bcd1389cd757cfe4c15cceea4073a25839574b3a",
+     "source": "compiler",
+     "inferredAt": "2026-11-28T20:32:52.981Z",
+     "model": "byok"
+    },
+    "gate": {
+     "rule": "t must include the campus id. Edited N2.",
+     "attemptHash": "ad3f7c613de9",
+     "attemptedAt": "2026-11-28T20:32:52.982Z",
+     "outcome": "declined",
+     "detector": null,
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   },
+   "nextUnchangedSaveCalls": 0,
+   "afterNext": {
+    "rule": "t must include the campus id. Edited N2.",
+    "attemptHash": "ad3f7c613de9",
+    "attemptedAt": "2026-11-28T20:32:52.982Z",
+    "outcome": "declined",
+    "detector": null,
+    "caCurrent": true,
+    "cnCurrent": true,
+    "gateWouldSkip": true
+   }
+  }
+ },
+ "parent": {
+  "seedLostContext": 4,
+  "settleBackfill": [
+   {
+    "t": "2026-11-28T20:33:29.099Z",
+    "pid": 46842,
+    "tag": "settle1",
+    "ev": "backfill.start",
+    "i": 0
+   },
+   {
+    "t": "2026-11-28T20:33:29.161Z",
+    "pid": 46842,
+    "tag": "settle1",
+    "ev": "backfill.end",
+    "i": 0,
+    "total": 12,
+    "processed": 4,
+    "skipped": 8,
+    "llmCalls": 4
+   }
+  ],
+  "afterSettleAllCurrent": true,
+  "M28": {
+   "httpStatuses": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "windows": [
+    [
+     "2026-11-28T20:33:42.552Z",
+     "2026-11-28T20:33:42.567Z"
+    ],
+    [
+     "2026-11-28T20:33:42.556Z",
+     "2026-11-28T20:33:42.568Z"
+    ],
+    [
+     "2026-11-28T20:33:42.557Z",
+     "2026-11-28T20:33:42.572Z"
+    ],
+    [
+     "2026-11-28T20:33:42.560Z",
+     "2026-11-28T20:33:42.579Z"
+    ],
+    [
+     "2026-11-28T20:33:42.564Z",
+     "2026-11-28T20:33:42.582Z"
+    ],
+    [
+     "2026-11-28T20:33:42.566Z",
+     "2026-11-28T20:33:42.579Z"
+    ],
+    [
+     "2026-11-28T20:33:42.569Z",
+     "2026-11-28T20:33:42.579Z"
+    ],
+    [
+     "2026-11-28T20:33:42.573Z",
+     "2026-11-28T20:33:42.586Z"
+    ],
+    [
+     "2026-11-28T20:33:42.577Z",
+     "2026-11-28T20:33:42.584Z"
+    ],
+    [
+     "2026-11-28T20:33:42.580Z",
+     "2026-11-28T20:33:42.585Z"
+    ]
+   ],
+   "backfillRuns": 400,
+   "backfillWindow": [
+    "2026-11-28T20:33:42.479Z",
+    "2026-11-28T20:33:58.932Z"
+   ],
+   "backfillCallsTotal": 0,
+   "backfillProcessedMax": 0,
+   "severitiesPersisted": true,
+   "attemptsUnchanged": true,
+   "llmCallsDuring": 0,
+   "docRules": {
+    "n": 12,
+    "u": 12
+   }
+  },
+  "m26post": [
+   201,
+   {
+    "uuid": "0dc87f2a-186c-44cf-90de-36e9eefd27fa",
+    "start": "2026-11-28T20:34:13.401Z",
+    "end": "2026-11-28T20:34:13.406Z"
+   }
+  ],
+  "M26_killExit": -9,
+  "M26": {
+   "afterKill": {
+    "rule": "ct an invalid student id. Edited (kill).",
+    "attemptHash": "d578e80104e2",
+    "attemptedAt": "2026-11-28T20:33:19.289Z",
+    "outcome": "declined",
+    "detector": null,
+    "caCurrent": false,
+    "cnCurrent": false,
+    "gateWouldSkip": false
+   },
+   "afterRetry": {
+    "rule": "ct an invalid student id. Edited (kill).",
+    "attemptHash": "1e960ebeaa01",
+    "attemptedAt": "2026-11-28T20:34:15.834Z",
+    "outcome": "declined",
+    "detector": null,
+    "caCurrent": true,
+    "cnCurrent": true,
+    "gateWouldSkip": true
+   },
+   "afterThird": {
+    "rule": "ct an invalid student id. Edited (kill).",
+    "attemptHash": "1e960ebeaa01",
+    "attemptedAt": "2026-11-28T20:34:15.834Z",
+    "outcome": "declined",
+    "detector": null,
+    "caCurrent": true,
+    "cnCurrent": true,
+    "gateWouldSkip": true
+   },
+   "calls": {
+    "killed": 1,
+    "api2Total": 1
+   }
+  },
+  "m29B": [
+   201,
+   {
+    "uuid": "91df70f2-3c94-4d1d-bf34-57ac7be143f6",
+    "start": "2026-11-28T20:34:25.319Z",
+    "end": "2026-11-28T20:34:25.324Z"
+   }
+  ],
+  "m29C": [
+   201,
+   {
+    "uuid": "91df70f2-3c94-4d1d-bf34-57ac7be143f6",
+    "start": "2026-11-28T20:34:27.372Z",
+    "end": "2026-11-28T20:34:27.376Z"
+   }
+  ],
+  "M29": {
+   "afterC": {
+    "text": ". Variant C.",
+    "detector": "console\\.log\\("
+   },
+   "afterBReleased": {
+    "text": ". Variant C.",
+    "detector": "\\bconsole\\.log\\s*\\(",
+    "gate": {
+     "rule": "les; use the injected logger. Variant C.",
+     "attemptHash": "a2c5c721f1ef",
+     "attemptedAt": "2026-11-28T20:34:30.756Z",
+     "outcome": "compiled",
+     "detector": "\\bconsole\\.log\\s*\\(",
+     "caCurrent": false,
+     "cnCurrent": false,
+     "gateWouldSkip": false
+    }
+   },
+   "heal": {
+    "calls": 1,
+    "detector": "console\\.log\\(",
+    "gate": {
+     "rule": "les; use the injected logger. Variant C.",
+     "attemptHash": "586ceac2d31c",
+     "attemptedAt": "2026-11-28T20:34:34.847Z",
+     "outcome": "compiled",
+     "detector": "console\\.log\\(",
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   },
+   "nextCalls": 0
+  },
+  "N2_seed": {
+   "rule": "Grade export must include the campus id.",
+   "attemptHash": "86b4a74313ea",
+   "attemptedAt": "2026-11-28T20:34:43.995Z",
+   "outcome": "declined",
+   "detector": null,
+   "caCurrent": true,
+   "cnCurrent": true,
+   "gateWouldSkip": true
+  },
+  "n2edit": [
+   201,
+   {
+    "uuid": "cc47d6a0-6856-4efb-8722-65173b7fcaab",
+    "start": "2026-11-28T20:34:48.729Z",
+    "end": "2026-11-28T20:34:48.733Z"
+   }
+  ],
+  "n2sev": [
+   201,
+   {
+    "uuid": "cc47d6a0-6856-4efb-8722-65173b7fcaab",
+    "start": "2026-11-28T20:34:51.127Z",
+    "end": "2026-11-28T20:34:51.131Z"
+   }
+  ],
+  "N2": {
+   "midText": "Edited N2.",
+   "final": {
+    "severity": "critical",
+    "text": "Edited N2.",
+    "contextNeed": {
+     "need": "diff-only",
+     "sourceHash": "80e677d41344f8e5e4441f351b04f72b774486f8cb6830bc9989c9dc661f77cf",
+     "source": "compiler",
+     "inferredAt": "2026-11-28T20:34:51.132Z",
+     "model": "byok"
+    },
+    "fileScope": {
+     "extensions": [
+      ".ts",
+      ".js"
+     ],
+     "sourceHash": "afa798249d98b1a0b3bf6e14bcd1389cd757cfe4c15cceea4073a25839574b3a",
+     "source": "compiler",
+     "inferredAt": "2026-11-28T20:34:48.734Z",
+     "model": "byok"
+    },
+    "gate": {
+     "rule": "t must include the campus id. Edited N2.",
+     "attemptHash": "ad3f7c613de9",
+     "attemptedAt": "2026-11-28T20:34:51.134Z",
+     "outcome": "declined",
+     "detector": null,
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   },
+   "nextUnchangedSaveCalls": 0,
+   "afterNext": {
+    "rule": "t must include the campus id. Edited N2.",
+    "attemptHash": "ad3f7c613de9",
+    "attemptedAt": "2026-11-28T20:34:51.134Z",
+    "outcome": "declined",
+    "detector": null,
+    "caCurrent": true,
+    "cnCurrent": true,
+    "gateWouldSkip": true
+   }
+  }
+ }
+}
