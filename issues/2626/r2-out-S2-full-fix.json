@@ -1,0 +1,51 @@
+{
+ "scenario": "S2",
+ "rev": "fix",
+ "variant": "full",
+ "run": "S2-full-fix-e8b547",
+ "shas": {
+  "F": "be864ade90",
+  "I": "971d2ec02a",
+  "J": "9449d6321b"
+ },
+ "job_row": "FAILED\tRETRYABLE\tRepository graph build failed temporarily\tFAILED\t630970ec-8582-48e2-89e2-107e84c39331\t2026-11-28 18:33:26.446",
+ "job_at_timeout": "FAILED\tRETRYABLE\tRepository graph build failed temporarily\tFAILED\t630970ec-8582-48e2-89e2-107e84c39331\t2026-11-28 18:33:26.446",
+ "graph": {
+  "nodes": [],
+  "edges": 0
+ },
+ "repo_row": "failed\t\t0\t0",
+ "jobs": [
+  "4cedbb24-e2e4-4847-9089-c8aeb3835fad\tAST_GRAPH_BUILD\tFAILED\tRepository graph build failed temporarily"
+ ],
+ "leases_left": "[]",
+ "sandboxes": {
+  "fk74845x12qv0": "killed"
+ },
+ "timeline": [
+  "2026-11-28T21:33:16.014Z setup#74830 \u00a7 setup.done {\"db\": \"qs2_fix_e8b547\", \"repo\": \"df9b74f7-81cf-41e6-9d4d-80c2caf30b6f\"}",
+  "2026-11-28T21:33:19.210Z enq#74839 debug Workflow job created",
+  "2026-11-28T21:33:19.213Z enq#74839 \u00a7 job.enqueued {\"jobId\": \"4cedbb24-e2e4-4847-9089-c8aeb3835fad\", \"type\": \"AST_GRAPH_BUILD\", \"payload\": {}}",
+  "2026-11-28T21:33:22.424Z W1#74845 \u00a7 amqp.delivery {\"q\": \"ast_graph_build\", \"jobId\": \"4cedbb24-e2e4-4847-9089-c8aeb3835fad\", \"retry\": 0}",
+  "2026-11-28T21:33:22.425Z W1#74845 \u00a7 ready {\"queues\": \"both\"}",
+  "2026-11-28T21:33:22.435Z W1#74845 info [AST-GRAPH-JOB] Starting build for org/athena",
+  "2026-11-28T21:33:22.442Z W1#74845 info [AST-GRAPH-JOB] Auth resolved for org/athena (1ms)",
+  "2026-11-28T21:33:22.445Z W1#74845 info SandboxLeaseManager: acquire prKey=\"11111111-1111-4111-8111-111111111111:df9b74f7-81cf-41e6-9d4d-80c2caf30b6f:graph:4cedbb24-e2e4-4847-9089-c8aeb3835fad\" consumer=\"graph-build\"",
+  "2026-11-28T21:33:22.458Z W1#74845 info SandboxLeaseManager: creator path \u2014 creating sandbox prKey=\"11111111-1111-4111-8111-111111111111:df9b74f7-81cf-41e6-9d4d-80c2caf30b6f:graph:4cedbb24-e2e4-4847-9089-c8aeb3835fad\" consumer=\"graph-build\"",
+  "2026-11-28T21:33:22.459Z W1#74845 \u00a7 provider.create.start {\"id\": \"fk74845x12qv0\"}",
+  "2026-11-28T21:33:22.459Z W1#74845 \u00a7 barrier.reached {\"point\": \"create\"}",
+  "2026-11-28T21:33:26.446Z W1#74845 error [AST-GRAPH-JOB] Build FAILED for org/athena after 4002ms !! WorkflowJobTimeoutError: Workflow job 4cedbb24-e2e4-4847-9089-c8aeb3835fad timeout after 4000ms",
+  "2026-11-28T21:33:26.471Z W1#74845 error Requeueing workflow job with its existing status !! Error: Workflow job 4cedbb24-e2e4-4847-9089-c8aeb3835fad timeout after 4000ms",
+  "2026-11-28T21:33:26.478Z W1#74845 \u00a7 consumer.threw {\"jobId\": \"4cedbb24-e2e4-4847-9089-c8aeb3835fad\", \"err\": \"Error: Workflow job 4cedbb24-e2e4-4847-9089-c8aeb3835fad timeout after 4000ms\", \"ms\": 4054}",
+  "2026-11-28T21:33:26.478Z W1#74845 warn Message processing failed, retrying (1/5)",
+  "2026-11-28T21:33:26.478Z W1#74845 \u00a7 amqp.republish {\"ex\": \"workflow.exchange.delayed\", \"retry\": 1, \"delay\": 57315}",
+  "2026-11-28T21:33:27.837Z orch# \u00a7 go {\"target\": \"W1\", \"point\": \"create\"}",
+  "2026-11-28T21:33:27.848Z W1#74845 \u00a7 barrier.released {\"point\": \"create\"}",
+  "2026-11-28T21:33:27.931Z W1#74845 \u00a7 provider.create.done {\"id\": \"fk74845x12qv0\", \"head\": \"be864ade90\"}",
+  "2026-11-28T21:33:27.943Z W1#74845 info SandboxLeaseManager: sandbox READY prKey=\"11111111-1111-4111-8111-111111111111:df9b74f7-81cf-41e6-9d4d-80c2caf30b6f:graph:4cedbb24-e2e4-4847-9089-c8aeb3835fad\" consumer=\"graph-build\" leaseId=\"25a2b050-c067-410c-ac9c-3c1a",
+  "2026-11-28T21:33:27.947Z W1#74845 info SandboxLeaseManager: released leaseId=\"25a2b050-c067-410c-ac9c-3c1a55c487a3\" prKey=\"11111111-1111-4111-8111-111111111111:df9b74f7-81cf-41e6-9d4d-80c2caf30b6f:graph:4cedbb24-e2e4-4847-9089-c8aeb3835fad\" leaseCount=0",
+  "2026-11-28T21:33:27.952Z W1#74845 \u00a7 e2b.kill.ok {\"id\": \"fk74845x12qv0\", \"was\": \"running\", \"stack\": \"at SandboxLeaseManager.giveBack (libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts) < at processTicksAndRejections (node:internal/process/task_queues) < at async SandboxLeaseManager.releas",
+  "2026-11-28T21:33:27.955Z W1#74845 info SandboxLeaseManager: killed single-use sandbox immediately sandboxId=\"fk74845x12qv0\" prKey=\"11111111-1111-4111-8111-111111111111:df9b74f7-81cf-41e6-9d4d-80c2caf30b6f:graph:4cedbb24-e2e4-4847-9089-c8aeb3835fad\"",
+  "2026-11-28T21:33:27.956Z W1#74845 info [AST-GRAPH-JOB] Sandbox cleaned up for org/athena"
+ ]
+}
