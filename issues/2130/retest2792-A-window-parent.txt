@@ -1,0 +1,42 @@
+commit=1f0cef92b started=2026-11-28T19:45:01.339Z
+Every case runs concurrently on its own stub host. Stub answers 429 while (now - first request) < window, then 200.
+W1: msg-only "Please retry in 20s", window 20 s
+W2: msg-only "Please retry in 37.5s" (issue max), window 37.5 s
+W3: msg-only "Please retry in 17.32s" (issue text), window 17.32 s
+W4: structured body only: RetryInfo retryDelay "20s", PerMinute quotaId, no "retry in" text, window 20 s
+W5: "Please retry in 60s", window 60 s (59,999 ms cap)
+W6: "Please retry in 1m30s" (90 s > 60 s cap), always 429
+W7: provider understates: says 17s, window 19 s
+W8: header Retry-After: 3 + body "retry in 20s", window 3 s (header wins)
+W9: plain 429 "Too many requests", no delay named, window 5 s
+W10: billing 429, no delay (spent key), always 429
+W11: "Please retry in 61s" (daily), always 429
+F1: always 429 "Please retry in 37.5s" WITH fallback slot: time until the fallback serves
+F2: always billing 429 WITH fallback slot (no wait expected)
+---
+W1 loop | THREW AI_RetryError: Failed after 4 attempts. Last error: AI_APICallError: You exceeded you | cat=RATE_LIMIT | main n=4 [+0:429, +2004:429, +6014:429, +14023:429] | wall=14091ms
+W1 oneshot | THREW AI_APICallError: You exceeded your current quota, please check your plan and billing de | cat=RATE_LIMIT | main n=2 [+0:429, +3628:429] | wall=3654ms
+W2 loop | THREW AI_RetryError: Failed after 4 attempts. Last error: AI_APICallError: You exceeded you | cat=RATE_LIMIT | main n=4 [+0:429, +2012:429, +6018:429, +14032:429] | wall=14099ms
+W2 oneshot | THREW AI_APICallError: You exceeded your current quota, please check your plan and billing de | cat=RATE_LIMIT | main n=2 [+0:429, +3273:429] | wall=3320ms
+W3 loop | THREW AI_RetryError: Failed after 4 attempts. Last error: AI_APICallError: You exceeded you | cat=RATE_LIMIT | main n=4 [+0:429, +2010:429, +6015:429, +14025:429] | wall=14091ms
+W3 oneshot | THREW AI_APICallError: You exceeded your current quota, please check your plan and billing de | cat=RATE_LIMIT | main n=2 [+0:429, +2643:429] | wall=2700ms
+W4 loop | THREW AI_RetryError: Failed after 4 attempts. Last error: AI_APICallError: Resource has bee | cat=RATE_LIMIT | main n=4 [+0:429, +2010:429, +6022:429, +14040:429] | wall=14103ms
+W4 oneshot | THREW AI_APICallError: Resource has been exhausted (e.g. check quota). | cat=RATE_LIMIT | main n=2 [+0:429, +3293:429] | wall=3349ms
+W5 loop | THREW AI_RetryError: Failed after 4 attempts. Last error: AI_APICallError: You exceeded you | cat=RATE_LIMIT | main n=4 [+0:429, +2011:429, +6019:429, +14038:429] | wall=14101ms
+W5 oneshot | THREW AI_APICallError: You exceeded your current quota, please check your plan and billing de | cat=RATE_LIMIT | main n=2 [+0:429, +3513:429] | wall=3569ms
+W6 loop | THREW AI_RetryError: Failed after 4 attempts. Last error: AI_APICallError: You exceeded you | cat=QUOTA_EXCEEDED | main n=4 [+0:429, +2011:429, +6024:429, +14042:429] | wall=14104ms
+W6 oneshot | THREW AI_APICallError: You exceeded your current quota, please check your plan and billing de | cat=QUOTA_EXCEEDED | main n=1 [+0:429] | wall=55ms
+W7 loop | THREW AI_RetryError: Failed after 4 attempts. Last error: AI_APICallError: You exceeded you | cat=RATE_LIMIT | main n=4 [+0:429, +2010:429, +6024:429, +14042:429] | wall=14105ms
+W7 oneshot | THREW AI_APICallError: You exceeded your current quota, please check your plan and billing de | cat=RATE_LIMIT | main n=2 [+0:429, +3406:429] | wall=3461ms
+W8 loop | OK "{\"description\":\"Answer after the window cleare | cat=- | main n=2 [+0:429, +3002:200] | wall=3065ms
+W8 oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +3446:200] | wall=3502ms
+W9 loop | OK "{\"description\":\"Answer after the window cleare | cat=- | main n=3 [+0:429, +2010:429, +6024:200] | wall=6086ms
+W9 oneshot | THREW AI_APICallError: Too many requests | cat=RATE_LIMIT | main n=2 [+0:429, +2701:429] | wall=2758ms
+W10 loop | THREW AI_RetryError: Failed after 4 attempts. Last error: AI_APICallError: You exceeded you | cat=QUOTA_EXCEEDED | main n=4 [+0:429, +2010:429, +6025:429, +14037:429] | wall=14099ms
+W10 oneshot | THREW AI_APICallError: You exceeded your current quota, please check your plan and billing de | cat=QUOTA_EXCEEDED | main n=1 [+0:429] | wall=56ms
+W11 loop | THREW AI_RetryError: Failed after 4 attempts. Last error: AI_APICallError: You exceeded you | cat=QUOTA_EXCEEDED | main n=4 [+0:429, +2009:429, +6020:429, +14027:429] | wall=14096ms
+W11 oneshot | THREW AI_APICallError: You exceeded your current quota, please check your plan and billing de | cat=QUOTA_EXCEEDED | main n=1 [+0:429] | wall=56ms
+F1 loop | OK "{\"description\":\"Served by the fallback.\"}" | cat=- | main n=4 [+0:429, +2009:429, +6024:429, +14042:429] | fallback n=1 first at +14045 | wall=14110ms
+F1 oneshot | OK {"description":"Served by the fallback."} | cat=- | main n=2 [+0:429, +2841:429] | fallback n=1 first at +2843 | wall=2899ms
+F2 loop | OK "{\"description\":\"Served by the fallback.\"}" | cat=- | main n=4 [+0:429, +2016:429, +6025:429, +14044:429] | fallback n=1 first at +14048 | wall=14110ms
+F2 oneshot | OK {"description":"Served by the fallback."} | cat=- | main n=1 [+0:429] | fallback n=1 first at +1 | wall=59ms
