@@ -1,0 +1,228 @@
+##### S3 (m) fresh setup, hostile values typed
+--- run (m) setup.sh 
+
+╭─ Kodus self-hosted dev setup ─╮
+
+  Saved to <run>/harness/scratch/m-s3/.kodus-dev/config (chmod 600).
+  Re-running: press Enter to keep the current value; type to replace it.
+
+
+
+DigitalOcean API token
+  https://cloud.digitalocean.com/account/api — scopes: droplet:create/read/delete + ssh_key:create/read/delete
+  → 
+
+Self-hosted license key
+  Optional. Empty = stack boots in the installer's default mode (paid features locked).
+  → 
+
+GitHub dev token (PAT)
+  Optional. If set, provision.sh auto-configures the GitHub integration after signup.
+  → 
+
+LLM provider
+  One of: openai, openai_compatible, anthropic, anthropic_compatible, google_gemini, google_vertex, or auto (no env model, as before). Team default: openai_compatible (Kimi on Moonshot). Gemini: google_gemini with an AI Studio key, not openai_compatible.
+  [openai_compatible] → 
+LLM model
+  The model id the provider serves, e.g. kimi-k2.6 (Moonshot), gpt-5.4 (openai), gemini-3.5-flash (google_gemini).
+  [kimi-k2.6] → 
+LLM API key (openai_compatible)
+  Required for Kodus to review PRs. Team default: Moonshot key from https://platform.moonshot.ai.
+  → 
+
+LLM base URL (openai_compatible)
+  Required: the provider's API root, e.g. https://api.moonshot.ai/v1.
+  [https://api.moonshot.ai/v1] → 
+OpenAI API key for embeddings (optional)
+  Written to API_OPEN_AI_API_KEY. Empty = no embeddings (review dedup falls back to text matching).
+  → 
+
+Path to kodus-installer checkout
+  Where the local installer checkout lives (the script rsyncs it onto the droplet).
+  [<run>/m/../kodus-installer] → [warn]   Directory <run>/harness/scratch/m-s3/kodus-installer does not exist yet. That's fine — provision.sh will complain if you try to provision before cloning.
+[warn]   A config value holds a single quote: the scripts read it back, direnv's dotenv may not.
+[warn]   A config value holds a single quote: the scripts read it back, direnv's dotenv may not.
+[ok]     Saved to <run>/harness/scratch/m-s3/.kodus-dev/config
+
+direnv not detected. Install with 'brew install direnv' for auto-load (optional).
+Without direnv: scripts/selfhosted/*.sh reads ~/.kodus-dev/config automatically.
+
+Done. Next step:
+
+  pnpm run selfhosted:provision
+
+--- exit=0
+--- config AFTER
+DIGITALOCEAN_TOKEN='dop_fake$x'
+SH_LICENSE_KEY='lic'\''q"&$(touch $HOME/PWNED)'
+GH_DEV_TOKEN=ghp_plain123
+API_LLM_PROVIDER=openai_compatible
+API_LLM_PROVIDER_MODEL=kimi-k2.6
+API_LLM_API_KEY='ab$cd"e`touch $HOME/PWNED2`f'\''g h\i|j&k é'
+API_LLM_BASE_URL='https://x.example/v1?a=1&b=2'
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=sk-proj-abc_DEF-123
+KODUS_INSTALLER_PATH=<run>/harness/scratch/m-s3/kodus-installer
+--- raw config (cat -v):
+DIGITALOCEAN_TOKEN='dop_fake$x'
+SH_LICENSE_KEY='lic'\''q"&$(touch $HOME/PWNED)'
+GH_DEV_TOKEN=ghp_plain123
+API_LLM_PROVIDER=openai_compatible
+API_LLM_PROVIDER_MODEL=kimi-k2.6
+API_LLM_API_KEY='ab$cd"e`touch $HOME/PWNED2`f'\''g h\i|j&k é'
+API_LLM_BASE_URL='https://x.example/v1?a=1&b=2'
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=sk-proj-abc_DEF-123
+KODUS_INSTALLER_PATH=<run>/harness/scratch/m-s3/kodus-installer
+--- sourced back in a clean bash 3.2:
+{"DIGITALOCEAN_TOKEN": "dop_fake$x", "SH_LICENSE_KEY": "lic'q\"&$(touch $HOME/PWNED)", "GH_DEV_TOKEN": "ghp_plain123", "API_LLM_PROVIDER": "openai_compatible", "API_LLM_PROVIDER_MODEL": "kimi-k2.6", "API_LLM_API_KEY": "ab$cd\"e`touch $HOME/PWNED2`f'g h\\i|j&k \u00e9", "API_LLM_BASE_URL": "https://x.example/v1?a=1&b=2", "API_OPEN_AI_API_KEY": "sk-proj-abc_DEF-123", "KODUS_INSTALLER_PATH": "<run>/harness/scratch/m-s3/kodus-installer"}
+    OK   DIGITALOCEAN_TOKEN: typed 'dop_fake$x' sourced 'dop_fake$x'
+    OK   SH_LICENSE_KEY: typed 'lic\'q"&$(touch $HOME/PWNED)' sourced 'lic\'q"&$(touch $HOME/PWNED)'
+    OK   GH_DEV_TOKEN: typed 'ghp_plain123' sourced 'ghp_plain123'
+    OK   API_LLM_PROVIDER: typed 'openai_compatible' sourced 'openai_compatible'
+    OK   API_LLM_PROVIDER_MODEL: typed 'kimi-k2.6' sourced 'kimi-k2.6'
+    OK   API_LLM_API_KEY: typed 'ab$cd"e`touch $HOME/PWNED2`f\'g h\\i|j&k é' sourced 'ab$cd"e`touch $HOME/PWNED2`f\'g h\\i|j&k é'
+    OK   API_LLM_BASE_URL: typed 'https://x.example/v1?a=1&b=2' sourced 'https://x.example/v1?a=1&b=2'
+    OK   API_OPEN_AI_API_KEY: typed 'sk-proj-abc_DEF-123' sourced 'sk-proj-abc_DEF-123'
+    OK   KODUS_INSTALLER_PATH: typed '<run>/harness/scratch/m-s3/kodus-installer' sourced '<run>/harness/scratch/m-s3/kodus-installer'
+S3 compare PASS
+--- re-run #2, Enter everywhere:
+  [<run>/harness/scratch/m-s3/kodus-installer] → [warn]   Directory <run>/harness/scratch/m-s3/kodus-installer does not exist yet. That's fine — provision.sh will complain if you try to provision before cloning.
+[warn]   A config value holds a single quote: the scripts read it back, direnv's dotenv may not.
+[warn]   A config value holds a single quote: the scripts read it back, direnv's dotenv may not.
+--- exit=0
+    config byte-identical to previous (comments excluded)
+--- re-run #3, Enter everywhere:
+  [<run>/harness/scratch/m-s3/kodus-installer] → [warn]   Directory <run>/harness/scratch/m-s3/kodus-installer does not exist yet. That's fine — provision.sh will complain if you try to provision before cloning.
+[warn]   A config value holds a single quote: the scripts read it back, direnv's dotenv may not.
+[warn]   A config value holds a single quote: the scripts read it back, direnv's dotenv may not.
+--- exit=0
+    config byte-identical to previous (comments excluded)
+
+##### S3 (p) fresh setup, hostile values typed
+--- run (p) setup.sh 
+
+╭─ Kodus self-hosted dev setup ─╮
+
+  Saved to <run>/harness/scratch/p-s3/.kodus-dev/config (chmod 600).
+  Re-running: press Enter to keep the current value; type to replace it.
+
+
+
+DigitalOcean API token
+  https://cloud.digitalocean.com/account/api — scopes: droplet:create/read/delete + ssh_key:create/read/delete
+  → 
+
+Self-hosted license key
+  Optional. Empty = stack boots in the installer's default mode (paid features locked).
+  → 
+
+GitHub dev token (PAT)
+  Optional. If set, provision.sh auto-configures the GitHub integration after signup.
+  → 
+
+LLM provider
+  One of: openai, openai_compatible, anthropic, anthropic_compatible, google_gemini, google_vertex, or auto (no env model, as before). Team default: openai_compatible (Kimi on Moonshot). Gemini: google_gemini with an AI Studio key, not openai_compatible.
+  [openai_compatible] → 
+LLM model
+  The model id the provider serves, e.g. kimi-k2.6 (Moonshot), gpt-5.4 (openai), gemini-3.5-flash (google_gemini).
+  [kimi-k2.6] → 
+LLM API key (openai_compatible)
+  Required for Kodus to review PRs. Team default: Moonshot key from https://platform.moonshot.ai.
+  → 
+
+LLM base URL (openai_compatible)
+  Required: the provider's API root, e.g. https://api.moonshot.ai/v1.
+  [https://api.moonshot.ai/v1] → 
+OpenAI API key for embeddings (optional)
+  Written to API_OPEN_AI_API_KEY. Empty = no embeddings (review dedup falls back to text matching).
+  → 
+
+Path to kodus-installer checkout
+  Where the local installer checkout lives (the script rsyncs it onto the droplet).
+  [<run>/p/../kodus-installer] → [warn]   Directory ~/kodus-installer does not exist yet. That's fine — provision.sh will complain if you try to provision before cloning.
+[ok]     Saved to <run>/harness/scratch/p-s3/.kodus-dev/config
+
+direnv not detected. Install with 'brew install direnv' for auto-load (optional).
+Without direnv: scripts/selfhosted/*.sh reads ~/.kodus-dev/config automatically.
+
+Done. Next step:
+
+  pnpm run selfhosted:provision
+
+--- exit=0
+--- config AFTER
+DIGITALOCEAN_TOKEN=dop_fake$x
+SH_LICENSE_KEY=lic'q"&$(touch $HOME/PWNED)
+GH_DEV_TOKEN=ghp_plain123
+API_LLM_PROVIDER=openai_compatible
+API_LLM_PROVIDER_MODEL=kimi-k2.6
+API_LLM_API_KEY=ab$cd"e`touch $HOME/PWNED2`f'g h\i|j&k é
+API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=sk-proj-abc_DEF-123
+KODUS_INSTALLER_PATH=~/kodus-installer
+--- raw config (cat -v):
+DIGITALOCEAN_TOKEN=dop_fake$x
+SH_LICENSE_KEY=lic'q"&$(touch $HOME/PWNED)
+GH_DEV_TOKEN=ghp_plain123
+API_LLM_PROVIDER=openai_compatible
+API_LLM_PROVIDER_MODEL=kimi-k2.6
+API_LLM_API_KEY=ab$cd"e`touch $HOME/PWNED2`f'g h\i|j&k é
+API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=sk-proj-abc_DEF-123
+KODUS_INSTALLER_PATH=~/kodus-installer
+--- sourced back in a clean bash 3.2:
+<run>/harness/scratch/p-s3/.kodus-dev/config: line 10: hi: command not found
+<run>/harness/scratch/p-s3/.kodus-dev/config: line 10: j: command not found
+<run>/harness/scratch/p-s3/.kodus-dev/config: line 10: k: command not found
+{"DIGITALOCEAN_TOKEN": "dop_fake", "SH_LICENSE_KEY": null, "GH_DEV_TOKEN": null, "API_LLM_PROVIDER": null, "API_LLM_PROVIDER_MODEL": null, "API_LLM_API_KEY": null, "API_LLM_BASE_URL": null, "API_OPEN_AI_API_KEY": "sk-proj-abc_DEF-123", "KODUS_INSTALLER_PATH": "<run>/harness/scratch/p-s3/kodus-installer"}
+    FAIL DIGITALOCEAN_TOKEN: typed 'dop_fake$x' sourced 'dop_fake'
+    FAIL SH_LICENSE_KEY: typed 'lic\'q"&$(touch $HOME/PWNED)' sourced None
+    FAIL GH_DEV_TOKEN: typed 'ghp_plain123' sourced None
+    FAIL API_LLM_PROVIDER: typed 'openai_compatible' sourced None
+    FAIL API_LLM_PROVIDER_MODEL: typed 'kimi-k2.6' sourced None
+    FAIL API_LLM_API_KEY: typed 'ab$cd"e`touch $HOME/PWNED2`f\'g h\\i|j&k é' sourced None
+    FAIL API_LLM_BASE_URL: typed 'https://x.example/v1?a=1&b=2' sourced None
+    OK   API_OPEN_AI_API_KEY: typed 'sk-proj-abc_DEF-123' sourced 'sk-proj-abc_DEF-123'
+    OK   KODUS_INSTALLER_PATH: typed '<run>/harness/scratch/p-s3/kodus-installer' sourced '<run>/harness/scratch/p-s3/kodus-installer'
+S3 compare FAIL
+--- re-run #2, Enter everywhere:
+--- exit=1
+    config byte-identical to previous (comments excluded)
+--- re-run #3, Enter everywhere:
+--- exit=1
+    config byte-identical to previous (comments excluded)
+
+
+##### S3-op (m) op:// refs with a space (op CLI absent in sandbox)
+--- config AFTER
+DIGITALOCEAN_TOKEN='op://Engineering/kodus dev/do-token'
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+API_LLM_PROVIDER=google_gemini
+API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+API_LLM_API_KEY='op://Engineering/kodus dev/gemini key'
+API_LLM_BASE_URL=
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=
+KODUS_INSTALLER_PATH=/nonexistent
+--- sourced back:
+{"DIGITALOCEAN_TOKEN": "op://Engineering/kodus dev/do-token", "SH_LICENSE_KEY": "", "GH_DEV_TOKEN": "", "API_LLM_PROVIDER": "google_gemini", "API_LLM_PROVIDER_MODEL": "gemini-3.5-flash", "API_LLM_API_KEY": "op://Engineering/kodus dev/gemini key", "API_LLM_BASE_URL": "", "API_OPEN_AI_API_KEY": "", "KODUS_INSTALLER_PATH": "/nonexistent"}
+##### S3-op (p)
+--- config AFTER
+DIGITALOCEAN_TOKEN=op://Engineering/kodus dev/do-token
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+API_LLM_PROVIDER=google_gemini
+API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+API_LLM_API_KEY=op://Engineering/kodus dev/gemini key
+API_LLM_BASE_URL=
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=
+KODUS_INSTALLER_PATH=/nonexistent
+--- sourced back:
+<run>/harness/scratch/p-s3op/.kodus-dev/config: line 5: dev/do-token: No such file or directory
+<run>/harness/scratch/p-s3op/.kodus-dev/config: line 10: dev/gemini: No such file or directory
+{"DIGITALOCEAN_TOKEN": null, "SH_LICENSE_KEY": "", "GH_DEV_TOKEN": "", "API_LLM_PROVIDER": "google_gemini", "API_LLM_PROVIDER_MODEL": "gemini-3.5-flash", "API_LLM_API_KEY": null, "API_LLM_BASE_URL": "", "API_OPEN_AI_API_KEY": "", "KODUS_INSTALLER_PATH": "/nonexistent"}
