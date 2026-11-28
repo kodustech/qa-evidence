@@ -1,0 +1,330 @@
+/* QA #2671 harness — not committed. Runs the real AgentReviewStage post-processing,
+ * CreatePrLevelCommentsStage, CreateFileCommentsStage, CommentManagerService,
+ * CodeManagementService and GithubService; stubs only the orchestrator output
+ * (scripted model findings), LLM side calls, octokit transport and persistence. */
+import * as fs from 'fs';
+import { frozenContext } from '../../../../test/fixtures/frozen-pipeline-context';
+import { AgentReviewStage } from './agent-review.stage';
+import { CreatePrLevelCommentsStage } from './create-pr-level-comments.stage';
+import { CreateFileCommentsStage } from './create-file-comments.stage';
+import { CommentManagerService } from '@libs/code-review/infrastructure/adapters/services/commentManager.service';
+import { SuggestionService } from '@libs/code-review/infrastructure/adapters/services/suggestion.service';
+import { CodeManagementService } from '@libs/platform/infrastructure/adapters/services/codeManagement.service';
+import { GithubService } from '@libs/platform/infrastructure/adapters/services/github/github.service';
+import { LLM } from '@libs/llm/llm';
+import { UpdateCommentsAndGenerateSummaryStage } from './finish-comments.stage';
+import { MessageTemplateProcessor } from '@libs/code-review/infrastructure/adapters/services/messageTemplateProcessor.service';
+import { GitlabService } from '@libs/platform/infrastructure/adapters/services/gitlab.service';
+import { AzureReposService } from '@libs/platform/infrastructure/adapters/services/azureRepos/azureRepos.service';
+import { AzureReposRequestHelper } from '@libs/platform/infrastructure/adapters/services/azureRepos/azure-repos-request-helper';
+import { splitUnifiedDiff } from '@libs/common/utils/split-unified-diff';
+import { PullRequestMessageStatus } from '@libs/core/infrastructure/config/types/general/pullRequestMessages.type';
+import { resolveAgentPrompt } from '@libs/common/utils/codeManagement/suggestion-comment-blocks';
+
+jest.mock('@libs/core/log/logger', () => {
+    const mk = (component: string) => {
+        const push = (level: string) => (args: any) => {
+            ((globalThis as any).__qaLogs ??= []).push({ level, component, message: String(args?.message ?? '') + (args?.error ? ' :: ' + String(args.error?.stack ?? args.error).slice(0, 400) : '') });
+        };
+        return { log: push('log'), error: push('error'), warn: push('warn'), debug: push('debug'), info: push('info') };
+    };
+    return { createLogger: mk };
+});
+jest.mock('@libs/mcp-server/services/mcp-manager.service', () => ({
+    MCPManagerService: jest.fn(),
+}));
+jest.mock(
+    '@libs/code-review/infrastructure/agents/engine/classify-severity',
+    () => ({ classifySeverity: jest.fn().mockResolvedValue(new Map()) }),
+);
+jest.mock(
+    '@libs/code-review/infrastructure/agents/engine/format-suggestion-content',
+    () => ({ formatSuggestionContent: jest.fn().mockResolvedValue(new Map()) }),
+);
+jest.mock('@libs/llm/managed-slot', () => {
+    const actual = jest.requireActual('@libs/llm/managed-slot');
+    return { ...actual, hasManagedModelKey: jest.fn(() => false) };
+});
+
+const OUT = process.env.QA_OUT as string;
+const results: Record<string, any> = {};
+const logs: Array<{ level: string; message: string }> = ((globalThis as any).__qaLogs ??= []);
+
+const rec = (k: string, v: any) => {
+    results[k] = v;
+};
+
+// ---------- fixture ----------
+const RENAMED = 'qa2671/instrumentation-client.ts';
+const OLD = 'qa2671/instrumentation.ts';
+const EDITED = 'qa2671/renamed-and-edited.ts';
+const CONTROL = 'qa2671/user.ts';
+const H1930 = 'qa2671/attendance.ts';
+const WIDE = 'qa2671/report.ts';
+
+const addLines = (start: number, n: number) =>
+    [`@@ -${start - 1},0 +${start},${n} @@`]
+        .concat(Array.from({ length: n }, (_, i) => `+const l${start + i} = ${i};`))
+        .join('\n');
+
+const PATCH_CONTROL = ['@@ -10,2 +10,3 @@', ' const a = 1;', '+const b = 2;'].join('\n');
+const PATCH_EDITED = ['@@ -10,1 +10,4 @@', ' const x = 1;', '+log(student.sessionToken);', '+const y = 2;', '+const z = 3;'].join('\n');
+
+const F1 = () => [
+    { filename: CONTROL, status: 'modified', patch: PATCH_CONTROL },
+    { filename: RENAMED, previous_filename: OLD, status: 'renamed' },
+    { filename: EDITED, previous_filename: 'qa2671/edited.ts', status: 'renamed', patch: PATCH_EDITED },
+    { filename: H1930, status: 'modified', patch: addLines(19, 12) },
+    { filename: WIDE, status: 'modified', patch: addLines(120, 61) },
+];
+
+let n = 0;
+const f = (file: string | undefined, s: number | undefined, e: number | undefined, over: Record<string, unknown> = {}) => ({
+    relevantFile: file,
+    relevantLinesStart: s,
+    relevantLinesEnd: e,
+    label: 'security',
+    severity: 'high',
+    oneSentenceSummary: `QA2671-${++n} session token written to telemetry`,
+    suggestionContent: `QA2671-${n} The student session token is logged; remove it.`,
+    fullExplanation: `QA2671-${n} FULL explanation: the token reaches telemetry.`,
+    improvedCode: '',
+    ...over,
+});
+
+// ---------- stage ----------
+const makeStage = () => {
+    const reviewOrchestrator = { execute: jest.fn() };
+    const stage = new AgentReviewStage(
+        { findLatestStageLog: jest.fn(), updateCodeReview: jest.fn(), updateStageLog: jest.fn() } as any,
+        { findByExternalId: jest.fn().mockResolvedValue(null) } as any,
+        reviewOrchestrator as any,
+        { runLLMInSpan: jest.fn(async ({ runFn }: any) => runFn?.()) } as any,
+        { generateContext: jest.fn(), generateContextLegacy: jest.fn() } as any,
+        { isEnabled: jest.fn().mockResolvedValue(false) } as any,
+        { getReleaseTrack: jest.fn().mockResolvedValue('stable') } as any,
+        { getRepositories: jest.fn().mockResolvedValue([]), getCloneParams: jest.fn().mockResolvedValue(null) } as any,
+    );
+    return { stage, reviewOrchestrator };
+};
+
+const baseCtx = (over: Record<string, any> = {}) =>
+    frozenContext({
+        organizationAndTeamData: { organizationId: 'org-A', teamId: 'team-A' },
+        repository: { id: 'repo-A', name: 'claude-athena', language: 'typescript' },
+        pullRequest: { number: 7, head: { sha: 'head-sha' } },
+        platformType: 'GITHUB',
+        changedFiles: F1(),
+        codeReviewConfig: {
+            reviewOptions: { bug: true, security: true, performance: true },
+            resolvedModelSlot: { provider: 'openai', model: 'gpt-4o-mini' },
+            kodyRules: [
+                { uuid: 'rule-token', title: 'no session tokens in logs', rule: 'Never log student session tokens.', severity: 'high' },
+            ],
+        },
+        validSuggestions: [],
+        discardedSuggestions: [],
+        errors: [],
+        prAllCommits: [{ sha: 'head-sha' }],
+        fileMetadata: new Map(),
+        ...over,
+    }) as any;
+
+const runStage = async (suggestions: any[], over: Record<string, any> = {}) => {
+    const { stage, reviewOrchestrator } = makeStage();
+    reviewOrchestrator.execute.mockResolvedValue({ suggestions, agentResults: [], failures: [], incomplete: [], warnings: [] });
+    const ctx = baseCtx(over);
+    const out = await (stage as any).executeStage(ctx);
+    return { ctx, out };
+};
+
+const summarize = (out: any) => ({
+    prLevel: (out.validSuggestionsByPR ?? []).map((s: any) => ({
+        label: s.label,
+        severity: s.severity,
+        suggestionContent: s.suggestionContent,
+        fullExplanation: s.fullExplanation,
+        agentPrompt: (() => { try { return resolveAgentPrompt(s); } catch { return null; } })(),
+        customAgent: s.customAgent ?? null,
+        brokenKodyRulesIds: s.brokenKodyRulesIds ?? null,
+    })),
+    validSuggestions: (out.validSuggestions ?? []).map((s: any) => ({ file: s.relevantFile, start: s.relevantLinesStart, end: s.relevantLinesEnd, label: s.label, tag: s.oneSentenceSummary?.slice(0, 10), customAgent: s.customAgent?.id ?? null })),
+    inlineByFile: (out.fileAnalysisResults ?? []).map((r: any) => ({ file: r.file?.filename, n: (r.validSuggestionsToAnalyze ?? []).length })),
+    discarded: (out.discardedSuggestions ?? []).map((s: any) => ({ file: s.relevantFile, start: s.relevantLinesStart, end: s.relevantLinesEnd, status: s.priorityStatus, tag: s.oneSentenceSummary?.slice(0, 10) })),
+});
+
+// ---------- delivery (real CommentManager -> CodeManagement -> GithubService) ----------
+type Mode = { issue?: 'ok' | '503' | 'noid' | '403' | 'prfail'; review?: 'ok' | '403' | 'reject-reversed' };
+const makeGithub = (calls: any[], mode: Mode) => {
+    const gh = new GithubService({} as any, {} as any, {} as any, { getFromCache: jest.fn(), addToCache: jest.fn() } as any, { get: jest.fn() } as any);
+    jest.spyOn(gh as any, 'getGithubAuthDetails').mockResolvedValue({ org: 'kodus-olimpo', authMode: 'token' });
+    let id = 1000;
+    const octo: any = ({
+        issues: {
+            createComment: async (req: any) => {
+                calls.push({ api: 'issues.createComment', req: { issue_number: req.issue_number, body: req.body } });
+                if (mode.issue === '503') { const e: any = new Error('Service Unavailable'); e.status = 503; throw e; }
+                if (mode.issue === 'prfail' && /qa2671\//.test(String(req.body))) { const e: any = new Error('Forbidden'); e.status = 403; throw e; }
+                if (mode.issue === '403') { const e: any = new Error('Forbidden'); e.status = 403; throw e; }
+                if (mode.issue === 'noid') return { data: {} };
+                return { data: { id: ++id } };
+            },
+        },
+        pulls: {
+            createReviewComment: async (req: any) => {
+                const { body, ...rest } = req;
+                calls.push({ api: 'pulls.createReviewComment', req: rest });
+                if (mode.review === '403' && calls.filter((c) => c.api === 'pulls.createReviewComment').length === 1) {
+                    const e: any = new Error('Forbidden'); e.status = 403; throw e;
+                }
+                if (req.start_line !== undefined && req.start_line > req.line) {
+                    throw new Error('Validation Failed: {"resource":"PullRequestReviewComment","code":"custom","field":"pull_request_review_thread.start_line","message":"start_line must precede line"}');
+                }
+                return { data: { id: ++id, pull_request_review_id: 77 } };
+            },
+        },
+    });
+    jest.spyOn(gh as any, 'instanceOctokit').mockResolvedValue(octo);
+    return gh;
+};
+
+const makeCommentManager = (calls: any[], mode: Mode) => {
+    const gh = makeGithub(calls, mode);
+    const cms = new CodeManagementService(
+        { findOne: jest.fn().mockResolvedValue({ platform: 'GITHUB' }) } as any,
+        { getCodeManagementService: () => gh } as any,
+    );
+    (cms as any).getCommitsForPullRequestForCodeReview = async () => [{ sha: 'head-sha' }];
+    return new CommentManagerService({} as any, {} as any, {} as any, {} as any, cms as any, {} as any);
+};
+
+const suggestionSvc = () => {
+    const s: any = Object.create(SuggestionService.prototype);
+    s.logger = { log: () => {}, error: () => {}, warn: () => {}, debug: () => {} };
+    return s;
+};
+
+const postPrLevel = async (stageOut: any, mode: Mode = { issue: 'ok' }, persist: 'ok' | 'throw' = 'ok') => {
+    const calls: any[] = [];
+    const saved: any[] = [];
+    const cm = makeCommentManager(calls, mode);
+    const stage = new CreatePrLevelCommentsStage(cm as any, suggestionSvc(), {
+        addPrLevelSuggestions: async (...args: any[]) => {
+            if (persist === 'throw') throw new Error('mongo down');
+            saved.push(args[3]);
+        },
+    } as any);
+    const out = await (stage as any).executeStage(stageOut);
+    return {
+        calls,
+        saved: saved.flat().map((s: any) => ({ id: s.id, deliveryStatus: s.deliveryStatus, commentId: s.comment?.id ?? null, label: s.label })),
+        results: (out.prLevelCommentResults ?? []).map((r: any) => ({ deliveryStatus: r.deliveryStatus, commentId: r.codeReviewFeedbackData?.commentId ?? null })),
+    };
+};
+
+const postInline = async (validSuggestions: any[], discarded: any[] = [], changedFiles = F1(), mode: Mode = { review: 'ok' }) => {
+    const calls: any[] = [];
+    const cm = makeCommentManager(calls, mode);
+    const saved: any[] = [];
+    const stage = new CreateFileCommentsStage(cm as any, { aggregateAndSaveDataStructure: async (...a: any[]) => saved.push(a), newSuggestionId: () => require('crypto').randomUUID() } as any, {
+        resolveImplementedSuggestionsOnPlatform: jest.fn().mockResolvedValue(undefined),
+        verifyIfSuggestionsWereSent: jest.fn().mockResolvedValue([]),
+        extractRepriorizedSuggestions: jest.fn().mockReturnValue({ repriorizedSuggestions: [], filteredDiscardedSuggestions: [] }),
+    } as any);
+    const ctx = baseCtx({ changedFiles, validSuggestions, discardedSuggestions: discarded });
+    const out = await (stage as any).executeStage(ctx);
+    return {
+        calls,
+        lineComments: (out.lineComments ?? []).map((r: any) => ({ path: r.comment?.path, start_line: r.comment?.start_line, line: r.comment?.line, deliveryStatus: r.deliveryStatus, tag: r.comment?.suggestion?.oneSentenceSummary?.slice(0, 10) })),
+    };
+};
+
+const msgs = (re: RegExp) => logs.filter((l) => re.test(l.message)).map((l) => `${l.level}: ${l.message}`);
+
+beforeAll(() => {
+    jest.spyOn(LLM, 'run').mockRejectedValue(new Error('no model in harness'));
+});
+afterAll(() => {
+    fs.writeFileSync(OUT, JSON.stringify(results, null, 2));
+});
+beforeEach(() => { logs.length = 0; n = 0; });
+
+
+
+jest.mock('@libs/code-review/infrastructure/agents/engine/repeat-check', () => {
+    const actual = jest.requireActual('@libs/code-review/infrastructure/agents/engine/repeat-check');
+    return {
+        ...actual,
+        checkRepeats: jest.fn(async (findings: any[], history: any[]) => {
+            if (!(globalThis as any).__qaRepeatAll || !history?.length) return { kept: [...findings], repeats: [], reversals: [], withheld: [], revisions: [], model: 'not-needed' };
+            return { kept: [], repeats: findings.map((f: any) => ({ finding: f, earlier: history[0] })), reversals: [], withheld: [], revisions: [], model: 'ok' };
+        }),
+    };
+});
+
+const runSummary = async (name: string, findings: any[], opts: { issue?: Mode['issue']; msgs?: any; files?: any[]; history?: any[] }) => {
+    n = 0; logs.length = 0;
+    const renameOnly = [{ filename: RENAMED, previous_filename: OLD, status: 'renamed' }];
+    const { out } = await runStage(findings, { changedFiles: opts.files ?? renameOnly, ...(opts.history ? { previousDecisions: opts.history } : {}) });
+    const calls: any[] = [];
+    const gh = makeGithub(calls, { issue: opts.issue ?? 'ok', review: 'ok' });
+    const octo = await (gh as any).instanceOctokit();
+    octo.issues.updateComment = async (req: any) => { calls.push({ api: 'issues.updateComment', req: { comment_id: req.comment_id, body: req.body } }); return { data: {} }; };
+    const cms = new CodeManagementService({ findOne: jest.fn().mockResolvedValue({ platform: 'GITHUB' }) } as any, { getCodeManagementService: () => gh } as any);
+    (cms as any).getCommitsForPullRequestForCodeReview = async () => [{ sha: 'head-sha' }];
+    const cm = new CommentManagerService({} as any, new MessageTemplateProcessor() as any, {} as any, {} as any, cms as any, {} as any);
+    const prStage = new CreatePrLevelCommentsStage(cm as any, suggestionSvc(), { addPrLevelSuggestions: async () => {} } as any);
+    const afterPr = await (prStage as any).executeStage(out);
+    const fileStage = new CreateFileCommentsStage(cm as any, { aggregateAndSaveDataStructure: async () => {}, newSuggestionId: () => require('crypto').randomUUID() } as any, {
+        resolveImplementedSuggestionsOnPlatform: jest.fn().mockResolvedValue(undefined),
+        verifyIfSuggestionsWereSent: jest.fn().mockResolvedValue([]),
+        extractRepriorizedSuggestions: jest.fn().mockReturnValue({ repriorizedSuggestions: [], filteredDiscardedSuggestions: [] }),
+    } as any);
+    const afterFile = await (fileStage as any).executeStage(afterPr);
+    const START = { status: PullRequestMessageStatus.ACTIVE, content: 'Review started' };
+    const ctx = frozenContext({
+        ...afterFile,
+        initialCommentData: { commentId: 555, noteId: 0, threadId: 0 },
+        pullRequestMessagesConfig: opts.msgs ?? { startReviewMessage: START },
+        lastExecution: undefined,
+        codeReviewConfig: { ...afterFile.codeReviewConfig, languageResultPrompt: 'en-US' },
+    }) as any;
+    const sum = new UpdateCommentsAndGenerateSummaryStage(cm as any, {} as any, { execute: jest.fn().mockResolvedValue({ action: 'skipped' }) } as any, cms as any);
+    let err: string | null = null;
+    try { await (sum as any).executeStage(ctx); } catch (e: any) { err = String(e?.message ?? e).slice(0, 200); }
+    const firstLines = (b: string) => b.split('\n').filter((l) => l.trim() && !l.startsWith('<!--')).slice(0, 3).join(' | ').slice(0, 260);
+    const summaryCalls = calls.filter((c) => c.api === 'issues.updateComment' || (c.api === 'issues.createComment' && !/qa2671\//.test(c.req.body)));
+    return {
+        prLevelResults: (afterPr.prLevelCommentResults ?? []).map((r: any) => r.deliveryStatus),
+        lineComments: (afterFile.lineComments ?? []).map((r: any) => r.deliveryStatus),
+        discarded: (out.discardedSuggestions ?? []).map((s: any) => `${s.relevantFile}:${s.priorityStatus}`),
+        prLevelPostAttempts: calls.filter((c) => c.api === 'issues.createComment' && /qa2671\//.test(c.req.body)).length,
+        summary: summaryCalls.map((c) => `${c.api}: ${firstLines(c.req.body)}`),
+        saysNoIssues: summaryCalls.some((c) => /No issues were found/.test(c.req.body ?? '')),
+        error: err,
+    };
+};
+
+describe('QA2671 audit pass (C1, C2)', () => {
+    it('C1 end-only template, every PR-level post refused (summary post itself works)', async () => {
+        const END = { status: PullRequestMessageStatus.ACTIVE, content: 'QA2671 custom end template' };
+        const START = { status: PullRequestMessageStatus.ACTIVE, content: 'Review started' };
+        const res: Record<string, any> = {};
+        res.end_only_prfail = await runSummary('end_only_prfail', [f(RENAMED, 19, 30, { label: 'bug' })], { issue: 'prfail', msgs: { endReviewMessage: END } });
+        res.end_only_sent_control = await runSummary('end_only_sent', [f(RENAMED, 19, 30, { label: 'bug' })], { msgs: { endReviewMessage: END } });
+        res.start_end_prfail_control = await runSummary('start_end_prfail', [f(RENAMED, 19, 30, { label: 'bug' })], { issue: 'prfail', msgs: { startReviewMessage: START, endReviewMessage: END } });
+        res.default_prfail_control = await runSummary('default_prfail', [f(RENAMED, 19, 30, { label: 'bug' })], { issue: 'prfail' });
+        rec('C1', res);
+    });
+
+    it('C2 rerun where every finding is matched as a repeat of an earlier comment', async () => {
+        (globalThis as any).__qaRepeatAll = true;
+        const history = [{ suggestionId: 'old-1', commentId: 9001, relevantFile: RENAMED, relevantLinesStart: 19, relevantLinesEnd: 30, label: 'bug', severity: 'high', oneSentenceSummary: 'QA2671-1 session token written to telemetry', status: 'posted', origin: 'pr_level' }];
+        const res: Record<string, any> = {};
+        res.rename_only_all_repeats = await runSummary('rename_repeat', [f(RENAMED, 19, 30, { label: 'bug' })], { history });
+        res.inline_only_all_repeats_control = await runSummary('inline_repeat', [f(CONTROL, 11, 11, { label: 'bug' })], { files: [{ filename: CONTROL, status: 'modified', patch: PATCH_CONTROL }], history: [{ ...history[0], relevantFile: CONTROL, relevantLinesStart: 11, relevantLinesEnd: 11, commentId: 9002, origin: 'file' }] });
+        (globalThis as any).__qaRepeatAll = false;
+        res.rename_only_no_history_control = await runSummary('rename_fresh', [f(RENAMED, 19, 30, { label: 'bug' })], {});
+        rec('C2', res);
+    });
+});
