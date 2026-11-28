@@ -1,0 +1,178 @@
+{
+ "prNumber": 24,
+ "title": "qa2191r S1 deep partial quota",
+ "provider": "FORGEJO",
+ "reviewedCommitSha": "933f0e3de0f2f415b4304a2c101a1158d3f3cc29",
+ "automationExecution": {
+  "uuid": "88ff269b-2312-4ebf-b9f9-35d6621381d5",
+  "status": "partial_error",
+  "errorMessage": null,
+  "createdAt": "2026-11-28T21:54:28.169Z",
+  "updatedAt": "2026-11-28T21:56:44.808Z",
+  "origin": "System"
+ },
+ "codeReviewTimeline": [
+  {
+   "createdAt": "2026-11-28T21:54:28.175Z",
+   "status": "success",
+   "stageName": "Kody Review Started",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:28.766Z",
+   "status": "success",
+   "stageName": "ValidatePrerequisitesStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:28.855Z",
+   "status": "success",
+   "stageName": "ValidateNewCommitsStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:29.079Z",
+   "status": "success",
+   "stageName": "ResolveConfigStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:29.772Z",
+   "status": "success",
+   "stageName": "ValidateConfigStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:29.790Z",
+   "status": "success",
+   "stageName": "AssessPrRiskStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:29.803Z",
+   "status": "success",
+   "stageName": "FetchChangedFilesStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:30.038Z",
+   "status": "success",
+   "stageName": "LoadExternalContextStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:30.085Z",
+   "status": "success",
+   "stageName": "LoadCiEvidenceStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:30.101Z",
+   "status": "success",
+   "stageName": "InitialCommentStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:30.475Z",
+   "status": "skipped",
+   "stageName": "BusinessLogicValidationStage",
+   "message": "Skipped: no reference."
+  },
+  {
+   "createdAt": "2026-11-28T21:54:30.551Z",
+   "status": "success",
+   "stageName": "CreateSandboxStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:35.276Z",
+   "status": "success",
+   "stageName": "RunAnalyzersStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:54:35.322Z",
+   "status": "partial_error",
+   "stageName": "AgentReviewStage",
+   "message": "The configured API key (openai_compatible) is out of credits or has hit its billing limit. Top up the account or adjust the plan.",
+   "partialErrors": [
+    {
+     "file": "agent:security",
+     "message": "Insufficient balance",
+     "category": "security",
+     "prNumber": 24,
+     "agentName": "security",
+     "isTimeout": false,
+     "orgOwnedKey": true,
+     "errorCategory": "QUOTA_EXCEEDED"
+    }
+   ]
+  },
+  {
+   "createdAt": "2026-11-28T21:54:42.630Z",
+   "status": "success",
+   "stageName": "AgentReview::bug",
+   "message": "Bug Agent \u2014 8 findings in 45s"
+  },
+  {
+   "createdAt": "2026-11-28T21:54:42.631Z",
+   "status": "error",
+   "stageName": "AgentReview::security",
+   "message": "Security Agent \u2014 failed in 1s \u2014 The configured API key (openai_compatible) is out of credits or has hit its billing limit. Top up the account or adjust the plan."
+  },
+  {
+   "createdAt": "2026-11-28T21:54:42.631Z",
+   "status": "success",
+   "stageName": "AgentReview::performance",
+   "message": "Performance Agent \u2014 5 findings in 48s"
+  },
+  {
+   "createdAt": "2026-11-28T21:56:12.174Z",
+   "status": "success",
+   "stageName": "CreatePrLevelCommentsStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:56:12.188Z",
+   "status": "success",
+   "stageName": "ValidateSuggestionsStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:56:12.201Z",
+   "status": "success",
+   "stageName": "CreateFileCommentsStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:56:31.893Z",
+   "status": "success",
+   "stageName": "AggregateResultsStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:56:31.908Z",
+   "status": "success",
+   "stageName": "UpdateCommentsAndGenerateSummaryStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:56:43.327Z",
+   "status": "success",
+   "stageName": "DecidePrApprovalStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:56:43.340Z",
+   "status": "success",
+   "stageName": "RequestChangesOrApproveStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T21:56:44.812Z",
+   "status": "partial_error",
+   "stageName": "Kody Review Finished",
+   "message": "Code review completed with issues: The configured API key (openai_compatible) is out of credits or has hit its billing limit. Top up the account or adjust the plan."
+  }
+ ]
+}
