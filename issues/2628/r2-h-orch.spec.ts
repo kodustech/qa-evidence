@@ -40,6 +40,15 @@ jest.mock('@libs/llm/managed-slot', () => ({
     hasManagedModelKey: () => true,
 }));
 
+jest.mock('@libs/llm/llm-call', () => ({
+    ...jest.requireActual('@libs/llm/llm-call'),
+    AGENT_TIMEOUT_MS: Number(process.env.H_AGENT_TIMEOUT_MS || 80 * 60 * 1000),
+}));
+jest.mock('@libs/code-review/infrastructure/agents/collaborators/review-observability', () => ({
+    ...jest.requireActual('@libs/code-review/infrastructure/agents/collaborators/review-observability'),
+    runAgentWithTrace: jest.fn((_m: any, _i: any, fn: () => any) => fn()),
+}));
+
 import { AgentReviewStage } from '@/code-review/pipeline/stages/agent-review.stage';
 import { ReviewOrchestratorService } from '@/code-review/infrastructure/agents/review-orchestrator.service';
 import { ObservabilityService } from '@/core/log/observability.service';
@@ -599,5 +608,64 @@ describe(`H orch @${REV}`, () => {
         expect(out.strictKept).toBe(true);
         expect(out.grepBackendCalls).toBe(1);
     }, 30_000);
+
+
+    it('S1c X5 through the real CustomAgentProvider.execute -> runAgentLoopViaCore -> AiSdkAgentRunner', async () => {
+        const T = 'S1c-' + (process.env.H_RUN || '1');
+        const { CustomAgentProviderFactory } = require('@libs/code-review/infrastructure/agents/providers/custom-agent.provider');
+        const calls: any[] = [];
+        const seen: any = {};
+        let t0 = 0;
+        const readMs = Number(process.env.H_READ_MS || 12000);
+        const agentCfg = { id: 'qa-2628-agent', name: 'QA 2628 astGrep', enabled: true, instructions: 'Run the team ast-grep rules.', scope: {}, tools: { astGrepConfig: '.kody/ast-grep.yml' }, presentation: { tag: { color: '7B1FA2' }, format: 'inline', suggestedFix: 'when-confident' } };
+        const permission = { resolveTaskSlot: async () => ({ provider: 'openai', model: 'qa-run-model' }) };
+        const provider = new CustomAgentProviderFactory(permission as any, {} as any).create(agentCfg);
+        let providerResult: any = null, providerError: any = null;
+        agents.generalist = async (inp: any) => {
+            const h = (globalThis as any).__QA_HANDLE;
+            seen.agentInputHoldType = typeof inp.remoteCommands?.hold;
+            const rec = (name: string, fn: any) => async (...a: any[]) => { const st = Date.now() - t0; const dirExists = fs.existsSync(h.sandboxId); try { const r = await fn(...a); calls.push({ name, arg: String(a[0]).replace(h.sandboxId, '<checkout>').slice(0, 70), st, end: Date.now() - t0, dirExistsAtStart: dirExists, ok: true }); return r; } catch (e: any) { calls.push({ name, arg: String(a[0]).replace(h.sandboxId, '<checkout>').slice(0, 70), st, end: Date.now() - t0, dirExistsAtStart: dirExists, ok: false, err: String(e?.message).replace(h.sandboxId, '<checkout>').slice(0, 120) }); throw e; } };
+            // customAgentTooling.sandbox is context.sandboxHandle in production; only recorded here
+            const sandbox = { ...h, writeFile: rec('writeFile', h.writeFile), run: rec('run', h.run) };
+            const knowledgeReader = { readFile: rec('readTargetFile(knowledge reader, no sandbox)', async () => { await sleep(readMs); return { status: 'ok', content: RULES_YAML }; }), listFiles: async () => [] };
+            (globalThis as any).__QA_MODEL = scriptedModel([{ tool: 'astGrep', input: { useRules: true } }, { text: '{"suggestions":[]}' }], steps);
+            try {
+                providerResult = await provider.execute({ ...inp, customAgentTooling: { sandbox }, knowledgeReader });
+            } catch (e: any) { providerError = String(e?.message ?? e).slice(0, 200); }
+            steps.push('provider-returned');
+            return providerResult ?? { agentName: 'generalist', suggestions: [], turnsUsed: 0, durationMs: 0 };
+        };
+        const ctx = await pipeline(20 + Number(process.env.H_RUN || 1));
+        const dir = ctx.sandboxHandle.sandboxId;
+        const poll = pollDir(dir);
+        t0 = Date.now();
+        const r = await (stage as any).executeStage(ctx);
+        const stageMs = Date.now() - t0;
+        for (let i = 0; i < 250 && !calls.some((c) => c.name === 'run' && /rm -rf/.test(c.arg)); i++) await sleep(100);
+        for (let i = 0; i < 40 && poll.goneAt === null; i++) await sleep(100);
+        await sleep(300);
+        poll.stop();
+        const sg = sgCalls(t0);
+        const lastCmdEnd = Math.max(0, ...calls.filter((c) => !/knowledge/.test(c.name)).map((c) => c.end));
+        const pr = T0.find((x) => x.s === 'provider-returned');
+        const out = {
+            agentTimeoutMs: Number(process.env.H_AGENT_TIMEOUT_MS), readMs, stageMs, providerReturnedMs: pr ? pr.t - t0 : null, providerError,
+            providerWarnings: (providerResult?.warnings ?? []).map((w: any) => String(w?.message ?? w?.code ?? JSON.stringify(w)).slice(0, 120)),
+            modelSteps: steps.filter((x) => x.startsWith('llm-')),
+            dirGoneMs: poll.goneAt && poll.goneAt - t0, dirGoneAfterLastCommandEndMs: poll.goneAt && lastCmdEnd ? poll.goneAt - t0 - lastCmdEnd : null,
+            calls, sgStub: sg, seen,
+            released: L(/released leaseId/).map((l) => ({ at: l.t - t0, md: l.metadata })),
+            waited: L(/release waited/).map((l) => ({ at: l.t - t0, md: l.metadata })),
+            gaveUp: L(/gave up waiting/).map((l) => ({ at: l.t - t0, md: l.metadata })),
+            usedAfterRelease: LOGS.filter((l) => /sandbox used after release/.test(l.message ?? '')).map((l) => ({ at: l.t - t0, level: l.level })),
+            astGrepWarnings: LOGS.filter((l) => /astGrep|ast-grep/.test(l.message ?? '')).map((l) => ({ at: l.t - t0, level: l.level, message: String(l.message).slice(0, 100), err: l.err })),
+            usage: ctx.sandboxHandle.usage?.(),
+            errors: (r.errors ?? []).map((e: any) => String(e.error?.message ?? e.error).slice(0, 100)),
+        };
+        ev(T, 'result', out);
+        const late = calls.filter((c) => c.st > (out.stageMs ?? 0) - 200 && !/knowledge/.test(c.name));
+        expect(late.length).toBeGreaterThan(0);
+        expect(late.every((c: any) => c.dirExistsAtStart && c.ok)).toBe(true);
+    }, 90_000);
 
 });
