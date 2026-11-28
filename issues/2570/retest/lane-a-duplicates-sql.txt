@@ -1,0 +1,6 @@
+-- read-only, QA Postgres, 2026-11-28 ~20:00Z
+select platform, count(*) filter (where mixed) as teams_mixed_status, count(*) as teams_with_duplicates from (
+  select team_id, platform, count(*) n, bool_or(status) and bool_or(not status) as mixed from integrations
+  where team_id is not null group by team_id, platform having count(*) > 1) x group by platform order by platform;
+-- result (platform, teams with mixed active/inactive duplicates, teams with any duplicates):
+BITBUCKET | 0 | 1
