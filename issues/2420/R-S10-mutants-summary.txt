@@ -1,0 +1,30 @@
+evidence: M verified | mutant unsupported_citation | caught
+merge-split: M inline [(['qa2420-D'], '/qa2420/AverageDues.cs', 1)] | mutant inline [] byPR [(['qa2420-T'], None), (['qa2420-D'], '/qa2420/CheckinReport.cs'), (['qa2420-E'], '/qa2420/CheckinReport.cs')]
+claims-branch: M same/fail posted [('gen', 'T'), ('inl', 'D')] | mutant [('gen', 'T'), ('gen', 'E'), ('inl', 'D')]
+stage-handoff: M same/fail posted [('gen', 'T'), ('inl', 'D')] | mutant [('gen', 'T'), ('gen', 'D'), ('inl', 'D')] stored claim [False, False, False]
+azure-threadid: M ids [71, 72, 73] | mutant [1, 1, 1]
+cli-filter: M issues [('B', 'qa2420/attendance-report.ts'), ('BUG', 'qa2420/fees.ts'), ('A', 'qa2420/attendance-report.ts'), ('E', 'qa2420/attendance-report.ts')] | mutant [('B', 'qa2420/attendance-report.ts'), ('BUG', 'qa2420/fees.ts'), ('A', 'qa2420/attendance-report.ts'), ('T', ''), ('E', 'qa2420/attendance-report.ts')]
+== mutant evidence (libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+mut-evidence rc=0
+Tests:       11 passed, 11 total
+== mutant merge-split (libs/code-review/infrastructure/agents/engine/kody-rules-merge.ts)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+mut-merge-split rc=0
+Tests:       3 passed, 3 total
+== mutant claims-branch (libs/code-review/infrastructure/agents/engine/repeat-check.ts)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+mut-claims-branch rc=0
+Tests:       3 passed, 3 total
+== mutant stage-handoff (libs/code-review/pipeline/stages/agent-review.stage.ts)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+mut-stage-handoff rc=0
+Tests:       3 passed, 3 total
+== mutant cli-filter (libs/cli-review/pipeline/stages/format-cli-output.stage.ts)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+mut-cli-filter rc=0
+Tests:       1 passed, 1 total
+== mutant azure-threadid (libs/code-review/infrastructure/adapters/services/commentManager.service.ts)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+mut-azure-threadid rc=0
+Tests:       3 passed, 3 total
