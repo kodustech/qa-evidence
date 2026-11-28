@@ -1,28 +1,25 @@
-# #2628 retest 2 — S4: false `sandbox used after release` WARN and stale usage on the fixed path
+# #2628 retest 2 — S4: the use-after-release WARN is now false on a use that succeeds
 
-Local harness at `2348b48c6` (the fix): real AgentReviewStage + ReviewOrchestratorService + CreateSandboxStage + SandboxLeaseManager + LocalSandboxService,
-custom-agent `astGrep` (`useRules`, rule file on the target branch) executed through the finder registry (`buildFinderToolRegistry`, so inside `hold`),
-rule read takes 6 s with no sandbox command, orchestrator hardTimeout 100 ms. Times are ms from the stage start.
+Local harness. Real AgentReviewStage, ReviewOrchestratorService, CreateSandboxStage, SandboxLeaseManager and LocalSandboxService. The custom-agent `astGrep` (`useRules`, rule file read from the target branch with no sandbox command) runs through the finder registry. S1c goes further, through the real `CustomAgentProvider.execute` → `runAgentLoopViaCore` → `AiSdkAgentRunner`. The orchestrator or agent times out while the call is in its rule read. Times are ms from the stage start. cand = `2348b48c6` (the fix), ctrl = `ff1973999` (its first parent).
 
-## Steps
-1. Agent calls `astGrep {useRules:true}`: `writeFile(sgconfig.yml)` at ~8 ms, then the 6 s rule read.
-2. The orchestrator gives up; the stage releases the lease at ~5.1 s while the held call is running (`running: 1`).
-3. The call goes on: `writeFile(rules.yml)` ~6.00 s, `ast-grep scan` ~6.01-6.07 s, `removeDir` ~6.07 s. The release drains and gives back at ~7.1 s (this part is the fix and works).
+## What the logs show
 
-## Expected
-The commands of a call that holds the sandbox and started before the release are the holder's legitimate use: no WARN, and the usage reports the call's last command.
-
-## Actual (every cand run)
-| run | release (stage end) | WARN `sandbox used after release` | last command end | `released` metadata `lastUseToReleaseMs` | `usage.lastUsedAt` |
+| run | WARN `sandbox used after release` cand | WARN ctrl | late commands cand | late commands ctrl | `lastUseToReleaseMs` cand / ctrl |
 |---|---|---|---|---|---|
-| S1 run1 | 5105 | 6004 (level warn) | 6073 | 5101 | sgconfig write at ~2 ms |
-| S1 run2 | 5107 | 6002 | 6075 | 5102 | sgconfig write |
-| S1b (real buildCustomAgentTools + finderRunEnvironment) run1 | 5132 | 6028 | 6073 | 5100 | config write / version probe |
-| S1b run2 | 5179 | 6056 | 6097 | 5099 | same |
-| S2 (rule read via sandbox git, 6 s) | 5130 | 6059 | 6097 | 5087 | same |
-| S5a / S5b (read or write fails at 7 s) | 5104 | 7004 | 7010 | 5100 | same |
-| S3 (E2B stub, release at 1.2 s) | 1214 | 2013 | 2065 | (setKillAt 1012 ms after last command: correct) | n/a |
+| S1 run1 | 6004 | 6002 | ok, checkout present | `writeFile(rules.yml)` ENOENT | 5101 / 5101 |
+| S1 run2 | 6002 | 6003 | ok | ENOENT | 5102 / 5100 |
+| S1b run1 | 6028 | 6034 | ok | ENOENT | 5100 / 5099 |
+| S1b run2 | 6056 | 6037 | ok | ENOENT | 5099 / 5097 |
+| S1c (real provider) run1 | 12124 | 12260 | ok | ENOENT | 6536 / 6528 |
+| S1c run2 | 12117 | 12247 | ok | ENOENT | 6543 / 6534 |
+| S2 (rule read through sandbox git) | 6059 | 6079 | ok | ok (stamped command) | 5087 / 5087 |
+| S5a / S5b (read or write fails at 7 s) | 7004 / 7004 | 7003 / 7004 | ok up to the injected failure | ENOENT | ~5100 / ~5100 |
+| S3 (E2B stub, release at 1.2 s) | 2013 | 2021 | ok, idle-kill set 1012 ms after the last command | idle-kill set before the rules write | 1201 / 1201 |
 
-Why (code at 2348b48c6): `release()` stamps `use.releasedAt` when it is called (`sandbox-lease-manager.service.ts:~666`), before the drain. `stamped()` (`:~1760-1790`) then treats every command started after that instant as a use after release: it logs the WARN once and stops stamping `lastUsedAt`. `hold` (`:~1795`) counts the call as running but does not mark its commands as the holder's, so the path the fix declares correct emits a WARN and `lastUseToReleaseMs`/`lastUsedAt` describe the first command of the call (the config write), not the last.
+## Reading
+- **Not introduced by #2778.** The WARN and the `lastUseToReleaseMs` value were already there at ctrl. There the WARN is true: the late use fails with ENOENT because the checkout is gone. At cand the same line fires for a use that #2778 now protects and that succeeds. So #2778 turns an existing WARN into a false one and leaves it in place.
+- **Mechanism, from the earlier #2628 design.** `release()` stamps `use.releasedAt` when it is called (`sandbox-lease-manager.service.ts:~681`). `stamped()` warns once per lease and stops stamping after that (`:~1765-1786`). `hold` (`:~1795-1802`) counts the call as running, but nothing tells the lease manager that the call's commands belong to the holder.
+- **Usage.** `lastUseToReleaseMs` means "last stamped use before the call to release", by design. The held call's commands after the release are not counted as use. The value is not wrong; the post-release part of the held time is just invisible in the usage.
+- **Reach.** It happens only when the orchestrator or agent times out, or an Ultra run releases, while a held call is between two commands. That is not only astGrep: finder tools that run more than one command can hit it too, if the release lands between their commands (`findFile`: `fd`, then `find`, then `listDir`; `grep`: `rg`, then its fallback; `readFile`: a failed read, then `listDir`). It is rare, and it is not a checkout loss.
 
-Impact: every orchestrator timeout during a custom-agent `astGrep` rule read (the X5 scenario) logs a WARN on QA/prod that reads like a misuse, and the usage metric added by #2628 (`lastUseToReleaseMs`, `stopAt` minus last use) under-reports the held time. Reproduced on 7 of 7 cand runs; not a checkout deletion (the fix's main goal holds).
+Kept as a FAIL for the author to answer: the path the fix declares correct logs a WARN that reads like misuse.
