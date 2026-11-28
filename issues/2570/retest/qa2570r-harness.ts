@@ -80,7 +80,7 @@ const handler = (req: any, res: any) => {
     const deny = () => json(401, { errors: [{ message: 'Authentication failed. Please check your credentials and try again.' }] });
     // identity endpoints added by #2757: /labels (needs auth on a real DC) and /profile/recent/repos
     if (api.startsWith('/labels')) {
-        if (mode === 'nolabels' || mode === 'nolabelsnoprofile' || mode === 'publicnolabels') return json(404, { errors: [{ message: 'no labels route' }] });
+        if (mode === 'nolabels' || mode === 'nolabelsnoprofile' || mode === 'nolabelsprofile401' || mode === 'publicnolabels') return json(404, { errors: [{ message: 'no labels route' }] });
         if (mode === 'labels403') return json(403, { errors: [{ message: 'labels restricted' }] });
         if (mode === 'labels500') return json(500, { errors: [{ message: 'boom' }] });
         if (mode === 'labelshtml') { res.writeHead(200, { 'content-type': 'text/html' }); return res.end('<html>login</html>'); }
@@ -90,6 +90,7 @@ const handler = (req: any, res: any) => {
     }
     if (api.startsWith('/profile/recent/repos')) {
         if (mode === 'nolabelsnoprofile') return json(404, { errors: [{ message: 'no profile' }] });
+        if (mode === 'nolabelsprofile401') return deny(); // scoped token: no personal profile
         if (!authOk) return deny();
         return json(200, { size: 0, limit: 1, isLastPage: true, start: 0, values: [] });
     }
@@ -760,6 +761,42 @@ const cases: Record<string, () => Promise<any>> = {
         const dec = require('@libs/common/utils/crypto').decrypt;
         out.pairsAfter = r.map((x: any) => ({ which: x.uuid === low.int ? 'lowest-uuid (holds selection)' : x.uuid === high.int ? 'higher-uuid' : 'NEW', token: dec(x.p) === PW ? 'rotated to submitted' : 'unchanged' }));
         out.verifyAfter = (await call(() => svc.cms.verifyConnection({ organizationAndTeamData: t }))).result?.isSetupComplete;
+        return out;
+    },
+
+    async m13heal() {
+        cloudNock('deny'); expectedAuth = `Basic ${B64}`;
+        const out: any[] = [];
+        const t = await tenant('m13heal');
+        const iid = randomUUID();
+        await ds.query(`insert into integrations(uuid,platform,"integrationCategory",status,organization_id,team_id,auth_integration_id) values ($1,'BITBUCKET','CODE_MANAGEMENT',true,$2,$3,null)`, [iid, t.organizationId, t.teamId]);
+        const authCount = async () => Number((await ds.query(`select count(*) n from auth_integrations where organization_id=$1`, [t.organizationId]))[0].n);
+        const link = async () => (await ds.query(`select auth_integration_id from integrations where uuid=$1`, [iid]))[0].auth_integration_id;
+        out.push({ label: 'seeded broken pair', authRows: await authCount(), integrationAuthLink: await link() });
+        const seq = 'qa2570_seq_' + randomUUID().replace(/-/g, '');
+        await ds.query(`create sequence ${seq}`);
+        await ds.query(`insert into qa2570_fail(tbl,op,org,seq) values ('integrations','UPDATE',$1,$2)`, [t.organizationId, seq]);
+        const r1: any = await attempt('heal attempt, integration UPDATE fails', t, () => uc(t, dcBasic(H('okB'))));
+        out.push({ label: r1.label, ok: r1.ok, httpStatus: r1.httpStatus, message: r1.message, triggerFired: Number((await ds.query(`select last_value from ${seq}`))[0].last_value) >= 1, authRows: await authCount(), integrationAuthLink: await link(), integrations: Number((await ds.query(`select count(*) n from integrations where organization_id=$1`, [t.organizationId]))[0].n) });
+        const r2: any = await attempt('retry', t, () => uc(t, dcBasic(H('okB'))));
+        out.push({ label: r2.label, ok: r2.ok, result: r2.result, authRows: await authCount(), integrationAuthLink: await link(), rows: r2.rows.map((x: any) => ({ int: x.int_uuid === iid ? 'same integration' : x.int_uuid, auth: !!x.auth_uuid, host: x.host ? 'dc' : null, dec: x.decryptsToSubmitted })) });
+        const m = mark();
+        const repos = await call(() => svc.facade.getRepositories({ organizationAndTeamData: t }));
+        out.push({ label: 'listing after retry', names: repos.ok ? repos.result.map((x: any) => x.name) : repos.message, dc: since(m).dcRequests.map((x: any) => x.mode) });
+        return out;
+    },
+    async x2p401() {
+        cloudNock('deny'); expectedAuth = `Basic ${B64}`;
+        const out: any[] = [];
+        for (const [label, body, auth] of [
+            ['labels 404 + profile 401, right Basic credentials', dcBasic(H('nolabelsprofile401')), `Basic ${B64}`],
+            ['labels 404 + profile 401, right HTTP access token (Bearer, scoped)', { authMode: 'token', host: H('nolabelsprofile401'), token: 'qa2570-scoped-token' }, 'Bearer qa2570-scoped-token'],
+        ] as [string, any, string][]) {
+            expectedAuth = auth;
+            const t = await tenant('x2p401');
+            const r: any = await attempt(label, t, () => uc(t, body), body.token);
+            out.push({ label, ok: r.ok, httpStatus: r.httpStatus, message: r.message, rows: r.rows.length, dc: r.dcRequests.map((x: any) => `${x.path} ${x.scheme} match=${x.authMatches} `) });
+        }
         return out;
     },
     async m31() {
