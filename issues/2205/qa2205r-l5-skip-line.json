@@ -1,0 +1,83 @@
+{
+ "query": "observability_logs_ts 21:56:05Z-21:59:30Z, message ~ already in progress|PR#16|synchroniz|enqueued (other providers webhooks removed)",
+ "lines": [
+  {
+   "t": "2026-11-28T21:56:14.348Z",
+   "l": "info",
+   "c": "GithubController",
+   "m": "Webhook enqueued, pull_request"
+  },
+  {
+   "t": "2026-11-28T21:56:15.585Z",
+   "l": "info",
+   "c": "PullRequestsService",
+   "m": "handleExistingPullRequest bulk-applied changes for PR#16"
+  },
+  {
+   "t": "2026-11-28T21:56:15.611Z",
+   "l": "info",
+   "c": "GitHubPullRequestHandler",
+   "m": "Code review job enqueued for asynchronous processing"
+  },
+  {
+   "t": "2026-11-28T21:56:16.713Z",
+   "l": "info",
+   "c": "RunCodeReviewAutomationUseCase",
+   "m": "RunCodeReviewAutomationUseCase PR#16"
+  },
+  {
+   "t": "2026-11-28T21:56:16.727Z",
+   "l": "warn",
+   "c": "AutomationCodeReviewService",
+   "m": "Code review already being processed for PR#16, skipping"
+  },
+  {
+   "t": "2026-11-28T21:58:05.035Z",
+   "l": "info",
+   "c": "CodeReviewAgent",
+   "m": "[AGENT] kodus-generalist-review-agent PR#16 all batches done: 2 total findings in 136381ms"
+  },
+  {
+   "t": "2026-11-28T21:58:05.037Z",
+   "l": "info",
+   "c": "ReviewOrchestratorService",
+   "m": "[AGENT] Orchestrator completed for PR#16: 2 suggestions, 0 failures, 0 incomplete in 136385ms"
+  },
+  {
+   "t": "2026-11-28T21:58:06.422Z",
+   "l": "info",
+   "c": "AgentReviewStage",
+   "m": "[DEDUP-DEBUG] PR#16: input=2, groups=0, unique=2"
+  },
+  {
+   "t": "2026-11-28T21:58:19.189Z",
+   "l": "info",
+   "c": "AgentReviewStage",
+   "m": "[ENRICH] PR#16: enriched 2, failed 0, skipped 0"
+  },
+  {
+   "t": "2026-11-28T21:58:20.951Z",
+   "l": "info",
+   "c": "CreatePrLevelCommentsStage",
+   "m": "No PR-level suggestions to process for PR#16"
+  },
+  {
+   "t": "2026-11-28T21:58:26.021Z",
+   "l": "info",
+   "c": "ValidateSuggestionsStage",
+   "m": "Suggestion undefined is not committable (Wrapping the dictionary access in a lock changes concurrency behavior and is only safe if all other accesses to _booked use the same synchronization, which req"
+  },
+  {
+   "t": "2026-11-28T21:58:26.056Z",
+   "l": "info",
+   "c": "CreateFileCommentsStage",
+   "m": "Starting file comments creation for PR#16"
+  },
+  {
+   "t": "2026-11-28T21:58:26.398Z",
+   "l": "info",
+   "c": "CommentManagerService",
+   "m": "Create Line Comments PR#16"
+  }
+ ]
+}
