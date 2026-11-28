@@ -1,0 +1,31 @@
+{
+  "R-M27-live": {
+    "mapped": [
+      {
+        "filename": "qa2671/Telemetry/SessionTelemetryClient.cs",
+        "status": "renamed",
+        "patch": "<absent>"
+      },
+      {
+        "filename": "qa2671/deploy-kiosk.sh",
+        "status": "modified",
+        "patch": "<absent>"
+      }
+    ],
+    "routes": {
+      "qa2671/deploy-kiosk.sh": "inline(kody_rules 1-1) + inline(bug 3-4)",
+      "qa2671/Telemetry/SessionTelemetryClient.cs": "PR-level(security)"
+    },
+    "inlinePosts": [
+      {
+        "path": "qa2671/deploy-kiosk.sh",
+        "line": 1
+      },
+      {
+        "path": "qa2671/deploy-kiosk.sh",
+        "line": 4,
+        "start_line": 3
+      }
+    ]
+  }
+}
