@@ -1,0 +1,62 @@
+[
+ {
+  "id": "S9a",
+  "note": "invalid PAT on the QA Azure org",
+  "org": "dbe5c169-4e69-41af-83c7-52a81cc1a2c5",
+  "at": "2026-11-28T20:03:08Z",
+  "secs": 1.7,
+  "request": {
+   "integrationType": "AZURE_REPOS",
+   "authMode": "token",
+   "orgName": "<QA Azure org>"
+  },
+  "status": 400,
+  "body": {
+   "statusCode": 400,
+   "timestamp": "2026-11-28T20:03:10.512Z",
+   "path": "/code-management/auth-integration",
+   "error": "Bad Request",
+   "message": "NO_REPOSITORIES"
+  }
+ },
+ {
+  "id": "S9b",
+  "note": "OAuth mode",
+  "org": "dbe5c169-4e69-41af-83c7-52a81cc1a2c5",
+  "at": "2026-11-28T20:03:10Z",
+  "secs": 0.6,
+  "request": {
+   "integrationType": "AZURE_REPOS",
+   "authMode": "oauth",
+   "code": "x"
+  },
+  "status": 400,
+  "body": {
+   "statusCode": 400,
+   "timestamp": "2026-11-28T20:03:11.146Z",
+   "path": "/code-management/auth-integration",
+   "error": "Bad Request",
+   "message": "Authenticating on Azure Devops Repos via OAuth not implemented"
+  }
+ },
+ {
+  "id": "S9c",
+  "note": "invalid PAT, nonexistent org",
+  "org": "dbe5c169-4e69-41af-83c7-52a81cc1a2c5",
+  "at": "2026-11-28T20:03:11Z",
+  "secs": 0.7,
+  "request": {
+   "integrationType": "AZURE_REPOS",
+   "authMode": "token",
+   "orgName": "qa2396-no-such-azure-org-zz"
+  },
+  "status": 400,
+  "body": {
+   "statusCode": 400,
+   "timestamp": "2026-11-28T20:03:11.856Z",
+   "path": "/code-management/auth-integration",
+   "error": "Bad Request",
+   "message": "NO_REPOSITORIES"
+  }
+ }
+]
