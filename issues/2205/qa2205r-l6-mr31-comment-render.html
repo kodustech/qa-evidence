@@ -1,0 +1,65 @@
+<h2 id="user-content-code-review-could-not-complete-️" data-sourcepos="1:1-1:40" dir="auto">Code Review Could Not Complete <gl-emoji title="warning" data-name="warning" data-unicode-version="6.0">⚠️</gl-emoji><a href="#code-review-could-not-complete-️" aria-label="Link to heading 'Code Review Could Not Complete ⚠️'" data-heading-content="Code Review Could Not Complete ⚠️" class="anchor"></a></h2>
+<p data-sourcepos="3:1-3:56" dir="auto">The review failed before suggestions could be generated.</p>
+<p data-sourcepos="5:1-5:271" dir="auto"><strong data-sourcepos="5:1-5:11">Reason:</strong> The configured model's context window is too small for this review. <code data-sourcepos="5:81-5:131">openai_compatible:opencode_go/deepseek-v4.1-flash</code> has a context window of 6,000 tokens, but this review's fixed prompt alone takes 9,125 tokens, leaving no room for the diff and the answer.</p>
+<p data-sourcepos="7:1-7:27" dir="auto"><strong data-sourcepos="7:1-7:27">To resolve, choose one:</strong></p>
+<ul data-sourcepos="8:1-10:189" dir="auto">
+<li data-sourcepos="8:1-8:190"><strong data-sourcepos="8:3-8:35">Switch to a recommended model</strong>: pick one of Kodus's recommended models in your BYOK settings (Claude Sonnet 4.6, Claude Opus 4.7, Gemini 3.1 Pro, GPT-5.4, Kimi K2.6 Coding, or GLM 5.1).</li>
+<li data-sourcepos="9:1-9:72"><strong data-sourcepos="9:3-9:36">Split the PR into smaller ones</strong>: file count drives prompt overhead.</li>
+<li data-sourcepos="10:1-10:189"><strong data-sourcepos="10:3-10:40">Raise the model's Max input tokens</strong>: only if your deployed model genuinely supports more than the 6,000 tokens our lookup reports (e.g. self-hosted vLLM or Ollama with a custom limit).</li>
+</ul>
+<p data-sourcepos="12:1-12:66" dir="auto">openai_compatible · opencode_go/deepseek-v4.1-flash · generalist</p>
+<p data-sourcepos="14:1-14:79" dir="auto">After fixing the issue, comment <code data-sourcepos="14:33-14:46">@kody review</code> on this PR to re-run the review.</p>
+<details>
+<summary>Kody Guide: Usage and Configuration</summary>
+<details>
+<summary>Interacting with Kody</summary>
+<ul data-sourcepos="24:1-28:153">
+<li data-sourcepos="24:1-24:141">
+<p data-sourcepos="24:3-24:141"><strong data-sourcepos="24:3-24:23">Request a Review:</strong> Ask Kody to review your PR manually by adding a comment with the <code data-sourcepos="24:90-24:109">@kody start-review</code> command at the root of your PR.</p>
+</li>
+<li data-sourcepos="26:1-26:148">
+<p data-sourcepos="26:3-26:148"><strong data-sourcepos="26:3-26:30">Validate Business Logic:</strong> Ask Kody to validate your code against business rules by adding a comment with the <code data-sourcepos="26:115-26:139">@kody -v business-logic</code> command.</p>
+</li>
+<li data-sourcepos="28:1-28:153">
+<p data-sourcepos="28:3-28:153"><strong data-sourcepos="28:3-28:23">Provide Feedback:</strong> Help Kody learn and improve by reacting to its comments with a <gl-emoji title="thumbs up" data-name="thumbsup" data-unicode-version="6.0">👍</gl-emoji> for helpful suggestions or a <gl-emoji title="thumbs down" data-name="thumbsdown" data-unicode-version="6.0">👎</gl-emoji> if improvements are needed.</p>
+</li>
+</ul>
+</details>
+<details>
+<summary>Current Kody Configuration</summary>
+<details>
+<summary>Review Options</summary>
+<p data-sourcepos="38:1-38:53">The following review options are enabled or disabled:</p>
+<table data-sourcepos="40:1-45:28">
+<thead>
+<tr data-sourcepos="40:1-40:44">
+<th data-sourcepos="40:2-40:33">Options</th>
+<th data-sourcepos="40:35-40:43">Enabled</th>
+</tr>
+</thead>
+<tbody>
+<tr data-sourcepos="42:1-42:17">
+<td data-sourcepos="42:2-42:10"><strong data-sourcepos="42:3-42:9">Bug</strong></td>
+<td data-sourcepos="42:12-42:16"><gl-emoji title="check mark button" data-name="white_check_mark" data-unicode-version="6.0">✅</gl-emoji></td>
+</tr>
+<tr data-sourcepos="43:1-43:25">
+<td data-sourcepos="43:2-43:18"><strong data-sourcepos="43:3-43:17">Performance</strong></td>
+<td data-sourcepos="43:20-43:24"><gl-emoji title="check mark button" data-name="white_check_mark" data-unicode-version="6.0">✅</gl-emoji></td>
+</tr>
+<tr data-sourcepos="44:1-44:22">
+<td data-sourcepos="44:2-44:15"><strong data-sourcepos="44:3-44:14">Security</strong></td>
+<td data-sourcepos="44:17-44:21"><gl-emoji title="check mark button" data-name="white_check_mark" data-unicode-version="6.0">✅</gl-emoji></td>
+</tr>
+<tr data-sourcepos="45:1-45:28">
+<td data-sourcepos="45:2-45:21"><strong data-sourcepos="45:3-45:20">Business Logic</strong></td>
+<td data-sourcepos="45:23-45:27"><gl-emoji title="check mark button" data-name="white_check_mark" data-unicode-version="6.0">✅</gl-emoji></td>
+</tr>
+</tbody>
+</table>
+</details>
+<p data-sourcepos="49:1-49:107"><strong data-sourcepos="49:1-49:107"><a data-sourcepos="49:3-49:105" href="https://qa.web.kodus.io/settings/code-review/global/general" rel="nofollow noreferrer noopener" target="_blank">Access your configuration settings here.</a></strong></p>
+</details>
+</details>
+<!-- kody-codereview-completed-1795902932176-ob8ez5iq0n -->
+<!-- kody-codereview -->
+<p data-sourcepos="56:1-56:7" dir="auto">​</p>
