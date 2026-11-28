@@ -1,0 +1,18 @@
+Bitbucket kodustech/claude-ares PR 2, state=OPEN, description:
+QA for kodustech/kodus-ai#1844 (connect-timeout failover).
+
+<!-- kody-pr-summary:start -->
+## Summary
+
+Adds a membership service in `qa1844/Membership.cs` with:
+
+- A `Membership` model containing member ID, expiration date, and monthly fee.
+- `MembershipService.IsActive(Guid memberId)` to determine whether a member's membership has not expired.
+- `MembershipService.ProratedFee(Membership m, int daysUsed)` to calculate a fee based on days used relative to a 30-day month.
+
+## Review findings
+
+- `IsActive` can throw `NullReferenceException` when the member ID is not found.
+- Expiration is compared against local `DateTime.Now` rather than UTC.
+- Prorated fee calculation uses integer division, truncating partial-month amounts.
+<!-- kody-pr-summary:end -->
