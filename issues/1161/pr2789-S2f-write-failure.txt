@@ -1,0 +1,13 @@
+### S2f(a): mktemp fails (TMPDIR points nowhere) — merge remote block, Debian bash 5.2
+mktemp: failed to create file via template '/nonexistent/tmp.XXXXXXXXXX': No such file or directory
+exit=1
+--- .env:
+A=1
+B=2
+
+### S2f(b): .env read-only (bind-mounted :ro) — merge remote block
+main: line 17: .env: Read-only file system
+exit=1
+--- .env:
+A=1
+B=2
