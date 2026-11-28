@@ -1,0 +1,344 @@
+{
+ "github": {
+  "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+  "query": "observability_logs_ts where metadata.organizationId=<org> and timestamp in [18:46Z,19:30Z] and (message ~ /REPEAT-CHECK|answered review threads|Unmentioned reply|no verdict/ or level in [warn,error])",
+  "rows": [
+   {
+    "timestamp": "2026-11-28T18:48:20.165Z",
+    "level": "warn",
+    "component": "AggregateResultsStage",
+    "message": "No valid suggestions to aggregate for PR#46",
+    "attributes": {
+     "organizationAndTeamData": {
+      "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+      "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+      "organizationName": "jr-claude-github"
+     },
+     "prNumber": 46,
+     "component": "AggregateResultsStage",
+     "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+     "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+     "originalCorrelationId": null
+    }
+   },
+   {
+    "timestamp": "2026-11-28T18:51:50.789Z",
+    "level": "info",
+    "component": "AgentReviewStage",
+    "message": "[REPEAT-CHECK] PR#46: 0 repeats (0 of answered threads), 1 reversals, 0 withheld without a verdict, 0 kept, 0 linked revisions (history 4, model ok)",
+    "attributes": {
+     "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+     "prNumber": 46,
+     "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+     "discarded": {
+      "reversesEarlier": 1,
+      "answeredThread": 0,
+      "repeat": 0,
+      "noVerdict": 0
+     },
+     "reversals": [
+      {
+       "file": "qa2676/billing/tuition.service.ts",
+       "line": 28,
+       "label": "bug",
+       "earlierId": "72154759-7116-44fd-8e0a-4c5612bef3d5",
+       "earlierOutcome": "implemented"
+      }
+     ],
+     "withheld": [],
+     "repeats": [],
+     "component": "AgentReviewStage",
+     "originalCorrelationId": null
+    }
+   },
+   {
+    "timestamp": "2026-11-28T18:51:51.202Z",
+    "level": "warn",
+    "component": "AggregateResultsStage",
+    "message": "No valid suggestions to aggregate for PR#46",
+    "attributes": {
+     "organizationAndTeamData": {
+      "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+      "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+      "organizationName": "jr-claude-github"
+     },
+     "prNumber": 46,
+     "component": "AggregateResultsStage",
+     "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+     "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+     "originalCorrelationId": null
+    }
+   },
+   {
+    "timestamp": "2026-11-28T18:57:12.055Z",
+    "level": "warn",
+    "component": "AggregateResultsStage",
+    "message": "No valid suggestions to aggregate for PR#47",
+    "attributes": {
+     "organizationAndTeamData": {
+      "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+      "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+      "organizationName": "jr-claude-github"
+     },
+     "prNumber": 47,
+     "component": "AggregateResultsStage",
+     "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+     "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+     "originalCorrelationId": null
+    }
+   }
+  ]
+ },
+ "gitlab": {
+  "organizationId": "4c73f172-aa70-4ad5-87a3-819a915c23e2",
+  "query": "observability_logs_ts where metadata.organizationId=<org> and timestamp in [18:46Z,19:30Z] and (message ~ /REPEAT-CHECK|answered review threads|Unmentioned reply|no verdict/ or level in [warn,error])",
+  "rows": [
+   {
+    "timestamp": "2026-11-28T18:48:25.722Z",
+    "level": "warn",
+    "component": "AggregateResultsStage",
+    "message": "No valid suggestions to aggregate for PR#25",
+    "attributes": {
+     "organizationAndTeamData": {
+      "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+      "organizationId": "4c73f172-aa70-4ad5-87a3-819a915c23e2",
+      "organizationName": "jr-claude-gitlab"
+     },
+     "prNumber": 25,
+     "component": "AggregateResultsStage",
+     "organizationId": "4c73f172-aa70-4ad5-87a3-819a915c23e2",
+     "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+     "originalCorrelationId": null
+    }
+   },
+   {
+    "timestamp": "2026-11-28T18:52:14.330Z",
+    "level": "info",
+    "component": "AgentReviewStage",
+    "message": "[REPEAT-CHECK] PR#25: 0 repeats (0 of answered threads), 1 reversals, 0 withheld without a verdict, 1 kept, 0 linked revisions (history 3, model ok)",
+    "attributes": {
+     "organizationId": "4c73f172-aa70-4ad5-87a3-819a915c23e2",
+     "prNumber": 25,
+     "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+     "discarded": {
+      "reversesEarlier": 1,
+      "answeredThread": 0,
+      "repeat": 0,
+      "noVerdict": 0
+     },
+     "reversals": [
+      {
+       "file": "qa2676/billing/tuition.service.ts",
+       "line": 28,
+       "label": "bug",
+       "earlierId": "2441522f-b5ce-43e0-b2fe-92472df75f72",
+       "earlierOutcome": "implemented"
+      }
+     ],
+     "withheld": [],
+     "repeats": [],
+     "component": "AgentReviewStage",
+     "originalCorrelationId": null
+    }
+   },
+   {
+    "timestamp": "2026-11-28T18:52:26.637Z",
+    "level": "warn",
+    "component": "AggregateResultsStage",
+    "message": "No valid suggestions to aggregate for PR#25",
+    "attributes": {
+     "organizationAndTeamData": {
+      "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+      "organizationId": "4c73f172-aa70-4ad5-87a3-819a915c23e2",
+      "organizationName": "jr-claude-gitlab"
+     },
+     "prNumber": 25,
+     "component": "AggregateResultsStage",
+     "organizationId": "4c73f172-aa70-4ad5-87a3-819a915c23e2",
+     "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+     "originalCorrelationId": null
+    }
+   }
+  ]
+ },
+ "azure": {
+  "organizationId": "a570f880-a17c-46d5-8ffd-7955455f20aa",
+  "query": "observability_logs_ts where metadata.organizationId=<org> and timestamp in [18:46Z,19:30Z] and (message ~ /REPEAT-CHECK|answered review threads|Unmentioned reply|no verdict/ or level in [warn,error])",
+  "rows": [
+   {
+    "timestamp": "2026-11-28T18:48:35.289Z",
+    "level": "warn",
+    "component": "AggregateResultsStage",
+    "message": "No valid suggestions to aggregate for PR#224",
+    "attributes": {
+     "organizationAndTeamData": {
+      "teamId": "1da33d1a-4549-4f9b-9460-f1e6aa2538d0",
+      "organizationId": "a570f880-a17c-46d5-8ffd-7955455f20aa",
+      "organizationName": "jr-claude-azure"
+     },
+     "prNumber": 224,
+     "component": "AggregateResultsStage",
+     "organizationId": "a570f880-a17c-46d5-8ffd-7955455f20aa",
+     "teamId": "1da33d1a-4549-4f9b-9460-f1e6aa2538d0",
+     "originalCorrelationId": null
+    }
+   },
+   {
+    "timestamp": "2026-11-28T18:52:49.229Z",
+    "level": "info",
+    "component": "AgentReviewStage",
+    "message": "[REPEAT-CHECK] PR#224: 0 repeats (0 of answered threads), 1 reversals, 0 withheld without a verdict, 1 kept, 0 linked revisions (history 4, model ok)",
+    "attributes": {
+     "organizationId": "a570f880-a17c-46d5-8ffd-7955455f20aa",
+     "prNumber": 224,
+     "teamId": "1da33d1a-4549-4f9b-9460-f1e6aa2538d0",
+     "discarded": {
+      "reversesEarlier": 1,
+      "answeredThread": 0,
+      "repeat": 0,
+      "noVerdict": 0
+     },
+     "reversals": [
+      {
+       "file": "/qa2676/billing/tuition.service.ts",
+       "line": 28,
+       "label": "bug",
+       "earlierId": "6352a24f-474d-40cd-979a-b62dd70903d4",
+       "earlierOutcome": "implemented"
+      }
+     ],
+     "withheld": [],
+     "repeats": [],
+     "component": "AgentReviewStage",
+     "originalCorrelationId": null
+    }
+   },
+   {
+    "timestamp": "2026-11-28T18:52:59.678Z",
+    "level": "warn",
+    "component": "AggregateResultsStage",
+    "message": "No valid suggestions to aggregate for PR#224",
+    "attributes": {
+     "organizationAndTeamData": {
+      "teamId": "1da33d1a-4549-4f9b-9460-f1e6aa2538d0",
+      "organizationId": "a570f880-a17c-46d5-8ffd-7955455f20aa",
+      "organizationName": "jr-claude-azure"
+     },
+     "prNumber": 224,
+     "component": "AggregateResultsStage",
+     "organizationId": "a570f880-a17c-46d5-8ffd-7955455f20aa",
+     "teamId": "1da33d1a-4549-4f9b-9460-f1e6aa2538d0",
+     "originalCorrelationId": null
+    }
+   }
+  ]
+ },
+ "bitbucket": {
+  "organizationId": "2b4fdd21-4a09-4464-80bd-f4417ec8843a",
+  "query": "observability_logs_ts where metadata.organizationId=<org> and timestamp in [18:46Z,19:30Z] and (message ~ /REPEAT-CHECK|answered review threads|Unmentioned reply|no verdict/ or level in [warn,error])",
+  "rows": [
+   {
+    "timestamp": "2026-11-28T18:49:34.698Z",
+    "level": "info",
+    "component": "ChatWithKodyFromGitUseCase",
+    "message": "Unmentioned reply left unanswered: kody_author",
+    "attributes": {
+     "implicitReplySilence": "kody_author",
+     "organizationAndTeamData": {
+      "organizationId": "2b4fdd21-4a09-4464-80bd-f4417ec8843a",
+      "teamId": "c2bc10db-ec00-41fb-9c77-c8e91f7b6056"
+     },
+     "repository": "claude-athena",
+     "pullRequestNumber": 24,
+     "commentId": 913724648,
+     "platformType": "BITBUCKET",
+     "component": "ChatWithKodyFromGitUseCase",
+     "organizationId": "2b4fdd21-4a09-4464-80bd-f4417ec8843a",
+     "teamId": "c2bc10db-ec00-41fb-9c77-c8e91f7b6056",
+     "originalCorrelationId": null
+    }
+   },
+   {
+    "timestamp": "2026-11-28T18:49:35.312Z",
+    "level": "warn",
+    "component": "AggregateResultsStage",
+    "message": "No valid suggestions to aggregate for PR#24",
+    "attributes": {
+     "organizationAndTeamData": {
+      "teamId": "c2bc10db-ec00-41fb-9c77-c8e91f7b6056",
+      "organizationId": "2b4fdd21-4a09-4464-80bd-f4417ec8843a",
+      "organizationName": "jr-claude-bitbucket"
+     },
+     "prNumber": 24,
+     "component": "AggregateResultsStage",
+     "organizationId": "2b4fdd21-4a09-4464-80bd-f4417ec8843a",
+     "teamId": "c2bc10db-ec00-41fb-9c77-c8e91f7b6056",
+     "originalCorrelationId": null
+    }
+   },
+   {
+    "timestamp": "2026-11-28T18:49:36.588Z",
+    "level": "info",
+    "component": "ChatWithKodyFromGitUseCase",
+    "message": "Unmentioned reply left unanswered: kody_author",
+    "attributes": {
+     "implicitReplySilence": "kody_author",
+     "organizationAndTeamData": {
+      "organizationId": "2b4fdd21-4a09-4464-80bd-f4417ec8843a",
+      "teamId": "c2bc10db-ec00-41fb-9c77-c8e91f7b6056"
+     },
+     "repository": "claude-athena",
+     "pullRequestNumber": 24,
+     "commentId": 913724650,
+     "platformType": "BITBUCKET",
+     "component": "ChatWithKodyFromGitUseCase",
+     "organizationId": "2b4fdd21-4a09-4464-80bd-f4417ec8843a",
+     "teamId": "c2bc10db-ec00-41fb-9c77-c8e91f7b6056",
+     "originalCorrelationId": null
+    }
+   },
+   {
+    "timestamp": "2026-11-28T18:49:36.914Z",
+    "level": "info",
+    "component": "ChatWithKodyFromGitUseCase",
+    "message": "Unmentioned reply left unanswered: kody_author",
+    "attributes": {
+     "implicitReplySilence": "kody_author",
+     "organizationAndTeamData": {
+      "organizationId": "2b4fdd21-4a09-4464-80bd-f4417ec8843a",
+      "teamId": "c2bc10db-ec00-41fb-9c77-c8e91f7b6056"
+     },
+     "repository": "claude-athena",
+     "pullRequestNumber": 24,
+     "commentId": 913724652,
+     "platformType": "BITBUCKET",
+     "component": "ChatWithKodyFromGitUseCase",
+     "organizationId": "2b4fdd21-4a09-4464-80bd-f4417ec8843a",
+     "teamId": "c2bc10db-ec00-41fb-9c77-c8e91f7b6056",
+     "originalCorrelationId": null
+    }
+   },
+   {
+    "timestamp": "2026-11-28T18:52:18.728Z",
+    "level": "info",
+    "component": "ChatWithKodyFromGitUseCase",
+    "message": "Unmentioned reply left unanswered: disabled",
+    "attributes": {
+     "implicitReplySilence": "disabled",
+     "organizationAndTeamData": {
+      "organizationId": "2b4fdd21-4a09-4464-80bd-f4417ec8843a",
+      "teamId": "c2bc10db-ec00-41fb-9c77-c8e91f7b6056"
+     },
+     "repository": "claude-athena",
+     "pullRequestNumber": 24,
+     "commentId": 913724839,
+     "platformType": "BITBUCKET",
+     "component": "ChatWithKodyFromGitUseCase",
+     "organizationId": "2b4fdd21-4a09-4464-80bd-f4417ec8843a",
+     "teamId": "c2bc10db-ec00-41fb-9c77-c8e91f7b6056",
+     "originalCorrelationId": null
+    }
+   }
+  ]
+ }
+}
