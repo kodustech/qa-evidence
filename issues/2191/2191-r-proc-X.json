@@ -1,0 +1,361 @@
+{
+ "R1_retry_once": {
+  "killed": null,
+  "final_latest_status": {
+   "s1": {
+    "ts": "22:06:36.267",
+    "sha": "fbc8cb76",
+    "state": "pending",
+    "description": "Code Review Starting",
+    "http": 201
+   }
+  },
+  "server_log": [
+   {
+    "ts": "22:06:36.267",
+    "sha": "fbc8cb76",
+    "state": "pending",
+    "description": "Code Review Starting",
+    "http": 201
+   },
+   {
+    "ts": "22:06:36.797",
+    "sha": "fbc8cb76",
+    "state": "success",
+    "description": "Code Review Skipped",
+    "http": 503
+   }
+  ],
+  "procs": [
+   {
+    "kind": "owned402",
+    "sha": "fbc8cb76",
+    "pid": 98253,
+    "events": [
+     {
+      "at": "2026-11-28T22:06:36.262Z",
+      "ev": "start"
+     },
+     {
+      "at": "2026-11-28T22:06:36.269Z",
+      "ev": "started",
+      "checkRunId": "sha:fbc8cb76b6666cfa5c5d2f8e94de0741bbd36453"
+     },
+     {
+      "at": "2026-11-28T22:06:36.772Z",
+      "ev": "llm-owned402"
+     },
+     {
+      "at": "2026-11-28T22:06:36.783Z",
+      "ev": "finalize.start",
+      "conclusion": "SKIPPED",
+      "stage": "_pipelineEndSkipped"
+     },
+     {
+      "at": "2026-11-28T22:06:36.784Z",
+      "ev": "adapter.updateCheckRun",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "returned": false,
+      "doneAt": "2026-11-28T22:06:36.808Z"
+     },
+     {
+      "at": "2026-11-28T22:06:36.809Z",
+      "ev": "finalize.end"
+     },
+     {
+      "at": "2026-11-28T22:06:36.809Z",
+      "ev": "finished",
+      "checkRunIdAfter": "sha:fbc8cb76b6666cfa5c5d2f8e94de0741bbd36453"
+     }
+    ],
+    "logs": [
+     {
+      "at": "2026-11-28T22:06:36.809Z",
+      "level": "error",
+      "message": "Failed to finalize check",
+      "metadata": {
+       "checkRunId": "sha:fbc8cb76b6666cfa5c5d2f8e94de0741bbd36453",
+       "platformType": "FORGEJO",
+       "conclusion": "SKIPPED"
+      },
+      "error": "Check status update was unsuccessful"
+     }
+    ],
+    "errors": [
+     {
+      "substage": "agent:generalist",
+      "severity": "critical",
+      "errorCategory": "QUOTA_EXCEEDED",
+      "orgOwnedKey": true
+     }
+    ],
+    "exit": 0,
+    "tag": "s1"
+   }
+  ]
+ },
+ "R5_three_shas": {
+  "killed": null,
+  "final_latest_status": {
+   "s6": {
+    "ts": "22:06:39.459",
+    "sha": "9144d3a7",
+    "state": "pending",
+    "description": "Code Review Starting",
+    "http": 201
+   },
+   "s7": {
+    "ts": "22:06:39.468",
+    "sha": "398b36ce",
+    "state": "pending",
+    "description": "Code Review Starting",
+    "http": 201
+   },
+   "s8": {
+    "ts": "22:06:39.460",
+    "sha": "71898b8c",
+    "state": "pending",
+    "description": "Code Review Starting",
+    "http": 201
+   }
+  },
+  "server_log": [
+   {
+    "ts": "22:06:39.459",
+    "sha": "9144d3a7",
+    "state": "pending",
+    "description": "Code Review Starting",
+    "http": 201
+   },
+   {
+    "ts": "22:06:39.460",
+    "sha": "71898b8c",
+    "state": "pending",
+    "description": "Code Review Starting",
+    "http": 201
+   },
+   {
+    "ts": "22:06:39.468",
+    "sha": "398b36ce",
+    "state": "pending",
+    "description": "Code Review Starting",
+    "http": 201
+   },
+   {
+    "ts": "22:06:40.181",
+    "sha": "9144d3a7",
+    "state": "success",
+    "description": "Code Review Skipped",
+    "http": 503
+   },
+   {
+    "ts": "22:06:40.181",
+    "sha": "71898b8c",
+    "state": "failure",
+    "description": "Code Review Failed",
+    "http": 503
+   },
+   {
+    "ts": "22:06:40.185",
+    "sha": "398b36ce",
+    "state": "success",
+    "description": "Code Review Complete",
+    "http": 503
+   }
+  ],
+  "procs": [
+   {
+    "kind": "owned402",
+    "sha": "9144d3a7",
+    "pid": 98352,
+    "events": [
+     {
+      "at": "2026-11-28T22:06:39.453Z",
+      "ev": "start"
+     },
+     {
+      "at": "2026-11-28T22:06:39.460Z",
+      "ev": "started",
+      "checkRunId": "sha:9144d3a7fc9d869b887a578ad90616f7e65ec196"
+     },
+     {
+      "at": "2026-11-28T22:06:40.164Z",
+      "ev": "llm-owned402"
+     },
+     {
+      "at": "2026-11-28T22:06:40.178Z",
+      "ev": "finalize.start",
+      "conclusion": "SKIPPED",
+      "stage": "_pipelineEndSkipped"
+     },
+     {
+      "at": "2026-11-28T22:06:40.178Z",
+      "ev": "adapter.updateCheckRun",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "returned": false,
+      "doneAt": "2026-11-28T22:06:40.191Z"
+     },
+     {
+      "at": "2026-11-28T22:06:40.191Z",
+      "ev": "finalize.end"
+     },
+     {
+      "at": "2026-11-28T22:06:40.192Z",
+      "ev": "finished",
+      "checkRunIdAfter": "sha:9144d3a7fc9d869b887a578ad90616f7e65ec196"
+     }
+    ],
+    "logs": [
+     {
+      "at": "2026-11-28T22:06:40.191Z",
+      "level": "error",
+      "message": "Failed to finalize check",
+      "metadata": {
+       "checkRunId": "sha:9144d3a7fc9d869b887a578ad90616f7e65ec196",
+       "platformType": "FORGEJO",
+       "conclusion": "SKIPPED"
+      },
+      "error": "Check status update was unsuccessful"
+     }
+    ],
+    "errors": [
+     {
+      "substage": "agent:generalist",
+      "severity": "critical",
+      "errorCategory": "QUOTA_EXCEEDED",
+      "orgOwnedKey": true
+     }
+    ],
+    "exit": 0,
+    "tag": "s6"
+   },
+   {
+    "kind": "success",
+    "sha": "398b36ce",
+    "pid": 98353,
+    "events": [
+     {
+      "at": "2026-11-28T22:06:39.463Z",
+      "ev": "start"
+     },
+     {
+      "at": "2026-11-28T22:06:39.470Z",
+      "ev": "started",
+      "checkRunId": "sha:398b36ce354b574b97a1fdc0ff51f899ea6f58b5"
+     },
+     {
+      "at": "2026-11-28T22:06:40.172Z",
+      "ev": "llm-success"
+     },
+     {
+      "at": "2026-11-28T22:06:40.183Z",
+      "ev": "finalize.start",
+      "conclusion": "SUCCESS",
+      "stage": "_pipelineEndSuccess"
+     },
+     {
+      "at": "2026-11-28T22:06:40.184Z",
+      "ev": "adapter.updateCheckRun",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "returned": false,
+      "doneAt": "2026-11-28T22:06:40.199Z"
+     },
+     {
+      "at": "2026-11-28T22:06:40.199Z",
+      "ev": "finalize.end"
+     },
+     {
+      "at": "2026-11-28T22:06:40.199Z",
+      "ev": "finished",
+      "checkRunIdAfter": "sha:398b36ce354b574b97a1fdc0ff51f899ea6f58b5"
+     }
+    ],
+    "logs": [
+     {
+      "at": "2026-11-28T22:06:40.199Z",
+      "level": "error",
+      "message": "Failed to finalize check",
+      "metadata": {
+       "checkRunId": "sha:398b36ce354b574b97a1fdc0ff51f899ea6f58b5",
+       "platformType": "FORGEJO",
+       "conclusion": "SUCCESS"
+      },
+      "error": "Check status update was unsuccessful"
+     }
+    ],
+    "errors": [],
+    "exit": 0,
+    "tag": "s7"
+   },
+   {
+    "kind": "bug400",
+    "sha": "71898b8c",
+    "pid": 98354,
+    "events": [
+     {
+      "at": "2026-11-28T22:06:39.455Z",
+      "ev": "start"
+     },
+     {
+      "at": "2026-11-28T22:06:39.462Z",
+      "ev": "started",
+      "checkRunId": "sha:71898b8c9d103e22821d0118932ff3640754662c"
+     },
+     {
+      "at": "2026-11-28T22:06:40.164Z",
+      "ev": "llm-bug400"
+     },
+     {
+      "at": "2026-11-28T22:06:40.178Z",
+      "ev": "finalize.start",
+      "conclusion": "FAILURE",
+      "stage": "_pipelineEndFailure"
+     },
+     {
+      "at": "2026-11-28T22:06:40.179Z",
+      "ev": "adapter.updateCheckRun",
+      "status": "COMPLETED",
+      "conclusion": "FAILURE",
+      "returned": false,
+      "doneAt": "2026-11-28T22:06:40.191Z"
+     },
+     {
+      "at": "2026-11-28T22:06:40.192Z",
+      "ev": "finalize.end"
+     },
+     {
+      "at": "2026-11-28T22:06:40.193Z",
+      "ev": "finished",
+      "checkRunIdAfter": "sha:71898b8c9d103e22821d0118932ff3640754662c"
+     }
+    ],
+    "logs": [
+     {
+      "at": "2026-11-28T22:06:40.192Z",
+      "level": "error",
+      "message": "Failed to finalize check",
+      "metadata": {
+       "checkRunId": "sha:71898b8c9d103e22821d0118932ff3640754662c",
+       "platformType": "FORGEJO",
+       "conclusion": "FAILURE"
+      },
+      "error": "Check status update was unsuccessful"
+     }
+    ],
+    "errors": [
+     {
+      "substage": "agent:generalist",
+      "severity": "critical",
+      "errorCategory": "REQUEST_REJECTED",
+      "orgOwnedKey": true
+     }
+    ],
+    "exit": 0,
+    "tag": "s8"
+   }
+  ]
+ }
+}
