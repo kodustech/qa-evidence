@@ -11,3 +11,4 @@ elif m=='MD': edit(M,"            inFlight.running -= 1;\n            inFlight.l
 elif m=='ME': edit(F,"hold ? cached.map((tool) => holdingSandbox(tool, hold)) : cached","cached /* MUTANT ME */")
 elif m=='MF': edit(F,"        ...(tool.strict !== undefined && { strict: tool.strict }),\n","")
 print('applied',m)
+if m=='MG': edit(W+'/libs/code-review/infrastructure/agents/providers/base-code-review-agent.provider.ts',"            const loopSecrets: AgentLoopSecrets = {\n                remoteCommands: input.remoteCommands,","            const loopSecrets: AgentLoopSecrets = {\n                remoteCommands: { ...input.remoteCommands, hold: undefined } as any, // MUTANT MG")
