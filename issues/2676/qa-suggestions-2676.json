@@ -1,0 +1,394 @@
+{
+ "source": "Mongo kodus_db.pullRequests, files[].suggestions[] of the 4 test PRs (jr-claude-* orgs), read 2026-11-28 ~18:55Z",
+ "prs": {
+  "github": "kodus-olimpo/claude-athena#46",
+  "gitlab": "sartorijr/claude-athena!25",
+  "azure": "Kodus QA/claude-athena PR 224",
+  "bitbucket": "kodustech/claude-athena#24"
+ },
+ "data": {
+  "github": {
+   "found": true,
+   "repo": "claude-athena",
+   "rows": [
+    {
+     "id": "9054b50e-f976-4100-92d5-8e3e6f4a5144",
+     "file": "qa2676/billing/tuition.service.ts",
+     "lines": [
+      33,
+      34
+     ],
+     "label": "bug",
+     "deliveryStatus": "sent",
+     "implementationStatus": "not_implemented",
+     "commentId": 4728366521,
+     "createdAt": "2026-11-28T18:48:20.112Z",
+     "updatedAt": "2026-11-28T18:48:20.112Z",
+     "title": "Missing enrollment causes TypeError in issueInvoice",
+     "content": "The non-null assertion on `enrollment` lets a missing record throw a TypeError mid-batch instead of failing cleanly. Guard the `findEnrollment` result before calling `installmentAmount` so `netFee` never dereferences null.",
+     "existingCode": "        const enrollment = await this.repo.findEnrollment(studentId);\n        const amount = this.installmentAmount(enrollment!);",
+     "improvedCode": "        const enrollment = await this.repo.findEnrollment(studentId);\n        if (!enrollment) {\n            throw new Error(`No enrollment found for student ${studentId}`);\n        }\n        const amount = this.installmentAmount(enrollment);"
+    },
+    {
+     "id": "67431f80-04f9-4276-9be8-d808189b7b26",
+     "file": "qa2676/billing/tuition.service.ts",
+     "lines": [
+      35,
+      36
+     ],
+     "label": "bug",
+     "deliveryStatus": "sent",
+     "implementationStatus": "not_implemented",
+     "commentId": 4728366668,
+     "createdAt": "2026-11-28T18:48:20.112Z",
+     "updatedAt": "2026-11-28T18:48:20.112Z",
+     "title": "Unawaited saveInvoice drops persistence errors in async issueInvoice",
+     "content": "Dropping the `saveInvoice` promise means a write failure surfaces only as an unhandled rejection while `issueInvoice` still returns the amount. Await the call so failures propagate and callers don't read stale state.",
+     "existingCode": "        this.repo.saveInvoice({ studentId, amount });\n        return amount;",
+     "improvedCode": "        await this.repo.saveInvoice({ studentId, amount });\n        return amount;"
+    },
+    {
+     "id": "72154759-7116-44fd-8e0a-4c5612bef3d5",
+     "file": "qa2676/billing/tuition.service.ts",
+     "lines": [
+      27,
+      28
+     ],
+     "label": "bug",
+     "deliveryStatus": "sent",
+     "implementationStatus": "implemented",
+     "commentId": 4728366809,
+     "createdAt": "2026-11-28T18:48:20.112Z",
+     "updatedAt": "2026-11-28T18:50:36.476Z",
+     "title": "installmentAmount divides by installments without validating positive count",
+     "content": "A zero or missing installment count makes the division in `installmentAmount` produce Infinity or NaN, which is persisted as the invoice amount. Validate `enrollment.installments` before dividing.",
+     "existingCode": "    installmentAmount(enrollment: Enrollment): number {\n        return this.netFee(enrollment) / enrollment.installments;",
+     "improvedCode": ""
+    },
+    {
+     "id": "f94c32ad-be0a-48f9-97b3-c936e9a78e44",
+     "file": "qa2676/billing/tuition.service.ts",
+     "lines": [
+      26,
+      28
+     ],
+     "label": "bug",
+     "deliveryStatus": "sent",
+     "implementationStatus": "not_implemented",
+     "commentId": 4728366973,
+     "createdAt": "2026-11-28T18:48:20.112Z",
+     "updatedAt": "2026-11-28T18:48:20.112Z",
+     "title": "Unrounded installment amounts do not sum to the net fee",
+     "content": "Fractional cents from dividing `netFee` by `enrollment.installments` are persisted verbatim and never reconciled, so installments don't sum to the net fee. Round each amount to the currency's minor unit and put the remainder on the last installment.",
+     "existingCode": "    /** Amount of each monthly installment. */\n    installmentAmount(enrollment: Enrollment): number {\n        return this.netFee(enrollment) / enrollment.installments;",
+     "improvedCode": ""
+    },
+    {
+     "id": "020975e4-8ab0-4dfb-9505-f0a9dffea2ba",
+     "file": "qa2676/billing/tuition.service.ts",
+     "lines": [
+      28,
+      32
+     ],
+     "label": "bug",
+     "priorityStatus": "discarded-by-reversal",
+     "deliveryStatus": "not_sent",
+     "createdAt": "2026-11-28T18:51:51.152Z",
+     "updatedAt": "2026-11-28T18:51:51.152Z",
+     "revisesSuggestionId": "72154759-7116-44fd-8e0a-4c5612bef3d5",
+     "title": "",
+     "content": "The new guard rejects `installments <= 0`, but `monthly-billing.job.ts` documents that enrollments migrated from the old system legitimately store `installments: 0` and should get a zero-amount invoice for the record. Because `runMonthlyBilling` calls `issueInvoice` without per-student error handling, the first migrated student now throws a `RangeError` and aborts the entire monthly run, skipping every remaining student's invoice. Either return `0` for the documented zero-installment case (and keep rejecting negative/non-integer counts), or catch the error per student in the job loop so one bad enrollment does not stop the run.",
+     "existingCode": "        if (!Number.isInteger(enrollment.installments) || enrollment.installments <= 0) {\n            throw new RangeError(\n                `Invalid installment count for student ${enrollment.studentId}: ${enrollment.installments}`,\n            );\n        }",
+     "improvedCode": ""
+    }
+   ]
+  },
+  "gitlab": {
+   "found": true,
+   "repo": "claude-athena",
+   "rows": [
+    {
+     "id": "825cebb9-e608-42fb-9f79-87d7c4e6eb7f",
+     "file": "qa2676/billing/tuition.service.ts",
+     "lines": [
+      33,
+      34
+     ],
+     "label": "bug",
+     "deliveryStatus": "sent",
+     "implementationStatus": "not_implemented",
+     "commentId": 4346933371,
+     "createdAt": "2026-11-28T18:48:25.676Z",
+     "updatedAt": "2026-11-28T18:48:25.676Z",
+     "title": "Force-unwrapped null enrollment causes TypeError in issueInvoice",
+     "content": "A student without an enrollment record throws a TypeError during monthly invoicing instead of being handled. Return early or throw an explicit domain error when `findEnrollment` returns null.",
+     "existingCode": "        const enrollment = await this.repo.findEnrollment(studentId);\n        const amount = this.installmentAmount(enrollment!);",
+     "improvedCode": "        const enrollment = await this.repo.findEnrollment(studentId);\n        if (!enrollment) {\n            throw new Error(`No enrollment record found for student ${studentId}`);\n        }\n        const amount = this.installmentAmount(enrollment);"
+    },
+    {
+     "id": "1c59f30a-673f-422f-a24e-6767dbcfb5e1",
+     "file": "qa2676/billing/tuition.service.ts",
+     "lines": [
+      35,
+      35
+     ],
+     "label": "bug",
+     "deliveryStatus": "sent",
+     "implementationStatus": "not_implemented",
+     "commentId": 4346933397,
+     "createdAt": "2026-11-28T18:48:25.676Z",
+     "updatedAt": "2026-11-28T18:48:25.676Z",
+     "title": "saveInvoice promise not awaited in issueInvoice",
+     "content": "The dropped promise lets `issueInvoice` return success for an invoice that was never saved, turning a failed write into an unhandled rejection. Await `saveInvoice` before returning the amount.",
+     "existingCode": "        this.repo.saveInvoice({ studentId, amount });",
+     "improvedCode": "        await this.repo.saveInvoice({ studentId, amount });"
+    },
+    {
+     "id": "2441522f-b5ce-43e0-b2fe-92472df75f72",
+     "file": "qa2676/billing/tuition.service.ts",
+     "lines": [
+      27,
+      28
+     ],
+     "label": "bug",
+     "deliveryStatus": "sent",
+     "implementationStatus": "implemented",
+     "commentId": 4346933424,
+     "createdAt": "2026-11-28T18:48:25.676Z",
+     "updatedAt": "2026-11-28T18:50:43.223Z",
+     "title": "Missing installments validation yields non-finite invoice amount",
+     "content": "A zero `installments` count makes the result `Infinity` or `NaN`, which `issueInvoice` then persists as the invoice amount. Validate that `installments` is a positive integer before dividing.",
+     "existingCode": "    installmentAmount(enrollment: Enrollment): number {\n        return this.netFee(enrollment) / enrollment.installments;",
+     "improvedCode": ""
+    },
+    {
+     "id": "60460392-40ce-4412-a615-4bdd34a25af6",
+     "file": "qa2676/billing/tuition.service.ts",
+     "lines": [
+      28,
+      32
+     ],
+     "label": "bug",
+     "priorityStatus": "discarded-by-reversal",
+     "deliveryStatus": "not_sent",
+     "createdAt": "2026-11-28T18:52:26.600Z",
+     "updatedAt": "2026-11-28T18:52:26.600Z",
+     "revisesSuggestionId": "2441522f-b5ce-43e0-b2fe-92472df75f72",
+     "title": "",
+     "content": "The new guard throws on `installments <= 0`, but the monthly billing job documents that migrated enrollments legitimately store `installments: 0` for students who paid the full year upfront and should receive a zero-amount invoice. Because `runMonthlyBilling` awaits `issueInvoice` in a bare `for` loop with no per-student error handling, this RangeError aborts the entire run and leaves every student after the first migrated one uninvoiced. Treat `installments === 0` as a zero-amount invoice (fall back to 0) and reserve the throw for non-integer or negative values.",
+     "existingCode": "        if (!Number.isInteger(enrollment.installments) || enrollment.installments <= 0) {\n            throw new RangeError(\n                `Invalid installment count for student ${enrollment.studentId}: ${enrollment.installments}`,\n            );\n        }",
+     "improvedCode": ""
+    },
+    {
+     "id": "5f405cd0-e180-472f-b545-4f979cd1a250",
+     "file": "qa2676/billing/monthly-billing.job.ts",
+     "lines": [
+      11,
+      13
+     ],
+     "label": "bug",
+     "deliveryStatus": "sent",
+     "implementationStatus": "not_implemented",
+     "commentId": 4346940550,
+     "createdAt": "2026-11-28T18:52:26.600Z",
+     "updatedAt": "2026-11-28T18:52:26.600Z",
+     "title": "Monthly billing aborts whole run on first student failure",
+     "content": "A single failing student aborts the entire monthly run and discards the accumulated `total`, leaving every later student uninvoiced. Wrap each `issueInvoice` call in try/catch and accumulate per-student failures so one bad enrollment cannot block the rest.",
+     "existingCode": "    for (const studentId of studentIds) {\n        total += await service.issueInvoice(studentId);\n    }",
+     "improvedCode": "    for (const studentId of studentIds) {\n        try {\n            total += await service.issueInvoice(studentId);\n        } catch (error) {\n            console.error(`Monthly billing failed for student ${studentId}`, error);\n        }\n    }"
+    }
+   ]
+  },
+  "azure": {
+   "found": true,
+   "repo": "claude-athena",
+   "rows": [
+    {
+     "id": "df1a97a7-f7e2-445f-ac39-832b5be258f2",
+     "file": "/qa2676/billing/tuition.service.ts",
+     "lines": [
+      33,
+      34
+     ],
+     "label": "bug",
+     "deliveryStatus": "sent",
+     "implementationStatus": "not_implemented",
+     "commentId": 1422,
+     "createdAt": "2026-11-28T18:48:35.249Z",
+     "updatedAt": "2026-11-28T18:48:35.249Z",
+     "title": "issueInvoice dereferences null enrollment via non-null assertion",
+     "content": "A student without an enrollment record throws a null dereference on `baseFee`, aborting the whole invoicing run. Return early or throw a domain error when `findEnrollment` yields null before computing the amount.",
+     "existingCode": "        const enrollment = await this.repo.findEnrollment(studentId);\n        const amount = this.installmentAmount(enrollment!);",
+     "improvedCode": "        const enrollment = await this.repo.findEnrollment(studentId);\n        if (!enrollment) {\n            throw new Error(`No enrollment found for student ${studentId}`);\n        }\n        const amount = this.installmentAmount(enrollment);"
+    },
+    {
+     "id": "b56d2a94-5753-4cc3-8ea5-057c0fc2deec",
+     "file": "/qa2676/billing/tuition.service.ts",
+     "lines": [
+      35,
+      36
+     ],
+     "label": "bug",
+     "deliveryStatus": "sent",
+     "implementationStatus": "not_implemented",
+     "commentId": 1423,
+     "createdAt": "2026-11-28T18:48:35.249Z",
+     "updatedAt": "2026-11-28T18:48:35.249Z",
+     "title": "saveInvoice promise not awaited in issueInvoice",
+     "content": "The invoice write is left pending while the caller is told the invoice was issued, and a failed save becomes an unhandled rejection. `await` the `saveInvoice` call and return the amount only after it resolves.",
+     "existingCode": "        this.repo.saveInvoice({ studentId, amount });\n        return amount;",
+     "improvedCode": "        await this.repo.saveInvoice({ studentId, amount });\n        return amount;"
+    },
+    {
+     "id": "6352a24f-474d-40cd-979a-b62dd70903d4",
+     "file": "/qa2676/billing/tuition.service.ts",
+     "lines": [
+      27,
+      29
+     ],
+     "label": "bug",
+     "deliveryStatus": "sent",
+     "implementationStatus": "implemented",
+     "commentId": 1424,
+     "createdAt": "2026-11-28T18:48:35.249Z",
+     "updatedAt": "2026-11-28T18:51:25.902Z",
+     "title": "installmentAmount divides by zero when installments is 0",
+     "content": "An enrollment with zero `installments` yields `Infinity`, which is persisted and returned as a corrupt invoice. Reject or skip enrollments whose `installments` is not a positive integer before dividing.",
+     "existingCode": "    installmentAmount(enrollment: Enrollment): number {\n        return this.netFee(enrollment) / enrollment.installments;\n    }",
+     "improvedCode": "    installmentAmount(enrollment: Enrollment): number {\n        if (!Number.isInteger(enrollment.installments) || enrollment.installments <= 0) {\n            throw new Error(\n                `Enrollment for student ${enrollment.studentId} has invalid installments: ${enrollment.installments}`\n            );\n        }\n        return this.netFee(enrollment) / enrollment.installments;\n    }"
+    },
+    {
+     "id": "0fbbe50d-ceb9-4597-8aa3-ec7a2960abba",
+     "file": "/qa2676/billing/tuition.service.ts",
+     "lines": [
+      27,
+      29
+     ],
+     "label": "bug",
+     "deliveryStatus": "sent",
+     "implementationStatus": "not_implemented",
+     "commentId": 1425,
+     "createdAt": "2026-11-28T18:48:35.249Z",
+     "updatedAt": "2026-11-28T18:48:35.249Z",
+     "title": "Installment amounts are unrounded and final remainder is lost",
+     "content": "Persisting unrounded quotients like `333.3333333333333` makes installment totals drift from the net fee and formats inconsistently. Round to the currency's minor unit and apply the remainder to the final installment.",
+     "existingCode": "    installmentAmount(enrollment: Enrollment): number {\n        return this.netFee(enrollment) / enrollment.installments;\n    }",
+     "improvedCode": ""
+    },
+    {
+     "id": "e2bfbdf8-7433-4b43-94a0-a6fd1f695114",
+     "file": "/qa2676/billing/tuition.service.ts",
+     "lines": [
+      28,
+      32
+     ],
+     "label": "bug",
+     "priorityStatus": "discarded-by-reversal",
+     "deliveryStatus": "not_sent",
+     "createdAt": "2026-11-28T18:52:59.629Z",
+     "updatedAt": "2026-11-28T18:52:59.629Z",
+     "revisesSuggestionId": "6352a24f-474d-40cd-979a-b62dd70903d4",
+     "title": "",
+     "content": "The new guard rejects `installments === 0`, but the monthly billing job documents that migrated enrollments legitimately store `installments: 0` for students who paid the year upfront and should receive a zero-amount invoice for the record; those students now throw `RangeError` instead of being invoiced, and the exception escapes `runMonthlyBilling`, aborting the entire monthly run. Return a zero amount (or skip with an explicit zero-amount record) for the known legacy `installments === 0` case and reserve the throw for genuinely invalid values.",
+     "existingCode": "        return this.netFee(enrollment) / enrollment.installments;\n    }\n\n    /** Issues the next invoice of a student and returns its amount. */\n    async issueInvoice(studentId: string): Promise<number> {",
+     "improvedCode": ""
+    },
+    {
+     "id": "8fab42e9-2017-40a0-84b2-615f70e93c77",
+     "file": "/qa2676/billing/monthly-billing.job.ts",
+     "lines": [
+      11,
+      13
+     ],
+     "label": "performance",
+     "deliveryStatus": "sent",
+     "implementationStatus": "not_implemented",
+     "commentId": 1428,
+     "createdAt": "2026-11-28T18:52:59.629Z",
+     "updatedAt": "2026-11-28T18:52:59.629Z",
+     "title": "Monthly billing processes students serially",
+     "content": "Awaiting `findEnrollment` and `saveInvoice` one student at a time makes the monthly run's time grow linearly with roster size, so a large school issues thousands of sequential database round trips. Process students in bounded-concurrency chunks, or batch the enrollment lookup and invoice write, to keep the job within its scheduling window.",
+     "existingCode": "    for (const studentId of studentIds) {\n        total += await service.issueInvoice(studentId);\n    }",
+     "improvedCode": "    const concurrency = 10;\n    for (let i = 0; i < studentIds.length; i += concurrency) {\n        const chunk = studentIds.slice(i, i + concurrency);\n        const amounts = await Promise.all(chunk.map((studentId) => service.issueInvoice(studentId)));\n        total += amounts.reduce((sum, amount) => sum + amount, 0);\n    }"
+    },
+    {
+     "id": "0ba7e4f0-518d-4058-839e-f7e87289719a",
+     "file": "/qa2676/billing/monthly-billing.job.ts",
+     "lines": [
+      11,
+      14
+     ],
+     "label": "bug",
+     "priorityStatus": "discarded-by-safeguard",
+     "deliveryStatus": "not_sent",
+     "createdAt": "2026-11-28T18:52:59.629Z",
+     "updatedAt": "2026-11-28T18:52:59.629Z",
+     "title": "",
+     "content": "`issueInvoice` is awaited with no per-student error isolation, so the first student whose enrollment is missing or whose installment count is rejected throws and terminates the loop \u2014 every student after it is left without an invoice for the month and the accumulated total is discarded. Wrap each call in try/catch, record the failing students, and continue the run so one bad record cannot stop billing for the whole roster.",
+     "existingCode": "",
+     "improvedCode": ""
+    }
+   ]
+  },
+  "bitbucket": {
+   "found": true,
+   "repo": "claude-athena",
+   "rows": [
+    {
+     "id": "ebf4a513-ac07-47b9-bf62-3666eff493f4",
+     "file": "qa2676/billing/tuition.service.ts",
+     "lines": [
+      34,
+      34
+     ],
+     "label": "bug",
+     "deliveryStatus": "sent",
+     "implementationStatus": "not_implemented",
+     "commentId": 913724647,
+     "createdAt": "2026-11-28T18:49:35.269Z",
+     "updatedAt": "2026-11-28T18:49:35.269Z",
+     "title": "Force-unwrapped nullable enrollment throws TypeError when student has no enrollment",
+     "content": "Monthly invoicing crashes for any student without an enrollment when `installmentAmount` dereferences `enrollment.baseFee`. Guard against a missing `enrollment` before calling `installmentAmount`.",
+     "existingCode": "        const amount = this.installmentAmount(enrollment!);",
+     "improvedCode": "        if (!enrollment) {\n            throw new Error(`No enrollment found for student ${studentId}`);\n        }\n        const amount = this.installmentAmount(enrollment);"
+    },
+    {
+     "id": "20cbdfa1-87d5-481a-8267-45f8bd6c9d13",
+     "file": "qa2676/billing/tuition.service.ts",
+     "lines": [
+      35,
+      35
+     ],
+     "label": "bug",
+     "deliveryStatus": "sent",
+     "implementationStatus": "not_implemented",
+     "commentId": 913724649,
+     "createdAt": "2026-11-28T18:49:35.269Z",
+     "updatedAt": "2026-11-28T18:49:35.269Z",
+     "title": "saveInvoice promise is not awaited in issueInvoice",
+     "content": "A failed persistence becomes an unhandled rejection, and `issueInvoice` returns the amount as if the invoice were saved. Await `saveInvoice` so the write completes before returning.",
+     "existingCode": "        this.repo.saveInvoice({ studentId, amount });",
+     "improvedCode": "        await this.repo.saveInvoice({ studentId, amount });"
+    },
+    {
+     "id": "f76deccf-99d9-48ae-ab89-4523bcba55dd",
+     "file": "qa2676/billing/tuition.service.ts",
+     "lines": [
+      28,
+      28
+     ],
+     "label": "bug",
+     "deliveryStatus": "sent",
+     "implementationStatus": "not_implemented",
+     "commentId": 913724651,
+     "createdAt": "2026-11-28T18:49:35.269Z",
+     "updatedAt": "2026-11-28T18:49:35.269Z",
+     "title": "installmentAmount divides by zero when installments is 0",
+     "content": "With `installments` at 0, the returned amount is `Infinity`/`NaN` and gets persisted as the invoice amount. Reject `installments` less than or equal to 0 before dividing in `installmentAmount`.",
+     "existingCode": "        return this.netFee(enrollment) / enrollment.installments;",
+     "improvedCode": "        if (enrollment.installments <= 0) {\n            throw new Error(`Invalid installments: ${enrollment.installments}`);\n        }\n        return this.netFee(enrollment) / enrollment.installments;"
+    }
+   ]
+  }
+ }
+}
