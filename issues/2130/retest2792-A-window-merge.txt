@@ -1,0 +1,42 @@
+commit=4b7be9b90 started=2026-11-28T19:45:00.554Z
+Every case runs concurrently on its own stub host. Stub answers 429 while (now - first request) < window, then 200.
+W1: msg-only "Please retry in 20s", window 20 s
+W2: msg-only "Please retry in 37.5s" (issue max), window 37.5 s
+W3: msg-only "Please retry in 17.32s" (issue text), window 17.32 s
+W4: structured body only: RetryInfo retryDelay "20s", PerMinute quotaId, no "retry in" text, window 20 s
+W5: "Please retry in 60s", window 60 s (59,999 ms cap)
+W6: "Please retry in 1m30s" (90 s > 60 s cap), always 429
+W7: provider understates: says 17s, window 19 s
+W8: header Retry-After: 3 + body "retry in 20s", window 3 s (header wins)
+W9: plain 429 "Too many requests", no delay named, window 5 s
+W10: billing 429, no delay (spent key), always 429
+W11: "Please retry in 61s" (daily), always 429
+F1: always 429 "Please retry in 37.5s" WITH fallback slot: time until the fallback serves
+F2: always billing 429 WITH fallback slot (no wait expected)
+---
+W1 loop | OK "{\"description\":\"Answer after the window cleare | cat=- | main n=2 [+0:429, +20002:200] | wall=20080ms
+W1 oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +20039:200] | wall=20066ms
+W2 loop | OK "{\"description\":\"Answer after the window cleare | cat=- | main n=2 [+0:429, +37505:200] | wall=37581ms
+W2 oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +37510:200] | wall=37570ms
+W3 loop | OK "{\"description\":\"Answer after the window cleare | cat=- | main n=2 [+0:429, +17323:200] | wall=17400ms
+W3 oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17324:200] | wall=17390ms
+W4 loop | OK "{\"description\":\"Answer after the window cleare | cat=- | main n=2 [+0:429, +20002:200] | wall=20079ms
+W4 oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +20004:200] | wall=20072ms
+W5 loop | OK "{\"description\":\"Answer after the window cleare | cat=- | main n=2 [+0:429, +60008:200] | wall=60083ms
+W5 oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +60014:200] | wall=60082ms
+W6 loop | THREW AI_RetryError: Failed after 4 attempts. Last error: AI_APICallError: You exceeded you | cat=QUOTA_EXCEEDED | main n=4 [+0:429, +2007:429, +6015:429, +14021:429] | wall=14096ms
+W6 oneshot | THREW AI_APICallError: You exceeded your current quota, please check your plan and billing de | cat=QUOTA_EXCEEDED | main n=1 [+0:429] | wall=67ms
+W7 loop | OK "{\"description\":\"Answer after the window cleare | cat=- | main n=3 [+0:429, +17001:429, +34005:200] | wall=34081ms
+W7 oneshot | THREW AI_APICallError: You exceeded your current quota, please check your plan and billing de | cat=RATE_LIMIT | main n=2 [+0:429, +17005:429] | wall=17075ms
+W8 loop | OK "{\"description\":\"Answer after the window cleare | cat=- | main n=2 [+0:429, +3001:200] | wall=3077ms
+W8 oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +20007:200] | wall=20075ms
+W9 loop | OK "{\"description\":\"Answer after the window cleare | cat=- | main n=3 [+0:429, +2006:429, +6015:200] | wall=6091ms
+W9 oneshot | THREW AI_APICallError: Too many requests | cat=RATE_LIMIT | main n=2 [+0:429, +2409:429] | wall=2479ms
+W10 loop | THREW AI_RetryError: Failed after 4 attempts. Last error: AI_APICallError: You exceeded you | cat=QUOTA_EXCEEDED | main n=4 [+0:429, +2005:429, +6016:429, +14020:429] | wall=14096ms
+W10 oneshot | THREW AI_APICallError: You exceeded your current quota, please check your plan and billing de | cat=QUOTA_EXCEEDED | main n=1 [+0:429] | wall=68ms
+W11 loop | THREW AI_RetryError: Failed after 4 attempts. Last error: AI_APICallError: You exceeded you | cat=QUOTA_EXCEEDED | main n=4 [+0:429, +2005:429, +6017:429, +14021:429] | wall=14097ms
+W11 oneshot | THREW AI_APICallError: You exceeded your current quota, please check your plan and billing de | cat=QUOTA_EXCEEDED | main n=1 [+0:429] | wall=69ms
+F1 loop | OK "{\"description\":\"Served by the fallback.\"}" | cat=- | main n=4 [+0:429, +37506:429, +75014:429, +112525:429] | fallback n=1 first at +112534 | wall=112611ms
+F1 oneshot | OK {"description":"Served by the fallback."} | cat=- | main n=2 [+0:429, +37503:429] | fallback n=1 first at +37510 | wall=37580ms
+F2 loop | OK "{\"description\":\"Served by the fallback.\"}" | cat=- | main n=4 [+0:429, +2005:429, +6018:429, +14020:429] | fallback n=1 first at +14021 | wall=14098ms
+F2 oneshot | OK {"description":"Served by the fallback."} | cat=- | main n=1 [+0:429] | fallback n=1 first at +1 | wall=72ms
