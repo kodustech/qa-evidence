@@ -1,0 +1,16 @@
+import json,sys
+for T in 'MP':
+  for p in ['bitbucket','azure','forgejo']:
+    d=json.load(open(f'h1-{T}-{p}.json'))
+    r=d['round1']
+    print(f'==== {T} {p}')
+    print(' byPR', [(s['rules'],s.get('relevantFile'),bool(s.get('repeatClaim')),len(s.get('repeatClaims') or [])) for s in r['validSuggestionsByPR']])
+    print(' inline', [(s['rules'],s['file'],s['start'],s.get('kodyRuleOtherLocations')) for s in r['validSuggestions']])
+    print(' discarded', [(s['rules'],s['file'],s['start'],s['priorityStatus']) for s in r['discarded']])
+    print(' posted', [(x['general'] and 'general' or 'inline',x['rule']) for x in r['posted']])
+    print(' stored', [(s['rules'],s.get('relevantFile'),s.get('commentId'),bool(s.get('repeatClaim')),len(s.get('repeatClaims') or [])) for s in r['storedPrLevel']], 'unique', r['prLevelIdsUnique'])
+    print(' S5 saved', d['S5']['savedFromFiles'], 'ai', d['S5']['aiCalls'], 'writes', d['S5']['writes'], 'result', json.dumps(d['S5']['result'])[:200])
+    print(' X1', {k:[x.get('resolved',{}).get('brokenKodyRulesIds') if x.get('resolved') else None for x in v] for k,v in d['X1'].items()})
+    for k,v in d['round2'].items():
+      cr=v['checkRepeats'] or {}
+      print('  r2',k,'model',cr.get('model'),'withheld',[(w['rules'][0],w['file'],w.get('start')) for w in cr.get('withheld',[])],'repeats',[(w['rules'][0],w['by']) for w in cr.get('repeats',[])],'posted',[(x['general'] and 'gen' or 'inl',x['rule']) for x in v['posted']])
