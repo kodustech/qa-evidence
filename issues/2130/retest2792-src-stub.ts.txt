@@ -1,0 +1,70 @@
+// Local OpenAI-compatible stub (real HTTP server on 127.0.0.1) + a fetch shim that
+// routes https://<name>.kodus.test/... to it (the BYOK gateway guard would refuse
+// loopback; it is not under test here). Responses are rebuilt in the test realm.
+import * as http from 'http';
+import * as net from 'net';
+import { Agent, fetch as undiciFetch } from 'undici';
+
+export type Behaviour = (req: { n: number; sinceFirstMs: number; body: any; path: string }) => { status: number; body: any; headers?: Record<string, string> };
+export const passthrough: { host: string; t: number; result: string }[] = [];
+export const log: { host: string; t: number; status: number }[] = [];
+const behaviours: Record<string, Behaviour> = {};
+const first: Record<string, number> = {};
+const count: Record<string, number> = {};
+let port = 0;
+let server: http.Server;
+const realFetch = globalThis.fetch;
+export const T0 = { v: Date.now() };
+
+export const completion = (content: string) => ({ id: 'stub', object: 'chat.completion', created: 0, model: 'stub-model', choices: [{ index: 0, message: { role: 'assistant', content }, finish_reason: 'stop' }], usage: { prompt_tokens: 10, completion_tokens: 5, total_tokens: 15 } });
+export const googleWindow429 = (retryIn: string) => ({ error: { code: 429, message: `You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_paid_tier_input_token_count, limit: 2000000, model: gemini-3.8-flash\nPlease retry in ${retryIn}.`, status: 'RESOURCE_EXHAUSTED' } });
+
+export const googleNoText429 = (retryDelay: string) => ({ error: { code: 429, message: 'Resource has been exhausted (e.g. check quota).', status: 'RESOURCE_EXHAUSTED', details: [{ '@type': 'type.googleapis.com/google.rpc.QuotaFailure', violations: [{ quotaMetric: 'generativelanguage.googleapis.com/generate_content_paid_tier_input_token_count', quotaId: 'GenerateContentPaidTierInputTokensPerModelPerMinute' }] }, { '@type': 'type.googleapis.com/google.rpc.RetryInfo', retryDelay }] } });
+export function on(host: string, b: Behaviour) { behaviours[host] = b; delete first[host]; count[host] = 0; }
+export function hits(host: string) { return log.filter((l) => l.host === host); }
+
+export async function start() {
+    server = http.createServer((req, res) => {
+        let raw = '';
+        req.on('data', (c) => (raw += c));
+        req.on('end', () => {
+            const host = req.url!.split('/')[1];
+            const now = Date.now();
+            first[host] ??= now;
+            count[host] = (count[host] ?? 0) + 1;
+            let body: any; try { body = JSON.parse(raw); } catch { body = raw; }
+            const b = behaviours[host] ?? (() => ({ status: 404, body: { error: { message: 'no behaviour' } } }));
+            const r = b({ n: count[host], sinceFirstMs: now - first[host], body, path: req.url! });
+            log.push({ host, t: now, status: r.status });
+            res.writeHead(r.status, { 'content-type': 'application/json', ...(r.headers ?? {}) });
+            res.end(JSON.stringify(r.body));
+        });
+    });
+    await new Promise<void>((r) => server.listen(0, '127.0.0.1', () => r()));
+    port = (server.address() as net.AddressInfo).port;
+    globalThis.fetch = (async (input: any, init?: any) => {
+        const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url);
+        const { dispatcher: _d, ...rest } = init ?? {};
+        try {
+            if (url.hostname.endsWith('.kodus.test')) {
+                const host = url.hostname.replace('.kodus.test', '');
+                if (host.startsWith('tmo')) {
+                    // a real undici connect timeout against a black-holed TEST-NET address
+                    await (undiciFetch as any)('https://192.0.2.1:443' + url.pathname, { method: 'POST', body: rest.body, headers: rest.headers, dispatcher: new Agent({ connect: { timeout: 1500 } }) });
+                }
+                const r = await realFetch(`http://127.0.0.1:${port}/${host}${url.pathname}${url.search}`, rest);
+                const text = await r.text();
+                const h: Record<string, string> = { 'content-type': 'application/json' }; for (const k of ['retry-after', 'retry-after-ms']) { const v = r.headers.get(k); if (v) h[k] = v; } return new Response(text, { status: r.status, headers: h });
+            }
+            // other hosts (e.g. the unresolvable .invalid main) go to the real network, without the repo's undici dispatcher
+            try { const r = await realFetch(url.href, rest); passthrough.push({ host: url.hostname, t: Date.now(), result: `HTTP ${r.status}` }); return r; }
+            catch (e: any) { passthrough.push({ host: url.hostname, t: Date.now(), result: `${e?.message} cause=${e?.cause?.code}` }); throw e; }
+        } catch (e: any) {
+            // Jest vm realm: re-throw Node's TypeError in this realm (prod shape for the AI SDK wrap)
+            if (e?.message === 'fetch failed') throw new TypeError('fetch failed', { cause: e.cause });
+            throw e;
+        }
+    }) as typeof fetch;
+}
+export async function stop() { globalThis.fetch = realFetch; await new Promise<void>((r) => server.close(() => r())); }
+export const slot = (host: string, extra: Record<string, unknown> = {}) => ({ provider: 'openai_compatible', model: 'gemini-3.8-flash', apiKey: 'fake123', baseURL: `https://${host}.kodus.test/v1`, ...extra }) as any;
