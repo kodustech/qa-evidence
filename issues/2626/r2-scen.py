@@ -320,11 +320,11 @@ def S9(rev, variant='one'):
     """#2786/#2797: merges during a full build are deferred and caught up."""
     r = Run('S9', rev, variant)
     r.setup('pending')
-    w = r.worker('W1', HOOKS='parse' if variant != 'fail' else 'parse', FAIL_PARSE_TIMES=0, RETRY_DELAY_MS=500)
+    w = r.worker('W1', HOOKS='parse', FAIL_PARSE_TIMES=0, RETRY_DELAY_MS=500, E2B_THROW='1' if variant.endswith('throw') else '0')
     j = r.enqueue('full')
     r.reached('W1', 'parse', 60)
     results = []
-    if variant in ('one', 'fail'):
+    if variant in ('one', 'fail', 'one-throw'):
         r.move_main('I'); results.append(r.merge(1))
     elif variant == 'two':
         r.move_main('I'); results.append(r.merge(1)); r.move_main('J'); results.append(r.merge(2))
