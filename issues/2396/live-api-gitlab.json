@@ -1,0 +1,121 @@
+[
+ {
+  "id": "S6a",
+  "note": "invalid PAT on gitlab.com",
+  "org": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+  "at": "2026-11-28T19:27:49Z",
+  "secs": 1.5,
+  "request": {
+   "integrationType": "GITLAB",
+   "authMode": "token"
+  },
+  "status": 400,
+  "body": {
+   "statusCode": 400,
+   "timestamp": "2026-11-28T19:27:50.880Z",
+   "path": "/code-management/auth-integration",
+   "error": "Bad Request",
+   "message": "GitLab did not accept the credentials (401). Check the token and try again."
+  }
+ },
+ {
+  "id": "S6b",
+  "note": "OAuth with bogus code",
+  "org": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+  "at": "2026-11-28T19:27:50Z",
+  "secs": 0.7,
+  "request": {
+   "integrationType": "GITLAB",
+   "authMode": "oauth",
+   "code": "qa2396-bogus-oauth-code"
+  },
+  "status": 400,
+  "body": {
+   "statusCode": 400,
+   "timestamp": "2026-11-28T19:27:51.557Z",
+   "path": "/code-management/auth-integration",
+   "error": "Bad Request",
+   "message": "GitLab did not accept the authorization. Start the GitLab connection again."
+  }
+ },
+ {
+  "id": "S6c",
+  "note": "self-hosted stub answers 500",
+  "org": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+  "at": "2026-11-28T19:27:51Z",
+  "secs": 0.8,
+  "request": {
+   "integrationType": "GITLAB",
+   "authMode": "token",
+   "host": "https://important-designer-promptly-partnerships.trycloudflare.com/gl-500"
+  },
+  "status": 500,
+  "body": {
+   "statusCode": 500,
+   "timestamp": "2026-11-28T19:27:52.398Z",
+   "path": "/code-management/auth-integration",
+   "error": "Internal Server Error",
+   "message": "An unexpected error occurred"
+  }
+ },
+ {
+  "id": "S6d",
+  "note": "self-hosted stub answers 403",
+  "org": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+  "at": "2026-11-28T19:27:52Z",
+  "secs": 0.9,
+  "request": {
+   "integrationType": "GITLAB",
+   "authMode": "token",
+   "host": "https://important-designer-promptly-partnerships.trycloudflare.com/gl-403"
+  },
+  "status": 400,
+  "body": {
+   "statusCode": 400,
+   "timestamp": "2026-11-28T19:27:53.272Z",
+   "path": "/code-management/auth-integration",
+   "error": "Bad Request",
+   "message": "GitLab refused access with these credentials (403). Check the token's scopes or the app's permissions."
+  }
+ },
+ {
+  "id": "S6e",
+  "note": "self-hosted stub answers 404",
+  "org": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+  "at": "2026-11-28T19:27:53Z",
+  "secs": 0.9,
+  "request": {
+   "integrationType": "GITLAB",
+   "authMode": "token",
+   "host": "https://important-designer-promptly-partnerships.trycloudflare.com/gl-404"
+  },
+  "status": 400,
+  "body": {
+   "statusCode": 400,
+   "timestamp": "2026-11-28T19:27:54.147Z",
+   "path": "/code-management/auth-integration",
+   "error": "Bad Request",
+   "message": "GitLab could not find what the connection points at (404). Check the host, the organization and the installation."
+  }
+ },
+ {
+  "id": "S6f",
+  "note": "unresolvable host",
+  "org": "a380a8e9-4c6d-4989-bc9f-69df2a096e75",
+  "at": "2026-11-28T19:27:54Z",
+  "secs": 0.6,
+  "request": {
+   "integrationType": "GITLAB",
+   "authMode": "token",
+   "host": "https://qa2396-does-not-exist.invalid"
+  },
+  "status": 400,
+  "body": {
+   "statusCode": 400,
+   "timestamp": "2026-11-28T19:27:54.775Z",
+   "path": "/code-management/auth-integration",
+   "error": "Bad Request",
+   "message": "Kodus could not reach the GitLab host (ENOTFOUND). Check the URL and that the host is reachable from Kodus."
+  }
+ }
+]
