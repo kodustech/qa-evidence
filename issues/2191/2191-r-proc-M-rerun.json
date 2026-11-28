@@ -1,0 +1,330 @@
+{
+ "R3_same_sha_overlap": {
+  "killed": null,
+  "final_latest_status": {
+   "s3": {
+    "ts": "22:04:39.311",
+    "sha": "098d926b",
+    "state": "failure",
+    "description": "Code Review Failed",
+    "http": 201
+   }
+  },
+  "server_log": [
+   {
+    "ts": "22:04:37.141",
+    "sha": "098d926b",
+    "state": "pending",
+    "description": "Code Review Starting",
+    "http": 201
+   },
+   {
+    "ts": "22:04:37.142",
+    "sha": "098d926b",
+    "state": "pending",
+    "description": "Code Review Starting",
+    "http": 201
+   },
+   {
+    "ts": "22:04:38.190",
+    "sha": "098d926b",
+    "state": "failure",
+    "description": "Code Review Failed",
+    "http": 503
+   },
+   {
+    "ts": "22:04:38.757",
+    "sha": "098d926b",
+    "state": "success",
+    "description": "Code Review Complete",
+    "http": 201
+   },
+   {
+    "ts": "22:04:39.311",
+    "sha": "098d926b",
+    "state": "failure",
+    "description": "Code Review Failed",
+    "http": 201
+   }
+  ],
+  "procs": [
+   {
+    "kind": "bug400",
+    "sha": "098d926b",
+    "pid": 96021,
+    "events": [
+     {
+      "at": "2026-11-28T22:04:37.136Z",
+      "ev": "start"
+     },
+     {
+      "at": "2026-11-28T22:04:37.144Z",
+      "ev": "started",
+      "checkRunId": "sha:098d926b97dd2643785d6935359b9529af2810f6"
+     },
+     {
+      "at": "2026-11-28T22:04:38.147Z",
+      "ev": "llm-bug400"
+     },
+     {
+      "at": "2026-11-28T22:04:38.184Z",
+      "ev": "finalize.start",
+      "conclusion": "FAILURE",
+      "stage": "_pipelineEndFailure"
+     },
+     {
+      "at": "2026-11-28T22:04:38.185Z",
+      "ev": "adapter.updateCheckRun",
+      "status": "COMPLETED",
+      "conclusion": "FAILURE",
+      "returned": false,
+      "doneAt": "2026-11-28T22:04:38.209Z"
+     },
+     {
+      "at": "2026-11-28T22:04:39.308Z",
+      "ev": "adapter.updateCheckRun",
+      "status": "COMPLETED",
+      "conclusion": "FAILURE",
+      "returned": true,
+      "doneAt": "2026-11-28T22:04:39.312Z"
+     },
+     {
+      "at": "2026-11-28T22:04:39.313Z",
+      "ev": "finalize.end"
+     },
+     {
+      "at": "2026-11-28T22:04:39.313Z",
+      "ev": "finished",
+      "checkRunIdAfter": null
+     }
+    ],
+    "logs": [],
+    "errors": [
+     {
+      "substage": "agent:generalist",
+      "severity": "critical",
+      "errorCategory": "REQUEST_REJECTED",
+      "orgOwnedKey": true
+     }
+    ],
+    "exit": 0,
+    "tag": "s3"
+   },
+   {
+    "kind": "success",
+    "sha": "098d926b",
+    "pid": 96022,
+    "events": [
+     {
+      "at": "2026-11-28T22:04:37.136Z",
+      "ev": "start"
+     },
+     {
+      "at": "2026-11-28T22:04:37.144Z",
+      "ev": "started",
+      "checkRunId": "sha:098d926b97dd2643785d6935359b9529af2810f6"
+     },
+     {
+      "at": "2026-11-28T22:04:38.748Z",
+      "ev": "llm-success"
+     },
+     {
+      "at": "2026-11-28T22:04:38.755Z",
+      "ev": "finalize.start",
+      "conclusion": "SUCCESS",
+      "stage": "_pipelineEndSuccess"
+     },
+     {
+      "at": "2026-11-28T22:04:38.756Z",
+      "ev": "adapter.updateCheckRun",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "returned": true,
+      "doneAt": "2026-11-28T22:04:38.758Z"
+     },
+     {
+      "at": "2026-11-28T22:04:38.758Z",
+      "ev": "finalize.end"
+     },
+     {
+      "at": "2026-11-28T22:04:38.758Z",
+      "ev": "finished",
+      "checkRunIdAfter": null
+     }
+    ],
+    "logs": [],
+    "errors": [],
+    "exit": 0,
+    "tag": "s3"
+   }
+  ]
+ },
+ "R4_kill_mid_retry": {
+  "killed": {
+   "pid": 96370,
+   "at": "22:04:42.685"
+  },
+  "final_latest_status": {
+   "s4": {
+    "ts": "22:04:41.812",
+    "sha": "7274fc59",
+    "state": "pending",
+    "description": "Code Review Starting",
+    "http": 201
+   },
+   "s5": {
+    "ts": "22:04:43.450",
+    "sha": "ebbd75a5",
+    "state": "success",
+    "description": "Code Review Skipped",
+    "http": 201
+   }
+  },
+  "server_log": [
+   {
+    "ts": "22:04:41.799",
+    "sha": "ebbd75a5",
+    "state": "pending",
+    "description": "Code Review Starting",
+    "http": 201
+   },
+   {
+    "ts": "22:04:41.812",
+    "sha": "7274fc59",
+    "state": "pending",
+    "description": "Code Review Starting",
+    "http": 201
+   },
+   {
+    "ts": "22:04:42.651",
+    "sha": "ebbd75a5",
+    "state": "success",
+    "description": "Code Review Skipped",
+    "http": 503
+   },
+   {
+    "ts": "22:04:42.653",
+    "sha": "7274fc59",
+    "state": "success",
+    "description": "Code Review Skipped",
+    "http": 503
+   },
+   {
+    "ts": "22:04:43.450",
+    "sha": "ebbd75a5",
+    "state": "success",
+    "description": "Code Review Skipped",
+    "http": 201
+   }
+  ],
+  "procs": [
+   {
+    "kind": "owned402",
+    "sha": "7274fc59",
+    "pid": 96370,
+    "events": [
+     {
+      "at": "2026-11-28T22:04:41.806Z",
+      "ev": "start"
+     },
+     {
+      "at": "2026-11-28T22:04:41.813Z",
+      "ev": "started",
+      "checkRunId": "sha:7274fc597226c040c1903b515df4c04f1c27cf1e"
+     },
+     {
+      "at": "2026-11-28T22:04:42.618Z",
+      "ev": "llm-owned402"
+     },
+     {
+      "at": "2026-11-28T22:04:42.650Z",
+      "ev": "finalize.start",
+      "conclusion": "SKIPPED",
+      "stage": "_pipelineEndSkipped"
+     },
+     {
+      "at": "2026-11-28T22:04:42.650Z",
+      "ev": "adapter.updateCheckRun",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "returned": false,
+      "doneAt": "2026-11-28T22:04:42.681Z"
+     }
+    ],
+    "logs": [],
+    "errors": [
+     {
+      "substage": "agent:generalist",
+      "severity": "critical",
+      "errorCategory": "QUOTA_EXCEEDED",
+      "orgOwnedKey": true
+     }
+    ],
+    "exit": -9,
+    "tag": "s4"
+   },
+   {
+    "kind": "owned402",
+    "sha": "ebbd75a5",
+    "pid": 96371,
+    "events": [
+     {
+      "at": "2026-11-28T22:04:41.791Z",
+      "ev": "start"
+     },
+     {
+      "at": "2026-11-28T22:04:41.802Z",
+      "ev": "started",
+      "checkRunId": "sha:ebbd75a54e15a930051ec23f1c6d97c9773453b0"
+     },
+     {
+      "at": "2026-11-28T22:04:42.605Z",
+      "ev": "llm-owned402"
+     },
+     {
+      "at": "2026-11-28T22:04:42.643Z",
+      "ev": "finalize.start",
+      "conclusion": "SKIPPED",
+      "stage": "_pipelineEndSkipped"
+     },
+     {
+      "at": "2026-11-28T22:04:42.647Z",
+      "ev": "adapter.updateCheckRun",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "returned": false,
+      "doneAt": "2026-11-28T22:04:42.680Z"
+     },
+     {
+      "at": "2026-11-28T22:04:43.448Z",
+      "ev": "adapter.updateCheckRun",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "returned": true,
+      "doneAt": "2026-11-28T22:04:43.451Z"
+     },
+     {
+      "at": "2026-11-28T22:04:43.452Z",
+      "ev": "finalize.end"
+     },
+     {
+      "at": "2026-11-28T22:04:43.452Z",
+      "ev": "finished",
+      "checkRunIdAfter": null
+     }
+    ],
+    "logs": [],
+    "errors": [
+     {
+      "substage": "agent:generalist",
+      "severity": "critical",
+      "errorCategory": "QUOTA_EXCEEDED",
+      "orgOwnedKey": true
+     }
+    ],
+    "exit": 0,
+    "tag": "s5"
+   }
+  ]
+ }
+}
