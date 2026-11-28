@@ -1,0 +1,393 @@
+===== qa-s7-nolabels.txt
+{
+ "since": "2026-11-28T19:25:56.000Z",
+ "status": 400,
+ "dt": 0.74,
+ "body": {
+  "statusCode": 400,
+  "timestamp": "2026-11-28T19:25:59.597Z",
+  "path": "/code-management/auth-integration",
+  "error": "Bad Request",
+  "message": "Bitbucket Data Center could not find what the connection points at (404). Check the host, the organization and the installation."
+ },
+ "rows": []
+}
+===== qa-s1-org15.json
+{
+ "org": "jr-claude-2570-15 5b57738c-6a97-4533-b543-1b9612195362",
+ "since": "2026-11-28T19:27:55.000Z",
+ "setup": {
+  "status": 201,
+  "dt": 0.65,
+  "body": {
+   "data": {
+    "success": true,
+    "status": "SUCCESS"
+   },
+   "statusCode": 201,
+   "type": "Object"
+  }
+ },
+ "rowsAfterSetup": [
+  [
+   "41131f9b-b54d-4a70-9576-c1c780637d20",
+   "t",
+   "BITBUCKET",
+   "4322c1d1-3e2a-4382-b6fc-8aaea075d670",
+   "t",
+   "https://kodustech.github.io/qa-evidence/issues/2570/dc-ok",
+   "basic",
+   "qa2570user",
+   "f",
+   "t",
+   "2026-11-28 19:27:57.626",
+   "2026-11-28 19:27:57.626"
+  ]
+ ],
+ "connectionsBeforeSelection": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "platformName": "BITBUCKET",
+     "isSetupComplete": false,
+     "hasConnection": true,
+     "config": {
+      "hasRepositories": false,
+      "host": "https://kodustech.github.io/qa-evidence/issues/2570/dc-ok"
+     },
+     "category": "CODE_MANAGEMENT"
+    }
+   ],
+   "statusCode": 200,
+   "type": "Array"
+  }
+ },
+ "listing": {
+  "status": 200,
+  "repos": [
+   {
+    "id": "9001",
+    "name": "qa2570-alpha",
+    "selected": false,
+    "organizationName": "QA2570"
+   },
+   {
+    "id": "9002",
+    "name": "qa2570-beta",
+    "selected": false,
+    "organizationName": "QA2570"
+   }
+  ]
+ },
+ "select": {
+  "status": 201,
+  "body": {
+   "data": {
+    "status": true
+   },
+   "statusCode": 201,
+   "type": "Object"
+  }
+ },
+ "configRows": [
+  [
+   "repositories",
+   "1"
+  ]
+ ],
+ "connectionsAfterSelection": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "platformName": "BITBUCKET",
+     "isSetupComplete": true,
+     "hasConnection": true,
+     "config": {
+      "hasRepositories": true,
+      "host": "https://kodustech.github.io/qa-evidence/issues/2570/dc-ok"
+     },
+     "category": "CODE_MANAGEMENT"
+    }
+   ],
+   "statusCode": 200,
+   "type": "Array"
+  }
+ },
+ "rowsEnd": [
+  [
+   "41131f9b-b54d-4a70-9576-c1c780637d20",
+   "t",
+   "BITBUCKET",
+   "4322c1d1-3e2a-4382-b6fc-8aaea075d670",
+   "t",
+   "https://kodustech.github.io/qa-evidence/issues/2570/dc-ok",
+   "basic",
+   "qa2570user",
+   "f",
+   "t",
+   "2026-11-28 19:27:57.626",
+   "2026-11-28 19:27:57.626"
+  ]
+ ]
+}
+===== qa-s4-race.txt
+== org jr-claude-2570-16 x2
+{"pid": 87390, "sent": "19:28:44.799", "dt": 0.73, "status": 201, "body": {"success": true, "status": "SUCCESS"}}
+{"pid": 87391, "sent": "19:28:44.799", "dt": 0.77, "status": 201, "body": {"success": true, "status": "SUCCESS"}}
+['5e90c595-6909-415f-8dbc-c49a987fe88f', 't', 'BITBUCKET', 'a2fcc261-1e6e-459a-b7e2-f59d1caa346d', 't', 'https://kodustech.github.io/qa-evidence/issues/2570/dc-ok', 'basic', 'qa2570user', 'f', 't', '2026-11-28 19:28:45.482', '2026-11-28 19:28:45.485']
+== org jr-claude-2570-17 x4
+{"pid": 87491, "sent": "19:28:54.698", "dt": 0.73, "status": 201, "body": {"success": true, "status": "SUCCESS"}}
+{"pid": 87492, "sent": "19:28:54.698", "dt": 0.8, "status": 201, "body": {"success": true, "status": "SUCCESS"}}
+{"pid": 87493, "sent": "19:28:54.699", "dt": 0.76, "status": 201, "body": {"success": true, "status": "SUCCESS"}}
+{"pid": 87494, "sent": "19:28:54.698", "dt": 0.7, "status": 201, "body": {"success": true, "status": "SUCCESS"}}
+['22dc4c38-85fe-443f-93a5-6bf39f72f020', 't', 'BITBUCKET', '64ef82df-0ce9-48e1-92cc-cdaab4147a04', 't', 'https://kodustech.github.io/qa-evidence/issues/2570/dc-ok', 'basic', 'qa2570user', 'f', 't', '2026-11-28 19:28:55.350', '2026-11-28 19:28:55.359']
+
+===== qa-s5-m21.json
+{
+ "org": "jr-claude-2570-2 02e782b5-6a8f-4b7a-b737-6cff45702006",
+ "rowsBefore": [],
+ "since": "2026-11-28T19:29:10.000Z",
+ "cases": [
+  {
+   "label": "host number",
+   "status": 400,
+   "message": "Bitbucket host must be a string.",
+   "dt": 0.62
+  },
+  {
+   "label": "host array",
+   "status": 400,
+   "message": "Bitbucket host must be a string.",
+   "dt": 0.63
+  },
+  {
+   "label": "host object",
+   "status": 400,
+   "message": "Bitbucket host must be a string.",
+   "dt": 0.61
+  },
+  {
+   "label": "host boolean",
+   "status": 400,
+   "message": "Bitbucket host must be a string.",
+   "dt": 0.62
+  },
+  {
+   "label": "host null (DC basic body)",
+   "status": 400,
+   "message": "Bitbucket host must be a string.",
+   "dt": 0.61
+  },
+  {
+   "label": "no scheme",
+   "status": 400,
+   "message": "Include https:// in the Bitbucket Data Center URL, for example https://bitbucket.example.com.",
+   "dt": 0.62
+  },
+  {
+   "label": "spaces + no scheme",
+   "status": 400,
+   "message": "Include https:// in the Bitbucket Data Center URL, for example https://bitbucket.example.com.",
+   "dt": 0.62
+  },
+  {
+   "label": "ftp scheme",
+   "status": 400,
+   "message": "Include https:// in the Bitbucket Data Center URL, for example https://bitbucket.example.com.",
+   "dt": 0.6
+  },
+  {
+   "label": "token number (out of fix scope)",
+   "status": 500,
+   "message": "An unexpected error occurred"
+  }
+ ],
+ "rowsAfter": []
+}
+===== qa-s9-org11.json
+{
+ "org": "jr-claude-2570-11 6ab3ff46-4bd7-4bd5-bffe-49b37ff19119",
+ "since": "2026-11-28T19:29:44.000Z",
+ "rowsBefore": [
+  [
+   "02ea3855",
+   "aaca696e",
+   "none",
+   "token",
+   "2026-11-24 21:20:49.131",
+   "2026-11-24 21:20:49.317"
+  ]
+ ],
+ "cloudResubmitNoHost": {
+  "status": 201,
+  "body": {
+   "success": true,
+   "status": "SUCCESS"
+  },
+  "rows": [
+   [
+    "02ea3855",
+    "aaca696e",
+    "none",
+    "token",
+    "2026-11-24 21:20:49.131",
+    "2026-11-28 19:29:52.914"
+   ]
+  ]
+ },
+ "selectionInsertedDirectly": [
+  [
+   "[{\"id\": \"{qa2570-fake-cloud-repo}\", \"name\": \"qa2570-fake-cloud-repo\"}]"
+  ]
+ ],
+ "cloudResubmitHostEmpty": {
+  "status": 201,
+  "body": {
+   "success": true,
+   "status": "SUCCESS"
+  },
+  "rows": [
+   [
+    "02ea3855",
+    "aaca696e",
+    "none",
+    "token",
+    "2026-11-24 21:20:49.131",
+    "2026-11-28 19:29:59.231"
+   ]
+  ],
+  "selection": [
+   [
+    "[{\"id\": \"{qa2570-fake-cloud-repo}\", \"name\": \"qa2570-fake-cloud-repo\"}]"
+   ]
+  ]
+ },
+ "cloudHostNull": {
+  "status": 400,
+  "message": "Bitbucket host must be a string.",
+  "rows": [
+   [
+    "02ea3855",
+    "aaca696e",
+    "none",
+    "token",
+    "2026-11-24 21:20:49.131",
+    "2026-11-28 19:29:59.231"
+   ]
+  ],
+  "selection": [
+   [
+    "[{\"id\": \"{qa2570-fake-cloud-repo}\", \"name\": \"qa2570-fake-cloud-repo\"}]"
+   ]
+  ]
+ },
+ "cloudToDc": {
+  "status": 201,
+  "body": {
+   "success": true,
+   "status": "SUCCESS"
+  },
+  "rows": [
+   [
+    "02ea3855",
+    "aaca696e",
+    "dc",
+    "basic",
+    "2026-11-24 21:20:49.131",
+    "2026-11-28 19:30:05.742"
+   ]
+  ],
+  "selection": []
+ },
+ "dcToCloudNoHost": {
+  "status": 400,
+  "message": "Host is required for Bitbucket Data Center.",
+  "rows": [
+   [
+    "02ea3855",
+    "aaca696e",
+    "dc",
+    "basic",
+    "2026-11-24 21:20:49.131",
+    "2026-11-28 19:30:05.742"
+   ]
+  ]
+ }
+}
+===== qa-s11-org6.json
+{
+ "org": "jr-claude-2570-6 093bb763-6e6b-4f50-9826-073168139664",
+ "rowsBefore": [
+  [
+   "c47c0341-7bb9-4a70-9362-fd4150983205",
+   "t",
+   "445e52b3",
+   "https://kodustech.github.io/qa-evidence/issues/2570/dc-ok",
+   "2026-11-24 21:20:27.915",
+   "2026-11-24 21:20:27.907"
+  ],
+  [
+   "d9bc0778-7c21-4f2c-9cc9-3b15a60dc97a",
+   "t",
+   "15864b40",
+   "https://kodustech.github.io/qa-evidence/issues/2570/dc-ok",
+   "2026-11-24 21:20:27.916",
+   "2026-11-24 21:20:27.908"
+  ]
+ ],
+ "connBefore": [
+  {
+   "platformName": "BITBUCKET",
+   "isSetupComplete": false,
+   "hasConnection": true,
+   "config": {
+    "hasRepositories": false,
+    "host": "https://kodustech.github.io/qa-evidence/issues/2570/dc-ok"
+   },
+   "category": "CODE_MANAGEMENT"
+  }
+ ],
+ "resubmit": {
+  "status": 201,
+  "body": {
+   "success": true,
+   "status": "SUCCESS"
+  }
+ },
+ "rowsAfter": [
+  [
+   "c47c0341-7bb9-4a70-9362-fd4150983205",
+   "t",
+   "445e52b3",
+   "https://kodustech.github.io/qa-evidence/issues/2570/dc-ok",
+   "2026-11-24 21:20:27.915",
+   "2026-11-28 19:30:21.919"
+  ],
+  [
+   "d9bc0778-7c21-4f2c-9cc9-3b15a60dc97a",
+   "t",
+   "15864b40",
+   "https://kodustech.github.io/qa-evidence/issues/2570/dc-ok",
+   "2026-11-24 21:20:27.916",
+   "2026-11-24 21:20:27.908"
+  ]
+ ],
+ "connAfter": [
+  {
+   "platformName": "BITBUCKET",
+   "isSetupComplete": false,
+   "hasConnection": true,
+   "config": {
+    "hasRepositories": false,
+    "host": "https://kodustech.github.io/qa-evidence/issues/2570/dc-ok"
+   },
+   "category": "CODE_MANAGEMENT"
+  }
+ ],
+ "listing": [
+  "qa2570-alpha",
+  "qa2570-beta"
+ ]
+}
