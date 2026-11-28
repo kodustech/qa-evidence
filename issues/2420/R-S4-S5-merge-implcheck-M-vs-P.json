@@ -1,0 +1,1171 @@
+{
+ "M": [
+  {
+   "tree": "M",
+   "scenario": "M6-h",
+   "case": "R8: D1 line-less CheckinReport (long) + D2 AverageDues:1-1",
+   "stageOut": {
+    "byPR": [
+     {
+      "content": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ must have a file name starting with the prefix qa2420_. The added file is named CheckinReport.cs, which lacks the prefix.\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+      "keys": [
+       "id",
+       "relevantFile",
+       "repeatClaim",
+       "suggestionContent",
+       "oneSentenceSummary",
+       "fullExplanation",
+       "label",
+       "severity",
+       "brokenKodyRulesIds",
+       "deliveryStatus"
+      ]
+     }
+    ],
+    "inline": [
+     {
+      "file": "qa2420/AverageDues.cs",
+      "start": 1,
+      "end": 1,
+      "rule": "qa2420-D",
+      "content": "AverageDues.cs lacks the qa2420_ prefix.\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+      "existingCode": "using System.Collections.Generic;"
+     }
+    ],
+    "logs": []
+   },
+   "persisted": {
+    "files": [
+     {
+      "filename": "qa2420/AverageDues.cs",
+      "path": "qa2420/AverageDues.cs",
+      "suggestions": [
+       {
+        "label": "kody_rules",
+        "severity": "high",
+        "brokenKodyRulesIds": [
+         "qa2420-D"
+        ],
+        "improvedCode": "",
+        "language": "csharp",
+        "relevantFile": "qa2420/AverageDues.cs",
+        "relevantLinesStart": 1,
+        "relevantLinesEnd": 1,
+        "suggestionContent": "AverageDues.cs lacks the qa2420_ prefix.\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+        "oneSentenceSummary": "AverageDues.cs lacks the qa2420_ prefix",
+        "existingCode": "using System.Collections.Generic;",
+        "fullExplanation": "AverageDues.cs lacks the qa2420_ prefix.\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+        "llmPrompt": "AverageDues.cs lacks the qa2420_ prefix\n\nAverageDues.cs lacks the qa2420_ prefix.\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+        "id": "file-sugg-1",
+        "deliveryStatus": "sent",
+        "comment": {
+         "id": 900001,
+         "pullRequestReviewId": null
+        },
+        "createdAt": "2026-11-25T03:44:00.000Z"
+       }
+      ]
+     }
+    ],
+    "prLevelSuggestions": [
+     {
+      "id": "eb6c44ef-9d78-42d3-b4b1-41b7a7fdd06f",
+      "suggestionContent": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ must have a file name starting with the prefix qa2420_. The added file is named CheckinReport.cs, which lacks the prefix.\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+      "fullExplanation": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ must have a file name starting with the prefix qa2420_. The added file is named CheckinReport.cs, which lacks the prefix. Rename it (and its namespace/type references) to something like qa2420_CheckinReport.cs.\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+      "oneSentenceSummary": "Added file name CheckinReport.cs lacks the qa2420_ prefix",
+      "label": "kody_rules",
+      "severity": "high",
+      "brokenKodyRulesIds": [
+       "qa2420-D"
+      ],
+      "deliveryStatus": "sent",
+      "comment": {
+       "id": 4317603269,
+       "pullRequestReviewId": null
+      },
+      "createdAt": "2026-11-25T03:44:00.000Z"
+     }
+    ]
+   },
+   "history": [
+    {
+     "suggestionId": "file-sugg-1",
+     "relevantFile": "qa2420/AverageDues.cs",
+     "relevantLinesStart": 1,
+     "relevantLinesEnd": 1,
+     "suggestionContent": "AverageDues.cs lacks the qa2420_ prefix.\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+     "label": "kody_rules",
+     "brokenKodyRulesIds": [
+      "qa2420-D"
+     ],
+     "existingCode": "using System.Collections.Generic;",
+     "commentId": "900001",
+     "outcome": "pending",
+     "decidedAt": "2026-11-25T03:44:00.000Z"
+    },
+    {
+     "suggestionId": "pr-comment-4317603269",
+     "suggestionContent": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ must have a file name starting with the prefix qa2420_. The added file is named CheckinReport.cs, which lacks the prefix. Rename it (and its namespace/type references) to something like qa2420_CheckinReport.cs.\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+     "label": "kody_rules",
+     "brokenKodyRulesIds": [
+      "qa2420-D"
+     ],
+     "commentId": "4317603269",
+     "outcome": "pending",
+     "decidedAt": "2026-11-25T03:44:00.000Z"
+    }
+   ],
+   "lineLocationStructured": {
+    "AverageDues": true,
+    "MembershipBilling": false
+   },
+   "lineLocationOnlyInText": {
+    "AverageDues": false,
+    "MembershipBilling": false
+   }
+  },
+  {
+   "tree": "M",
+   "scenario": "M6-h",
+   "case": "variant: D1 line-less (long) + D2 AverageDues:1-1 + D3 MembershipBilling:1-1",
+   "stageOut": {
+    "byPR": [
+     {
+      "content": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ must have a file name starting with the prefix qa2420_. The added file is named CheckinReport.cs, which lacks the prefix.\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+      "keys": [
+       "id",
+       "relevantFile",
+       "repeatClaim",
+       "suggestionContent",
+       "oneSentenceSummary",
+       "fullExplanation",
+       "label",
+       "severity",
+       "brokenKodyRulesIds",
+       "deliveryStatus"
+      ]
+     }
+    ],
+    "inline": [
+     {
+      "file": "qa2420/MembershipBilling.cs",
+      "start": 1,
+      "end": 1,
+      "rule": "qa2420-D",
+      "content": "MembershipBilling.cs lacks the qa2420_ prefix.\n\n**Also found in:**\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+      "existingCode": "using System;",
+      "kodyRuleOtherLocations": [
+       "qa2420/AverageDues.cs:1-1"
+      ]
+     }
+    ],
+    "logs": [
+     "log: [KODY-DEDUP] PR#2 rule=qa2420-D (file-level) collapsed 2 findings \u2192 1 with 1 extra locations",
+     "log: [AGENT] Rendered merged finding locations"
+    ]
+   },
+   "persisted": {
+    "files": [
+     {
+      "filename": "qa2420/MembershipBilling.cs",
+      "path": "qa2420/MembershipBilling.cs",
+      "suggestions": [
+       {
+        "label": "kody_rules",
+        "severity": "high",
+        "brokenKodyRulesIds": [
+         "qa2420-D"
+        ],
+        "improvedCode": "",
+        "language": "csharp",
+        "relevantFile": "qa2420/MembershipBilling.cs",
+        "relevantLinesStart": 1,
+        "relevantLinesEnd": 1,
+        "suggestionContent": "MembershipBilling.cs lacks the qa2420_ prefix.\n\n**Also found in:**\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+        "oneSentenceSummary": "MembershipBilling.cs lacks the qa2420_ prefix",
+        "existingCode": "using System;",
+        "kodyRuleOtherLocations": [
+         "qa2420/AverageDues.cs:1-1"
+        ],
+        "fullExplanation": "MembershipBilling.cs lacks the qa2420_ prefix.\n\n**Also found in:**\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+        "llmPrompt": "MembershipBilling.cs lacks the qa2420_ prefix\n\nMembershipBilling.cs lacks the qa2420_ prefix.\n\n**Also found in:**\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+        "id": "file-sugg-1",
+        "deliveryStatus": "sent",
+        "comment": {
+         "id": 900001,
+         "pullRequestReviewId": null
+        },
+        "createdAt": "2026-11-25T03:44:00.000Z"
+       }
+      ]
+     }
+    ],
+    "prLevelSuggestions": [
+     {
+      "id": "c425f9ca-9c66-4196-95c1-9cc8a9254aa9",
+      "suggestionContent": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ must have a file name starting with the prefix qa2420_. The added file is named CheckinReport.cs, which lacks the prefix.\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+      "fullExplanation": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ must have a file name starting with the prefix qa2420_. The added file is named CheckinReport.cs, which lacks the prefix. Rename it (and its namespace/type references) to something like qa2420_CheckinReport.cs.\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+      "oneSentenceSummary": "Added file name CheckinReport.cs lacks the qa2420_ prefix",
+      "label": "kody_rules",
+      "severity": "high",
+      "brokenKodyRulesIds": [
+       "qa2420-D"
+      ],
+      "deliveryStatus": "sent",
+      "comment": {
+       "id": 4317603269,
+       "pullRequestReviewId": null
+      },
+      "createdAt": "2026-11-25T03:44:00.000Z"
+     }
+    ]
+   },
+   "history": [
+    {
+     "suggestionId": "file-sugg-1",
+     "relevantFile": "qa2420/MembershipBilling.cs",
+     "relevantLinesStart": 1,
+     "relevantLinesEnd": 1,
+     "suggestionContent": "MembershipBilling.cs lacks the qa2420_ prefix.\n\n**Also found in:**\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+     "label": "kody_rules",
+     "brokenKodyRulesIds": [
+      "qa2420-D"
+     ],
+     "existingCode": "using System;",
+     "commentId": "900001",
+     "outcome": "pending",
+     "decidedAt": "2026-11-25T03:44:00.000Z"
+    },
+    {
+     "suggestionId": "pr-comment-4317603269",
+     "suggestionContent": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ must have a file name starting with the prefix qa2420_. The added file is named CheckinReport.cs, which lacks the prefix. Rename it (and its namespace/type references) to something like qa2420_CheckinReport.cs.\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+     "label": "kody_rules",
+     "brokenKodyRulesIds": [
+      "qa2420-D"
+     ],
+     "commentId": "4317603269",
+     "outcome": "pending",
+     "decidedAt": "2026-11-25T03:44:00.000Z"
+    }
+   ],
+   "lineLocationStructured": {
+    "AverageDues": true,
+    "MembershipBilling": true
+   },
+   "lineLocationOnlyInText": {
+    "AverageDues": true,
+    "MembershipBilling": false
+   }
+  },
+  {
+   "tree": "M",
+   "scenario": "M6-h",
+   "case": "control: D2 + D3 only (all lined)",
+   "stageOut": {
+    "byPR": [],
+    "inline": [
+     {
+      "file": "qa2420/MembershipBilling.cs",
+      "start": 1,
+      "end": 1,
+      "rule": "qa2420-D",
+      "content": "MembershipBilling.cs lacks the qa2420_ prefix.\n\n**Also found in:**\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+      "existingCode": "using System;",
+      "kodyRuleOtherLocations": [
+       "qa2420/AverageDues.cs:1-1"
+      ]
+     }
+    ],
+    "logs": [
+     "log: [KODY-DEDUP] PR#2 rule=qa2420-D (file-level) collapsed 2 findings \u2192 1 with 1 extra locations",
+     "log: [AGENT] Rendered merged finding locations"
+    ]
+   },
+   "persisted": {
+    "files": [
+     {
+      "filename": "qa2420/MembershipBilling.cs",
+      "path": "qa2420/MembershipBilling.cs",
+      "suggestions": [
+       {
+        "label": "kody_rules",
+        "severity": "high",
+        "brokenKodyRulesIds": [
+         "qa2420-D"
+        ],
+        "improvedCode": "",
+        "language": "csharp",
+        "relevantFile": "qa2420/MembershipBilling.cs",
+        "relevantLinesStart": 1,
+        "relevantLinesEnd": 1,
+        "suggestionContent": "MembershipBilling.cs lacks the qa2420_ prefix.\n\n**Also found in:**\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+        "oneSentenceSummary": "MembershipBilling.cs lacks the qa2420_ prefix",
+        "existingCode": "using System;",
+        "kodyRuleOtherLocations": [
+         "qa2420/AverageDues.cs:1-1"
+        ],
+        "fullExplanation": "MembershipBilling.cs lacks the qa2420_ prefix.\n\n**Also found in:**\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+        "llmPrompt": "MembershipBilling.cs lacks the qa2420_ prefix\n\nMembershipBilling.cs lacks the qa2420_ prefix.\n\n**Also found in:**\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+        "id": "file-sugg-1",
+        "deliveryStatus": "sent",
+        "comment": {
+         "id": 900001,
+         "pullRequestReviewId": null
+        },
+        "createdAt": "2026-11-25T03:44:00.000Z"
+       }
+      ]
+     }
+    ],
+    "prLevelSuggestions": []
+   },
+   "history": [
+    {
+     "suggestionId": "file-sugg-1",
+     "relevantFile": "qa2420/MembershipBilling.cs",
+     "relevantLinesStart": 1,
+     "relevantLinesEnd": 1,
+     "suggestionContent": "MembershipBilling.cs lacks the qa2420_ prefix.\n\n**Also found in:**\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+     "label": "kody_rules",
+     "brokenKodyRulesIds": [
+      "qa2420-D"
+     ],
+     "existingCode": "using System;",
+     "commentId": "900001",
+     "outcome": "pending",
+     "decidedAt": "2026-11-25T03:44:00.000Z"
+    }
+   ],
+   "lineLocationStructured": {
+    "AverageDues": true,
+    "MembershipBilling": true
+   },
+   "lineLocationOnlyInText": {
+    "AverageDues": true,
+    "MembershipBilling": false
+   }
+  },
+  {
+   "tree": "M",
+   "scenario": "M17-h",
+   "case": "R8 group D1+D2 / AverageDues.cs line 1 edited",
+   "savedSuggestionsFromFiles": [
+    {
+     "file": "qa2420/AverageDues.cs",
+     "start": 1,
+     "end": 1,
+     "rule": "qa2420-D",
+     "content": "AverageDues.cs lacks the qa2420_ prefix.\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+     "existingCode": "using System.Collections.Generic;"
+    }
+   ],
+   "prLevelNeverPassed": [
+    {
+     "id": "3b96d7eb-c44f-414f-9495-e4a984418b40",
+     "head": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ m",
+     "fields": [
+      "id",
+      "suggestionContent",
+      "fullExplanation",
+      "oneSentenceSummary",
+      "label",
+      "severity",
+      "brokenKodyRulesIds",
+      "deliveryStatus",
+      "comment",
+      "createdAt"
+     ]
+    }
+   ],
+   "result": {
+    "checked": 1,
+    "decided": 1,
+    "persisted": [
+     {
+      "id": "file-sugg-1",
+      "implementationStatus": "implemented"
+     }
+    ],
+    "unmeasured": []
+   },
+   "aiCalls": 1,
+   "asked": [
+    {
+     "file": "qa2420/AverageDues.cs",
+     "ids": [
+      "file-sugg-1"
+     ],
+     "lines": [
+      "1-1"
+     ]
+    }
+   ],
+   "writes": [
+    {
+     "id": "file-sugg-1",
+     "data": {
+      "implementationStatus": "implemented",
+      "implementationCheck": {
+       "checkedAt": "2026-11-28T22:56:47.995Z",
+       "outcome": "decided",
+       "verdict": "implemented"
+      },
+      "updatedAt": "2026-11-28T22:56:47.995Z"
+     }
+    }
+   ],
+   "averageDuesMeasured": true
+  },
+  {
+   "tree": "M",
+   "scenario": "M17-h",
+   "case": "R8 group D1+D2 / AverageDues.cs renamed to qa2420_AverageDues.cs (old path removed)",
+   "savedSuggestionsFromFiles": [
+    {
+     "file": "qa2420/AverageDues.cs",
+     "start": 1,
+     "end": 1,
+     "rule": "qa2420-D",
+     "content": "AverageDues.cs lacks the qa2420_ prefix.\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+     "existingCode": "using System.Collections.Generic;"
+    }
+   ],
+   "prLevelNeverPassed": [
+    {
+     "id": "354a3c99-87e7-4ed6-8c33-7497c9cbc0eb",
+     "head": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ m",
+     "fields": [
+      "id",
+      "suggestionContent",
+      "fullExplanation",
+      "oneSentenceSummary",
+      "label",
+      "severity",
+      "brokenKodyRulesIds",
+      "deliveryStatus",
+      "comment",
+      "createdAt"
+     ]
+    }
+   ],
+   "result": {
+    "skipped": "NO_RELEVANT_CHANGES",
+    "checked": 1,
+    "persisted": [],
+    "decided": 0,
+    "unmeasured": []
+   },
+   "aiCalls": 0,
+   "asked": [],
+   "writes": [],
+   "averageDuesMeasured": false
+  },
+  {
+   "tree": "M",
+   "scenario": "M17-h",
+   "case": "R8 group D1+D2 / both files renamed (CheckinReport + AverageDues removed)",
+   "savedSuggestionsFromFiles": [
+    {
+     "file": "qa2420/AverageDues.cs",
+     "start": 1,
+     "end": 1,
+     "rule": "qa2420-D",
+     "content": "AverageDues.cs lacks the qa2420_ prefix.\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+     "existingCode": "using System.Collections.Generic;"
+    }
+   ],
+   "prLevelNeverPassed": [
+    {
+     "id": "fed3fc29-4e93-4f7e-ac0c-85d13d1dcdee",
+     "head": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ m",
+     "fields": [
+      "id",
+      "suggestionContent",
+      "fullExplanation",
+      "oneSentenceSummary",
+      "label",
+      "severity",
+      "brokenKodyRulesIds",
+      "deliveryStatus",
+      "comment",
+      "createdAt"
+     ]
+    }
+   ],
+   "result": {
+    "skipped": "NO_RELEVANT_CHANGES",
+    "checked": 1,
+    "persisted": [],
+    "decided": 0,
+    "unmeasured": []
+   },
+   "aiCalls": 0,
+   "asked": [],
+   "writes": [],
+   "averageDuesMeasured": false
+  },
+  {
+   "tree": "M",
+   "scenario": "M17-h",
+   "case": "variant D1+D2+D3 / AverageDues.cs line 1 edited",
+   "savedSuggestionsFromFiles": [
+    {
+     "file": "qa2420/MembershipBilling.cs",
+     "start": 1,
+     "end": 1,
+     "rule": "qa2420-D",
+     "content": "MembershipBilling.cs lacks the qa2420_ prefix.\n\n**Also found in:**\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+     "existingCode": "using System;",
+     "kodyRuleOtherLocations": [
+      "qa2420/AverageDues.cs:1-1"
+     ]
+    }
+   ],
+   "prLevelNeverPassed": [
+    {
+     "id": "bd1e1f77-acc0-4971-8651-1053e461e750",
+     "head": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ m",
+     "fields": [
+      "id",
+      "suggestionContent",
+      "fullExplanation",
+      "oneSentenceSummary",
+      "label",
+      "severity",
+      "brokenKodyRulesIds",
+      "deliveryStatus",
+      "comment",
+      "createdAt"
+     ]
+    }
+   ],
+   "result": {
+    "checked": 1,
+    "decided": 1,
+    "persisted": [
+     {
+      "id": "file-sugg-1",
+      "implementationStatus": "partially_implemented"
+     }
+    ],
+    "unmeasured": []
+   },
+   "aiCalls": 1,
+   "asked": [
+    {
+     "file": "qa2420/AverageDues.cs",
+     "ids": [
+      "file-sugg-1#1"
+     ],
+     "lines": [
+      "1-1"
+     ]
+    }
+   ],
+   "writes": [
+    {
+     "id": "file-sugg-1",
+     "data": {},
+     "addToSet": {
+      "implementationCheck.implementedLocations": [
+       "qa2420/AverageDues.cs:1-1"
+      ]
+     }
+    },
+    {
+     "id": "file-sugg-1",
+     "data": {
+      "implementationCheck.checkedAt": "2026-11-28T22:56:48.004Z",
+      "implementationCheck.outcome": "decided",
+      "implementationCheck.verdict": "partially_implemented",
+      "implementationStatus": "partially_implemented",
+      "updatedAt": "2026-11-28T22:56:48.004Z"
+     }
+    }
+   ],
+   "averageDuesMeasured": true
+  },
+  {
+   "tree": "M",
+   "scenario": "M17-h",
+   "case": "variant D1+D2+D3 / AverageDues.cs renamed to qa2420_AverageDues.cs (old path removed)",
+   "savedSuggestionsFromFiles": [
+    {
+     "file": "qa2420/MembershipBilling.cs",
+     "start": 1,
+     "end": 1,
+     "rule": "qa2420-D",
+     "content": "MembershipBilling.cs lacks the qa2420_ prefix.\n\n**Also found in:**\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+     "existingCode": "using System;",
+     "kodyRuleOtherLocations": [
+      "qa2420/AverageDues.cs:1-1"
+     ]
+    }
+   ],
+   "prLevelNeverPassed": [
+    {
+     "id": "6d1bdd2f-aab3-4911-9eb2-410b632abcac",
+     "head": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ m",
+     "fields": [
+      "id",
+      "suggestionContent",
+      "fullExplanation",
+      "oneSentenceSummary",
+      "label",
+      "severity",
+      "brokenKodyRulesIds",
+      "deliveryStatus",
+      "comment",
+      "createdAt"
+     ]
+    }
+   ],
+   "result": {
+    "checked": 1,
+    "decided": 1,
+    "persisted": [
+     {
+      "id": "file-sugg-1",
+      "implementationStatus": "partially_implemented"
+     }
+    ],
+    "unmeasured": []
+   },
+   "aiCalls": 0,
+   "asked": [],
+   "writes": [
+    {
+     "id": "file-sugg-1",
+     "data": {},
+     "addToSet": {
+      "implementationCheck.implementedLocations": [
+       "qa2420/AverageDues.cs:1-1"
+      ]
+     }
+    },
+    {
+     "id": "file-sugg-1",
+     "data": {
+      "implementationCheck.checkedAt": "2026-11-28T22:56:48.005Z",
+      "implementationCheck.outcome": "decided",
+      "implementationCheck.verdict": "partially_implemented",
+      "implementationStatus": "partially_implemented",
+      "updatedAt": "2026-11-28T22:56:48.005Z"
+     }
+    }
+   ],
+   "averageDuesMeasured": true
+  },
+  {
+   "tree": "M",
+   "scenario": "M17-h",
+   "case": "variant D1+D2+D3 / both files renamed (CheckinReport + AverageDues removed)",
+   "savedSuggestionsFromFiles": [
+    {
+     "file": "qa2420/MembershipBilling.cs",
+     "start": 1,
+     "end": 1,
+     "rule": "qa2420-D",
+     "content": "MembershipBilling.cs lacks the qa2420_ prefix.\n\n**Also found in:**\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+     "existingCode": "using System;",
+     "kodyRuleOtherLocations": [
+      "qa2420/AverageDues.cs:1-1"
+     ]
+    }
+   ],
+   "prLevelNeverPassed": [
+    {
+     "id": "086c0df0-9376-4aaa-8475-1d42687d8259",
+     "head": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ m",
+     "fields": [
+      "id",
+      "suggestionContent",
+      "fullExplanation",
+      "oneSentenceSummary",
+      "label",
+      "severity",
+      "brokenKodyRulesIds",
+      "deliveryStatus",
+      "comment",
+      "createdAt"
+     ]
+    }
+   ],
+   "result": {
+    "checked": 1,
+    "decided": 1,
+    "persisted": [
+     {
+      "id": "file-sugg-1",
+      "implementationStatus": "partially_implemented"
+     }
+    ],
+    "unmeasured": []
+   },
+   "aiCalls": 0,
+   "asked": [],
+   "writes": [
+    {
+     "id": "file-sugg-1",
+     "data": {},
+     "addToSet": {
+      "implementationCheck.implementedLocations": [
+       "qa2420/AverageDues.cs:1-1"
+      ]
+     }
+    },
+    {
+     "id": "file-sugg-1",
+     "data": {
+      "implementationCheck.checkedAt": "2026-11-28T22:56:48.006Z",
+      "implementationCheck.outcome": "decided",
+      "implementationCheck.verdict": "partially_implemented",
+      "implementationStatus": "partially_implemented",
+      "updatedAt": "2026-11-28T22:56:48.006Z"
+     }
+    }
+   ],
+   "averageDuesMeasured": true
+  }
+ ],
+ "P": [
+  {
+   "tree": "P",
+   "scenario": "M6-h",
+   "case": "R8: D1 line-less CheckinReport (long) + D2 AverageDues:1-1",
+   "stageOut": {
+    "byPR": [
+     {
+      "content": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ must have a file name starting with the prefix qa2420_. The added file is named CheckinReport.cs, which lacks the prefix.\n\n**Also found in:**\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+      "keys": [
+       "id",
+       "suggestionContent",
+       "oneSentenceSummary",
+       "fullExplanation",
+       "label",
+       "severity",
+       "brokenKodyRulesIds",
+       "deliveryStatus"
+      ]
+     }
+    ],
+    "inline": [],
+    "logs": [
+     "log: [KODY-DEDUP] PR#2 rule=qa2420-D (PR-level) collapsed 2 findings \u2192 1",
+     "log: [AGENT] Rendered merged finding locations"
+    ]
+   },
+   "persisted": {
+    "files": [],
+    "prLevelSuggestions": [
+     {
+      "id": "76fcbb14-154c-48e2-a3e4-a06b152295e2",
+      "suggestionContent": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ must have a file name starting with the prefix qa2420_. The added file is named CheckinReport.cs, which lacks the prefix.\n\n**Also found in:**\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+      "fullExplanation": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ must have a file name starting with the prefix qa2420_. The added file is named CheckinReport.cs, which lacks the prefix. Rename it (and its namespace/type references) to something like qa2420_CheckinReport.cs.\n\n**Also found in:**\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+      "oneSentenceSummary": "Added file name CheckinReport.cs lacks the qa2420_ prefix",
+      "label": "kody_rules",
+      "severity": "high",
+      "brokenKodyRulesIds": [
+       "qa2420-D"
+      ],
+      "deliveryStatus": "sent",
+      "comment": {
+       "id": 4317603269,
+       "pullRequestReviewId": null
+      },
+      "createdAt": "2026-11-25T03:44:00.000Z"
+     }
+    ]
+   },
+   "history": [
+    {
+     "suggestionId": "pr-comment-4317603269",
+     "suggestionContent": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ must have a file name starting with the prefix qa2420_. The added file is named CheckinReport.cs, which lacks the prefix. Rename it (and its namespace/type references) to something like qa2420_CheckinReport.cs.\n\n**Also found in:**\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+     "label": "kody_rules",
+     "brokenKodyRulesIds": [
+      "qa2420-D"
+     ],
+     "commentId": "4317603269",
+     "outcome": "pending",
+     "decidedAt": "2026-11-25T03:44:00.000Z"
+    }
+   ],
+   "lineLocationStructured": {
+    "AverageDues": false,
+    "MembershipBilling": false
+   },
+   "lineLocationOnlyInText": {
+    "AverageDues": true,
+    "MembershipBilling": false
+   }
+  },
+  {
+   "tree": "P",
+   "scenario": "M6-h",
+   "case": "variant: D1 line-less (long) + D2 AverageDues:1-1 + D3 MembershipBilling:1-1",
+   "stageOut": {
+    "byPR": [
+     {
+      "content": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ must have a file name starting with the prefix qa2420_. The added file is named CheckinReport.cs, which lacks the prefix.\n\n**Also found in:**\n- `qa2420/MembershipBilling.cs:1-1`\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+      "keys": [
+       "id",
+       "suggestionContent",
+       "oneSentenceSummary",
+       "fullExplanation",
+       "label",
+       "severity",
+       "brokenKodyRulesIds",
+       "deliveryStatus"
+      ]
+     }
+    ],
+    "inline": [],
+    "logs": [
+     "log: [KODY-DEDUP] PR#2 rule=qa2420-D (PR-level) collapsed 3 findings \u2192 1",
+     "log: [AGENT] Rendered merged finding locations"
+    ]
+   },
+   "persisted": {
+    "files": [],
+    "prLevelSuggestions": [
+     {
+      "id": "4903f61e-b3fb-488c-98fb-81f10bf0f5c8",
+      "suggestionContent": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ must have a file name starting with the prefix qa2420_. The added file is named CheckinReport.cs, which lacks the prefix.\n\n**Also found in:**\n- `qa2420/MembershipBilling.cs:1-1`\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+      "fullExplanation": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ must have a file name starting with the prefix qa2420_. The added file is named CheckinReport.cs, which lacks the prefix. Rename it (and its namespace/type references) to something like qa2420_CheckinReport.cs.\n\n**Also found in:**\n- `qa2420/MembershipBilling.cs:1-1`\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+      "oneSentenceSummary": "Added file name CheckinReport.cs lacks the qa2420_ prefix",
+      "label": "kody_rules",
+      "severity": "high",
+      "brokenKodyRulesIds": [
+       "qa2420-D"
+      ],
+      "deliveryStatus": "sent",
+      "comment": {
+       "id": 4317603269,
+       "pullRequestReviewId": null
+      },
+      "createdAt": "2026-11-25T03:44:00.000Z"
+     }
+    ]
+   },
+   "history": [
+    {
+     "suggestionId": "pr-comment-4317603269",
+     "suggestionContent": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ must have a file name starting with the prefix qa2420_. The added file is named CheckinReport.cs, which lacks the prefix. Rename it (and its namespace/type references) to something like qa2420_CheckinReport.cs.\n\n**Also found in:**\n- `qa2420/MembershipBilling.cs:1-1`\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+     "label": "kody_rules",
+     "brokenKodyRulesIds": [
+      "qa2420-D"
+     ],
+     "commentId": "4317603269",
+     "outcome": "pending",
+     "decidedAt": "2026-11-25T03:44:00.000Z"
+    }
+   ],
+   "lineLocationStructured": {
+    "AverageDues": false,
+    "MembershipBilling": false
+   },
+   "lineLocationOnlyInText": {
+    "AverageDues": true,
+    "MembershipBilling": true
+   }
+  },
+  {
+   "tree": "P",
+   "scenario": "M6-h",
+   "case": "control: D2 + D3 only (all lined)",
+   "stageOut": {
+    "byPR": [],
+    "inline": [
+     {
+      "file": "qa2420/MembershipBilling.cs",
+      "start": 1,
+      "end": 1,
+      "rule": "qa2420-D",
+      "content": "MembershipBilling.cs lacks the qa2420_ prefix.\n\n**Also found in:**\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+      "existingCode": "using System;",
+      "kodyRuleOtherLocations": [
+       "qa2420/AverageDues.cs:1-1"
+      ]
+     }
+    ],
+    "logs": [
+     "log: [KODY-DEDUP] PR#2 rule=qa2420-D (file-level) collapsed 2 findings \u2192 1 with 1 extra locations",
+     "log: [AGENT] Rendered merged finding locations"
+    ]
+   },
+   "persisted": {
+    "files": [
+     {
+      "filename": "qa2420/MembershipBilling.cs",
+      "path": "qa2420/MembershipBilling.cs",
+      "suggestions": [
+       {
+        "label": "kody_rules",
+        "severity": "high",
+        "brokenKodyRulesIds": [
+         "qa2420-D"
+        ],
+        "improvedCode": "",
+        "language": "csharp",
+        "relevantFile": "qa2420/MembershipBilling.cs",
+        "relevantLinesStart": 1,
+        "relevantLinesEnd": 1,
+        "suggestionContent": "MembershipBilling.cs lacks the qa2420_ prefix.\n\n**Also found in:**\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+        "oneSentenceSummary": "MembershipBilling.cs lacks the qa2420_ prefix",
+        "existingCode": "using System;",
+        "kodyRuleOtherLocations": [
+         "qa2420/AverageDues.cs:1-1"
+        ],
+        "fullExplanation": "MembershipBilling.cs lacks the qa2420_ prefix.\n\n**Also found in:**\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+        "llmPrompt": "MembershipBilling.cs lacks the qa2420_ prefix\n\nMembershipBilling.cs lacks the qa2420_ prefix.\n\n**Also found in:**\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+        "id": "file-sugg-1",
+        "deliveryStatus": "sent",
+        "comment": {
+         "id": 900001,
+         "pullRequestReviewId": null
+        },
+        "createdAt": "2026-11-25T03:44:00.000Z"
+       }
+      ]
+     }
+    ],
+    "prLevelSuggestions": []
+   },
+   "history": [
+    {
+     "suggestionId": "file-sugg-1",
+     "relevantFile": "qa2420/MembershipBilling.cs",
+     "relevantLinesStart": 1,
+     "relevantLinesEnd": 1,
+     "suggestionContent": "MembershipBilling.cs lacks the qa2420_ prefix.\n\n**Also found in:**\n- `qa2420/AverageDues.cs:1-1`\n\nKody rule violation: [QA2420 file name prefix](/settings/code-review/global/kody-rules/qa2420-D?teamId=22222222-2222-4222-8222-222222222222)",
+     "label": "kody_rules",
+     "brokenKodyRulesIds": [
+      "qa2420-D"
+     ],
+     "existingCode": "using System;",
+     "commentId": "900001",
+     "outcome": "pending",
+     "decidedAt": "2026-11-25T03:44:00.000Z"
+    }
+   ],
+   "lineLocationStructured": {
+    "AverageDues": true,
+    "MembershipBilling": true
+   },
+   "lineLocationOnlyInText": {
+    "AverageDues": true,
+    "MembershipBilling": false
+   }
+  },
+  {
+   "tree": "P",
+   "scenario": "M17-h",
+   "case": "R8 group D1+D2 / AverageDues.cs line 1 edited",
+   "savedSuggestionsFromFiles": [],
+   "prLevelNeverPassed": [
+    {
+     "id": "ef4cc7fe-45f1-45a5-bc1d-1c97b1f9b562",
+     "head": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ m",
+     "fields": [
+      "id",
+      "suggestionContent",
+      "fullExplanation",
+      "oneSentenceSummary",
+      "label",
+      "severity",
+      "brokenKodyRulesIds",
+      "deliveryStatus",
+      "comment",
+      "createdAt"
+     ]
+    }
+   ],
+   "result": {
+    "skipped": "NO_SUGGESTIONS",
+    "checked": 0,
+    "persisted": [],
+    "decided": 0,
+    "unmeasured": []
+   },
+   "aiCalls": 0,
+   "asked": [],
+   "writes": [],
+   "averageDuesMeasured": false
+  },
+  {
+   "tree": "P",
+   "scenario": "M17-h",
+   "case": "R8 group D1+D2 / AverageDues.cs renamed to qa2420_AverageDues.cs (old path removed)",
+   "savedSuggestionsFromFiles": [],
+   "prLevelNeverPassed": [
+    {
+     "id": "6c80b64f-0925-4e4c-b329-361c687a3415",
+     "head": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ m",
+     "fields": [
+      "id",
+      "suggestionContent",
+      "fullExplanation",
+      "oneSentenceSummary",
+      "label",
+      "severity",
+      "brokenKodyRulesIds",
+      "deliveryStatus",
+      "comment",
+      "createdAt"
+     ]
+    }
+   ],
+   "result": {
+    "skipped": "NO_SUGGESTIONS",
+    "checked": 0,
+    "persisted": [],
+    "decided": 0,
+    "unmeasured": []
+   },
+   "aiCalls": 0,
+   "asked": [],
+   "writes": [],
+   "averageDuesMeasured": false
+  },
+  {
+   "tree": "P",
+   "scenario": "M17-h",
+   "case": "R8 group D1+D2 / both files renamed (CheckinReport + AverageDues removed)",
+   "savedSuggestionsFromFiles": [],
+   "prLevelNeverPassed": [
+    {
+     "id": "a8016767-35ac-49aa-97b5-cea48bf90104",
+     "head": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ m",
+     "fields": [
+      "id",
+      "suggestionContent",
+      "fullExplanation",
+      "oneSentenceSummary",
+      "label",
+      "severity",
+      "brokenKodyRulesIds",
+      "deliveryStatus",
+      "comment",
+      "createdAt"
+     ]
+    }
+   ],
+   "result": {
+    "skipped": "NO_SUGGESTIONS",
+    "checked": 0,
+    "persisted": [],
+    "decided": 0,
+    "unmeasured": []
+   },
+   "aiCalls": 0,
+   "asked": [],
+   "writes": [],
+   "averageDuesMeasured": false
+  },
+  {
+   "tree": "P",
+   "scenario": "M17-h",
+   "case": "variant D1+D2+D3 / AverageDues.cs line 1 edited",
+   "savedSuggestionsFromFiles": [],
+   "prLevelNeverPassed": [
+    {
+     "id": "5a1dc434-5ded-4051-8c0b-e94dce13a681",
+     "head": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ m",
+     "fields": [
+      "id",
+      "suggestionContent",
+      "fullExplanation",
+      "oneSentenceSummary",
+      "label",
+      "severity",
+      "brokenKodyRulesIds",
+      "deliveryStatus",
+      "comment",
+      "createdAt"
+     ]
+    }
+   ],
+   "result": {
+    "skipped": "NO_SUGGESTIONS",
+    "checked": 0,
+    "persisted": [],
+    "decided": 0,
+    "unmeasured": []
+   },
+   "aiCalls": 0,
+   "asked": [],
+   "writes": [],
+   "averageDuesMeasured": false
+  },
+  {
+   "tree": "P",
+   "scenario": "M17-h",
+   "case": "variant D1+D2+D3 / AverageDues.cs renamed to qa2420_AverageDues.cs (old path removed)",
+   "savedSuggestionsFromFiles": [],
+   "prLevelNeverPassed": [
+    {
+     "id": "6b63610e-718a-40b9-8c93-d5c2a9d3ca98",
+     "head": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ m",
+     "fields": [
+      "id",
+      "suggestionContent",
+      "fullExplanation",
+      "oneSentenceSummary",
+      "label",
+      "severity",
+      "brokenKodyRulesIds",
+      "deliveryStatus",
+      "comment",
+      "createdAt"
+     ]
+    }
+   ],
+   "result": {
+    "skipped": "NO_SUGGESTIONS",
+    "checked": 0,
+    "persisted": [],
+    "decided": 0,
+    "unmeasured": []
+   },
+   "aiCalls": 0,
+   "asked": [],
+   "writes": [],
+   "averageDuesMeasured": false
+  },
+  {
+   "tree": "P",
+   "scenario": "M17-h",
+   "case": "variant D1+D2+D3 / both files renamed (CheckinReport + AverageDues removed)",
+   "savedSuggestionsFromFiles": [],
+   "prLevelNeverPassed": [
+    {
+     "id": "223575e7-c0a9-48f7-9b29-1ee789fbf56c",
+     "head": "`qa2420/CheckinReport.cs` \u2014 Every file added under qa2420/ m",
+     "fields": [
+      "id",
+      "suggestionContent",
+      "fullExplanation",
+      "oneSentenceSummary",
+      "label",
+      "severity",
+      "brokenKodyRulesIds",
+      "deliveryStatus",
+      "comment",
+      "createdAt"
+     ]
+    }
+   ],
+   "result": {
+    "skipped": "NO_SUGGESTIONS",
+    "checked": 0,
+    "persisted": [],
+    "decided": 0,
+    "unmeasured": []
+   },
+   "aiCalls": 0,
+   "asked": [],
+   "writes": [],
+   "averageDuesMeasured": false
+  }
+ ]
+}
