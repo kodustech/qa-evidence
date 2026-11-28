@@ -1,0 +1,12 @@
+#!/bin/bash
+# usage: run.sh <spec basename> <dest dir in tree> [trees...]
+R=<run-dir>
+spec=$1; dest=$2; shift 2
+for t in "${@:-wt wtP}"; do :; done
+for t in ${@:-wt wtP}; do
+  T=$([ $t = wtP ] && echo P || echo ${TAG:-M})
+  cp $R/harness/$spec $R/$t/$dest/$spec
+  (cd $R/$t && QA_TREE=$T QA_OUTDIR=$R/out API_NODE_ENV=test npx jest $dest/$spec > $R/out/${spec%%.*}-$T-jest.txt 2>&1; echo "$T rc=$?")
+  rm -f $R/$t/$dest/$spec
+  grep -E "^(Tests:|  ●)" $R/out/${spec%%.*}-$T-jest.txt | head -5
+done
