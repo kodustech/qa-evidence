@@ -1,0 +1,76 @@
+// #2130 retest audit C4: synchronized resume under a real per-minute limit.
+// Stub = one shared key/quota (one host for all callers). Phase 1: every request inside the first
+// 20 s gets Google's message-only 429 "Please retry in <remaining>s". After that the limit is
+// rolling: at most N successful requests per 20 s (sliding window); an excess request gets a 429
+// naming the time until the oldest admitted request leaves the window. K concurrent one-shot calls
+// (real LLM.run, structured door, no fallback) start together. Any call that throws = exhausted.
+jest.mock('@libs/common/utils/crypto', () => ({ decrypt: (v: string) => v, encrypt: (v: string) => v }));
+import * as fs from 'fs';
+import { z } from 'zod';
+import { tool } from 'ai';
+import { LLM } from '@libs/llm/llm';
+import { classifyLLMError } from '@libs/llm/error-classifier';
+import '@libs/llm/providers';
+import * as stub from './stub';
+
+jest.setTimeout(1_200_000);
+const OUT = process.env.QA_OUT as string;
+const out: string[] = [];
+const schema = z.object({ description: z.string() });
+const tools = { readFile: tool({ description: 'Read a file', inputSchema: z.object({ path: z.string() }), execute: async () => 'content' }) };
+const WIN = 20_000;
+
+function rolling(N: number): stub.Behaviour {
+    const admitted: number[] = [];
+    let t0: number | undefined;
+    return () => {
+        const now = Date.now();
+        t0 ??= now;
+        if (now - t0 < WIN) return { status: 429, body: stub.googleWindow429(`${((WIN - (now - t0)) / 1000).toFixed(2)}s`) };
+        while (admitted.length && now - admitted[0] >= WIN) admitted.shift();
+        if (admitted.length < N) {
+            admitted.push(now);
+            return { status: 200, body: stub.completion(JSON.stringify({ description: 'ok' })) };
+        }
+        const wait = (WIN - (now - admitted[0])) / 1000;
+        return { status: 429, body: stub.googleWindow429(`${wait.toFixed(2)}s`) };
+    };
+}
+
+beforeAll(async () => { (globalThis as any).AI_SDK_LOG_WARNINGS = false; await stub.start(); });
+afterAll(async () => { await stub.stop(); fs.writeFileSync(OUT, out.join('\n') + '\n'); });
+
+async function scenario(id: string, door: 'oneshot' | 'loop', K: number, N: number) {
+    const host = `${id.toLowerCase()}`;
+    stub.on(host, rolling(N));
+    const s: any = stub.slot(host);
+    const t0 = Date.now();
+    const results = await Promise.all(
+        Array.from({ length: K }, async (_, i) => {
+            try {
+                if (door === 'loop') await LLM.run({ byokConfig: s, system: `caller ${i}`, messages: [{ role: 'user', content: 'review' }], loop: { tools, maxSteps: 2 }, runName: 'qa-2130-c4-loop', organizationId: 'org-qa' } as any);
+                else await LLM.run({ schema, byokConfig: s, system: `caller ${i}`, user: 'u', runName: 'qa-2130-c4-oneshot', organizationId: 'org-qa' } as any);
+                return { i, ok: true, at: Date.now() - t0 };
+            } catch (e: any) {
+                return { i, ok: false, at: Date.now() - t0, cat: classifyLLMError(e, 'openai_compatible').category, msg: String(e?.message).slice(0, 60).replace(/\n/g, ' ') };
+            }
+        }),
+    );
+    const h = stub.hits(host);
+    const f = h[0]?.t ?? t0;
+    const failed = results.filter((r) => !r.ok).length;
+    out.push(`${id} door=${door} callers=${K} limit=${N} per 20 s after a 20 s window | ${failed ? `FAIL: ${failed}/${K} calls exhausted` : `all ${K} succeeded`}`);
+    for (const r of results) out.push(`   caller ${r.i}: ${r.ok ? 'OK' : `THREW (${(r as any).cat}) ${(r as any).msg}`} at +${r.at}ms`);
+    out.push(`   requests n=${h.length}: ${h.map((x) => `+${x.t - f}:${x.status}`).join(', ')}`);
+}
+
+it('C4 rolling window, concurrent callers', async () => {
+    out.push(`commit=${process.env.QA_COMMIT} started=${new Date().toISOString()}`);
+    out.push('One shared stub host per scenario (one key, one quota). First 20 s: every request 429 "Please retry in <remaining>s". Then at most N admitted per sliding 20 s; excess 429 names the time until a slot frees. No fallback.');
+    await Promise.all([
+        scenario('R1', 'oneshot', 4, 2),
+        scenario('R2', 'oneshot', 6, 2),
+        scenario('R3', 'oneshot', 4, 3),
+        scenario('R4', 'loop', 4, 2),
+    ]);
+});
