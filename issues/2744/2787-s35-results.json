@@ -1,0 +1,804 @@
+{
+ "note": "programOf at merge 5c13e3a39 / parent 1a3904bb1 / mutant (parent first-word programOf on merge code); bashStdout = what /bin/bash -c printed (proves the shell treats the prefix as an assignment)",
+ "rows": [
+  {
+   "command": "API_TOKEN=abc123 seq 1 3",
+   "bashStdout": "1 2 3",
+   "merge": "seq",
+   "mergeLeaks": false,
+   "parent": "API_TOKEN=abc123",
+   "parentLeaks": true,
+   "mut-firstword": "API_TOKEN=abc123",
+   "mut-firstwordLeaks": true
+  },
+  {
+   "command": "env -i TOKEN=abc123 seq 1 3",
+   "bashStdout": "1 2 3",
+   "merge": "seq",
+   "mergeLeaks": false,
+   "parent": "env",
+   "parentLeaks": false,
+   "mut-firstword": "env",
+   "mut-firstwordLeaks": false
+  },
+  {
+   "command": "TOKEN=\"abc123 x\" seq 1 3",
+   "bashStdout": "1 2 3",
+   "merge": "seq",
+   "mergeLeaks": false,
+   "parent": "TOKEN=\"abc123",
+   "parentLeaks": true,
+   "mut-firstword": "TOKEN=\"abc123",
+   "mut-firstwordLeaks": true
+  },
+  {
+   "command": "TOKEN='abc123 x' seq 1 3",
+   "bashStdout": "1 2 3",
+   "merge": "seq",
+   "mergeLeaks": false,
+   "parent": "TOKEN='abc123",
+   "parentLeaks": true,
+   "mut-firstword": "TOKEN='abc123",
+   "mut-firstwordLeaks": true
+  },
+  {
+   "command": "TOKEN=abc123\\ x seq 1 3",
+   "bashStdout": "1 2 3",
+   "merge": "seq",
+   "mergeLeaks": false,
+   "parent": "TOKEN=abc123\\",
+   "parentLeaks": true,
+   "mut-firstword": "TOKEN=abc123\\",
+   "mut-firstwordLeaks": true
+  },
+  {
+   "command": "A=1 B=abc123 seq 1 3",
+   "bashStdout": "1 2 3",
+   "merge": "seq",
+   "mergeLeaks": false,
+   "parent": "A=1",
+   "parentLeaks": false,
+   "mut-firstword": "A=1",
+   "mut-firstwordLeaks": false
+  },
+  {
+   "command": "API_TOKEN+=abc123 seq 1 3",
+   "bashStdout": "1 2 3",
+   "merge": "API_TOKEN+=abc123",
+   "mergeLeaks": true,
+   "parent": "API_TOKEN+=abc123",
+   "parentLeaks": true,
+   "mut-firstword": "API_TOKEN+=abc123",
+   "mut-firstwordLeaks": true
+  },
+  {
+   "command": "ARR[0]=abc123 seq 1 3",
+   "bashStdout": "1 2 3",
+   "merge": "ARR[0]=abc123",
+   "mergeLeaks": true,
+   "parent": "ARR[0]=abc123",
+   "parentLeaks": true,
+   "mut-firstword": "ARR[0]=abc123",
+   "mut-firstwordLeaks": true
+  },
+  {
+   "command": "TOKEN=$(echo abc123) seq 1 3",
+   "bashStdout": "1 2 3",
+   "merge": "",
+   "mergeLeaks": false,
+   "parent": "TOKEN=$",
+   "parentLeaks": false,
+   "mut-firstword": "TOKEN=$",
+   "mut-firstwordLeaks": false
+  },
+  {
+   "command": "TOKEN=`echo abc123` seq 1 3",
+   "bashStdout": "1 2 3",
+   "merge": "abc123`",
+   "mergeLeaks": true,
+   "parent": "TOKEN=`echo",
+   "parentLeaks": false,
+   "mut-firstword": "TOKEN=`echo",
+   "mut-firstwordLeaks": false
+  },
+  {
+   "command": "env -u FOO TOKEN=abc123 seq 1 3",
+   "bashStdout": "1 2 3",
+   "merge": "FOO",
+   "mergeLeaks": false,
+   "parent": "env",
+   "parentLeaks": false,
+   "mut-firstword": "env",
+   "mut-firstwordLeaks": false
+  },
+  {
+   "command": "env -- TOKEN=abc123 seq 1 3",
+   "bashStdout": "1 2 3",
+   "merge": "seq",
+   "mergeLeaks": false,
+   "parent": "env",
+   "parentLeaks": false,
+   "mut-firstword": "env",
+   "mut-firstwordLeaks": false
+  },
+  {
+   "command": "env -S \"TOKEN=abc123 seq 1 3\"",
+   "bashStdout": "1 2 3",
+   "merge": "",
+   "mergeLeaks": false,
+   "parent": "env",
+   "parentLeaks": false,
+   "mut-firstword": "env",
+   "mut-firstwordLeaks": false
+  },
+  {
+   "command": "env -C / TOKEN=abc123 seq 1 3",
+   "bashStdout": "1 2 3",
+   "merge": "/",
+   "mergeLeaks": false,
+   "parent": "env",
+   "parentLeaks": false,
+   "mut-firstword": "env",
+   "mut-firstwordLeaks": false
+  },
+  {
+   "command": "TOKEN=abc123;seq 1 3",
+   "bashStdout": "1 2 3",
+   "merge": "",
+   "mergeLeaks": false,
+   "parent": "TOKEN=abc123",
+   "parentLeaks": true,
+   "mut-firstword": "TOKEN=abc123",
+   "mut-firstwordLeaks": true
+  },
+  {
+   "command": "export API_TOKEN=abc123; seq 1 3",
+   "bashStdout": "1 2 3",
+   "merge": "export",
+   "mergeLeaks": false,
+   "parent": "export",
+   "parentLeaks": false,
+   "mut-firstword": "export",
+   "mut-firstwordLeaks": false
+  },
+  {
+   "command": "TOKEN=abc123\nseq 1 3",
+   "bashStdout": "1 2 3",
+   "merge": "seq",
+   "mergeLeaks": false,
+   "parent": "TOKEN=abc123",
+   "parentLeaks": true,
+   "mut-firstword": "TOKEN=abc123",
+   "mut-firstwordLeaks": true
+  },
+  {
+   "command": "(API_TOKEN=abc123 seq 1 3)",
+   "bashStdout": "1 2 3",
+   "merge": "",
+   "mergeLeaks": false,
+   "parent": "",
+   "parentLeaks": false,
+   "mut-firstword": "",
+   "mut-firstwordLeaks": false
+  },
+  {
+   "command": "TOKEN=\"abc123 seq 1 3",
+   "bashStdout": "ERR /bin/bash: -c: line 0: unexpected EOF wh",
+   "merge": "",
+   "mergeLeaks": false,
+   "parent": "TOKEN=\"abc123",
+   "parentLeaks": true,
+   "mut-firstword": "TOKEN=\"abc123",
+   "mut-firstwordLeaks": true
+  },
+  {
+   "command": "time API_TOKEN=abc123 seq 1 3",
+   "bashStdout": "1 2 3",
+   "merge": "time",
+   "mergeLeaks": false,
+   "parent": "time",
+   "parentLeaks": false,
+   "mut-firstword": "time",
+   "mut-firstwordLeaks": false
+  },
+  {
+   "command": "API_TOKEN=abc123",
+   "bashStdout": "",
+   "merge": "",
+   "mergeLeaks": false,
+   "parent": "API_TOKEN=abc123",
+   "parentLeaks": true,
+   "mut-firstword": "API_TOKEN=abc123",
+   "mut-firstwordLeaks": true
+  },
+  {
+   "command": "declare API_TOKEN=abc123; seq 1 3",
+   "bashStdout": "1 2 3",
+   "merge": "declare",
+   "mergeLeaks": false,
+   "parent": "declare",
+   "parentLeaks": false,
+   "mut-firstword": "declare",
+   "mut-firstwordLeaks": false
+  },
+  {
+   "command": "TOKEN=abc123 command seq 1 3",
+   "bashStdout": "1 2 3",
+   "merge": "command",
+   "mergeLeaks": false,
+   "parent": "TOKEN=abc123",
+   "parentLeaks": true,
+   "mut-firstword": "TOKEN=abc123",
+   "mut-firstwordLeaks": true
+  },
+  {
+   "command": "sudo API_TOKEN=abc123 seq 1 3",
+   "bashStdout": "ERR sudo: a terminal is required to read the",
+   "merge": "sudo",
+   "mergeLeaks": false,
+   "parent": "sudo",
+   "parentLeaks": false,
+   "mut-firstword": "sudo",
+   "mut-firstwordLeaks": false
+  }
+ ],
+ "leaks": {
+  "merge": [
+   "API_TOKEN+=abc123 seq 1 3",
+   "ARR[0]=abc123 seq 1 3",
+   "TOKEN=`echo abc123` seq 1 3"
+  ],
+  "parent": [
+   "API_TOKEN=abc123 seq 1 3",
+   "TOKEN=\"abc123 x\" seq 1 3",
+   "TOKEN='abc123 x' seq 1 3",
+   "TOKEN=abc123\\ x seq 1 3",
+   "API_TOKEN+=abc123 seq 1 3",
+   "ARR[0]=abc123 seq 1 3",
+   "TOKEN=abc123;seq 1 3",
+   "TOKEN=abc123\nseq 1 3",
+   "TOKEN=\"abc123 seq 1 3",
+   "API_TOKEN=abc123",
+   "TOKEN=abc123 command seq 1 3"
+  ],
+  "mut-firstword": [
+   "API_TOKEN=abc123 seq 1 3",
+   "TOKEN=\"abc123 x\" seq 1 3",
+   "TOKEN='abc123 x' seq 1 3",
+   "TOKEN=abc123\\ x seq 1 3",
+   "API_TOKEN+=abc123 seq 1 3",
+   "ARR[0]=abc123 seq 1 3",
+   "TOKEN=abc123;seq 1 3",
+   "TOKEN=abc123\nseq 1 3",
+   "TOKEN=\"abc123 seq 1 3",
+   "API_TOKEN=abc123",
+   "TOKEN=abc123 command seq 1 3"
+  ]
+ },
+ "realExecPath": [
+  {
+   "side": "merge",
+   "case": "envappend",
+   "command": "API_TOKEN+=abc123 seq 1 3000000",
+   "wallMs": 200,
+   "eventLoopDelayMaxMs": 127,
+   "anyLogContainsAbc123": true,
+   "logsWithAbc123": [
+    {
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "API_TOKEN+=abc123",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "sandboxExecLines": [
+    {
+     "level": "warn",
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "context": "SandboxLeaseManager",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "API_TOKEN+=abc123",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "truncated": true
+  },
+  {
+   "side": "merge",
+   "case": "envarray",
+   "command": "ARR[0]=abc123 seq 1 3000000",
+   "wallMs": 199,
+   "eventLoopDelayMaxMs": 127,
+   "anyLogContainsAbc123": true,
+   "logsWithAbc123": [
+    {
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "ARR[0]=abc123",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "sandboxExecLines": [
+    {
+     "level": "warn",
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "context": "SandboxLeaseManager",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "ARR[0]=abc123",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "truncated": true
+  },
+  {
+   "side": "merge",
+   "case": "envbacktick",
+   "command": "TOKEN=`echo abc123` seq 1 3000000",
+   "wallMs": 200,
+   "eventLoopDelayMaxMs": 127,
+   "anyLogContainsAbc123": true,
+   "logsWithAbc123": [
+    {
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "abc123`",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "sandboxExecLines": [
+    {
+     "level": "warn",
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "context": "SandboxLeaseManager",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "abc123`",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "truncated": true
+  },
+  {
+   "side": "merge",
+   "case": "envi",
+   "command": "env -i PATH=/usr/bin:/bin TOKEN=abc123 seq 1 3000000",
+   "wallMs": 199,
+   "eventLoopDelayMaxMs": 127,
+   "anyLogContainsAbc123": false,
+   "logsWithAbc123": [],
+   "sandboxExecLines": [
+    {
+     "level": "warn",
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "context": "SandboxLeaseManager",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "seq",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "truncated": true
+  },
+  {
+   "side": "merge",
+   "case": "envquoted",
+   "command": "TOKEN=\"abc123 x\" seq 1 3000000",
+   "wallMs": 198,
+   "eventLoopDelayMaxMs": 125,
+   "anyLogContainsAbc123": false,
+   "logsWithAbc123": [],
+   "sandboxExecLines": [
+    {
+     "level": "warn",
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "context": "SandboxLeaseManager",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "seq",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "truncated": true
+  },
+  {
+   "side": "merge",
+   "case": "envtoken",
+   "command": "API_TOKEN=abc123 seq 1 3000000",
+   "wallMs": 218,
+   "eventLoopDelayMaxMs": 145,
+   "anyLogContainsAbc123": false,
+   "logsWithAbc123": [],
+   "sandboxExecLines": [
+    {
+     "level": "warn",
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "context": "SandboxLeaseManager",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "seq",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "truncated": true
+  },
+  {
+   "side": "mut-firstword",
+   "case": "envappend",
+   "command": "API_TOKEN+=abc123 seq 1 3000000",
+   "wallMs": 202,
+   "eventLoopDelayMaxMs": 129,
+   "anyLogContainsAbc123": true,
+   "logsWithAbc123": [
+    {
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "API_TOKEN+=abc123",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "sandboxExecLines": [
+    {
+     "level": "warn",
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "context": "SandboxLeaseManager",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "API_TOKEN+=abc123",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "truncated": true
+  },
+  {
+   "side": "mut-firstword",
+   "case": "envarray",
+   "command": "ARR[0]=abc123 seq 1 3000000",
+   "wallMs": 200,
+   "eventLoopDelayMaxMs": 127,
+   "anyLogContainsAbc123": true,
+   "logsWithAbc123": [
+    {
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "ARR[0]=abc123",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "sandboxExecLines": [
+    {
+     "level": "warn",
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "context": "SandboxLeaseManager",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "ARR[0]=abc123",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "truncated": true
+  },
+  {
+   "side": "mut-firstword",
+   "case": "envbacktick",
+   "command": "TOKEN=`echo abc123` seq 1 3000000",
+   "wallMs": 211,
+   "eventLoopDelayMaxMs": 137,
+   "anyLogContainsAbc123": false,
+   "logsWithAbc123": [],
+   "sandboxExecLines": [
+    {
+     "level": "warn",
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "context": "SandboxLeaseManager",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "TOKEN=`echo",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "truncated": true
+  },
+  {
+   "side": "mut-firstword",
+   "case": "envi",
+   "command": "env -i PATH=/usr/bin:/bin TOKEN=abc123 seq 1 3000000",
+   "wallMs": 203,
+   "eventLoopDelayMaxMs": 131,
+   "anyLogContainsAbc123": false,
+   "logsWithAbc123": [],
+   "sandboxExecLines": [
+    {
+     "level": "warn",
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "context": "SandboxLeaseManager",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "env",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "truncated": true
+  },
+  {
+   "side": "mut-firstword",
+   "case": "envquoted",
+   "command": "TOKEN=\"abc123 x\" seq 1 3000000",
+   "wallMs": 208,
+   "eventLoopDelayMaxMs": 133,
+   "anyLogContainsAbc123": true,
+   "logsWithAbc123": [
+    {
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "TOKEN=\"abc123",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "sandboxExecLines": [
+    {
+     "level": "warn",
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "context": "SandboxLeaseManager",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "TOKEN=\"abc123",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "truncated": true
+  },
+  {
+   "side": "mut-firstword",
+   "case": "envtoken",
+   "command": "API_TOKEN=abc123 seq 1 3000000",
+   "wallMs": 199,
+   "eventLoopDelayMaxMs": 126,
+   "anyLogContainsAbc123": true,
+   "logsWithAbc123": [
+    {
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "API_TOKEN=abc123",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "sandboxExecLines": [
+    {
+     "level": "warn",
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "context": "SandboxLeaseManager",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "API_TOKEN=abc123",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "truncated": true
+  },
+  {
+   "side": "parent",
+   "case": "envappend",
+   "command": "API_TOKEN+=abc123 seq 1 3000000",
+   "wallMs": 199,
+   "eventLoopDelayMaxMs": 127,
+   "anyLogContainsAbc123": true,
+   "logsWithAbc123": [
+    {
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "API_TOKEN+=abc123",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "sandboxExecLines": [
+    {
+     "level": "warn",
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "context": "SandboxLeaseManager",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "API_TOKEN+=abc123",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "truncated": true
+  },
+  {
+   "side": "parent",
+   "case": "envarray",
+   "command": "ARR[0]=abc123 seq 1 3000000",
+   "wallMs": 201,
+   "eventLoopDelayMaxMs": 129,
+   "anyLogContainsAbc123": true,
+   "logsWithAbc123": [
+    {
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "ARR[0]=abc123",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "sandboxExecLines": [
+    {
+     "level": "warn",
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "context": "SandboxLeaseManager",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "ARR[0]=abc123",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "truncated": true
+  },
+  {
+   "side": "parent",
+   "case": "envbacktick",
+   "command": "TOKEN=`echo abc123` seq 1 3000000",
+   "wallMs": 198,
+   "eventLoopDelayMaxMs": 125,
+   "anyLogContainsAbc123": false,
+   "logsWithAbc123": [],
+   "sandboxExecLines": [
+    {
+     "level": "warn",
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "context": "SandboxLeaseManager",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "TOKEN=`echo",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "truncated": true
+  },
+  {
+   "side": "parent",
+   "case": "envi",
+   "command": "env -i PATH=/usr/bin:/bin TOKEN=abc123 seq 1 3000000",
+   "wallMs": 206,
+   "eventLoopDelayMaxMs": 133,
+   "anyLogContainsAbc123": false,
+   "logsWithAbc123": [],
+   "sandboxExecLines": [
+    {
+     "level": "warn",
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "context": "SandboxLeaseManager",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "env",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "truncated": true
+  },
+  {
+   "side": "parent",
+   "case": "envquoted",
+   "command": "TOKEN=\"abc123 x\" seq 1 3000000",
+   "wallMs": 201,
+   "eventLoopDelayMaxMs": 127,
+   "anyLogContainsAbc123": true,
+   "logsWithAbc123": [
+    {
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "TOKEN=\"abc123",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "sandboxExecLines": [
+    {
+     "level": "warn",
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "context": "SandboxLeaseManager",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "TOKEN=\"abc123",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "truncated": true
+  },
+  {
+   "side": "parent",
+   "case": "envtoken",
+   "command": "API_TOKEN=abc123 seq 1 3000000",
+   "wallMs": 197,
+   "eventLoopDelayMaxMs": 125,
+   "anyLogContainsAbc123": true,
+   "logsWithAbc123": [
+    {
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "API_TOKEN=abc123",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "sandboxExecLines": [
+    {
+     "level": "warn",
+     "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+     "context": "SandboxLeaseManager",
+     "metadata": {
+      "organizationId": "org-harness",
+      "prKey": "harness#1",
+      "program": "API_TOKEN=abc123",
+      "maxChars": 2000000
+     }
+    }
+   ],
+   "truncated": true
+  }
+ ]
+}
