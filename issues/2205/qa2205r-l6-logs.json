@@ -1,0 +1,92 @@
+{
+ "org": "jr-claude-gitlab",
+ "organizationId": "4c73f172-aa70-4ad5-87a3-819a915c23e2",
+ "from": "2026-11-28T21:54:50Z",
+ "to": "2026-11-28T21:58:00Z",
+ "lines": [
+  {
+   "t": "2026-11-28T21:55:08.307Z",
+   "l": "info",
+   "c": "RunCodeReviewAutomationUseCase",
+   "m": "RunCodeReviewAutomationUseCase PR#31"
+  },
+  {
+   "t": "2026-11-28T21:55:08.525Z",
+   "l": "info",
+   "c": "PipelineExecutor",
+   "m": "Starting pipeline: CodeReviewPipeline (ID: 28e01d14-c235-49fb-8646-bfdaf9bf0b7b)"
+  },
+  {
+   "t": "2026-11-28T21:55:09.809Z",
+   "l": "info",
+   "c": "ValidateConfigStage",
+   "m": "Branch Review Validation"
+  },
+  {
+   "t": "2026-11-28T21:55:27.225Z",
+   "l": "info",
+   "c": "GeneralistAgentProvider",
+   "m": "[AGENT] Generalist finder settings for openai_compatible:opencode_go/deepseek-v4.1-flash: family=deepseek, maxSteps=20, synthesisRescue=true"
+  },
+  {
+   "t": "2026-11-28T21:55:27.226Z",
+   "l": "info",
+   "c": "CodeReviewAgent",
+   "m": "[AGENT] kodus-generalist-review-agent context window: 6000 tokens for openai_compatible:opencode_go/deepseek-v4.1-flash"
+  },
+  {
+   "t": "2026-11-28T21:55:27.233Z",
+   "l": "warn",
+   "c": "ReviewOrchestratorService",
+   "m": "[AGENT] generalist agent failed for PR#31"
+  },
+  {
+   "t": "2026-11-28T21:55:27.234Z",
+   "l": "warn",
+   "c": "ReviewOrchestratorService",
+   "m": "[AGENT] generalist failed: Model 'openai_compatible:opencode_go/deepseek-v4.1-flash' has a context length of 6000 tokens, but the agent's static overhead alone is 9125 tokens, past the share of the window kept for the prompt, leaving no room for the diff and the answer. Choose a model with a larger "
+  },
+  {
+   "t": "2026-11-28T21:55:27.238Z",
+   "l": "info",
+   "c": "AgentReviewStage",
+   "m": "[AGENT] Reclassified severity for 0 suggestions (0 left unclassified, default kept)"
+  },
+  {
+   "t": "2026-11-28T21:55:27.239Z",
+   "l": "info",
+   "c": "AgentReviewStage",
+   "m": "[AGENT] Titled 0 suggestions (from summary 0, from body 0, over the ceiling 0, empty 0)"
+  },
+  {
+   "t": "2026-11-28T21:55:27.240Z",
+   "l": "info",
+   "c": "AgentReviewStage",
+   "m": "[AGENT] Formatted 0/0 suggestion contents"
+  },
+  {
+   "t": "2026-11-28T21:55:27.240Z",
+   "l": "info",
+   "c": "AgentReviewStage",
+   "m": "[AGENT] Shaped 0 suggestion bodies (fences removed 0, title repeat dropped 0, capped 0, titles rewritten 0, titles cut 0)"
+  },
+  {
+   "t": "2026-11-28T21:55:27.250Z",
+   "l": "info",
+   "c": "PipelineExecutor",
+   "m": "Stage 'AgentReviewStage' completed in 12110ms: 28e01d14-c235-49fb-8646-bfdaf9bf0b7b"
+  },
+  {
+   "t": "2026-11-28T21:55:32.791Z",
+   "l": "info",
+   "c": "PipelineExecutor",
+   "m": "Finished pipeline: CodeReviewPipeline (ID: 28e01d14-c235-49fb-8646-bfdaf9bf0b7b)"
+  },
+  {
+   "t": "2026-11-28T21:55:33.334Z",
+   "l": "error",
+   "c": "CodeReviewHandlerService",
+   "m": "Review failed for PR#31 - adding error reaction"
+  }
+ ]
+}
