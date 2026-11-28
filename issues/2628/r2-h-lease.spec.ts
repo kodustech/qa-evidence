@@ -874,4 +874,34 @@ describe(`retest lease harness @${REV}`, () => {
         expect(out.setKillAtAfterThrowMs).toBeLessThan(1500);
     }, 30_000);
 
+
+    it('S14c cost: a non-sandbox tool (15 s, MCP-like) called twice <1 s apart after the release', async () => {
+        const T = 'S14c';
+        const cap = { getLimits: async () => ({ maxPerWorker: 1 }) };
+        const m = manager(undefined, withKey, cap);
+        const p = m as any;
+        const n = prNum(); const k = prKeyOf(n);
+        const handle = await stageAcquire(m, n);
+        const marks: any = {};
+        const t0 = Date.now();
+        const realSet = repo.setKillAt.bind(repo);
+        jest.spyOn(repo, 'setKillAt').mockImplementation(async (pk: string, at: Date) => { if (pk === k) marks.setKillAt = Date.now() - t0; return realSet(pk, at) as any; });
+        let call = 0;
+        const mcpLike = { name: 'qaMcpSearch', description: 'MCP-like tool, no sandbox', inputSchema: { type: 'object', properties: {} }, execute: async () => { const i = ++call; marks['call' + i + 'Start'] = Date.now() - t0; await sleep(15000); marks['call' + i + 'End'] = Date.now() - t0; return { output: 'mcp answer ' + i }; } };
+        const wrapped = regWrap(handle.remoteCommands, [mcpLike]).get('qaMcpSearch');
+        const loop = (async () => { await wrapped.execute({}, { runId: 's14c' }); await sleep(500); await wrapped.execute({}, { runId: 's14c' }); })();
+        await sleep(1200);
+        marks.release = Date.now() - t0;
+        await handle.cleanup();
+        marks.releaseReturned = Date.now() - t0;
+        const n2 = prNum();
+        const acquired2 = stageAcquire(m, n2).then((h: any) => { marks.review2Acquired = Date.now() - t0; return h; });
+        await loop;
+        const h2 = await Promise.race([acquired2, sleep(10_000).then(() => null)]);
+        await waitFor(() => marks.setKillAt !== undefined, 5000);
+        const out = { holdType: typeof handle.remoteCommands.hold, marks, slotFreedAfterReleaseMs: marks.review2Acquired !== undefined ? marks.review2Acquired - marks.release : null, killScheduledAfterReleaseMs: marks.setKillAt !== undefined ? marks.setKillAt - marks.release : null, waited: logs(/release waited/).map((l) => ({ at: l.t - t0, md: l.metadata })), gaveUp: logs(/gave up/).length, doc: slim(await doc(k)) };
+        ev(T, 'result', out);
+        if (h2) await (h2 as any).cleanup();
+    }, 90_000);
+
 });
