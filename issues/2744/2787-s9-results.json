@@ -1,0 +1,355 @@
+{
+ "note": "#2744 retest, PR #2787. merge 5c13e3a39 (m), first parent 1a3904bb1 (p), mutants m1 (no expired sweep before eviction) and m2 (no large-first entry-cap loop). Real GlobalCacheModule + CacheService + Keyv 5.6 + NotificationRateLimiter.shouldEmit; GLOBAL_CACHE_BOUNDS 200k entries / 2 GB (node --max-old-space-size=8192).",
+ "runs": [
+  {
+   "side": "m",
+   "scen": "bytes",
+   "ms": 11900,
+   "res": {
+    "scenario": "flag + 160000 live 16 KB values (past the byte budget)",
+    "first": true,
+    "flagLostAtWrite": -1,
+    "secondShouldEmit": false,
+    "entriesAtEnd": 127225,
+    "heldMb": 2048,
+    "maxBytesMb": 2048
+   }
+  },
+  {
+   "side": "p",
+   "scen": "bytes",
+   "ms": 11311,
+   "res": {
+    "scenario": "flag + 160000 live 16 KB values (past the byte budget)",
+    "first": true,
+    "flagLostAtWrite": -1,
+    "secondShouldEmit": false,
+    "entriesAtEnd": 127225,
+    "heldMb": 2048,
+    "maxBytesMb": 2048
+   }
+  },
+  {
+   "side": "m",
+   "scen": "expired",
+   "ms": 3601,
+   "res": {
+    "scenario": "S9b flag + 250000 keys TTL 1 s, wait 2 s, 1,000 live writes",
+    "first": true,
+    "flagLostAtWrite": 199999,
+    "secondShouldEmit": true,
+    "duplicateNotice": true,
+    "entriesAfterBurst": 200000,
+    "entriesAtEnd": 1001
+   }
+  },
+  {
+   "side": "m1",
+   "scen": "expired",
+   "ms": 3634,
+   "res": {
+    "scenario": "S9b flag + 250000 keys TTL 1 s, wait 2 s, 1,000 live writes",
+    "first": true,
+    "flagLostAtWrite": 199999,
+    "secondShouldEmit": true,
+    "duplicateNotice": true,
+    "entriesAfterBurst": 200000,
+    "entriesAtEnd": 200000
+   }
+  },
+  {
+   "side": "p",
+   "scen": "expired",
+   "ms": 3519,
+   "res": {
+    "scenario": "S9b flag + 250000 keys TTL 1 s, wait 2 s, 1,000 live writes",
+    "first": true,
+    "flagLostAtWrite": 199999,
+    "secondShouldEmit": true,
+    "duplicateNotice": true,
+    "entriesAfterBurst": 200000,
+    "entriesAtEnd": 200000
+   }
+  },
+  {
+   "side": "m",
+   "scen": "expired2",
+   "ms": 2718,
+   "res": {
+    "scenario": "S9b flag + 150000 keys TTL 1 s (all expired after 2 s), then 100000 live writes (live total 100001 < cap, stored total 250001 > cap)",
+    "first": true,
+    "flagLostAtWrite": -1,
+    "secondShouldEmit": false,
+    "duplicateNotice": false,
+    "entriesAfterBurst": 150001,
+    "entriesAtEnd": 100001
+   }
+  },
+  {
+   "side": "m1",
+   "scen": "expired2",
+   "ms": 3373,
+   "res": {
+    "scenario": "S9b flag + 150000 keys TTL 1 s (all expired after 2 s), then 100000 live writes (live total 100001 < cap, stored total 250001 > cap)",
+    "first": true,
+    "flagLostAtWrite": 199999,
+    "secondShouldEmit": true,
+    "duplicateNotice": true,
+    "entriesAfterBurst": 150001,
+    "entriesAtEnd": 200000
+   }
+  },
+  {
+   "side": "p",
+   "scen": "expired2",
+   "ms": 3316,
+   "res": {
+    "scenario": "S9b flag + 150000 keys TTL 1 s (all expired after 2 s), then 100000 live writes (live total 100001 < cap, stored total 250001 > cap)",
+    "first": true,
+    "flagLostAtWrite": 199999,
+    "secondShouldEmit": true,
+    "duplicateNotice": true,
+    "entriesAfterBurst": 150001,
+    "entriesAtEnd": 200000
+   }
+  },
+  {
+   "side": "m",
+   "scen": "large",
+   "ms": 4487,
+   "res": {
+    "scenario": "S9c flag + 250000 live 2 KB keys (24 h)",
+    "first": true,
+    "flagLostAtWrite": -1,
+    "secondShouldEmit": false,
+    "duplicateNotice": false,
+    "entriesAtEnd": 200000
+   }
+  },
+  {
+   "side": "m2",
+   "scen": "large",
+   "ms": 4054,
+   "res": {
+    "scenario": "S9c flag + 250000 live 2 KB keys (24 h)",
+    "first": true,
+    "flagLostAtWrite": 199999,
+    "secondShouldEmit": true,
+    "duplicateNotice": true,
+    "entriesAtEnd": 200000
+   }
+  },
+  {
+   "side": "p",
+   "scen": "large",
+   "ms": 4260,
+   "res": {
+    "scenario": "S9c flag + 250000 live 2 KB keys (24 h)",
+    "first": true,
+    "flagLostAtWrite": 199999,
+    "secondShouldEmit": true,
+    "duplicateNotice": true,
+    "entriesAtEnd": 200000
+   }
+  },
+  {
+   "side": "m",
+   "scen": "mixed",
+   "ms": 3855,
+   "res": {
+    "scenario": "S9a flag + 250000 realistic writes (60% gh:contents 0.6-6.6 KB)",
+    "first": true,
+    "flagLostAtWrite": -1,
+    "secondShouldEmit": false,
+    "duplicateNotice": false,
+    "entriesAtEnd": 200000,
+    "heldMb": 370,
+    "largeWrites": 150000
+   }
+  },
+  {
+   "side": "m2",
+   "scen": "mixed",
+   "ms": 3881,
+   "res": {
+    "scenario": "S9a flag + 250000 realistic writes (60% gh:contents 0.6-6.6 KB)",
+    "first": true,
+    "flagLostAtWrite": 199999,
+    "secondShouldEmit": true,
+    "duplicateNotice": true,
+    "entriesAtEnd": 200000,
+    "heldMb": 449,
+    "largeWrites": 150000
+   }
+  },
+  {
+   "side": "p",
+   "scen": "mixed",
+   "ms": 3752,
+   "res": {
+    "scenario": "S9a flag + 250000 realistic writes (60% gh:contents 0.6-6.6 KB)",
+    "first": true,
+    "flagLostAtWrite": 199999,
+    "secondShouldEmit": true,
+    "duplicateNotice": true,
+    "entriesAtEnd": 200000,
+    "heldMb": 449,
+    "largeWrites": 150000
+   }
+  },
+  {
+   "side": "m",
+   "scen": "perf",
+   "ms": 4918,
+   "res": {
+    "scenario": "S9f 400000 small writes with TTL 1.5 s (cap 200k, sweeps every >=1 s once full)",
+    "totalMs": 4910,
+    "writesPerSec": 81465,
+    "maxStoreSetMs": 25.72,
+    "storeSetsOver5ms": 2,
+    "eventLoopMaxMs": 0,
+    "eventLoopP99Ms": 0,
+    "entriesAtEnd": 155213
+   }
+  },
+  {
+   "side": "p",
+   "scen": "perf",
+   "ms": 6459,
+   "res": {
+    "scenario": "S9f 400000 small writes with TTL 1.5 s (cap 200k, sweeps every >=1 s once full)",
+    "totalMs": 6454,
+    "writesPerSec": 61980,
+    "maxStoreSetMs": 4.3,
+    "storeSetsOver5ms": 0,
+    "eventLoopMaxMs": 0,
+    "eventLoopP99Ms": 0,
+    "entriesAtEnd": 200000
+   }
+  },
+  {
+   "side": "m",
+   "scen": "small",
+   "ms": 1043,
+   "res": {
+    "scenario": "S9e flag + 250000 live small keys (24 h)",
+    "first": true,
+    "flagLostAtWrite": 199999,
+    "secondShouldEmit": true,
+    "entriesAtEnd": 200000,
+    "cap": 200000
+   }
+  },
+  {
+   "side": "p",
+   "scen": "small",
+   "ms": 1013,
+   "res": {
+    "scenario": "S9e flag + 250000 live small keys (24 h)",
+    "first": true,
+    "flagLostAtWrite": 199999,
+    "secondShouldEmit": true,
+    "entriesAtEnd": 200000,
+    "cap": 200000
+   }
+  },
+  {
+   "side": "m",
+   "scen": "throttle",
+   "ms": 3549,
+   "res": {
+    "scenario": "S9d flag + cap filled with keys expiring over 10 s, then live writes as fast as possible for up to 6 s",
+    "first": true,
+    "fillMs": 331,
+    "liveWrites": 10041,
+    "liveWritesPerSec": 244902,
+    "flagLostAtLiveWrite": 10040,
+    "expiredEntriesPresentWhenFlagLost": 720,
+    "secondShouldEmit": true,
+    "entriesAtEnd": 200000
+   }
+  },
+  {
+   "side": "m1",
+   "scen": "throttle",
+   "ms": 3524,
+   "res": {
+    "scenario": "S9d flag + cap filled with keys expiring over 10 s, then live writes as fast as possible for up to 6 s",
+    "first": true,
+    "fillMs": 290,
+    "liveWrites": 1,
+    "liveWritesPerSec": 56,
+    "flagLostAtLiveWrite": 0,
+    "expiredEntriesPresentWhenFlagLost": 10020,
+    "secondShouldEmit": true,
+    "entriesAtEnd": 200000
+   }
+  },
+  {
+   "side": "p",
+   "scen": "throttle",
+   "ms": 3506,
+   "res": {
+    "scenario": "S9d flag + cap filled with keys expiring over 10 s, then live writes as fast as possible for up to 6 s",
+    "first": true,
+    "fillMs": 295,
+    "liveWrites": 1,
+    "liveWritesPerSec": null,
+    "flagLostAtLiveWrite": 0,
+    "expiredEntriesPresentWhenFlagLost": "n/a (parent has no expiresAt)",
+    "secondShouldEmit": true,
+    "entriesAtEnd": 200000
+   }
+  },
+  {
+   "side": "m",
+   "scen": "ttl",
+   "ms": 515,
+   "res": {
+    "overwriteWithoutTtlNotSwept": {
+     "keys": [
+      "a",
+      "c",
+      "d"
+     ],
+     "aKept": true,
+     "bDropped": true
+    },
+    "afterClear": {
+     "size": 0,
+     "held": 0
+    },
+    "keyvTtl": {
+     "at200": true,
+     "at400": false
+    },
+    "largeRoundTrip": true
+   }
+  },
+  {
+   "side": "p",
+   "scen": "ttl",
+   "ms": 510,
+   "res": {
+    "overwriteWithoutTtlNotSwept": {
+     "keys": [
+      "b",
+      "c",
+      "d"
+     ],
+     "aKept": false,
+     "bDropped": false
+    },
+    "afterClear": {
+     "size": 0,
+     "held": 0
+    },
+    "keyvTtl": {
+     "at200": true,
+     "at400": false
+    },
+    "largeRoundTrip": true
+   }
+  }
+ ]
+}
