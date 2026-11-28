@@ -1,0 +1,27 @@
+{
+ "query": "pullRequests claude-ares #12 (jr-claude-github), unwind prLevelSuggestions, group by customAgent.id/label/deliveryStatus",
+ "rows": [
+  {
+   "_id": {
+    "label": "security",
+    "status": "sent"
+   },
+   "n": 1
+  },
+  {
+   "_id": {
+    "label": "bug",
+    "status": "sent"
+   },
+   "n": 1
+  },
+  {
+   "_id": {
+    "agent": "qa-2671-tokenguard",
+    "label": "custom_agent",
+    "status": "sent"
+   },
+   "n": 3
+  }
+ ]
+}
