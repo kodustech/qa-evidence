@@ -1,0 +1,9 @@
+observability_logs_ts, metadata.organizationId = jr-claude-github org, 2026-11-28T20:15:00Z..20:35:00Z
+count /./i = 108
+count /kody.?rules/i = 3
+count /LLM-SUCCESS|LLM-ERROR|model-failover/i = 0
+count /failed \((RATE_LIMIT|QUOTA_EXCEEDED)\)|could not be evaluated|QUOTA_EXCEEDED/i = 0
+sample /kody.?rules/i:
+   20:15:33.826 info KodyRulesService KodyRulesService.updateRuleReferences called
+   20:17:39.792 info KodyRulesShardedAgent [kody-rules-shard] prompt cache: 1 file shard(s) in 1 head group(s), 0 shared; 0 of 0 sibling(s) ran after their group's first shard
+   20:18:03.418 info ReviewOrchestratorService [AGENT] kody-rules returned 1 suggestions in 78936ms
