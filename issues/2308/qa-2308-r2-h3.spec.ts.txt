@@ -1,0 +1,123 @@
+// QA #2308 retest (PR #2754 + #2785): X2 key order, legacy CLI hashes, title/cosmetic paths, MCP update, version bump.
+import { createHash } from 'crypto';
+import { buildStack, dtoOf, newDto, proj, writeOut, ruleCompileHash, ruleContextNeedHash, VERSION } from './stack';
+import { CliKodyRulesController } from '../apps/api/src/controllers/cli/cli-kody-rules.controller';
+import { BackfillRuleDetectorsUseCase } from '@libs/kodyRules/application/use-cases/backfill-rule-detectors.use-case';
+jest.setTimeout(180000);
+const ORG = 'org-qa2308-h3';
+const MECH_EX = [{ snippet: 'console.log(student.id);', isCorrect: false }, { snippet: 'this.logger.info(student.id);', isCorrect: true }];
+const SEM_EX = [{ snippet: 'await grades.save(g);', isCorrect: false }, { snippet: 'await assertEnrolled(s); await grades.save(g);', isCorrect: true }];
+const MTEXT = 'Do not call console.log in qa2308 files; use the injected logger.';
+const rev = (ex: any[]) => ex.map((e) => ({ isCorrect: e.isCorrect, snippet: e.snippet }));
+const legacyHash = (rule: string, ex: any[]) => createHash('sha256').update(`${rule} ${JSON.stringify(ex)}`).digest('hex');
+const calls = (s: any) => s.ledger.llm.length;
+const cli = (s: any) => { const c = new CliKodyRulesController({ validateKey: async () => ({ team: { uuid: 'team-1' }, organization: { uuid: ORG }, config: { capabilities: [] } }) } as any, s.useCase as any, {} as any); (c as any).ensureKodyRulesCapability = () => undefined; return c; };
+const strip = (r: any) => { const { compileAttempt, contextNeed, detector, fileScope, ...p } = r; return p; };
+const rawSet = async (s: any, uuid: string, set: any) => {
+    const $set: any = {}; for (const [k, v] of Object.entries(set)) $set[`rules.$.${k}`] = v;
+    await s.model.collection.updateOne({ organizationId: ORG, 'rules.uuid': uuid }, { $set });
+};
+const step = async (s: any, name: string, uuid: string, fn: () => Promise<any>) => {
+    const c0 = calls(s); let err = null; try { await fn(); } catch (e: any) { err = e.message; } await s.settle();
+    const r = await s.getRule(ORG, uuid);
+    return { name, calls: calls(s) - c0, err, detector: r.detector?.pattern ?? null, attempt: r.compileAttempt && { outcome: r.compileAttempt.outcome, declineReason: r.compileAttempt.declineReason, cosmeticSource: r.compileAttempt.cosmeticSource ?? null, hashCanonical: r.compileAttempt.sourceHash === ruleCompileHash(r) }, ctxCurrent: r.contextNeed?.sourceHash === ruleContextNeedHash(r) || r.contextNeed?.source === 'author', storedExampleKeys: (r.examples || []).map((e: any) => Object.keys(e).filter((k) => k !== '_id').join(',')) };
+};
+
+describe(`qa2308 H3 (${VERSION})`, () => {
+    it('X2: CLI/web alternation with reversed example key order; legacy CLI-order hash', async () => {
+        const s = await buildStack('qa2308_h3_x2'); const c = cli(s); const out: any = { a: [], b: [], c: [] };
+        const a: any = await s.save(ORG, newDto('qa2308 x2 sem', 'In qa2308/ the grade service must check enrollment before saving.', SEM_EX)); await s.settle();
+        out.a.push({ name: 'web create', calls: calls(s) });
+        for (let i = 0; i < 3; i++) {
+            out.a.push(await step(s, `cycle ${i}: CLI PATCH same content, {isCorrect,snippet}`, a.uuid, async () => { const r = await s.getRule(ORG, a.uuid); await c.updateKodyRule({ rule: r.rule, repositoryId: 'global', examples: rev(r.examples) } as any, a.uuid, 'kodus_x'); }));
+            out.a.push(await step(s, `cycle ${i}: web full save`, a.uuid, async () => { const r = await s.getRule(ORG, a.uuid); await s.save(ORG, dtoOf(strip(r), { examples: r.examples.map((e: any) => ({ snippet: e.snippet, isCorrect: e.isCorrect })) })); }));
+        }
+        // CLI create with reversed keys, then web save
+        const c0 = calls(s); const b: any = await c.createKodyRule({ title: 'qa2308 x2 cli', rule: 'In qa2308/ attendance import must reject unknown students.', repositoryId: 'global', path: 'qa2308/**', examples: rev(SEM_EX) } as any, 'kodus_x'); await s.settle();
+        out.b.push({ name: 'CLI POST create reversed keys', calls: calls(s) - c0 });
+        out.b.push(await step(s, 'web full save after CLI create', b.uuid, async () => { const r = await s.getRule(ORG, b.uuid); await s.save(ORG, dtoOf(strip(r), { examples: r.examples.map((e: any) => ({ snippet: e.snippet, isCorrect: e.isCorrect })) })); }));
+        out.b.push(await step(s, 'CLI PATCH again reversed', b.uuid, async () => { const r = await s.getRule(ORG, b.uuid); await c.updateKodyRule({ rule: r.rule, repositoryId: 'global', examples: rev(r.examples) } as any, b.uuid, 'kodus_x'); }));
+        // legacy: stored examples in caller order and an attempt hashed with that order (pre-#2754 CLI save)
+        const m: any = await s.save(ORG, newDto('qa2308 x2 legacy', MTEXT, MECH_EX)); await s.settle();
+        const lr = await s.getRule(ORG, m.uuid);
+        await rawSet(s, m.uuid, { examples: rev(MECH_EX), 'compileAttempt.sourceHash': legacyHash(MTEXT, rev(MECH_EX)) });
+        const seeded = await s.getRule(ORG, m.uuid);
+        out.c.push({ name: 'seeded legacy', storedKeys: seeded.examples.map((e: any) => Object.keys(e).filter((k) => k !== '_id').join(',')), legacyHash: seeded.compileAttempt.sourceHash === legacyHash(MTEXT, rev(MECH_EX)), detector: lr.detector?.pattern });
+        const bf = new BackfillRuleDetectorsUseCase(s.service as any, s.compiler as any);
+        out.c.push(await step(s, 'backfill onlyMissing over legacy hash', m.uuid, async () => { await bf.execute({ organizationId: ORG, teamId: 'team-1' }, { onlyMissing: true }); }));
+        out.c.push(await step(s, 'CLI PATCH same content, same stored order', m.uuid, async () => { await c.updateKodyRule({ rule: MTEXT, repositoryId: 'global', examples: rev(MECH_EX) } as any, m.uuid, 'kodus_x'); }));
+        out.c.push(await step(s, 'web full save (canonical order) over legacy hash', m.uuid, async () => { const r = await s.getRule(ORG, m.uuid); await s.save(ORG, dtoOf(strip(r), { examples: MECH_EX })); }));
+        out.c.push(await step(s, 'CLI PATCH reversed after translation', m.uuid, async () => { await c.updateKodyRule({ rule: MTEXT, repositoryId: 'global', examples: rev(MECH_EX) } as any, m.uuid, 'kodus_x'); }));
+        out.c.push(await step(s, 'real examples edit', m.uuid, async () => { const r = await s.getRule(ORG, m.uuid); await s.save(ORG, dtoOf(strip(r), { examples: [{ snippet: 'console.log(x);', isCorrect: false }, MECH_EX[1]] })); }));
+        out.c.push(await step(s, 'unchanged save after edit', m.uuid, async () => { const r = await s.getRule(ORG, m.uuid); await s.save(ORG, dtoOf(strip(r))); }));
+        writeOut('H3-X2', out); await s.close();
+    });
+
+    it('T: title-only renames, cosmetic title disarm/re-arm', async () => {
+        const s = await buildStack('qa2308_h3_t'); const out: any[] = [];
+        const m: any = await s.save(ORG, newDto('qa2308 t mech', MTEXT, MECH_EX)); await s.settle();
+        out.push({ name: 'create', calls: calls(s), detector: (await s.getRule(ORG, m.uuid)).detector?.pattern });
+        out.push(await step(s, 'title-only rename (non-cosmetic)', m.uuid, async () => { const r = await s.getRule(ORG, m.uuid); await s.save(ORG, dtoOf(strip(r), { title: 'qa2308 t mech renamed' })); }));
+        let midDetector: any = 'n/a';
+        out.push(await step(s, 'title -> "Avoid trailing whitespace" (cosmetic)', m.uuid, async () => { const r = await s.getRule(ORG, m.uuid); await s.save(ORG, dtoOf(strip(r), { title: 'Avoid trailing whitespace' })); midDetector = (await s.getRule(ORG, m.uuid)).detector?.pattern ?? null; }));
+        out[out.length - 1].detectorRightAfterSaveReturned = midDetector;
+        out.push(await step(s, 'unchanged save with cosmetic title', m.uuid, async () => { const r = await s.getRule(ORG, m.uuid); await s.save(ORG, dtoOf(strip(r))); }));
+        out.push(await step(s, 'title back to non-cosmetic', m.uuid, async () => { const r = await s.getRule(ORG, m.uuid); await s.save(ORG, dtoOf(strip(r), { title: 'qa2308 t mech back' })); }));
+        out.push(await step(s, 'unchanged save after re-arm', m.uuid, async () => { const r = await s.getRule(ORG, m.uuid); await s.save(ORG, dtoOf(strip(r))); }));
+        // new gate-cosmetic rule: model call only for context classification, then settled
+        const g: any = await s.save(ORG, newDto('qa2308 t quotes', 'Use single quotes for strings', [])); await s.settle();
+        out.push(await step(s, 'gate-cosmetic rule: unchanged save', g.uuid, async () => { const r = await s.getRule(ORG, g.uuid); await s.save(ORG, dtoOf(strip(r))); }));
+        writeOut('H3-T', out); await s.close();
+    });
+
+    it('L: legacy cosmetic decline under the narrowed gate (one recheck, then settled)', async () => {
+        const out: any = {};
+        for (const variant of ['omits-cosmetic', 'cosmetic-false', 'null-output']) {
+            const s = await buildStack('qa2308_h3_l_' + variant.replace(/-/g, '_'));
+            const text = 'Do not call console.log in qa2308 files; it breaks the indentation of the log viewer.';
+            const r0: any = await s.save(ORG, newDto('qa2308 l legacy', text, MECH_EX)); await s.settle();
+            const r = await s.getRule(ORG, r0.uuid);
+            await rawSet(s, r0.uuid, { detector: null, compileAttempt: { sourceHash: ruleCompileHash(r), attemptedAt: new Date('2026-09-10'), outcome: 'declined', declineReason: 'cosmetic', model: 'byok' } });
+            const prompts: string[] = [];
+            s.setScript((user: string) => { prompts.push(user); if (variant === 'null-output') return null; return { mechanical: true, pattern: 'console\\.log\\s*\\(', contextNeed: 'diff-only', reason: 'call', ...(variant === 'cosmetic-false' ? { cosmetic: false } : {}) }; });
+            const seq: any[] = [];
+            for (let k = 0; k < 3; k++) seq.push(await step(s, `unchanged save ${k + 1}`, r0.uuid, async () => { const cur = await s.getRule(ORG, r0.uuid); await s.save(ORG, dtoOf(strip(cur))); }));
+            out[variant] = { seq, recheckLineInPrompt: prompts.map((p) => /previously declined as formatting/.test(p)) };
+            await s.close();
+        }
+        writeOut('H3-L', out);
+    });
+
+    it('MCP: KODUS_UPDATE_KODY_RULE unchanged vs changed', async () => {
+        const { KodyRulesTools } = await import('@libs/mcp-server/tools/kodyRules.tools');
+        const s = await buildStack('qa2308_h3_mcp'); const out: any[] = [];
+        const centralized = { resolveDirectoryGroupFolderName: async () => null, createMutationPullRequestIfEnabled: async () => ({ mode: 'direct' }), resolveRepositoryFolderName: async () => 'x', buildRuleFileName: () => 'x.yml', buildCentralizedPath: () => 'x', getCentralizedRepositoryIfEnabled: async () => null };
+        const tools = new KodyRulesTools(s.service as any, centralized as any, {} as any, s.useCase as any);
+        const upd = tools.updateKodyRule();
+        const m: any = await s.save(ORG, newDto('qa2308 mcp mech', MTEXT, MECH_EX)); await s.settle();
+        out.push({ name: 'create', calls: calls(s) });
+        const run = async (kodyRule: any) => { const res: any = await (upd as any).execute({ organizationId: ORG, ruleId: m.uuid, kodyRule }); await new Promise((r) => setTimeout(r, 150)); return res; };
+        out.push(await step(s, 'MCP update same rule text', m.uuid, () => run({ rule: MTEXT })));
+        out.push(await step(s, 'MCP update severity only', m.uuid, () => run({ severity: 'high' })));
+        out.push(await step(s, 'MCP update same examples', m.uuid, () => run({ examples: MECH_EX })));
+        out.push(await step(s, 'MCP update changed text', m.uuid, () => run({ rule: MTEXT + ' Also console.error.' })));
+        out.push(await step(s, 'MCP update same changed text again', m.uuid, () => run({ rule: MTEXT + ' Also console.error.' })));
+        writeOut('H3-MCP', out); await s.close();
+    });
+
+    it('V: settled rules across two backfill sweeps (run with DETECTOR_COMPILER_VERSION at 1 and 2)', async () => {
+        const s = await buildStack('qa2308_h3_v');
+        const ids: string[] = [];
+        for (let i = 0; i < 4; i++) ids.push(((await s.save(ORG, newDto(`qa2308 v ${i}`, `Rule ${i}: grade export must keep campus id.`, SEM_EX))) as any).uuid);
+        ids.push(((await s.save(ORG, newDto('qa2308 v mech', MTEXT, MECH_EX))) as any).uuid); await s.settle();
+        const created = calls(s);
+        // stamp every attempt with the version-1 (unsalted) hash, as stored by a pre-#2785 deploy
+        for (const u of ids) { const r = await s.getRule(ORG, u); await rawSet(s, u, { 'compileAttempt.sourceHash': legacyHash(r.rule, (r.examples || []).map((e: any) => ({ snippet: e.snippet, isCorrect: e.isCorrect }))) }); }
+        const bf = new BackfillRuleDetectorsUseCase(s.service as any, s.compiler as any);
+        const sweeps: any[] = [];
+        for (let k = 0; k < 2; k++) { const c0 = calls(s); const r = await bf.execute({ organizationId: ORG, teamId: 'team-1' }, { onlyMissing: true }); await s.settle(); sweeps.push({ calls: calls(s) - c0, processed: r.processed, skipped: r.skipped }); }
+        const mech = await s.getRule(ORG, ids[4]);
+        writeOut('H3-V', { created, sweeps, mechDetector: mech.detector?.pattern ?? null, mechFileScope: mech.fileScope ?? null });
+        await s.close();
+    });
+});
