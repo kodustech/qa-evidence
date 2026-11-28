@@ -1,0 +1,62 @@
+### C1 isolated compose env_file traps, merge 1a3904bb1 only: one API_LLM_API_KEY value per run through the same chain as pr2789-C-installer-compose-chain.txt (installer origin/main .env.example + generate-secrets + remote block, then docker compose 5.1.2 config)
+
+##### t_hash
+--- docker compose config exit 0 | warnings: 0
+    .env OK   | api container FAIL | API_LLM_API_KEY: expected 'k #frag' .env ['k #frag'] container 'k'
+RESULT .env PASS | container FAIL
+
+##### t_hash_nospace
+--- docker compose config exit 0 | warnings: 0
+    .env OK   | api container OK   | API_LLM_API_KEY: expected 'k#frag' .env ['k#frag'] container 'k#frag'
+RESULT .env PASS | container PASS
+
+##### t_dq_start
+--- docker compose config exit 1 | warnings: 0
+    failed to read <run>/harness/c/scratch/m-t_dq_start/vm/.env: line 334: unexpected character "\"" in variable name "apply suggested fix\" feature falls back to the main LLM with lower"
+    .env OK   | api container FAIL | API_LLM_API_KEY: expected '"dq-start' .env ['"dq-start'] container None
+RESULT .env PASS | container FAIL
+
+##### t_dq_wrapped
+--- docker compose config exit 0 | warnings: 0
+    .env OK   | api container FAIL | API_LLM_API_KEY: expected '"dq-wrapped"' .env ['"dq-wrapped"'] container 'dq-wrapped'
+RESULT .env PASS | container FAIL
+
+##### t_sq_start
+--- docker compose config exit 0 | warnings: 0
+    .env OK   | api container FAIL | API_LLM_API_KEY: expected "'sq-start" .env ["'sq-start"] container 'sq-start\n\n# Endpoint for API_LLM_PROVIDER (openai, openai_compatible, anthropic or\n# anthropic_compatible). Requires API_LLM_PROVIDER. When empty, openai and\n# openai_compatible use API_OPENAI_FORCE_BASE_URL; openai then defaults to\n# https://api.openai.com/v1, anthropic to its own endpoint, and\n# openai_compatible and anthropic_compatible fail without an endpoint.\n# (type: url)\nAPI_LLM_BASE_URL=\n\n# Reasoning effort for the env model: none, low, medium or high (none turns\n# reasoning off). Requires API_LLM_PROVIDER. Empty uses the model family'
+RESULT .env PASS | container FAIL
+
+##### t_sq_wrapped
+--- docker compose config exit 0 | warnings: 0
+    .env OK   | api container FAIL | API_LLM_API_KEY: expected "'sq-wrapped'" .env ["'sq-wrapped'"] container 'sq-wrapped'
+RESULT .env PASS | container FAIL
+
+##### t_lead_space
+--- docker compose config exit 0 | warnings: 0
+    .env OK   | api container FAIL | API_LLM_API_KEY: expected ' lead' .env [' lead'] container 'lead'
+RESULT .env PASS | container FAIL
+
+##### t_trail_space
+--- docker compose config exit 0 | warnings: 0
+    .env OK   | api container FAIL | API_LLM_API_KEY: expected 'trail ' .env ['trail '] container 'trail'
+RESULT .env PASS | container FAIL
+
+##### t_dollar_name
+--- docker compose config exit 0 | warnings: 9
+    .env OK   | api container FAIL | API_LLM_API_KEY: expected 'ab$cd' .env ['ab$cd'] container 'ab'
+RESULT .env PASS | container FAIL
+
+##### t_dollar_brace
+--- docker compose config exit 0 | warnings: 9
+    .env OK   | api container FAIL | API_LLM_API_KEY: expected 'ab${cd}' .env ['ab${cd}'] container 'ab'
+RESULT .env PASS | container FAIL
+
+##### t_dollar_digit
+--- docker compose config exit 0 | warnings: 0
+    .env OK   | api container OK   | API_LLM_API_KEY: expected 'p$1x' .env ['p$1x'] container 'p$1x'
+RESULT .env PASS | container PASS
+
+##### t_dollar_end
+--- docker compose config exit 0 | warnings: 0
+    .env OK   | api container OK   | API_LLM_API_KEY: expected 'abc$' .env ['abc$'] container 'abc$'
+RESULT .env PASS | container PASS
