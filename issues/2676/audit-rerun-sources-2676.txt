@@ -1,0 +1,145 @@
+
+
+===== h6-wiring.spec.ts =====
+// #2676 QA audit A2/A9: real provider read, with Azure project id and Bitbucket workspace resolved by
+// the REAL lookup methods from the REAL stored repositories config (integration_configs row exported
+// from QA Postgres; only that DB read and the auth lookup are stubbed). Live round-2 PRs (A2) and
+// pre-deploy PRs (A9), real toRecord / toRecordFromPrLevel + markAnsweredThreads.
+import * as fs from 'fs';
+jest.mock('@libs/common/utils/crypto', () => ({ encrypt: (v: string) => v, decrypt: (v: string) => v }));
+jest.mock('@libs/mcp-server/services/mcp-manager.service', () => ({ MCPManagerService: jest.fn() }));
+jest.setTimeout(300_000);
+import { GitlabService } from '@libs/platform/infrastructure/adapters/services/gitlab.service';
+import { AzureReposService } from '@libs/platform/infrastructure/adapters/services/azureRepos/azureRepos.service';
+import { AzureReposRequestHelper } from '@libs/platform/infrastructure/adapters/services/azureRepos/azure-repos-request-helper';
+import { BitbucketCloudService } from '@libs/platform/infrastructure/adapters/services/bitbucket/bitbucket-cloud.service';
+import { BitbucketService } from '@libs/platform/infrastructure/adapters/services/bitbucket.service';
+import { CodeManagementService } from '@libs/platform/infrastructure/adapters/services/codeManagement.service';
+import { AgentReviewStage } from '@libs/code-review/pipeline/stages/agent-review.stage';
+import { toRecord, toRecordFromPrLevel } from '@libs/code-review/infrastructure/adapters/services/pr-decision-store.service';
+import { PlatformType } from '@libs/core/domain/enums/platform-type.enum';
+
+const OUT = process.env.H_OUT!; const REV = process.env.H_REV!; const D = process.env.H_DATA!;
+const write = (o: any) => fs.appendFileSync(OUT, JSON.stringify({ rev: REV, ...o }) + '\n');
+const load = (f: string) => JSON.parse(fs.readFileSync(`${D}/${f}`, 'utf8'));
+const oat = { organizationId: 'qa2676-org', teamId: 'qa2676-team' };
+const warns: any[] = [];
+const lg = { warn: (x: any) => warns.push([x?.message, String(x?.error?.message ?? '')]), error: (x: any) => warns.push(['error', x?.message]), log() {}, debug() {} };
+const cfgCalls: any[] = [];
+function gitlab() { const s = Object.create(GitlabService.prototype); Object.assign(s, { logger: lg, getAuthDetails: async () => ({ authMode: 'token', accessToken: process.env.H_GL_TOKEN }) }); return s; }
+function azure() {
+    const s = Object.create(AzureReposService.prototype);
+    Object.assign(s, { logger: lg, azureReposRequestHelper: new AzureReposRequestHelper(), getAuthDetails: async () => ({ orgName: process.env.H_AZ_ORG, token: process.env.H_AZ_TOKEN }),
+        findOneByOrganizationAndTeamDataAndConfigKey: async (o: any, key: any) => { cfgCalls.push(['azure', key]); return load('repos-config-azure.json'); } });
+    return s;
+}
+function bitbucket() {
+    const impl = Object.create(BitbucketCloudService.prototype);
+    Object.assign(impl, { logger: lg, getAuthDetails: async () => ({ authMode: 'token', email: process.env.H_BB_EMAIL, appPassword: process.env.H_BB_TOKEN }),
+        findOneByOrganizationAndTeamDataAndConfigKey: async (o: any, key: any) => { cfgCalls.push(['bitbucket', key]); return load('repos-config-bitbucket.json'); } });
+    const s = Object.create(BitbucketService.prototype); Object.assign(s, { getImplementation: async () => impl, logger: lg }); return s;
+}
+const B: any = { gitlab: [gitlab, PlatformType.GITLAB], azure: [azure, PlatformType.AZURE_REPOS], bitbucket: [bitbucket, PlatformType.BITBUCKET] };
+const CASES: Array<[string, number, string]> = [
+    ['azure', 224, 'sugg-azure.json'], ['bitbucket', 24, 'sugg-bitbucket.json'], ['gitlab', 25, 'sugg-gitlab.json'],
+    ['gitlab', 15, 'old-gitlab-15.json'], ['gitlab', 12, 'old-gitlab-12.json'], ['gitlab', 2, 'old-gitlab-2.json'],
+    ['azure', 214, 'old-azure-214.json'], ['azure', 210, 'old-azure-210.json'], ['bitbucket', 8, 'old-bitbucket-8.json'], ['bitbucket', 5, 'old-bitbucket-5.json'],
+];
+for (const [p, pr, file] of CASES) it(`${p} ${pr}`, async () => {
+    warns.length = 0; cfgCalls.length = 0;
+    const data = load(file);
+    const [build, type] = B[p];
+    const svc = build();
+    const cms = Object.create(CodeManagementService.prototype);
+    Object.assign(cms, { logger: lg, platformIntegrationFactory: { getCodeManagementService: () => svc } });
+    const repository = data.repository;
+    const answered = await cms.getAnsweredReviewThreadRootIds({ organizationAndTeamData: oat, repository, prNumber: pr }, type);
+    const history = [
+        ...data.rows.filter((x: any) => x.deliveryStatus === 'sent').map((x: any) => toRecord(x)),
+        ...(data.prLevel ?? []).filter((x: any) => x.deliveryStatus === 'sent').map((x: any) => toRecordFromPrLevel(x)),
+    ];
+    const stage = Object.create(AgentReviewStage.prototype);
+    Object.assign(stage, { codeManagementService: cms, logger: lg });
+    const marked = await (stage as any).markAnsweredThreads({ organizationAndTeamData: oat, repository, pullRequest: { number: pr }, platformType: type }, history);
+    write({ provider: p, pr, file, answered: answered ? [...answered] : null, cfgCalls: [...cfgCalls], warns: [...warns],
+        records: marked.map((r: any) => ({ id: r.suggestionId, commentId: r.commentId, prLevel: !r.relevantFile, answered: !!r.answered })) });
+});
+
+
+===== h7-audit.spec.ts =====
+// #2676 QA audit A3/A4/A5/A6/A7/A8 at the deployed code. Real inputs only: #2663 records with their
+// round-1 code (8cb2485b9) and round-2/3 findings with their code (aacad5506); live QA records via
+// toRecord. Model = DeepSeek V4.1 Flash via LiteLLM (the check forces effort low).
+import * as fs from 'fs';
+jest.mock('@libs/common/utils/crypto', () => ({ encrypt: (v: string) => v, decrypt: (v: string) => v }));
+jest.setTimeout(900_000);
+import { LLM } from '@libs/llm/llm';
+import * as RC from '@libs/code-review/infrastructure/agents/engine/repeat-check';
+import { contentSimilarity } from '@libs/code-review/infrastructure/agents/engine/dedup-prompt';
+import { toRecord } from '@libs/code-review/infrastructure/adapters/services/pr-decision-store.service';
+const OUT = process.env.H_OUT!; const REV = process.env.H_REV!; const D = process.env.H_DATA!;
+const write = (o: any) => fs.appendFileSync(OUT, JSON.stringify({ rev: REV, ...o }) + '\n');
+const load = (f: string) => JSON.parse(fs.readFileSync(`${D}/${f}`, 'utf8'));
+const M = load('a-model-inputs.json');
+const slot: any = { provider: 'openai_compatible', apiKey: process.env.H_LLM_KEY, baseURL: process.env.H_LLM_URL, model: 'opencode_go/deepseek-v4.1-flash', reasoningEffort: 'medium' };
+const realRun = LLM.run.bind(LLM);
+let mode: 'real' | 'abort' = 'real';
+let calls: any[] = [];
+beforeAll(() => jest.spyOn(LLM, 'run').mockImplementation(async (a: any) => {
+    const n = (a.user.match(/<Finding n=/g) || []).length;
+    const t0 = Date.now();
+    if (mode === 'abort') { calls.push({ batch: n, timeoutMs: a.timeoutMs }); const e: any = new Error('This operation was aborted'); e.name = 'AbortError'; throw e; }
+    try { const o = await realRun(a); calls.push({ batch: n, ms: Date.now() - t0, effort: a.byokConfig?.reasoningEffort, timeoutMs: a.timeoutMs, out: o }); return o; }
+    catch (e: any) { calls.push({ batch: n, ms: Date.now() - t0, effort: a.byokConfig?.reasoningEffort, error: String(e?.message ?? e) }); throw e; }
+}));
+const summ = (r: any) => ({ model: r.model, kept: r.kept.map((f: any) => f.id), repeats: r.repeats.map((x: any) => [x.finding.id, x.earlier.suggestionId]), reversals: (r.reversals ?? []).map((x: any) => [x.finding.id, x.earlier.suggestionId]), withheld: r.withheld.map((f: any) => f.id), revisions: r.revisions.map((x: any) => [x.finding.id, x.earlier.suggestionId]) });
+const run = async (name: string, findings: any[], history: any[], extra: any = {}) => {
+    calls = [];
+    const t0 = Date.now();
+    const r = await RC.checkRepeats(findings, history, { organizationId: 'qa2676', teamId: 't', byokConfig: slot, prNumber: 1 });
+    write({ case: name, ms: Date.now() - t0, ...summ(r), calls, candidates: findings.map((f: any) => [f.id, RC.repeatCandidates(f, history).map((h: any) => h.suggestionId)]), ...extra });
+};
+
+// A4
+const withLink = { ...M.reversal, revisesSuggestionId: 'kodus-2663-r4658004920' };
+const noLink = { ...M.reversal }; delete (noLink as any).revisesSuggestionId;
+for (const n of [1, 2, 3]) it(`A4 reversal with link ${n}`, async () => { mode = 'real'; await run(`A4-link-${n}`, [withLink], M.history); });
+for (const n of [1, 2, 3]) it(`A4 reversal without link ${n}`, async () => { mode = 'real'; await run(`A4-nolink-${n}`, [noLink], M.history); });
+
+// A5 + A3 (live QA records)
+const qa = (p: string) => load(`sugg-${p}.json`);
+const round1 = (p: string, before: string) => qa(p).rows.filter((s: any) => s.deliveryStatus === 'sent' && s.createdAt < before).map((s: any) => toRecord(s));
+const asFinding = (s: any) => ({ id: s.id, label: s.label, relevantFile: s.relevantFile, relevantLinesStart: s.relevantLinesStart, relevantLinesEnd: s.relevantLinesEnd, suggestionContent: s.suggestionContent, existingCode: s.existingCode, revisesSuggestionId: s.revisesSuggestionId });
+const glF = asFinding(qa('gitlab').rows.find((s: any) => s.id.startsWith('5f405cd0')));
+const azF = asFinding(qa('azure').rows.find((s: any) => s.id.startsWith('0ba7e4f0')));
+const glH = round1('gitlab', '2026-11-28T18:51:00Z');
+const azH = round1('azure', '2026-11-28T18:51:00Z');
+const ghH = round1('github', '2026-11-28T18:51:00Z');
+it('A3 applied records and cross-file candidates', () => {
+    const applied = (h: any[]) => h.filter((r) => r.outcome === 'implemented').map((r) => ({ id: r.suggestionId, improvedCode: r.improvedCode ?? null }));
+    const sim = (f: any, h: any[]) => h.map((r) => [r.suggestionId, Number(contentSimilarity(f, r).toFixed(3))]);
+    write({ case: 'A3', applied: { github: applied(ghH), gitlab: applied(glH), azure: applied(azH) },
+        candidates: { 'gitlab-5f405cd0': RC.repeatCandidates(glF as any, glH).map((h: any) => h.suggestionId), 'azure-0ba7e4f0': RC.repeatCandidates(azF as any, azH).map((h: any) => h.suggestionId),
+            'gitlab-5f405cd0-vs-github-history': RC.repeatCandidates({ ...glF, relevantFile: 'qa2676/billing/monthly-billing.job.ts' } as any, ghH).map((h: any) => h.suggestionId) },
+        similarity: { gitlab: sim(glF, glH), azure: sim(azF, azH) } });
+});
+for (const n of [1, 2]) it(`A5 gitlab consequence ${n}`, async () => { mode = 'real'; await run(`A5-gitlab-${n}`, [glF], glH); });
+for (const n of [1, 2]) it(`A5 azure consequence ${n}`, async () => { mode = 'real'; await run(`A5-azure-${n}`, [azF], azH); });
+
+// A6
+for (const n of [1, 2, 3]) it(`A6 batch of 10 ${n}`, async () => { mode = 'real'; await run(`A6-batch10-${n}`, M.batch10, M.history); });
+
+// A7
+it('A7 #2663 trio, no verdict', async () => {
+    mode = 'abort';
+    const trio = M.batch10.filter((f: any) => ['r4658108037', 'r4658107893', 'r4658108714'].includes(f.id)).map((f: any) => (f.id === 'r4658108037' ? { ...f, revisesSuggestionId: 'kodus-2663-r4658004920' } : f));
+    await run('A7-trio-abort', trio, M.history);
+});
+
+// A8
+it('A8 linked finding in another file, no shared identifier, low similarity', () => {
+    const rec = glH.find((r: any) => r.outcome === 'implemented');
+    const f = { id: 'linked-elsewhere', label: 'bug', relevantFile: 'qa2676/reports/attendance.ts', relevantLinesStart: 3, relevantLinesEnd: 4, existingCode: 'return rows.map((r) => r.day);', suggestionContent: 'The attendance export now emits the weekday name, so the CSV parser downstream reads a header row as data.', revisesSuggestionId: rec.suggestionId };
+    const c = RC.repeatCandidates(f as any, glH).map((h: any) => h.suggestionId);
+    write({ case: 'A8', linked: rec.suggestionId, similarity: Number(contentSimilarity(f, rec).toFixed(3)), candidates: c, included: c.includes(rec.suggestionId) });
+});
