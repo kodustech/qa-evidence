@@ -1,0 +1,477 @@
+[
+ {
+  "_id": "6b0b3378fdde263605aff3f1",
+  "timestamp": "2026-11-28T20:03:04.302Z",
+  "level": "warn",
+  "message": "Bitbucket Cloud integration refused",
+  "component": "BitbucketCloudService",
+  "correlationId": "2a0723bc-66d7-470c-b37a-4e65e9e3281a",
+  "correlationIdSynthetic": true,
+  "tenantId": "4db31794-b43d-4b8a-8e3f-33f304c4f86d",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "BitbucketCloudService",
+   "level": "warn",
+   "organizationId": "4db31794-b43d-4b8a-8e3f-33f304c4f86d",
+   "teamId": "d606dddd-70f8-4dcb-988b-f9e32eb30575",
+   "tenantId": "4db31794-b43d-4b8a-8e3f-33f304c4f86d"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "organizationId": "4db31794-b43d-4b8a-8e3f-33f304c4f86d",
+    "teamId": "d606dddd-70f8-4dcb-988b-f9e32eb30575"
+   },
+   "host": null,
+   "reason": "Bitbucket Cloud did not accept the credentials (401). Check the token and try again.",
+   "component": "BitbucketCloudService",
+   "organizationId": "4db31794-b43d-4b8a-8e3f-33f304c4f86d",
+   "teamId": "d606dddd-70f8-4dcb-988b-f9e32eb30575",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-11-28T20:03:04.302Z"
+ },
+ {
+  "_id": "6b0b3378fdde263605aff3f2",
+  "timestamp": "2026-11-28T20:03:04.315Z",
+  "level": "warn",
+  "message": "[400] Bad Request: Bitbucket Cloud did not accept the credentials (401). Check the token and try again.",
+  "component": "ExceptionsFilter",
+  "correlationId": "99839da3-2494-47c8-a452-dde2c692e49d",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "warn",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 400,
+   "requestId": "3dbe02bf-2a01-4662-aac5-c720fcc56cbe",
+   "exceptionType": "BadRequestException",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "BadRequestException",
+   "message": "Bitbucket Cloud did not accept the credentials (401). Check the token and try again.",
+   "stack": "BadRequestException: Bitbucket Cloud did not accept the credentials (401). Check the token and try again.\n    at toIntegrationLinkError (/usr/src/app/libs/platform/infrastructure/adapters/services/integration-link-error.ts:227:22)\n    at BitbucketCloudService.authenticateWithToken (/usr/src/app/libs/platform/infrastructure/adapters/services/bitbucket/bitbucket-cloud.service.ts:4292:53)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at BitbucketCloudService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/bitbucket/bitbucket-cloud.service.ts:3375:23)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T20:03:04.315Z"
+ },
+ {
+  "_id": "6b0b337bfdde263605aff3f5",
+  "timestamp": "2026-11-28T20:03:04.950Z",
+  "level": "warn",
+  "message": "[400] Bad Request: A token is required to connect Bitbucket Cloud",
+  "component": "ExceptionsFilter",
+  "correlationId": "9edf9ac4-2105-4dbe-9f85-670126c3039f",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "warn",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 400,
+   "requestId": "18887a29-4cc3-481d-8670-ff41f5e64f50",
+   "exceptionType": "BadRequestException",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "BadRequestException",
+   "message": "A token is required to connect Bitbucket Cloud",
+   "stack": "BadRequestException: A token is required to connect Bitbucket Cloud\n    at BitbucketCloudService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/bitbucket/bitbucket-cloud.service.ts:3393:23)\n    at BitbucketService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/bitbucket.service.ts:672:21)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T20:03:04.950Z"
+ },
+ {
+  "_id": "6b0b337bfdde263605aff3f6",
+  "timestamp": "2026-11-28T20:03:05.581Z",
+  "level": "warn",
+  "message": "[400] Bad Request: Authenticating on Bitbucket via OAuth not implemented",
+  "component": "ExceptionsFilter",
+  "correlationId": "f6af138e-8392-4f09-a30b-618413e0b015",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "warn",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 400,
+   "requestId": "2ff36455-41ab-4cdd-ac07-8e1d6968483b",
+   "exceptionType": "BadRequestException",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "BadRequestException",
+   "message": "Authenticating on Bitbucket via OAuth not implemented",
+   "stack": "BadRequestException: Authenticating on Bitbucket via OAuth not implemented\n    at BitbucketCloudService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/bitbucket/bitbucket-cloud.service.ts:3367:23)\n    at BitbucketService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/bitbucket.service.ts:672:21)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T20:03:05.581Z"
+ },
+ {
+  "_id": "6b0b337bfdde263605aff3f3",
+  "timestamp": "2026-11-28T20:03:06.515Z",
+  "level": "warn",
+  "message": "Bitbucket Data Center integration refused",
+  "component": "BitbucketDataCenterService",
+  "correlationId": "b50b0d8f-1f4a-4109-be6c-fb14a2b56cf2",
+  "correlationIdSynthetic": true,
+  "tenantId": "4db31794-b43d-4b8a-8e3f-33f304c4f86d",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "BitbucketDataCenterService",
+   "level": "warn",
+   "organizationId": "4db31794-b43d-4b8a-8e3f-33f304c4f86d",
+   "teamId": "d606dddd-70f8-4dcb-988b-f9e32eb30575",
+   "tenantId": "4db31794-b43d-4b8a-8e3f-33f304c4f86d"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "organizationId": "4db31794-b43d-4b8a-8e3f-33f304c4f86d",
+    "teamId": "d606dddd-70f8-4dcb-988b-f9e32eb30575"
+   },
+   "host": "https://asking-biblical-greater-grew.trycloudflare.com/gl-401",
+   "reason": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+   "component": "BitbucketDataCenterService",
+   "organizationId": "4db31794-b43d-4b8a-8e3f-33f304c4f86d",
+   "teamId": "d606dddd-70f8-4dcb-988b-f9e32eb30575",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-11-28T20:03:06.515Z"
+ },
+ {
+  "_id": "6b0b337bfdde263605aff3f7",
+  "timestamp": "2026-11-28T20:03:06.516Z",
+  "level": "warn",
+  "message": "[400] Bad Request: Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+  "component": "ExceptionsFilter",
+  "correlationId": "538a7e44-f076-4e7a-a0e6-e93f5b526c35",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "warn",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 400,
+   "requestId": "a83bc1d4-f08e-445b-b356-82664c5db129",
+   "exceptionType": "BadRequestException",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "BadRequestException",
+   "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+   "stack": "BadRequestException: Bitbucket Data Center did not accept the credentials (401). Check the token and try again.\n    at toIntegrationLinkError (/usr/src/app/libs/platform/infrastructure/adapters/services/integration-link-error.ts:227:22)\n    at BitbucketDataCenterService.authenticateWithToken (/usr/src/app/libs/platform/infrastructure/adapters/services/bitbucket/bitbucket-data-center.service.ts:325:53)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at BitbucketDataCenterService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/bitbucket/bitbucket-data-center.service.ts:3482:25)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T20:03:06.516Z"
+ },
+ {
+  "_id": "6b0b337bfdde263605aff3f4",
+  "timestamp": "2026-11-28T20:03:07.411Z",
+  "level": "error",
+  "message": "Failed to create Bitbucket Data Center integration",
+  "component": "BitbucketDataCenterService",
+  "correlationId": "33eca370-2867-497c-ad3e-1aa727cadf12",
+  "correlationIdSynthetic": true,
+  "tenantId": "4db31794-b43d-4b8a-8e3f-33f304c4f86d",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "BitbucketDataCenterService",
+   "level": "error",
+   "organizationId": "4db31794-b43d-4b8a-8e3f-33f304c4f86d",
+   "teamId": "d606dddd-70f8-4dcb-988b-f9e32eb30575",
+   "tenantId": "4db31794-b43d-4b8a-8e3f-33f304c4f86d"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "organizationId": "4db31794-b43d-4b8a-8e3f-33f304c4f86d",
+    "teamId": "d606dddd-70f8-4dcb-988b-f9e32eb30575"
+   },
+   "host": "https://asking-biblical-greater-grew.trycloudflare.com/gl-500",
+   "component": "BitbucketDataCenterService",
+   "organizationId": "4db31794-b43d-4b8a-8e3f-33f304c4f86d",
+   "teamId": "d606dddd-70f8-4dcb-988b-f9e32eb30575",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "AxiosError",
+   "message": "Request failed with status code 500",
+   "stack": "AxiosError: Request failed with status code 500\n    at settle (/usr/src/app/node_modules/axios/dist/node/axios.cjs:2090:12)\n    at IncomingMessage.handleStreamEnd (/usr/src/app/node_modules/axios/dist/node/axios.cjs:3788:11)\n    at IncomingMessage.emit (node:events:531:35)\n    at endReadableNT (node:internal/streams/readable:1698:12)\n    at processTicksAndRejections (node:internal/process/task_queues:89:21)\n    at Axios.request (/usr/src/app/node_modules/axios/dist/node/axios.cjs:5133:41)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at BitbucketDataCenterService.authenticateWithToken (/usr/src/app/libs/platform/infrastructure/adapters/services/bitbucket/bitbucket-data-center.service.ts:279:27)\n    at BitbucketDataCenterService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/bitbucket/bitbucket-data-center.service.ts:3482:25)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T20:03:07.411Z"
+ },
+ {
+  "_id": "6b0b337bfdde263605aff3f8",
+  "timestamp": "2026-11-28T20:03:07.413Z",
+  "level": "error",
+  "message": "[500] Internal Server Error: An unexpected error occurred",
+  "component": "ExceptionsFilter",
+  "correlationId": "f7444192-898c-4e83-9c35-8111e11d0b55",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "error",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 500,
+   "requestId": "858a33cb-9bb4-4775-833b-07b8137ea287",
+   "exceptionType": "AxiosError",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "AxiosError",
+   "message": "Request failed with status code 500",
+   "stack": "AxiosError: Request failed with status code 500\n    at settle (/usr/src/app/node_modules/axios/dist/node/axios.cjs:2090:12)\n    at IncomingMessage.handleStreamEnd (/usr/src/app/node_modules/axios/dist/node/axios.cjs:3788:11)\n    at IncomingMessage.emit (node:events:531:35)\n    at endReadableNT (node:internal/streams/readable:1698:12)\n    at processTicksAndRejections (node:internal/process/task_queues:89:21)\n    at Axios.request (/usr/src/app/node_modules/axios/dist/node/axios.cjs:5133:41)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at BitbucketDataCenterService.authenticateWithToken (/usr/src/app/libs/platform/infrastructure/adapters/services/bitbucket/bitbucket-data-center.service.ts:279:27)\n    at BitbucketDataCenterService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/bitbucket/bitbucket-data-center.service.ts:3482:25)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T20:03:07.413Z"
+ },
+ {
+  "_id": "6b0b337efdde263605aff402",
+  "timestamp": "2026-11-28T20:03:08.040Z",
+  "level": "warn",
+  "message": "Bitbucket Data Center integration refused",
+  "component": "BitbucketDataCenterService",
+  "correlationId": "37bb0011-6c3a-42b8-a4a0-5e8ad293d22e",
+  "correlationIdSynthetic": true,
+  "tenantId": "4db31794-b43d-4b8a-8e3f-33f304c4f86d",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "BitbucketDataCenterService",
+   "level": "warn",
+   "organizationId": "4db31794-b43d-4b8a-8e3f-33f304c4f86d",
+   "teamId": "d606dddd-70f8-4dcb-988b-f9e32eb30575",
+   "tenantId": "4db31794-b43d-4b8a-8e3f-33f304c4f86d"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "organizationId": "4db31794-b43d-4b8a-8e3f-33f304c4f86d",
+    "teamId": "d606dddd-70f8-4dcb-988b-f9e32eb30575"
+   },
+   "host": "asking-biblical-greater-grew.trycloudflare.com/gl-401",
+   "reason": "Include https:// in the Bitbucket Data Center URL, for example https://bitbucket.example.com.",
+   "component": "BitbucketDataCenterService",
+   "organizationId": "4db31794-b43d-4b8a-8e3f-33f304c4f86d",
+   "teamId": "d606dddd-70f8-4dcb-988b-f9e32eb30575",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-11-28T20:03:08.040Z"
+ },
+ {
+  "_id": "6b0b337efdde263605aff403",
+  "timestamp": "2026-11-28T20:03:08.042Z",
+  "level": "warn",
+  "message": "[400] Bad Request: Include https:// in the Bitbucket Data Center URL, for example https://bitbucket.example.com.",
+  "component": "ExceptionsFilter",
+  "correlationId": "dcc46893-e34a-4734-9d7c-e61578628675",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "warn",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 400,
+   "requestId": "f13fc79d-7ec0-4ac2-9394-36975c8f26c2",
+   "exceptionType": "BadRequestException",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "BadRequestException",
+   "message": "Include https:// in the Bitbucket Data Center URL, for example https://bitbucket.example.com.",
+   "stack": "BadRequestException: Include https:// in the Bitbucket Data Center URL, for example https://bitbucket.example.com.\n    at BitbucketDataCenterService.authenticateWithToken (/usr/src/app/libs/platform/infrastructure/adapters/services/bitbucket/bitbucket-data-center.service.ts:266:23)\n    at BitbucketDataCenterService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/bitbucket/bitbucket-data-center.service.ts:3482:36)\n    at BitbucketService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/bitbucket.service.ts:672:21)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)"
+  },
+  "createdAt": "2026-11-28T20:03:08.042Z"
+ },
+ {
+  "_id": "6b0b337efdde263605aff404",
+  "timestamp": "2026-11-28T20:03:08.670Z",
+  "level": "warn",
+  "message": "[400] Bad Request: Bitbucket Cloud authenticates with a token, not a username and password",
+  "component": "ExceptionsFilter",
+  "correlationId": "1c5b6ead-d1e1-4228-9249-682ce4abcb78",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "warn",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 400,
+   "requestId": "3331e00f-fe43-4651-a702-486476e8263d",
+   "exceptionType": "BadRequestException",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "BadRequestException",
+   "message": "Bitbucket Cloud authenticates with a token, not a username and password",
+   "stack": "BadRequestException: Bitbucket Cloud authenticates with a token, not a username and password\n    at BitbucketCloudService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/bitbucket/bitbucket-cloud.service.ts:3386:23)\n    at BitbucketService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/bitbucket.service.ts:672:21)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T20:03:08.670Z"
+ },
+ {
+  "_id": "6b0b337efdde263605aff405",
+  "timestamp": "2026-11-28T20:03:10.512Z",
+  "level": "warn",
+  "message": "[400] Bad Request: NO_REPOSITORIES",
+  "component": "ExceptionsFilter",
+  "correlationId": "e4ccf6c0-c622-438e-b946-0af28023ff38",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "warn",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 400,
+   "requestId": "8b2c9b51-4ee3-4bd9-9d08-8f51a19d026e",
+   "exceptionType": "BadRequestException",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "BadRequestException",
+   "message": "NO_REPOSITORIES",
+   "stack": "BadRequestException: NO_REPOSITORIES\n    at AzureReposService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/azureRepos/azureRepos.service.ts:3187:27)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T20:03:10.512Z"
+ },
+ {
+  "_id": "6b0b3381fdde263605aff40c",
+  "timestamp": "2026-11-28T20:03:11.146Z",
+  "level": "warn",
+  "message": "[400] Bad Request: Authenticating on Azure Devops Repos via OAuth not implemented",
+  "component": "ExceptionsFilter",
+  "correlationId": "16f2042f-f8fb-4953-bebe-c9cae399c0aa",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "warn",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 400,
+   "requestId": "90c3ba80-6481-48b5-9b3f-eaf14e6e2e45",
+   "exceptionType": "BadRequestException",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "BadRequestException",
+   "message": "Authenticating on Azure Devops Repos via OAuth not implemented",
+   "stack": "BadRequestException: Authenticating on Azure Devops Repos via OAuth not implemented\n    at AzureReposService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/azureRepos/azureRepos.service.ts:3171:23)\n    at CodeManagementService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/codeManagement.service.ts:528:38)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:57)\n    at CodeManagementController.authIntegrationToken (/usr/src/app/apps/api/src/controllers/codeManagement.controller.ts:208:46)\n    at /usr/src/app/node_modules/@nestjs/core/router/router-execution-context.js:38:29\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)"
+  },
+  "createdAt": "2026-11-28T20:03:11.146Z"
+ },
+ {
+  "_id": "6b0b3381fdde263605aff40e",
+  "timestamp": "2026-11-28T20:03:11.856Z",
+  "level": "warn",
+  "message": "[400] Bad Request: NO_REPOSITORIES",
+  "component": "ExceptionsFilter",
+  "correlationId": "31b10edf-94b7-4fce-8d37-4adcd17d8742",
+  "correlationIdSynthetic": true,
+  "tenantId": "unknown",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ExceptionsFilter",
+   "level": "warn",
+   "organizationId": "unknown",
+   "teamId": "unknown",
+   "tenantId": "unknown"
+  },
+  "attributes": {
+   "path": "/code-management/auth-integration",
+   "method": "POST",
+   "status": 400,
+   "requestId": "9aafc164-edd0-468d-81aa-b9a6fb448e07",
+   "exceptionType": "BadRequestException",
+   "component": "ExceptionsFilter",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "BadRequestException",
+   "message": "NO_REPOSITORIES",
+   "stack": "BadRequestException: NO_REPOSITORIES\n    at AzureReposService.createAuthIntegration (/usr/src/app/libs/platform/infrastructure/adapters/services/azureRepos/azureRepos.service.ts:3187:27)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at CreateIntegrationUseCase.execute (/usr/src/app/libs/platform/application/use-cases/codeManagement/create-integration.use-case.ts:54:24)"
+  },
+  "createdAt": "2026-11-28T20:03:11.856Z"
+ }
+]
