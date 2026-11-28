@@ -1,0 +1,70 @@
+{
+ "scenario": "S2",
+ "rev": "before",
+ "variant": "full",
+ "run": "S2-full-before-110ccd",
+ "shas": {
+  "F": "4d8a4b269a",
+  "I": "f8cb9b115c",
+  "J": "e379cefa03"
+ },
+ "job_row": "COMPLETED\tPERMANENT\tWorkflow job 2d0ba7e3-d220-4ff6-9c70-7451d09138cb timeout after 4000ms\tDONE\t\t2026-11-28 18:34:06.289",
+ "job_at_timeout": "FAILED\tPERMANENT\tWorkflow job 2d0ba7e3-d220-4ff6-9c70-7451d09138cb timeout after 4000ms\tCLONING",
+ "graph": {
+  "nodes": [
+   "src/archive.ts::archiveStudent",
+   "src/billing.ts::lateFee",
+   "src/students.ts::StudentService",
+   "src/students.ts::StudentService.enroll",
+   "src/students.ts::StudentService.totalTuition",
+   "src/unchanged.ts::schoolTerm"
+  ],
+  "edges": 13
+ },
+ "repo_row": "ready\tF\t6\t13",
+ "jobs": [
+  "2d0ba7e3-d220-4ff6-9c70-7451d09138cb\tAST_GRAPH_BUILD\tCOMPLETED\tWorkflow job 2d0ba7e3-d220-4ff6-9c70-7451d09138cb timeout after 4000ms"
+ ],
+ "leases_left": "[{\"_id\":\"11111111-1111-4111-8111-111111111111:37d3e483-789d-445a-b0f0-d7e134b3e083:graph:2d0ba7e3-d220-4ff6-9c70-7451d09138cb\",\"leaseCount\":1,\"state\":\"READY\",\"sandboxId\":\"fk75105x16lpy\"}]",
+ "sandboxes": {
+  "fk75105x16lpy": "running"
+ },
+ "timeline": [
+  "2026-11-28T21:33:54.184Z setup#75081 \u00a7 setup.done {\"db\": \"qs2_before_110ccd\", \"repo\": \"37d3e483-789d-445a-b0f0-d7e134b3e083\"}",
+  "2026-11-28T21:33:57.279Z enq#75094 debug Workflow job created",
+  "2026-11-28T21:33:57.284Z enq#75094 \u00a7 job.enqueued {\"jobId\": \"2d0ba7e3-d220-4ff6-9c70-7451d09138cb\", \"type\": \"AST_GRAPH_BUILD\", \"payload\": {}}",
+  "2026-11-28T21:34:00.577Z W1#75105 \u00a7 amqp.delivery {\"q\": \"ast_graph_build\", \"jobId\": \"2d0ba7e3-d220-4ff6-9c70-7451d09138cb\", \"retry\": 0}",
+  "2026-11-28T21:34:00.578Z W1#75105 \u00a7 ready {\"queues\": \"both\"}",
+  "2026-11-28T21:34:00.590Z W1#75105 info [AST-GRAPH-JOB] Starting build for org/athena",
+  "2026-11-28T21:34:00.597Z W1#75105 info [AST-GRAPH-JOB] Auth resolved for org/athena (1ms)",
+  "2026-11-28T21:34:00.600Z W1#75105 info SandboxLeaseManager: acquire prKey=\"11111111-1111-4111-8111-111111111111:37d3e483-789d-445a-b0f0-d7e134b3e083:graph:2d0ba7e3-d220-4ff6-9c70-7451d09138cb\" consumer=\"graph-build\"",
+  "2026-11-28T21:34:00.617Z W1#75105 info SandboxLeaseManager: creator path \u2014 creating sandbox prKey=\"11111111-1111-4111-8111-111111111111:37d3e483-789d-445a-b0f0-d7e134b3e083:graph:2d0ba7e3-d220-4ff6-9c70-7451d09138cb\" consumer=\"graph-build\"",
+  "2026-11-28T21:34:00.618Z W1#75105 \u00a7 provider.create.start {\"id\": \"fk75105x16lpy\"}",
+  "2026-11-28T21:34:00.618Z W1#75105 \u00a7 barrier.reached {\"point\": \"create\"}",
+  "2026-11-28T21:34:04.594Z W1#75105 error [AST-GRAPH-JOB] Build FAILED for org/athena after 4001ms \u2014 Job aborted by parent signal !! JobAbortedError: Job aborted by parent signal",
+  "2026-11-28T21:34:04.619Z W1#75105 error Job 2d0ba7e3-d220-4ff6-9c70-7451d09138cb marked as FAILED due to timeout !! Error: Workflow job 2d0ba7e3-d220-4ff6-9c70-7451d09138cb timeout after 4000ms",
+  "2026-11-28T21:34:04.619Z W1#75105 error Failed to process workflow job !! Error: Workflow job 2d0ba7e3-d220-4ff6-9c70-7451d09138cb timeout after 4000ms",
+  "2026-11-28T21:34:04.624Z W1#75105 info Job marked as FAILED after processing error",
+  "2026-11-28T21:34:04.627Z W1#75105 \u00a7 consumer.threw {\"jobId\": \"2d0ba7e3-d220-4ff6-9c70-7451d09138cb\", \"err\": \"Error: Workflow job 2d0ba7e3-d220-4ff6-9c70-7451d09138cb timeout after 4000ms\", \"ms\": 4050}",
+  "2026-11-28T21:34:04.627Z W1#75105 warn Message processing failed, retrying (1/5)",
+  "2026-11-28T21:34:04.628Z W1#75105 \u00a7 amqp.republish {\"ex\": \"workflow.exchange.delayed\", \"retry\": 1, \"delay\": 57634}",
+  "2026-11-28T21:34:05.846Z orch# \u00a7 go {\"target\": \"W1\", \"point\": \"create\"}",
+  "2026-11-28T21:34:05.847Z W1#75105 \u00a7 barrier.released {\"point\": \"create\"}",
+  "2026-11-28T21:34:05.917Z W1#75105 \u00a7 provider.create.done {\"id\": \"fk75105x16lpy\", \"head\": \"4d8a4b269a\"}",
+  "2026-11-28T21:34:05.933Z W1#75105 info SandboxLeaseManager: sandbox READY prKey=\"11111111-1111-4111-8111-111111111111:37d3e483-789d-445a-b0f0-d7e134b3e083:graph:2d0ba7e3-d220-4ff6-9c70-7451d09138cb\" consumer=\"graph-build\" leaseId=\"fd4e70ef-1b11-4752-b85f-d67d",
+  "2026-11-28T21:34:05.936Z W1#75105 info [AST-GRAPH-JOB] Sandbox ready for org/athena (5337ms)",
+  "2026-11-28T21:34:05.950Z W1#75105 \u00a7 exec {\"id\": \"fk75105x16lpy\", \"cmd\": \"git -C $RUN/sbx/fk75105x16lpy rev-parse HEAD\", \"exit\": 0}",
+  "2026-11-28T21:34:05.951Z W1#75105 info [AST-GRAPH-JOB] HEAD sha resolved: 4d8a4b26 for org/athena",
+  "2026-11-28T21:34:05.955Z W1#75105 info [AST-GRAPH] Starting full build for repo 37d3e483-789d-445a-b0f0-d7e134b3e083",
+  "2026-11-28T21:34:06.201Z W1#75105 \u00a7 exec {\"id\": \"fk75105x16lpy\", \"cmd\": \"which kodus-graph 2>/dev/null && kodus-graph --version 2>/dev/null || true\", \"exit\": 0}",
+  "2026-11-28T21:34:06.202Z W1#75105 info [KODUS-GRAPH] Version 0.3.0 already installed, skipping",
+  "2026-11-28T21:34:06.202Z W1#75105 info [AST-GRAPH] kodus-graph installed (246ms)",
+  "2026-11-28T21:34:06.202Z W1#75105 \u00a7 cli.parse.start {\"id\": \"fk75105x16lpy\", \"cmd\": \"export PATH=\\\"$HOME/.bun/bin:$PATH\\\" 2>/dev/null || true && cd $RUN/sbx/fk75105x16lpy && mkdir -p '.kodus-graph' && kodus-graph parse --all --repo-dir . --out '.k\"}",
+  "2026-11-28T21:34:06.281Z W1#75105 \u00a7 cli.parse.done {\"id\": \"fk75105x16lpy\", \"exit\": 0}",
+  "2026-11-28T21:34:06.281Z W1#75105 info [AST-GRAPH] Parse completed (79ms)",
+  "2026-11-28T21:34:06.282Z W1#75105 info [AST-GRAPH] Graph read from sandbox (0ms): 6 nodes, 13 edges",
+  "2026-11-28T21:34:06.288Z W1#75105 info [AST-GRAPH] DB persist completed (6ms)",
+  "2026-11-28T21:34:06.289Z W1#75105 info [AST-GRAPH] Full build COMPLETE for repo 37d3e483-789d-445a-b0f0-d7e134b3e083 in 335ms \u2014 6 nodes, 13 edges",
+  "2026-11-28T21:34:06.292Z W1#75105 info [AST-GRAPH-JOB] Build COMPLETED for org/athena in 5703ms"
+ ]
+}
