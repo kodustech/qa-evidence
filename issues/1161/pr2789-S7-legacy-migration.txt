@@ -1,0 +1,1022 @@
+##### S7 pre_a (m)
+--- config BEFORE
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+KODUS_INSTALLER_PATH=/nonexistent
+API_OPEN_AI_API_KEY=fake-gemini-legacy
+API_OPENAI_FORCE_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+--- run (m) setup.sh 
+
+╭─ Kodus self-hosted dev setup ─╮
+
+  Saved to <run>/harness/scratch/m-s7-pre_a/.kodus-dev/config (chmod 600).
+  Re-running: press Enter to keep the current value; type to replace it.
+
+
+
+DigitalOcean API token  (current: do…ke)
+  https://cloud.digitalocean.com/account/api — scopes: droplet:create/read/delete + ssh_key:create/read/delete
+  → 
+
+Self-hosted license key
+  Optional. Empty = stack boots in the installer's default mode (paid features locked).
+  → 
+
+GitHub dev token (PAT)
+  Optional. If set, provision.sh auto-configures the GitHub integration after signup.
+  → 
+
+LLM provider
+  One of: openai, openai_compatible, anthropic, anthropic_compatible, google_gemini, google_vertex, or auto (no env model, as before). Team default: openai_compatible (Kimi on Moonshot). Gemini: google_gemini with an AI Studio key, not openai_compatible.
+  [google_gemini] →   Provider guessed from your old API_OPENAI_FORCE_BASE_URL / model; it is now written as API_LLM_PROVIDER.
+
+LLM model
+  The model id the provider serves, e.g. kimi-k2.6 (Moonshot), gpt-5.4 (openai), gemini-3.5-flash (google_gemini).
+  [gemini-3.5-flash] → 
+LLM API key (google_gemini)  (current: fake-g…gacy  (18 chars))
+  Required for Kodus to review PRs. AI Studio key from https://aistudio.google.com/apikey.
+  → 
+
+OpenAI API key for embeddings (optional)
+  Written to API_OPEN_AI_API_KEY. Empty = no embeddings (review dedup falls back to text matching).
+  → 
+
+Path to kodus-installer checkout
+  Where the local installer checkout lives (the script rsyncs it onto the droplet).
+  [/nonexistent] → [warn]   Directory /nonexistent does not exist yet. That's fine — provision.sh will complain if you try to provision before cloning.
+[ok]     Saved to <run>/harness/scratch/m-s7-pre_a/.kodus-dev/config
+
+direnv not detected. Install with 'brew install direnv' for auto-load (optional).
+Without direnv: scripts/selfhosted/*.sh reads ~/.kodus-dev/config automatically.
+
+Done. Next step:
+
+  pnpm run selfhosted:provision
+
+--- exit=0
+--- config AFTER
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+API_LLM_PROVIDER=google_gemini
+API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+API_LLM_API_KEY=fake-gemini-legacy
+API_LLM_BASE_URL=
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=
+KODUS_INSTALLER_PATH=/nonexistent
+
+##### S7 pre_a (p)
+--- config BEFORE
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+KODUS_INSTALLER_PATH=/nonexistent
+API_OPEN_AI_API_KEY=fake-gemini-legacy
+API_OPENAI_FORCE_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+--- run (p) setup.sh 
+
+╭─ Kodus self-hosted dev setup ─╮
+
+  Saved to <run>/harness/scratch/p-s7-pre_a/.kodus-dev/config (chmod 600).
+  Re-running: press Enter to keep the current value; type to replace it.
+
+
+
+DigitalOcean API token  (current: do…ke)
+  https://cloud.digitalocean.com/account/api — scopes: droplet:create/read/delete + ssh_key:create/read/delete
+  → 
+
+Self-hosted license key
+  Optional. Empty = stack boots in the installer's default mode (paid features locked).
+  → 
+
+GitHub dev token (PAT)
+  Optional. If set, provision.sh auto-configures the GitHub integration after signup.
+  → 
+
+LLM provider
+  One of: openai, openai_compatible, anthropic, anthropic_compatible, google_gemini, google_vertex, or auto (no env model, as before). Team default: openai_compatible (Kimi on Moonshot). Gemini: google_gemini with an AI Studio key, not openai_compatible.
+  [google_gemini] →   Provider guessed from your old API_OPENAI_FORCE_BASE_URL / model; it is now written as API_LLM_PROVIDER.
+
+LLM model
+  The model id the provider serves, e.g. kimi-k2.6 (Moonshot), gpt-5.4 (openai), gemini-3.5-flash (google_gemini).
+  [gemini-3.5-flash] → 
+LLM API key (google_gemini)  (current: fake-g…gacy  (18 chars))
+  Required for Kodus to review PRs. AI Studio key from https://aistudio.google.com/apikey.
+  → 
+
+OpenAI API key for embeddings (optional)
+  Written to API_OPEN_AI_API_KEY. Empty = no embeddings (review dedup falls back to text matching).
+  → 
+
+Path to kodus-installer checkout
+  Where the local installer checkout lives (the script rsyncs it onto the droplet).
+  [/nonexistent] → [warn]   Directory /nonexistent does not exist yet. That's fine — provision.sh will complain if you try to provision before cloning.
+[ok]     Saved to <run>/harness/scratch/p-s7-pre_a/.kodus-dev/config
+
+direnv not detected. Install with 'brew install direnv' for auto-load (optional).
+Without direnv: scripts/selfhosted/*.sh reads ~/.kodus-dev/config automatically.
+
+Done. Next step:
+
+  pnpm run selfhosted:provision
+
+--- exit=0
+--- config AFTER
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+API_LLM_PROVIDER=google_gemini
+API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+API_LLM_API_KEY=fake-gemini-legacy
+API_LLM_BASE_URL=
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=
+KODUS_INSTALLER_PATH=/nonexistent
+
+##### S7 pre_b (m)
+--- config BEFORE
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+KODUS_INSTALLER_PATH=/nonexistent
+API_OPEN_AI_API_KEY=fake-moonshot-legacy
+API_OPENAI_FORCE_BASE_URL=https://api.moonshot.ai/v1
+API_LLM_PROVIDER_MODEL=kimi-k2.6
+--- run (m) setup.sh 
+
+╭─ Kodus self-hosted dev setup ─╮
+
+  Saved to <run>/harness/scratch/m-s7-pre_b/.kodus-dev/config (chmod 600).
+  Re-running: press Enter to keep the current value; type to replace it.
+
+
+
+DigitalOcean API token  (current: do…ke)
+  https://cloud.digitalocean.com/account/api — scopes: droplet:create/read/delete + ssh_key:create/read/delete
+  → 
+
+Self-hosted license key
+  Optional. Empty = stack boots in the installer's default mode (paid features locked).
+  → 
+
+GitHub dev token (PAT)
+  Optional. If set, provision.sh auto-configures the GitHub integration after signup.
+  → 
+
+LLM provider
+  One of: openai, openai_compatible, anthropic, anthropic_compatible, google_gemini, google_vertex, or auto (no env model, as before). Team default: openai_compatible (Kimi on Moonshot). Gemini: google_gemini with an AI Studio key, not openai_compatible.
+  [openai_compatible] →   Provider guessed from your old API_OPENAI_FORCE_BASE_URL / model; it is now written as API_LLM_PROVIDER.
+
+LLM model
+  The model id the provider serves, e.g. kimi-k2.6 (Moonshot), gpt-5.4 (openai), gemini-3.5-flash (google_gemini).
+  [kimi-k2.6] → 
+LLM API key (openai_compatible)  (current: fake-m…gacy  (20 chars))
+  Required for Kodus to review PRs. Team default: Moonshot key from https://platform.moonshot.ai.
+  → 
+
+LLM base URL (openai_compatible)
+  Required: the provider's API root, e.g. https://api.moonshot.ai/v1.
+  [https://api.moonshot.ai/v1] → 
+OpenAI API key for embeddings (optional)
+  Written to API_OPEN_AI_API_KEY. Empty = no embeddings (review dedup falls back to text matching).
+  → 
+
+Path to kodus-installer checkout
+  Where the local installer checkout lives (the script rsyncs it onto the droplet).
+  [/nonexistent] → [warn]   Directory /nonexistent does not exist yet. That's fine — provision.sh will complain if you try to provision before cloning.
+[ok]     Saved to <run>/harness/scratch/m-s7-pre_b/.kodus-dev/config
+
+direnv not detected. Install with 'brew install direnv' for auto-load (optional).
+Without direnv: scripts/selfhosted/*.sh reads ~/.kodus-dev/config automatically.
+
+Done. Next step:
+
+  pnpm run selfhosted:provision
+
+--- exit=0
+--- config AFTER
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+API_LLM_PROVIDER=openai_compatible
+API_LLM_PROVIDER_MODEL=kimi-k2.6
+API_LLM_API_KEY=fake-moonshot-legacy
+API_LLM_BASE_URL=https://api.moonshot.ai/v1
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=
+KODUS_INSTALLER_PATH=/nonexistent
+
+##### S7 pre_b (p)
+--- config BEFORE
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+KODUS_INSTALLER_PATH=/nonexistent
+API_OPEN_AI_API_KEY=fake-moonshot-legacy
+API_OPENAI_FORCE_BASE_URL=https://api.moonshot.ai/v1
+API_LLM_PROVIDER_MODEL=kimi-k2.6
+--- run (p) setup.sh 
+
+╭─ Kodus self-hosted dev setup ─╮
+
+  Saved to <run>/harness/scratch/p-s7-pre_b/.kodus-dev/config (chmod 600).
+  Re-running: press Enter to keep the current value; type to replace it.
+
+
+
+DigitalOcean API token  (current: do…ke)
+  https://cloud.digitalocean.com/account/api — scopes: droplet:create/read/delete + ssh_key:create/read/delete
+  → 
+
+Self-hosted license key
+  Optional. Empty = stack boots in the installer's default mode (paid features locked).
+  → 
+
+GitHub dev token (PAT)
+  Optional. If set, provision.sh auto-configures the GitHub integration after signup.
+  → 
+
+LLM provider
+  One of: openai, openai_compatible, anthropic, anthropic_compatible, google_gemini, google_vertex, or auto (no env model, as before). Team default: openai_compatible (Kimi on Moonshot). Gemini: google_gemini with an AI Studio key, not openai_compatible.
+  [openai_compatible] →   Provider guessed from your old API_OPENAI_FORCE_BASE_URL / model; it is now written as API_LLM_PROVIDER.
+
+LLM model
+  The model id the provider serves, e.g. kimi-k2.6 (Moonshot), gpt-5.4 (openai), gemini-3.5-flash (google_gemini).
+  [kimi-k2.6] → 
+LLM API key (openai_compatible)  (current: fake-m…gacy  (20 chars))
+  Required for Kodus to review PRs. Team default: Moonshot key from https://platform.moonshot.ai.
+  → 
+
+LLM base URL (openai_compatible)
+  Required: the provider's API root, e.g. https://api.moonshot.ai/v1.
+  [https://api.moonshot.ai/v1] → 
+OpenAI API key for embeddings (optional)
+  Written to API_OPEN_AI_API_KEY. Empty = no embeddings (review dedup falls back to text matching).
+  → 
+
+Path to kodus-installer checkout
+  Where the local installer checkout lives (the script rsyncs it onto the droplet).
+  [/nonexistent] → [warn]   Directory /nonexistent does not exist yet. That's fine — provision.sh will complain if you try to provision before cloning.
+[ok]     Saved to <run>/harness/scratch/p-s7-pre_b/.kodus-dev/config
+
+direnv not detected. Install with 'brew install direnv' for auto-load (optional).
+Without direnv: scripts/selfhosted/*.sh reads ~/.kodus-dev/config automatically.
+
+Done. Next step:
+
+  pnpm run selfhosted:provision
+
+--- exit=0
+--- config AFTER
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+API_LLM_PROVIDER=openai_compatible
+API_LLM_PROVIDER_MODEL=kimi-k2.6
+API_LLM_API_KEY=fake-moonshot-legacy
+API_LLM_BASE_URL=https://api.moonshot.ai/v1
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=
+KODUS_INSTALLER_PATH=/nonexistent
+
+##### S7 pre_c (m)
+--- config BEFORE
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+KODUS_INSTALLER_PATH=/nonexistent
+API_OPEN_AI_API_KEY=fake-openai-legacy
+API_LLM_PROVIDER_MODEL=gpt-5.4
+--- run (m) setup.sh 
+
+╭─ Kodus self-hosted dev setup ─╮
+
+  Saved to <run>/harness/scratch/m-s7-pre_c/.kodus-dev/config (chmod 600).
+  Re-running: press Enter to keep the current value; type to replace it.
+
+
+
+DigitalOcean API token  (current: do…ke)
+  https://cloud.digitalocean.com/account/api — scopes: droplet:create/read/delete + ssh_key:create/read/delete
+  → 
+
+Self-hosted license key
+  Optional. Empty = stack boots in the installer's default mode (paid features locked).
+  → 
+
+GitHub dev token (PAT)
+  Optional. If set, provision.sh auto-configures the GitHub integration after signup.
+  → 
+
+LLM provider
+  One of: openai, openai_compatible, anthropic, anthropic_compatible, google_gemini, google_vertex, or auto (no env model, as before). Team default: openai_compatible (Kimi on Moonshot). Gemini: google_gemini with an AI Studio key, not openai_compatible.
+  [openai] →   Provider guessed from your old API_OPENAI_FORCE_BASE_URL / model; it is now written as API_LLM_PROVIDER.
+
+LLM model
+  The model id the provider serves, e.g. kimi-k2.6 (Moonshot), gpt-5.4 (openai), gemini-3.5-flash (google_gemini).
+  [gpt-5.4] → 
+LLM API key (openai)  (current: fake-o…gacy  (18 chars))
+  Required for Kodus to review PRs. https://platform.openai.com/api-keys.
+  → 
+
+LLM base URL (openai)
+  Optional. Empty uses the provider's own endpoint.
+  → 
+OpenAI API key for embeddings (optional)  (current: fake-o…gacy  (18 chars))
+  Written to API_OPEN_AI_API_KEY. Empty = no embeddings (review dedup falls back to text matching).
+  → 
+
+Path to kodus-installer checkout
+  Where the local installer checkout lives (the script rsyncs it onto the droplet).
+  [/nonexistent] → [warn]   Directory /nonexistent does not exist yet. That's fine — provision.sh will complain if you try to provision before cloning.
+[ok]     Saved to <run>/harness/scratch/m-s7-pre_c/.kodus-dev/config
+
+direnv not detected. Install with 'brew install direnv' for auto-load (optional).
+Without direnv: scripts/selfhosted/*.sh reads ~/.kodus-dev/config automatically.
+
+Done. Next step:
+
+  pnpm run selfhosted:provision
+
+--- exit=0
+--- config AFTER
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+API_LLM_PROVIDER=openai
+API_LLM_PROVIDER_MODEL=gpt-5.4
+API_LLM_API_KEY=fake-openai-legacy
+API_LLM_BASE_URL=
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=fake-openai-legacy
+KODUS_INSTALLER_PATH=/nonexistent
+
+##### S7 pre_c (p)
+--- config BEFORE
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+KODUS_INSTALLER_PATH=/nonexistent
+API_OPEN_AI_API_KEY=fake-openai-legacy
+API_LLM_PROVIDER_MODEL=gpt-5.4
+--- run (p) setup.sh 
+
+╭─ Kodus self-hosted dev setup ─╮
+
+  Saved to <run>/harness/scratch/p-s7-pre_c/.kodus-dev/config (chmod 600).
+  Re-running: press Enter to keep the current value; type to replace it.
+
+
+
+DigitalOcean API token  (current: do…ke)
+  https://cloud.digitalocean.com/account/api — scopes: droplet:create/read/delete + ssh_key:create/read/delete
+  → 
+
+Self-hosted license key
+  Optional. Empty = stack boots in the installer's default mode (paid features locked).
+  → 
+
+GitHub dev token (PAT)
+  Optional. If set, provision.sh auto-configures the GitHub integration after signup.
+  → 
+
+LLM provider
+  One of: openai, openai_compatible, anthropic, anthropic_compatible, google_gemini, google_vertex, or auto (no env model, as before). Team default: openai_compatible (Kimi on Moonshot). Gemini: google_gemini with an AI Studio key, not openai_compatible.
+  [openai] →   Provider guessed from your old API_OPENAI_FORCE_BASE_URL / model; it is now written as API_LLM_PROVIDER.
+
+LLM model
+  The model id the provider serves, e.g. kimi-k2.6 (Moonshot), gpt-5.4 (openai), gemini-3.5-flash (google_gemini).
+  [gpt-5.4] → 
+LLM API key (openai)  (current: fake-o…gacy  (18 chars))
+  Required for Kodus to review PRs. https://platform.openai.com/api-keys.
+  → 
+
+LLM base URL (openai)
+  Optional. Empty uses the provider's own endpoint.
+  → 
+OpenAI API key for embeddings (optional)  (current: fake-o…gacy  (18 chars))
+  Written to API_OPEN_AI_API_KEY. Empty = no embeddings (review dedup falls back to text matching).
+  → 
+
+Path to kodus-installer checkout
+  Where the local installer checkout lives (the script rsyncs it onto the droplet).
+  [/nonexistent] → [warn]   Directory /nonexistent does not exist yet. That's fine — provision.sh will complain if you try to provision before cloning.
+[ok]     Saved to <run>/harness/scratch/p-s7-pre_c/.kodus-dev/config
+
+direnv not detected. Install with 'brew install direnv' for auto-load (optional).
+Without direnv: scripts/selfhosted/*.sh reads ~/.kodus-dev/config automatically.
+
+Done. Next step:
+
+  pnpm run selfhosted:provision
+
+--- exit=0
+--- config AFTER
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+API_LLM_PROVIDER=openai
+API_LLM_PROVIDER_MODEL=gpt-5.4
+API_LLM_API_KEY=fake-openai-legacy
+API_LLM_BASE_URL=
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=fake-openai-legacy
+KODUS_INSTALLER_PATH=/nonexistent
+
+##### S7 pre_d (m)
+--- config BEFORE
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+KODUS_INSTALLER_PATH=/nonexistent
+API_OPEN_AI_API_KEY=fake-openai-emb
+API_OPENAI_FORCE_BASE_URL=https://api.moonshot.ai/v1
+API_LLM_PROVIDER_MODEL=auto
+--- run (m) setup.sh 
+
+╭─ Kodus self-hosted dev setup ─╮
+
+  Saved to <run>/harness/scratch/m-s7-pre_d/.kodus-dev/config (chmod 600).
+  Re-running: press Enter to keep the current value; type to replace it.
+
+
+
+DigitalOcean API token  (current: do…ke)
+  https://cloud.digitalocean.com/account/api — scopes: droplet:create/read/delete + ssh_key:create/read/delete
+  → 
+
+Self-hosted license key
+  Optional. Empty = stack boots in the installer's default mode (paid features locked).
+  → 
+
+GitHub dev token (PAT)
+  Optional. If set, provision.sh auto-configures the GitHub integration after signup.
+  → 
+
+LLM provider
+  One of: openai, openai_compatible, anthropic, anthropic_compatible, google_gemini, google_vertex, or auto (no env model, as before). Team default: openai_compatible (Kimi on Moonshot). Gemini: google_gemini with an AI Studio key, not openai_compatible.
+  [auto] → 
+OpenAI API key for embeddings (optional)  (current: fake-o…-emb  (15 chars))
+  Written to API_OPEN_AI_API_KEY. Empty = no embeddings (review dedup falls back to text matching).
+  → 
+
+Path to kodus-installer checkout
+  Where the local installer checkout lives (the script rsyncs it onto the droplet).
+  [/nonexistent] → [warn]   Directory /nonexistent does not exist yet. That's fine — provision.sh will complain if you try to provision before cloning.
+[ok]     Saved to <run>/harness/scratch/m-s7-pre_d/.kodus-dev/config
+
+direnv not detected. Install with 'brew install direnv' for auto-load (optional).
+Without direnv: scripts/selfhosted/*.sh reads ~/.kodus-dev/config automatically.
+
+Done. Next step:
+
+  pnpm run selfhosted:provision
+
+--- exit=0
+--- config AFTER
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+API_LLM_PROVIDER=
+API_LLM_PROVIDER_MODEL=auto
+API_LLM_API_KEY=
+API_LLM_BASE_URL=
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=fake-openai-emb
+KODUS_INSTALLER_PATH=/nonexistent
+
+##### S7 pre_d (p)
+--- config BEFORE
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+KODUS_INSTALLER_PATH=/nonexistent
+API_OPEN_AI_API_KEY=fake-openai-emb
+API_OPENAI_FORCE_BASE_URL=https://api.moonshot.ai/v1
+API_LLM_PROVIDER_MODEL=auto
+--- run (p) setup.sh 
+
+╭─ Kodus self-hosted dev setup ─╮
+
+  Saved to <run>/harness/scratch/p-s7-pre_d/.kodus-dev/config (chmod 600).
+  Re-running: press Enter to keep the current value; type to replace it.
+
+
+
+DigitalOcean API token  (current: do…ke)
+  https://cloud.digitalocean.com/account/api — scopes: droplet:create/read/delete + ssh_key:create/read/delete
+  → 
+
+Self-hosted license key
+  Optional. Empty = stack boots in the installer's default mode (paid features locked).
+  → 
+
+GitHub dev token (PAT)
+  Optional. If set, provision.sh auto-configures the GitHub integration after signup.
+  → 
+
+LLM provider
+  One of: openai, openai_compatible, anthropic, anthropic_compatible, google_gemini, google_vertex, or auto (no env model, as before). Team default: openai_compatible (Kimi on Moonshot). Gemini: google_gemini with an AI Studio key, not openai_compatible.
+  [auto] → 
+OpenAI API key for embeddings (optional)  (current: fake-o…-emb  (15 chars))
+  Written to API_OPEN_AI_API_KEY. Empty = no embeddings (review dedup falls back to text matching).
+  → 
+
+Path to kodus-installer checkout
+  Where the local installer checkout lives (the script rsyncs it onto the droplet).
+  [/nonexistent] → [warn]   Directory /nonexistent does not exist yet. That's fine — provision.sh will complain if you try to provision before cloning.
+[ok]     Saved to <run>/harness/scratch/p-s7-pre_d/.kodus-dev/config
+
+direnv not detected. Install with 'brew install direnv' for auto-load (optional).
+Without direnv: scripts/selfhosted/*.sh reads ~/.kodus-dev/config automatically.
+
+Done. Next step:
+
+  pnpm run selfhosted:provision
+
+--- exit=0
+--- config AFTER
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+API_LLM_PROVIDER=
+API_LLM_PROVIDER_MODEL=auto
+API_LLM_API_KEY=
+API_LLM_BASE_URL=
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=fake-openai-emb
+KODUS_INSTALLER_PATH=/nonexistent
+
+##### S7 pre_e (m)
+--- config BEFORE
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+KODUS_INSTALLER_PATH=/nonexistent
+API_OPEN_AI_API_KEY=fake-anthropic-legacy
+API_OPENAI_FORCE_BASE_URL=https://api.anthropic.com/v1
+API_LLM_PROVIDER_MODEL=claude-sonnet-4-5
+--- run (m) setup.sh 
+
+╭─ Kodus self-hosted dev setup ─╮
+
+  Saved to <run>/harness/scratch/m-s7-pre_e/.kodus-dev/config (chmod 600).
+  Re-running: press Enter to keep the current value; type to replace it.
+
+
+
+DigitalOcean API token  (current: do…ke)
+  https://cloud.digitalocean.com/account/api — scopes: droplet:create/read/delete + ssh_key:create/read/delete
+  → 
+
+Self-hosted license key
+  Optional. Empty = stack boots in the installer's default mode (paid features locked).
+  → 
+
+GitHub dev token (PAT)
+  Optional. If set, provision.sh auto-configures the GitHub integration after signup.
+  → 
+
+LLM provider
+  One of: openai, openai_compatible, anthropic, anthropic_compatible, google_gemini, google_vertex, or auto (no env model, as before). Team default: openai_compatible (Kimi on Moonshot). Gemini: google_gemini with an AI Studio key, not openai_compatible.
+  [anthropic] →   Provider guessed from your old API_OPENAI_FORCE_BASE_URL / model; it is now written as API_LLM_PROVIDER.
+
+LLM model
+  The model id the provider serves, e.g. kimi-k2.6 (Moonshot), gpt-5.4 (openai), gemini-3.5-flash (google_gemini).
+  [claude-sonnet-4-5] → 
+LLM API key (anthropic)  (current: fake-a…gacy  (21 chars))
+  Required for Kodus to review PRs.
+  → 
+
+LLM base URL (anthropic)
+  Optional. Empty uses the provider's own endpoint.
+  [https://api.anthropic.com/v1] → 
+OpenAI API key for embeddings (optional)
+  Written to API_OPEN_AI_API_KEY. Empty = no embeddings (review dedup falls back to text matching).
+  → 
+
+Path to kodus-installer checkout
+  Where the local installer checkout lives (the script rsyncs it onto the droplet).
+  [/nonexistent] → [warn]   Directory /nonexistent does not exist yet. That's fine — provision.sh will complain if you try to provision before cloning.
+[ok]     Saved to <run>/harness/scratch/m-s7-pre_e/.kodus-dev/config
+
+direnv not detected. Install with 'brew install direnv' for auto-load (optional).
+Without direnv: scripts/selfhosted/*.sh reads ~/.kodus-dev/config automatically.
+
+Done. Next step:
+
+  pnpm run selfhosted:provision
+
+--- exit=0
+--- config AFTER
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+API_LLM_PROVIDER=anthropic
+API_LLM_PROVIDER_MODEL=claude-sonnet-4-5
+API_LLM_API_KEY=fake-anthropic-legacy
+API_LLM_BASE_URL=https://api.anthropic.com/v1
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=
+KODUS_INSTALLER_PATH=/nonexistent
+
+##### S7 pre_e (p)
+--- config BEFORE
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+KODUS_INSTALLER_PATH=/nonexistent
+API_OPEN_AI_API_KEY=fake-anthropic-legacy
+API_OPENAI_FORCE_BASE_URL=https://api.anthropic.com/v1
+API_LLM_PROVIDER_MODEL=claude-sonnet-4-5
+--- run (p) setup.sh 
+
+╭─ Kodus self-hosted dev setup ─╮
+
+  Saved to <run>/harness/scratch/p-s7-pre_e/.kodus-dev/config (chmod 600).
+  Re-running: press Enter to keep the current value; type to replace it.
+
+
+
+DigitalOcean API token  (current: do…ke)
+  https://cloud.digitalocean.com/account/api — scopes: droplet:create/read/delete + ssh_key:create/read/delete
+  → 
+
+Self-hosted license key
+  Optional. Empty = stack boots in the installer's default mode (paid features locked).
+  → 
+
+GitHub dev token (PAT)
+  Optional. If set, provision.sh auto-configures the GitHub integration after signup.
+  → 
+
+LLM provider
+  One of: openai, openai_compatible, anthropic, anthropic_compatible, google_gemini, google_vertex, or auto (no env model, as before). Team default: openai_compatible (Kimi on Moonshot). Gemini: google_gemini with an AI Studio key, not openai_compatible.
+  [anthropic] →   Provider guessed from your old API_OPENAI_FORCE_BASE_URL / model; it is now written as API_LLM_PROVIDER.
+
+LLM model
+  The model id the provider serves, e.g. kimi-k2.6 (Moonshot), gpt-5.4 (openai), gemini-3.5-flash (google_gemini).
+  [claude-sonnet-4-5] → 
+LLM API key (anthropic)  (current: fake-a…gacy  (21 chars))
+  Required for Kodus to review PRs.
+  → 
+
+LLM base URL (anthropic)
+  Optional. Empty uses the provider's own endpoint.
+  [https://api.anthropic.com/v1] → 
+OpenAI API key for embeddings (optional)
+  Written to API_OPEN_AI_API_KEY. Empty = no embeddings (review dedup falls back to text matching).
+  → 
+
+Path to kodus-installer checkout
+  Where the local installer checkout lives (the script rsyncs it onto the droplet).
+  [/nonexistent] → [warn]   Directory /nonexistent does not exist yet. That's fine — provision.sh will complain if you try to provision before cloning.
+[ok]     Saved to <run>/harness/scratch/p-s7-pre_e/.kodus-dev/config
+
+direnv not detected. Install with 'brew install direnv' for auto-load (optional).
+Without direnv: scripts/selfhosted/*.sh reads ~/.kodus-dev/config automatically.
+
+Done. Next step:
+
+  pnpm run selfhosted:provision
+
+--- exit=0
+--- config AFTER
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+API_LLM_PROVIDER=anthropic
+API_LLM_PROVIDER_MODEL=claude-sonnet-4-5
+API_LLM_API_KEY=fake-anthropic-legacy
+API_LLM_BASE_URL=https://api.anthropic.com/v1
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=
+KODUS_INSTALLER_PATH=/nonexistent
+
+##### S7 b2_pre_a1 (m)
+--- config BEFORE
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+KODUS_INSTALLER_PATH=/nonexistent
+API_GOOGLE_AI_API_KEY=fake-google
+API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+--- run (m) setup.sh 
+
+╭─ Kodus self-hosted dev setup ─╮
+
+  Saved to <run>/harness/scratch/m-s7-b2_pre_a1/.kodus-dev/config (chmod 600).
+  Re-running: press Enter to keep the current value; type to replace it.
+
+
+
+DigitalOcean API token  (current: do…ke)
+  https://cloud.digitalocean.com/account/api — scopes: droplet:create/read/delete + ssh_key:create/read/delete
+  → 
+
+Self-hosted license key
+  Optional. Empty = stack boots in the installer's default mode (paid features locked).
+  → 
+
+GitHub dev token (PAT)
+  Optional. If set, provision.sh auto-configures the GitHub integration after signup.
+  → 
+
+LLM provider
+  One of: openai, openai_compatible, anthropic, anthropic_compatible, google_gemini, google_vertex, or auto (no env model, as before). Team default: openai_compatible (Kimi on Moonshot). Gemini: google_gemini with an AI Studio key, not openai_compatible.
+  [google_gemini] →   Provider guessed from your old API_OPENAI_FORCE_BASE_URL / model; it is now written as API_LLM_PROVIDER.
+
+LLM model
+  The model id the provider serves, e.g. kimi-k2.6 (Moonshot), gpt-5.4 (openai), gemini-3.5-flash (google_gemini).
+  [gemini-3.5-flash] → 
+LLM API key (google_gemini)  (current: fake-g…ogle  (11 chars))
+  Required for Kodus to review PRs. AI Studio key from https://aistudio.google.com/apikey.
+  → 
+
+OpenAI API key for embeddings (optional)
+  Written to API_OPEN_AI_API_KEY. Empty = no embeddings (review dedup falls back to text matching).
+  → 
+
+Path to kodus-installer checkout
+  Where the local installer checkout lives (the script rsyncs it onto the droplet).
+  [/nonexistent] → [warn]   Directory /nonexistent does not exist yet. That's fine — provision.sh will complain if you try to provision before cloning.
+[ok]     Saved to <run>/harness/scratch/m-s7-b2_pre_a1/.kodus-dev/config
+
+direnv not detected. Install with 'brew install direnv' for auto-load (optional).
+Without direnv: scripts/selfhosted/*.sh reads ~/.kodus-dev/config automatically.
+
+Done. Next step:
+
+  pnpm run selfhosted:provision
+
+--- exit=0
+--- config AFTER
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+API_LLM_PROVIDER=google_gemini
+API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+API_LLM_API_KEY=fake-google
+API_LLM_BASE_URL=
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=
+KODUS_INSTALLER_PATH=/nonexistent
+
+##### S7 b2_pre_a1 (p)
+--- config BEFORE
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+KODUS_INSTALLER_PATH=/nonexistent
+API_GOOGLE_AI_API_KEY=fake-google
+API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+--- run (p) setup.sh 
+
+╭─ Kodus self-hosted dev setup ─╮
+
+  Saved to <run>/harness/scratch/p-s7-b2_pre_a1/.kodus-dev/config (chmod 600).
+  Re-running: press Enter to keep the current value; type to replace it.
+
+
+
+DigitalOcean API token  (current: do…ke)
+  https://cloud.digitalocean.com/account/api — scopes: droplet:create/read/delete + ssh_key:create/read/delete
+  → 
+
+Self-hosted license key
+  Optional. Empty = stack boots in the installer's default mode (paid features locked).
+  → 
+
+GitHub dev token (PAT)
+  Optional. If set, provision.sh auto-configures the GitHub integration after signup.
+  → 
+
+LLM provider
+  One of: openai, openai_compatible, anthropic, anthropic_compatible, google_gemini, google_vertex, or auto (no env model, as before). Team default: openai_compatible (Kimi on Moonshot). Gemini: google_gemini with an AI Studio key, not openai_compatible.
+  [google_gemini] →   Provider guessed from your old API_OPENAI_FORCE_BASE_URL / model; it is now written as API_LLM_PROVIDER.
+
+LLM model
+  The model id the provider serves, e.g. kimi-k2.6 (Moonshot), gpt-5.4 (openai), gemini-3.5-flash (google_gemini).
+  [gemini-3.5-flash] → 
+LLM API key (google_gemini)  (current: fake-g…ogle  (11 chars))
+  Required for Kodus to review PRs. AI Studio key from https://aistudio.google.com/apikey.
+  → 
+
+OpenAI API key for embeddings (optional)
+  Written to API_OPEN_AI_API_KEY. Empty = no embeddings (review dedup falls back to text matching).
+  → 
+
+Path to kodus-installer checkout
+  Where the local installer checkout lives (the script rsyncs it onto the droplet).
+  [/nonexistent] → [warn]   Directory /nonexistent does not exist yet. That's fine — provision.sh will complain if you try to provision before cloning.
+[ok]     Saved to <run>/harness/scratch/p-s7-b2_pre_a1/.kodus-dev/config
+
+direnv not detected. Install with 'brew install direnv' for auto-load (optional).
+Without direnv: scripts/selfhosted/*.sh reads ~/.kodus-dev/config automatically.
+
+Done. Next step:
+
+  pnpm run selfhosted:provision
+
+--- exit=0
+--- config AFTER
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+API_LLM_PROVIDER=google_gemini
+API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+API_LLM_API_KEY=fake-google
+API_LLM_BASE_URL=
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=
+KODUS_INSTALLER_PATH=/nonexistent
+
+##### S7 b2_pre_a2 (m)
+--- config BEFORE
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+KODUS_INSTALLER_PATH=/nonexistent
+GOOGLE_GENERATIVE_AI_API_KEY=fake-google2
+API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+--- run (m) setup.sh 
+
+╭─ Kodus self-hosted dev setup ─╮
+
+  Saved to <run>/harness/scratch/m-s7-b2_pre_a2/.kodus-dev/config (chmod 600).
+  Re-running: press Enter to keep the current value; type to replace it.
+
+
+
+DigitalOcean API token  (current: do…ke)
+  https://cloud.digitalocean.com/account/api — scopes: droplet:create/read/delete + ssh_key:create/read/delete
+  → 
+
+Self-hosted license key
+  Optional. Empty = stack boots in the installer's default mode (paid features locked).
+  → 
+
+GitHub dev token (PAT)
+  Optional. If set, provision.sh auto-configures the GitHub integration after signup.
+  → 
+
+LLM provider
+  One of: openai, openai_compatible, anthropic, anthropic_compatible, google_gemini, google_vertex, or auto (no env model, as before). Team default: openai_compatible (Kimi on Moonshot). Gemini: google_gemini with an AI Studio key, not openai_compatible.
+  [google_gemini] →   Provider guessed from your old API_OPENAI_FORCE_BASE_URL / model; it is now written as API_LLM_PROVIDER.
+
+LLM model
+  The model id the provider serves, e.g. kimi-k2.6 (Moonshot), gpt-5.4 (openai), gemini-3.5-flash (google_gemini).
+  [gemini-3.5-flash] → 
+LLM API key (google_gemini)  (current: fake-g…gle2  (12 chars))
+  Required for Kodus to review PRs. AI Studio key from https://aistudio.google.com/apikey.
+  → 
+
+OpenAI API key for embeddings (optional)
+  Written to API_OPEN_AI_API_KEY. Empty = no embeddings (review dedup falls back to text matching).
+  → 
+
+Path to kodus-installer checkout
+  Where the local installer checkout lives (the script rsyncs it onto the droplet).
+  [/nonexistent] → [warn]   Directory /nonexistent does not exist yet. That's fine — provision.sh will complain if you try to provision before cloning.
+[ok]     Saved to <run>/harness/scratch/m-s7-b2_pre_a2/.kodus-dev/config
+
+direnv not detected. Install with 'brew install direnv' for auto-load (optional).
+Without direnv: scripts/selfhosted/*.sh reads ~/.kodus-dev/config automatically.
+
+Done. Next step:
+
+  pnpm run selfhosted:provision
+
+--- exit=0
+--- config AFTER
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+API_LLM_PROVIDER=google_gemini
+API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+API_LLM_API_KEY=fake-google2
+API_LLM_BASE_URL=
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=
+KODUS_INSTALLER_PATH=/nonexistent
+
+##### S7 b2_pre_a2 (p)
+--- config BEFORE
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+KODUS_INSTALLER_PATH=/nonexistent
+GOOGLE_GENERATIVE_AI_API_KEY=fake-google2
+API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+--- run (p) setup.sh 
+
+╭─ Kodus self-hosted dev setup ─╮
+
+  Saved to <run>/harness/scratch/p-s7-b2_pre_a2/.kodus-dev/config (chmod 600).
+  Re-running: press Enter to keep the current value; type to replace it.
+
+
+
+DigitalOcean API token  (current: do…ke)
+  https://cloud.digitalocean.com/account/api — scopes: droplet:create/read/delete + ssh_key:create/read/delete
+  → 
+
+Self-hosted license key
+  Optional. Empty = stack boots in the installer's default mode (paid features locked).
+  → 
+
+GitHub dev token (PAT)
+  Optional. If set, provision.sh auto-configures the GitHub integration after signup.
+  → 
+
+LLM provider
+  One of: openai, openai_compatible, anthropic, anthropic_compatible, google_gemini, google_vertex, or auto (no env model, as before). Team default: openai_compatible (Kimi on Moonshot). Gemini: google_gemini with an AI Studio key, not openai_compatible.
+  [google_gemini] →   Provider guessed from your old API_OPENAI_FORCE_BASE_URL / model; it is now written as API_LLM_PROVIDER.
+
+LLM model
+  The model id the provider serves, e.g. kimi-k2.6 (Moonshot), gpt-5.4 (openai), gemini-3.5-flash (google_gemini).
+  [gemini-3.5-flash] → 
+LLM API key (google_gemini)  (current: fake-g…gle2  (12 chars))
+  Required for Kodus to review PRs. AI Studio key from https://aistudio.google.com/apikey.
+  → 
+
+OpenAI API key for embeddings (optional)
+  Written to API_OPEN_AI_API_KEY. Empty = no embeddings (review dedup falls back to text matching).
+  → 
+
+Path to kodus-installer checkout
+  Where the local installer checkout lives (the script rsyncs it onto the droplet).
+  [/nonexistent] → [warn]   Directory /nonexistent does not exist yet. That's fine — provision.sh will complain if you try to provision before cloning.
+[ok]     Saved to <run>/harness/scratch/p-s7-b2_pre_a2/.kodus-dev/config
+
+direnv not detected. Install with 'brew install direnv' for auto-load (optional).
+Without direnv: scripts/selfhosted/*.sh reads ~/.kodus-dev/config automatically.
+
+Done. Next step:
+
+  pnpm run selfhosted:provision
+
+--- exit=0
+--- config AFTER
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+API_LLM_PROVIDER=google_gemini
+API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+API_LLM_API_KEY=fake-google2
+API_LLM_BASE_URL=
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=
+KODUS_INSTALLER_PATH=/nonexistent
+
+##### S7 --show over the merge's quoted S3 config (m)
+--- run (m) setup.sh --show
+[setup] Config: <run>/harness/scratch/m-s7-show/.kodus-dev/config
+
+  DIGITALOCEAN_TOKEN          dop_fa…ke$x  (10 chars)
+  SH_LICENSE_KEY              lic'q"…NED)  (27 chars)
+  GH_DEV_TOKEN                ghp_pl…n123  (12 chars)
+  API_LLM_PROVIDER            openai_compatible
+  API_LLM_PROVIDER_MODEL      kimi-k2.6
+  API_LLM_API_KEY             ab$cd"…k é  (41 chars)
+  API_LLM_BASE_URL            https://x.example/v1?a=1&b=2
+  API_OPEN_AI_API_KEY         sk-pro…-123  (19 chars)
+  KODUS_INSTALLER_PATH        <run>/harness/scratch/m-s3/kodus-installer
+
+--- exit=0
+##### S7 --show over the merge's quoted S3 config (p)
+--- run (p) setup.sh --show
+[setup] Config: <run>/harness/scratch/p-s7-show/.kodus-dev/config
+
+  DIGITALOCEAN_TOKEN          dop_fa…ke$x  (10 chars)
+  SH_LICENSE_KEY              lic'q"…NED)  (27 chars)
+  GH_DEV_TOKEN                ghp_pl…n123  (12 chars)
+  API_LLM_PROVIDER            openai_compatible
+  API_LLM_PROVIDER_MODEL      kimi-k2.6
+  API_LLM_API_KEY             ab$cd"…k é  (41 chars)
+  API_LLM_BASE_URL            https://x.example/v1?a=1&b=2
+  API_OPEN_AI_API_KEY         sk-pro…-123  (19 chars)
+  KODUS_INSTALLER_PATH        <run>/harness/scratch/m-s3/kodus-installer
+
+--- exit=0
+##### S7 --show over legacy pre_a (m)
+--- run (m) setup.sh --show
+[setup] Config: <run>/harness/scratch/m-s7-show2/.kodus-dev/config
+
+  DIGITALOCEAN_TOKEN          do…ke
+  SH_LICENSE_KEY              (not set)
+  GH_DEV_TOKEN                (not set)
+  API_LLM_PROVIDER            (not set)
+  API_LLM_PROVIDER_MODEL      gemini-3.5-flash
+  API_LLM_API_KEY             (not set)
+  API_LLM_BASE_URL            (not set)
+  API_OPEN_AI_API_KEY         fake-g…gacy  (18 chars)
+  API_OPENAI_FORCE_BASE_URL   https://generativelanguage.googleapis.com/v1beta/openai/  (legacy; re-run setup to move it)
+  KODUS_INSTALLER_PATH        /nonexistent
+
+--- exit=0
