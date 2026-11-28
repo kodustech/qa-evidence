@@ -1,0 +1,198 @@
+{
+ "prNumber": 26,
+ "title": "qa2191r S6 non-quota error",
+ "provider": "FORGEJO",
+ "reviewedCommitSha": "dc8ebef00cf3296ebb5541194ca796912cd84c37",
+ "automationExecution": {
+  "uuid": "9abc13fe-3444-4328-b2c5-0550acc81fc7",
+  "status": "error",
+  "errorMessage": "Code review failed: Unexpected error while running the code review (openai_compatible).",
+  "createdAt": "2026-11-28T22:57:31.959Z",
+  "updatedAt": "2026-11-28T22:57:52.802Z",
+  "origin": "System"
+ },
+ "codeReviewTimeline": [
+  {
+   "createdAt": "2026-11-28T22:57:31.966Z",
+   "status": "success",
+   "stageName": "Kody Review Started",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T22:57:32.546Z",
+   "status": "success",
+   "stageName": "ValidatePrerequisitesStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T22:57:32.636Z",
+   "status": "success",
+   "stageName": "ValidateNewCommitsStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T22:57:32.883Z",
+   "status": "success",
+   "stageName": "ResolveConfigStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T22:57:33.603Z",
+   "status": "success",
+   "stageName": "ValidateConfigStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T22:57:33.633Z",
+   "status": "success",
+   "stageName": "AssessPrRiskStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T22:57:33.654Z",
+   "status": "success",
+   "stageName": "FetchChangedFilesStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T22:57:33.902Z",
+   "status": "success",
+   "stageName": "LoadExternalContextStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T22:57:33.946Z",
+   "status": "success",
+   "stageName": "LoadCiEvidenceStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T22:57:33.965Z",
+   "status": "success",
+   "stageName": "InitialCommentStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T22:57:34.410Z",
+   "status": "skipped",
+   "stageName": "BusinessLogicValidationStage",
+   "message": "Skipped: no reference."
+  },
+  {
+   "createdAt": "2026-11-28T22:57:34.506Z",
+   "status": "success",
+   "stageName": "CreateSandboxStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T22:57:39.175Z",
+   "status": "success",
+   "stageName": "RunAnalyzersStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T22:57:39.224Z",
+   "status": "error",
+   "stageName": "AgentReviewStage",
+   "message": "Method Not Allowed",
+   "partialErrors": [
+    {
+     "file": "agent:bug",
+     "message": "Method Not Allowed",
+     "category": "bug",
+     "prNumber": 26,
+     "agentName": "bug",
+     "isTimeout": false,
+     "orgOwnedKey": true,
+     "errorCategory": "UNKNOWN"
+    },
+    {
+     "file": "agent:security",
+     "message": "Method Not Allowed",
+     "category": "security",
+     "prNumber": 26,
+     "agentName": "security",
+     "isTimeout": false,
+     "orgOwnedKey": true,
+     "errorCategory": "UNKNOWN"
+    },
+    {
+     "file": "agent:performance",
+     "message": "Method Not Allowed",
+     "category": "performance",
+     "prNumber": 26,
+     "agentName": "performance",
+     "isTimeout": false,
+     "orgOwnedKey": true,
+     "errorCategory": "UNKNOWN"
+    }
+   ]
+  },
+  {
+   "createdAt": "2026-11-28T22:57:49.840Z",
+   "status": "error",
+   "stageName": "AgentReview::security",
+   "message": "Security Agent \u2014 failed in 1s \u2014 Unexpected error while running the code review (openai_compatible)."
+  },
+  {
+   "createdAt": "2026-11-28T22:57:49.841Z",
+   "status": "error",
+   "stageName": "AgentReview::performance",
+   "message": "Performance Agent \u2014 failed in 1s \u2014 Unexpected error while running the code review (openai_compatible)."
+  },
+  {
+   "createdAt": "2026-11-28T22:57:49.845Z",
+   "status": "error",
+   "stageName": "AgentReview::bug",
+   "message": "Bug Agent \u2014 failed in 1s \u2014 Unexpected error while running the code review (openai_compatible)."
+  },
+  {
+   "createdAt": "2026-11-28T22:57:50.365Z",
+   "status": "success",
+   "stageName": "CreatePrLevelCommentsStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T22:57:50.385Z",
+   "status": "success",
+   "stageName": "ValidateSuggestionsStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T22:57:50.405Z",
+   "status": "success",
+   "stageName": "CreateFileCommentsStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T22:57:50.460Z",
+   "status": "success",
+   "stageName": "AggregateResultsStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T22:57:50.479Z",
+   "status": "partial_error",
+   "stageName": "UpdateCommentsAndGenerateSummaryStage",
+   "message": "Method Not Allowed"
+  },
+  {
+   "createdAt": "2026-11-28T22:57:51.886Z",
+   "status": "success",
+   "stageName": "DecidePrApprovalStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T22:57:51.905Z",
+   "status": "success",
+   "stageName": "RequestChangesOrApproveStage",
+   "message": ""
+  },
+  {
+   "createdAt": "2026-11-28T22:57:52.807Z",
+   "status": "error",
+   "stageName": "Kody Review Finished",
+   "message": "Code review failed: Unexpected error while running the code review (openai_compatible)."
+  }
+ ]
+}
