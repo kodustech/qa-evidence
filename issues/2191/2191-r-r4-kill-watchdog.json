@@ -1,0 +1,162 @@
+{
+ "sha": "0d42294c3f2bda13542ad90f2a1158f5579fbe6a",
+ "killed_at": "23:24:22.002",
+ "worker_exit": -9,
+ "worker": {
+  "mode": "worker",
+  "pid": 16407,
+  "events": [
+   {
+    "at": "2026-11-28T23:24:21.961Z",
+    "ev": "execution.created",
+    "status": "in_progress"
+   },
+   {
+    "at": "2026-11-28T23:24:21.972Z",
+    "ev": "started",
+    "checkRunId": "sha:0d42294c3f2bda13542ad90f2a1158f5579fbe6a",
+    "persistedCheckRun": {
+     "id": "sha:0d42294c3f2bda13542ad90f2a1158f5579fbe6a",
+     "headSha": "0d42294c3f2bda13542ad90f2a1158f5579fbe6a",
+     "repository": {
+      "name": "claude-athena",
+      "owner": "kodus"
+     }
+    }
+   },
+   {
+    "at": "2026-11-28T23:24:21.981Z",
+    "ev": "finalize.begin"
+   },
+   {
+    "at": "2026-11-28T23:24:21.993Z",
+    "ev": "adapter.updateCheckRun",
+    "conclusion": "SKIPPED",
+    "returned": false
+   }
+  ],
+  "executionUuid": "4364eefa-360f-413d-a493-79b6a3878a1b"
+ },
+ "stand_in_server": [
+  {
+   "ts": "23:24:21.966",
+   "sha": "0d42294c",
+   "state": "pending",
+   "description": "Code Review Starting",
+   "http": 201
+  },
+  {
+   "ts": "23:24:21.983",
+   "sha": "0d42294c",
+   "state": "success",
+   "description": "Code Review Skipped",
+   "http": 503
+  }
+ ],
+ "row_after_kill": "in_progress|2026-11-28 23:24:21.969037|{\"id\": \"sha:0d42294c3f2bda13542ad90f2a1158f5579fbe6a\", \"headSha\": \"0d42294c3f2bda13542ad90f2a1158f5579fbe6a\", \"repository\": {\"name\": \"claude-athena\", \"owner\": \"kodus\"}}",
+ "watchdog_skew_14": {
+  "mode": "watchdog",
+  "pid": 16449,
+  "events": [
+   {
+    "at": "2026-11-28T23:24:23.462Z",
+    "ev": "handleCron",
+    "skewMin": 14
+   }
+  ],
+  "rowBefore": {
+   "status": "in_progress",
+   "updatedAt": "2026-11-28T23:24:21.969Z",
+   "checkRun": {
+    "id": "sha:0d42294c3f2bda13542ad90f2a1158f5579fbe6a",
+    "headSha": "0d42294c3f2bda13542ad90f2a1158f5579fbe6a",
+    "repository": {
+     "name": "claude-athena",
+     "owner": "kodus"
+    }
+   }
+  },
+  "rowAfter": {
+   "status": "in_progress",
+   "errorMessage": null
+  },
+  "stageLogs": [],
+  "watchdogLogs": []
+ },
+ "row_after_watchdog_14": "in_progress|2026-11-28 23:24:21.969037|{\"id\": \"sha:0d42294c3f2bda13542ad90f2a1158f5579fbe6a\", \"headSha\": \"0d42294c3f2bda13542ad90f2a1158f5579fbe6a\", \"repository\": {\"name\": \"claude-athena\", \"owner\": \"kodus\"}}",
+ "codeberg_after_14": [],
+ "watchdog_skew_16": {
+  "mode": "watchdog",
+  "pid": 16497,
+  "events": [
+   {
+    "at": "2026-11-28T23:24:26.126Z",
+    "ev": "handleCron",
+    "skewMin": 16
+   },
+   {
+    "at": "2026-11-28T23:24:27.023Z",
+    "ev": "watchdog adapter.updateCheckRun",
+    "conclusion": "FAILURE",
+    "title": "Code Review Interrupted",
+    "returned": true
+   }
+  ],
+  "rowBefore": {
+   "status": "in_progress",
+   "updatedAt": "2026-11-28T23:24:21.969Z",
+   "checkRun": {
+    "id": "sha:0d42294c3f2bda13542ad90f2a1158f5579fbe6a",
+    "headSha": "0d42294c3f2bda13542ad90f2a1158f5579fbe6a",
+    "repository": {
+     "name": "claude-athena",
+     "owner": "kodus"
+    }
+   }
+  },
+  "rowAfter": {
+   "status": "error",
+   "errorMessage": "Code review interrupted \u2014 the review process stopped unexpectedly (e.g. service restart) and did not complete. Push a new commit or start a new review to retry."
+  },
+  "stageLogs": [
+   {
+    "stage_name": "Kody Review Finished",
+    "status": "error",
+    "message": "Code review interrupted \u2014 the review process stopped unexpectedly (e.g. service restart) and did not complete. Push a new commit or start a new review to retry."
+   }
+  ],
+  "watchdogLogs": [
+   {
+    "level": "log",
+    "message": "Found 1 stale in-progress code review executions",
+    "metadata": {
+     "cutoffDate": "2026-11-28T20:40:26.126Z",
+     "heartbeatCutoffDate": "2026-11-28T23:25:26.126Z",
+     "staleTimeoutMinutes": 180,
+     "staleHeartbeatTimeoutMinutes": 15
+    }
+   },
+   {
+    "level": "log",
+    "message": "Reaped stale code review execution 4364eefa-360f-413d-a493-79b6a3878a1b",
+    "metadata": {
+     "executionUuid": "4364eefa-360f-413d-a493-79b6a3878a1b",
+     "pullRequestNumber": 99,
+     "repositoryId": "2929808",
+     "stuckSince": "2026-11-28T23:24:21.969Z",
+     "checkFinalized": true,
+     "closedStages": 0
+    }
+   }
+  ]
+ },
+ "row_after_watchdog_16": "error|2026-11-28 23:24:26.134487|{\"id\": \"sha:0d42294c3f2bda13542ad90f2a1158f5579fbe6a\", \"headSha\": \"0d42294c3f2bda13542ad90f2a1158f5579fbe6a\", \"repository\": {\"name\": \"claude-athena\", \"owner\": \"kodus\"}}",
+ "codeberg_after_16": [
+  [
+   1,
+   "failure",
+   "Code Review Interrupted",
+   "2026-11-29T00:24:26+01:00"
+  ]
+ ]
+}
