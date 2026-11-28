@@ -1,0 +1,22 @@
+const { spawn } = require('child_process');
+const path = require('path'); const fs = require('fs');
+const [,, side, label, sgMatches, giant] = process.argv;
+const SOCK = `/tmp/envd-s40-${process.pid}.sock`;
+(async () => {
+  const srv = spawn(process.execPath, [path.join(__dirname, 'envd-server.js')], { env: { ...process.env, SOCK, SANDBOX_ROOT: path.join(__dirname, 'sbx'), SG_MATCHES: sgMatches, ...(giant ? { SG_GIANT: '1' } : {}) }, stdio: ['ignore', 'pipe', 'ignore'] });
+  await new Promise((r) => srv.stdout.once('data', r));
+  const bundle = require(path.join(__dirname, `${side}.js`));
+  const { makeSandbox } = require('./fake-sandbox');
+  const { sandbox } = makeSandbox(SOCK, __dirname);
+  const lg = () => () => {};
+  const remote = bundle.buildE2BRemoteCommands(sandbox, { logger: { log: lg(), warn: lg(), error: lg(), debug: lg() }, logContext: 'h', logMetadata: {} });
+  let raw;
+  const ex = async (c) => { const r = await remote.exec(c); raw = { stdoutLen: r.stdout.length, exitCode: r.exitCode, truncated: r.truncated }; return r; };
+  const ast = bundle.buildAstGrepTool({ exec: ex, writeFile: async () => {}, changedFiles: [], removeDir: async () => {} });
+  const res = await ast.execute({ pattern: 'this.repo.save($A)', language: 'typescript' });
+  const o = String(res.output);
+  const r = { side, label, exec: raw, isError: !!res.isError, meta: res.meta, head: o.split('\n')[0].slice(0, 200), tail: o.split('\n').slice(-2).join(' | ').slice(0, 300), len: o.length };
+  fs.writeFileSync(path.join(__dirname, 'results', `s40-${side}-${label}.json`), JSON.stringify({ ...r, output: o.length < 4000 ? o : o.slice(0, 1500) + ' ... ' + o.slice(-1500) }, null, 1));
+  console.log(JSON.stringify(r));
+  srv.kill('SIGKILL'); process.exit(0);
+})();
