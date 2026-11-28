@@ -1,0 +1,7 @@
+- 20:06Z BYOK jr-claude-bitbucket: before = DeepSeek fb7526d5 only (default, no fallback). After = added credential qa1844-blackhole-cred (openai_compatible, fake key, https://192.0.2.1/v1, saved through the API: the save accepted the documentation-range IP) + model qa1844-blackhole-model as default, fallback fb7526d5.
+- 20:06Z BYOK jr-claude-azure: before = DeepSeek b15f0306 only. After = same blackhole credential/model as default, no fallback.
+- 20:07Z PR L1: https://bitbucket.org/kodustech/claude-ares/pull-requests/2
+- 20:07Z PR L2: https://dev.azure.com/kodus/Kodus%20QA/_git/claude-ares/pullrequest/226
+- 20:14Z BYOK jr-claude-azure for L3: blackhole credential base URL set by SQL to https://kodus-qa-1844-unreachable.invalid/v1 (the save refuses unresolvable hosts), routing fallback = b15f0306 DeepSeek.
+- 20:15Z PR L3: https://dev.azure.com/kodus/Kodus%20QA/_git/claude-athena/pullrequest/227
+- 20:19Z BYOK restored on both orgs (qa1844 credential/model removed, default DeepSeek, no fallback); status + test-byok-model ok. PRs closed: Bitbucket claude-ares 2, Azure claude-ares 226, claude-athena 227.
