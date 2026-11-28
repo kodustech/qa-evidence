@@ -1,0 +1,164 @@
+#1844 retest, PR #2791. S1/S4/S5/S6 static shapes through the real classifier, failover gate and failure-comment builder.
+Merge 684d57c54 vs first parent 0dec26ae3. Node 22.23.4, Jest.
+
+=== MERGE 684d57c54 ===
+isConnectTimeout exported: true
+[S1] undici ConnectTimeoutError, SDK-wrapped (maxRetries 0)
+    category=TRANSIENT failover=true hardTimeout=true connectTimeout=true
+    Reason: Couldn't connect to the provider (openai_compatible): the connection to llm.customer.example:443 timed out after 10 s. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S1] RetryError(3) of the SDK-wrapped connect timeout
+    category=TRANSIENT failover=true hardTimeout=true connectTimeout=true
+    Reason: Couldn't connect to the provider (openai_compatible): the connection to llm.customer.example:443 timed out after 10 s. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S1] RetryError(4) of connect timeout to two addresses (autoSelectFamily)
+    category=TRANSIENT failover=true hardTimeout=true connectTimeout=true
+    Reason: Couldn't connect to the provider (openai_compatible): the connection to 192.0.2.1:443, [2001:db8::1]:443 timed out after 10 s. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S1] kernel connect ETIMEDOUT (syscall connect), SDK-wrapped
+    category=TRANSIENT failover=true hardTimeout=true connectTimeout=true
+    Reason: Couldn't connect to the provider (openai_compatible): the connection to 10.0.0.9:443 timed out. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S1] kernel connect ETIMEDOUT RetryError(3) (the issue: 3 x ~127 s)
+    category=TRANSIENT failover=true hardTimeout=true connectTimeout=true
+    Reason: Couldn't connect to the provider (openai_compatible): the connection to 10.0.0.9:443 timed out. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S1] dual-stack AggregateError of connect ETIMEDOUT, SDK-wrapped
+    category=TRANSIENT failover=true hardTimeout=true connectTimeout=true
+    Reason: Couldn't connect to the provider (openai_compatible): the connection to 192.0.2.1:443 timed out. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S1] text only: Error("Cannot connect to API: Connect Timeout Error") (agent runner keeps name+message)
+    category=TRANSIENT failover=true hardTimeout=true connectTimeout=true
+    Reason: Couldn't connect to the provider (openai_compatible): the connection timed out. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S1] text only: RetryError text "Failed after 4 attempts. Last error: Cannot connect to API: connect ETIMEDOUT 10.0.0.9:443"
+    category=TRANSIENT failover=true hardTimeout=true connectTimeout=true
+    Reason: Couldn't connect to the provider (openai_compatible): the connection to 10.0.0.9:443 timed out. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S1] issue: RetryError(3) over status-less APICallError '<none>'
+    category=UNKNOWN failover=false hardTimeout=false connectTimeout=false
+    Reason: Unexpected error while running the code review (openai_compatible).  openai_compatible · customer-model · generalist
+[S1] issue: RetryError(3) over status-less APICallError ''
+    category=UNKNOWN failover=false hardTimeout=false connectTimeout=false
+    Reason: Unexpected error while running the code review (openai_compatible).  openai_compatible · customer-model · generalist
+[S1] issue: plain Error "Failed after 3 attempts. Last error: AI_APICallError: <none>"
+    category=UNKNOWN failover=false hardTimeout=false connectTimeout=false
+    Reason: Unexpected error while running the code review (openai_compatible).  openai_compatible · customer-model · generalist
+[S5] headers timeout, SDK-wrapped
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=false
+    Reason: Couldn't connect to the provider (openai_compatible): the connection failed. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S5] RetryError [connectTimeout, connectTimeout, headersTimeout]
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=false
+    Reason: Couldn't connect to the provider (openai_compatible): the connection failed. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S5] read ETIMEDOUT (syscall read), SDK-wrapped
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=false
+    Reason: Couldn't connect to the provider (openai_compatible): the connection failed. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S5] AggregateError ETIMEDOUT with no members (no syscall)
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=false
+    Reason: Couldn't connect to the provider (openai_compatible): the connection failed. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S5] AbortError
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=false
+    Reason: Transient error reaching the provider (openai_compatible). Try again.  openai_compatible · customer-model · generalist
+[S5] AbortError whose cause is a connect timeout
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=false
+    Reason: Transient error reaching the provider (openai_compatible). Try again.  openai_compatible · customer-model · generalist
+[S5] [HARD-TIMEOUT] text
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=false
+    Reason: Transient error reaching the provider (openai_compatible). Try again.  openai_compatible · customer-model · generalist
+[S5] RetryError [503, connectTimeout] (final = connect timeout)
+    category=TRANSIENT failover=true hardTimeout=true connectTimeout=true
+    Reason: Couldn't connect to the provider (openai_compatible): the connection to llm.customer.example:443 timed out after 10 s. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S5] RetryError [connectTimeout, connectTimeout, 503]
+    category=TRANSIENT failover=true hardTimeout=false connectTimeout=false
+    Reason: Transient error reaching the provider (openai_compatible). Try again.  openai_compatible · customer-model · HTTP 503 · generalist
+[S5] 504 whose body says "Cannot connect to API: connect ETIMEDOUT 10.0.0.9:443" (proxy upstream)
+    category=TRANSIENT failover=true hardTimeout=true connectTimeout=true
+    Reason: Transient error reaching the provider (openai_compatible). Try again.  openai_compatible · customer-model · HTTP 504 · generalist
+[S6] JSONParseError, model text quotes undici connect timeout
+    category=TRANSIENT failover=true hardTimeout=true connectTimeout=true
+    Reason: Couldn't connect to the provider (openai_compatible): the connection to 10.0.0.9:443 timed out after 10 s. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S6] TypeValidationError, value quotes connect ETIMEDOUT
+    category=TRANSIENT failover=true hardTimeout=true connectTimeout=true
+    Reason: Couldn't connect to the provider (openai_compatible): the connection to 10.0.0.9:443 timed out. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S6] NoObjectGeneratedError with text quoting the phrase
+    category=UNKNOWN failover=false hardTimeout=false connectTimeout=false
+    Reason: Unexpected error while running the code review (openai_compatible).  openai_compatible · customer-model · generalist
+[S6] plain Error("Failed to parse model output: <text quoting phrase>")
+    category=TRANSIENT failover=true hardTimeout=true connectTimeout=true
+    Reason: Couldn't connect to the provider (openai_compatible): the connection to 10.0.0.9:443 timed out after 10 s. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S6] control (#2700): plain Error quoting ENOTFOUND
+    category=UNKNOWN failover=false hardTimeout=false connectTimeout=false
+    Reason: Unexpected error while running the code review (openai_compatible).  openai_compatible · customer-model · generalist
+
+=== PARENT 0dec26ae3 ===
+isConnectTimeout exported: false
+[S1] undici ConnectTimeoutError, SDK-wrapped (maxRetries 0)
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=n/a
+    Reason: Couldn't connect to the provider (openai_compatible): the connection failed. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S1] RetryError(3) of the SDK-wrapped connect timeout
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=n/a
+    Reason: Couldn't connect to the provider (openai_compatible): the connection failed. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S1] RetryError(4) of connect timeout to two addresses (autoSelectFamily)
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=n/a
+    Reason: Couldn't connect to the provider (openai_compatible): the connection failed. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S1] kernel connect ETIMEDOUT (syscall connect), SDK-wrapped
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=n/a
+    Reason: Couldn't connect to the provider (openai_compatible): the connection failed. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S1] kernel connect ETIMEDOUT RetryError(3) (the issue: 3 x ~127 s)
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=n/a
+    Reason: Couldn't connect to the provider (openai_compatible): the connection failed. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S1] dual-stack AggregateError of connect ETIMEDOUT, SDK-wrapped
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=n/a
+    Reason: Couldn't connect to the provider (openai_compatible): the connection failed. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S1] text only: Error("Cannot connect to API: Connect Timeout Error") (agent runner keeps name+message)
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=n/a
+    Reason: Transient error reaching the provider (openai_compatible). Try again.  openai_compatible · customer-model · generalist
+[S1] text only: RetryError text "Failed after 4 attempts. Last error: Cannot connect to API: connect ETIMEDOUT 10.0.0.9:443"
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=n/a
+    Reason: Transient error reaching the provider (openai_compatible). Try again.  openai_compatible · customer-model · generalist
+[S1] issue: RetryError(3) over status-less APICallError '<none>'
+    category=UNKNOWN failover=false hardTimeout=false connectTimeout=n/a
+    Reason: Unexpected error while running the code review (openai_compatible).  openai_compatible · customer-model · generalist
+[S1] issue: RetryError(3) over status-less APICallError ''
+    category=UNKNOWN failover=false hardTimeout=false connectTimeout=n/a
+    Reason: Unexpected error while running the code review (openai_compatible).  openai_compatible · customer-model · generalist
+[S1] issue: plain Error "Failed after 3 attempts. Last error: AI_APICallError: <none>"
+    category=UNKNOWN failover=false hardTimeout=false connectTimeout=n/a
+    Reason: Unexpected error while running the code review (openai_compatible).  openai_compatible · customer-model · generalist
+[S5] headers timeout, SDK-wrapped
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=n/a
+    Reason: Couldn't connect to the provider (openai_compatible): the connection failed. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S5] RetryError [connectTimeout, connectTimeout, headersTimeout]
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=n/a
+    Reason: Couldn't connect to the provider (openai_compatible): the connection failed. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S5] read ETIMEDOUT (syscall read), SDK-wrapped
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=n/a
+    Reason: Couldn't connect to the provider (openai_compatible): the connection failed. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S5] AggregateError ETIMEDOUT with no members (no syscall)
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=n/a
+    Reason: Couldn't connect to the provider (openai_compatible): the connection failed. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S5] AbortError
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=n/a
+    Reason: Transient error reaching the provider (openai_compatible). Try again.  openai_compatible · customer-model · generalist
+[S5] AbortError whose cause is a connect timeout
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=n/a
+    Reason: Transient error reaching the provider (openai_compatible). Try again.  openai_compatible · customer-model · generalist
+[S5] [HARD-TIMEOUT] text
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=n/a
+    Reason: Transient error reaching the provider (openai_compatible). Try again.  openai_compatible · customer-model · generalist
+[S5] RetryError [503, connectTimeout] (final = connect timeout)
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=n/a
+    Reason: Couldn't connect to the provider (openai_compatible): the connection failed. If it keeps failing, check the base URL.  openai_compatible · customer-model · generalist
+[S5] RetryError [connectTimeout, connectTimeout, 503]
+    category=TRANSIENT failover=true hardTimeout=false connectTimeout=n/a
+    Reason: Transient error reaching the provider (openai_compatible). Try again.  openai_compatible · customer-model · HTTP 503 · generalist
+[S5] 504 whose body says "Cannot connect to API: connect ETIMEDOUT 10.0.0.9:443" (proxy upstream)
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=n/a
+    Reason: Transient error reaching the provider (openai_compatible). Try again.  openai_compatible · customer-model · HTTP 504 · generalist
+[S6] JSONParseError, model text quotes undici connect timeout
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=n/a
+    Reason: Transient error reaching the provider (openai_compatible). Try again.  openai_compatible · customer-model · generalist
+[S6] TypeValidationError, value quotes connect ETIMEDOUT
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=n/a
+    Reason: Transient error reaching the provider (openai_compatible). Try again.  openai_compatible · customer-model · generalist
+[S6] NoObjectGeneratedError with text quoting the phrase
+    category=UNKNOWN failover=false hardTimeout=false connectTimeout=n/a
+    Reason: Unexpected error while running the code review (openai_compatible).  openai_compatible · customer-model · generalist
+[S6] plain Error("Failed to parse model output: <text quoting phrase>")
+    category=TRANSIENT failover=false hardTimeout=true connectTimeout=n/a
+    Reason: Transient error reaching the provider (openai_compatible). Try again.  openai_compatible · customer-model · generalist
+[S6] control (#2700): plain Error quoting ENOTFOUND
+    category=UNKNOWN failover=false hardTimeout=false connectTimeout=n/a
+    Reason: Unexpected error while running the code review (openai_compatible).  openai_compatible · customer-model · generalist
