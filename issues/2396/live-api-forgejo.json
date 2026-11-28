@@ -1,0 +1,104 @@
+[
+ {
+  "id": "S7a",
+  "note": "invalid token on codeberg",
+  "org": "ab995e55-0840-4938-9444-0cf053f8a772",
+  "at": "2026-11-28T19:27:54Z",
+  "secs": 1.8,
+  "request": {
+   "integrationType": "FORGEJO",
+   "authMode": "token",
+   "host": "https://codeberg.org"
+  },
+  "status": 201,
+  "body": {
+   "data": {
+    "success": false,
+    "status": "NO_REPOSITORIES"
+   },
+   "statusCode": 201,
+   "type": "Object"
+  }
+ },
+ {
+  "id": "S7b",
+  "note": "missing host",
+  "org": "ab995e55-0840-4938-9444-0cf053f8a772",
+  "at": "2026-11-28T19:27:56Z",
+  "secs": 0.6,
+  "request": {
+   "integrationType": "FORGEJO",
+   "authMode": "token"
+  },
+  "status": 400,
+  "body": {
+   "statusCode": 400,
+   "timestamp": "2026-11-28T19:27:57.277Z",
+   "path": "/code-management/auth-integration",
+   "error": "Bad Request",
+   "message": "Forgejo host URL is required"
+  }
+ },
+ {
+  "id": "S7c",
+  "note": "missing token",
+  "org": "ab995e55-0840-4938-9444-0cf053f8a772",
+  "at": "2026-11-28T19:27:57Z",
+  "secs": 0.6,
+  "request": {
+   "integrationType": "FORGEJO",
+   "authMode": "token",
+   "host": "https://codeberg.org"
+  },
+  "status": 400,
+  "body": {
+   "statusCode": 400,
+   "timestamp": "2026-11-28T19:27:57.895Z",
+   "path": "/code-management/auth-integration",
+   "error": "Bad Request",
+   "message": "Forgejo access token is required"
+  }
+ },
+ {
+  "id": "S7d",
+  "note": "host stub answers 401 on every call",
+  "org": "ab995e55-0840-4938-9444-0cf053f8a772",
+  "at": "2026-11-28T19:27:57Z",
+  "secs": 1.2,
+  "request": {
+   "integrationType": "FORGEJO",
+   "authMode": "token",
+   "host": "https://important-designer-promptly-partnerships.trycloudflare.com/fj-401"
+  },
+  "status": 201,
+  "body": {
+   "data": {
+    "success": false,
+    "status": "NO_REPOSITORIES"
+   },
+   "statusCode": 201,
+   "type": "Object"
+  }
+ },
+ {
+  "id": "S7e",
+  "note": "unresolvable host",
+  "org": "ab995e55-0840-4938-9444-0cf053f8a772",
+  "at": "2026-11-28T19:27:59Z",
+  "secs": 0.6,
+  "request": {
+   "integrationType": "FORGEJO",
+   "authMode": "token",
+   "host": "https://qa2396-does-not-exist.invalid"
+  },
+  "status": 201,
+  "body": {
+   "data": {
+    "success": false,
+    "status": "NO_REPOSITORIES"
+   },
+   "statusCode": 201,
+   "type": "Object"
+  }
+ }
+]
