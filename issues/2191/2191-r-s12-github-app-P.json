@@ -1,0 +1,199 @@
+{
+ "ok": {
+  "scripted": [],
+  "httpRequests": 1,
+  "requests": [
+   [
+    "23:20:33.305",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    200,
+    "skipped"
+   ]
+  ],
+  "wallMs": 33,
+  "checkRunIdAfter": null,
+  "errorLogs": []
+ },
+ "500_once": {
+  "scripted": [
+   500
+  ],
+  "httpRequests": 2,
+  "requests": [
+   [
+    "23:20:34.301",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    500,
+    "skipped"
+   ],
+   [
+    "23:20:35.352",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    200,
+    "skipped"
+   ]
+  ],
+  "wallMs": 2044,
+  "checkRunIdAfter": null,
+  "errorLogs": []
+ },
+ "500_x3_then_ok": {
+  "scripted": [
+   500,
+   500,
+   500
+  ],
+  "httpRequests": 3,
+  "requests": [
+   [
+    "23:20:35.375",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    500,
+    "skipped"
+   ],
+   [
+    "23:20:36.383",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    500,
+    "skipped"
+   ],
+   [
+    "23:20:40.390",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    500,
+    "skipped"
+   ]
+  ],
+  "wallMs": 5040,
+  "checkRunIdAfter": null,
+  "errorLogs": []
+ },
+ "500_always": {
+  "scripted": [
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500
+  ],
+  "httpRequests": 3,
+  "requests": [
+   [
+    "23:20:40.415",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    500,
+    "skipped"
+   ],
+   [
+    "23:20:41.421",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    500,
+    "skipped"
+   ],
+   [
+    "23:20:45.429",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    500,
+    "skipped"
+   ]
+  ],
+  "wallMs": 5039,
+  "checkRunIdAfter": null,
+  "errorLogs": []
+ },
+ "404_always": {
+  "scripted": [
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404,
+   404
+  ],
+  "httpRequests": 3,
+  "requests": [
+   [
+    "23:20:45.457",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    404,
+    "skipped"
+   ],
+   [
+    "23:20:45.461",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    404,
+    "skipped"
+   ],
+   [
+    "23:20:45.467",
+    "PATCH",
+    "/repos/owner/repo/check-runs/1",
+    404,
+    "skipped"
+   ]
+  ],
+  "wallMs": 34,
+  "checkRunIdAfter": null,
+  "errorLogs": []
+ }
+}
