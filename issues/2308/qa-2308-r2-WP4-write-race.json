@@ -1,0 +1,1205 @@
+{
+ "what": "Cross-process write race. Separate OS processes: API (HTTP + ValidationPipe + real use case) and backfill worker (real BackfillRuleDetectorsUseCase), shared Mongo 7. 3 rules made unsettled (no attempt/context/scope/detector). Backfill model calls HELD (3 in flight); API process then lands a text edit on R1 (Variant B -> C) and a severity save on R2, each compiling in the API process; then the backfill calls are released and write. R3 = untouched control.",
+ "merge_4bd8b2188": {
+  "seeded": {
+   "R1": {
+    "rule": "08 files; use the injected logger. Variant B.",
+    "severity": "medium",
+    "detector": null,
+    "fileScope": null,
+    "contextNeed": null,
+    "gate": {
+     "rule": "les; use the injected logger. Variant B.",
+     "attemptHash": "",
+     "attemptedAt": null,
+     "outcome": null,
+     "detector": null,
+     "caCurrent": false,
+     "cnCurrent": false,
+     "gateWouldSkip": false
+    }
+   },
+   "R2": {
+    "rule": "Grade export must include the campus id.",
+    "severity": "medium",
+    "detector": null,
+    "fileScope": null,
+    "contextNeed": null,
+    "gate": {
+     "rule": "Grade export must include the campus id.",
+     "attemptHash": "",
+     "attemptedAt": null,
+     "outcome": null,
+     "detector": null,
+     "caCurrent": false,
+     "cnCurrent": false,
+     "gateWouldSkip": false
+    }
+   },
+   "R3": {
+    "rule": "log in qa2308 files; use the injected logger.",
+    "severity": "medium",
+    "detector": null,
+    "fileScope": null,
+    "contextNeed": null,
+    "gate": {
+     "rule": "n qa2308 files; use the injected logger.",
+     "attemptHash": "",
+     "attemptedAt": null,
+     "outcome": null,
+     "detector": null,
+     "caCurrent": false,
+     "cnCurrent": false,
+     "gateWouldSkip": false
+    }
+   }
+  },
+  "bfHeldRequests": [
+   "2026-11-28T21:51:26.119Z",
+   "2026-11-28T21:51:26.121Z",
+   "2026-11-28T21:51:26.121Z"
+  ],
+  "apiEdit": [
+   201,
+   {
+    "uuid": "42580030-a170-4ce9-a057-67b93cd4d8dc",
+    "start": "2026-11-28T21:51:26.697Z",
+    "end": "2026-11-28T21:51:26.710Z"
+   }
+  ],
+  "apiSeverity": [
+   201,
+   {
+    "uuid": "948bf6fa-1058-4d96-93bf-265345e797ec",
+    "start": "2026-11-28T21:51:27.144Z",
+    "end": "2026-11-28T21:51:27.152Z"
+   }
+  ],
+  "midBeforeRelease": {
+   "R1": {
+    "rule": "08 files; use the injected logger. Variant C.",
+    "severity": "medium",
+    "detector": "console\\.log\\(",
+    "fileScope": [
+     ".ts"
+    ],
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "les; use the injected logger. Variant C.",
+     "attemptHash": "586ceac2d31c",
+     "attemptedAt": "2026-11-28T21:51:26.719Z",
+     "outcome": "compiled",
+     "detector": "console\\.log\\(",
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   },
+   "R2": {
+    "rule": "Grade export must include the campus id.",
+    "severity": "critical",
+    "detector": null,
+    "fileScope": [
+     ".ts",
+     ".js"
+    ],
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "Grade export must include the campus id.",
+     "attemptHash": "86b4a74313ea",
+     "attemptedAt": "2026-11-28T21:51:27.158Z",
+     "outcome": "declined",
+     "detector": null,
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   },
+   "R3": {
+    "rule": "log in qa2308 files; use the injected logger.",
+    "severity": "medium",
+    "detector": null,
+    "fileScope": null,
+    "contextNeed": null,
+    "gate": {
+     "rule": "n qa2308 files; use the injected logger.",
+     "attemptHash": "",
+     "attemptedAt": null,
+     "outcome": null,
+     "detector": null,
+     "caCurrent": false,
+     "cnCurrent": false,
+     "gateWouldSkip": false
+    }
+   },
+   "apiCalls": 5
+  },
+  "afterRelease": {
+   "R1": {
+    "rule": "08 files; use the injected logger. Variant C.",
+    "severity": "medium",
+    "detector": "console\\.log\\(",
+    "fileScope": [
+     ".ts"
+    ],
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "les; use the injected logger. Variant C.",
+     "attemptHash": "586ceac2d31c",
+     "attemptedAt": "2026-11-28T21:51:26.719Z",
+     "outcome": "compiled",
+     "detector": "console\\.log\\(",
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   },
+   "R2": {
+    "rule": "Grade export must include the campus id.",
+    "severity": "critical",
+    "detector": null,
+    "fileScope": [
+     ".ts",
+     ".js"
+    ],
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "Grade export must include the campus id.",
+     "attemptHash": "86b4a74313ea",
+     "attemptedAt": "2026-11-28T21:51:34.538Z",
+     "outcome": "declined",
+     "detector": null,
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   },
+   "R3": {
+    "rule": "log in qa2308 files; use the injected logger.",
+    "severity": "medium",
+    "detector": "console\\.log\\s*\\(",
+    "fileScope": null,
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "n qa2308 files; use the injected logger.",
+     "attemptHash": "de72513e7b48",
+     "attemptedAt": "2026-11-28T21:51:34.539Z",
+     "outcome": "compiled",
+     "detector": "console\\.log\\s*\\(",
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   }
+  },
+  "bfWrites": [
+   {
+    "t": "2026-11-28T21:51:34.525Z",
+    "pid": 86387,
+    "tag": "bf",
+    "ev": "llm.response",
+    "status": "ok"
+   },
+   {
+    "t": "2026-11-28T21:51:34.530Z",
+    "pid": 86387,
+    "tag": "bf",
+    "ev": "llm.response",
+    "status": "ok"
+   },
+   {
+    "t": "2026-11-28T21:51:34.531Z",
+    "pid": 86387,
+    "tag": "bf",
+    "ev": "llm.response",
+    "status": "ok"
+   },
+   {
+    "t": "2026-11-28T21:51:34.534Z",
+    "pid": 86387,
+    "tag": "bf",
+    "ev": "db.detectorWritten",
+    "pattern": "\\bconsole\\.log\\s*\\("
+   },
+   {
+    "t": "2026-11-28T21:51:34.536Z",
+    "pid": 86387,
+    "tag": "bf",
+    "ev": "db.detectorWritten",
+    "pattern": "console\\.log\\s*\\("
+   },
+   {
+    "t": "2026-11-28T21:51:34.540Z",
+    "pid": 86387,
+    "tag": "bf",
+    "ev": "db.attemptWritten",
+    "hash": "86b4a74313ea"
+   },
+   {
+    "t": "2026-11-28T21:51:34.543Z",
+    "pid": 86387,
+    "tag": "bf",
+    "ev": "db.attemptWritten",
+    "hash": "de72513e7b48"
+   },
+   {
+    "t": "2026-11-28T21:51:34.574Z",
+    "pid": 86387,
+    "tag": "bf",
+    "ev": "backfill.end",
+    "i": 0,
+    "total": 3,
+    "processed": 3,
+    "skipped": 0,
+    "llmCalls": 3
+   }
+  ],
+  "nextUnchangedSaves": {
+   "calls": 0,
+   "R1": {
+    "rule": "08 files; use the injected logger. Variant C.",
+    "severity": "medium",
+    "detector": "console\\.log\\(",
+    "fileScope": [
+     ".ts"
+    ],
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "les; use the injected logger. Variant C.",
+     "attemptHash": "586ceac2d31c",
+     "attemptedAt": "2026-11-28T21:51:26.719Z",
+     "outcome": "compiled",
+     "detector": "console\\.log\\(",
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   },
+   "R2": {
+    "rule": "Grade export must include the campus id.",
+    "severity": "critical",
+    "detector": null,
+    "fileScope": [
+     ".ts",
+     ".js"
+    ],
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "Grade export must include the campus id.",
+     "attemptHash": "86b4a74313ea",
+     "attemptedAt": "2026-11-28T21:51:34.538Z",
+     "outcome": "declined",
+     "detector": null,
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   },
+   "R3": {
+    "rule": "log in qa2308 files; use the injected logger.",
+    "severity": "medium",
+    "detector": "console\\.log\\s*\\(",
+    "fileScope": null,
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "n qa2308 files; use the injected logger.",
+     "attemptHash": "de72513e7b48",
+     "attemptedAt": "2026-11-28T21:51:34.539Z",
+     "outcome": "compiled",
+     "detector": "console\\.log\\s*\\(",
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   }
+  },
+  "apiSaveEvents": [
+   {
+    "t": "2026-11-28T21:51:14.452Z",
+    "pid": 86209,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:51:14.434Z",
+    "uuid": "42580030-a170-4ce9-a057-67b93cd4d8dc",
+    "severity": "medium"
+   },
+   {
+    "t": "2026-11-28T21:51:14.480Z",
+    "pid": 86209,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:51:14.462Z",
+    "uuid": "948bf6fa-1058-4d96-93bf-265345e797ec",
+    "severity": "medium"
+   },
+   {
+    "t": "2026-11-28T21:51:14.498Z",
+    "pid": 86209,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:51:14.484Z",
+    "uuid": "e5c6148a-e2df-408d-a4f9-d22be6296fb2",
+    "severity": "medium"
+   },
+   {
+    "t": "2026-11-28T21:51:26.710Z",
+    "pid": 86209,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:51:26.697Z",
+    "uuid": "42580030-a170-4ce9-a057-67b93cd4d8dc",
+    "severity": "medium"
+   },
+   {
+    "t": "2026-11-28T21:51:27.152Z",
+    "pid": 86209,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:51:27.144Z",
+    "uuid": "948bf6fa-1058-4d96-93bf-265345e797ec",
+    "severity": "critical"
+   },
+   {
+    "t": "2026-11-28T21:51:40.927Z",
+    "pid": 86209,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:51:40.921Z",
+    "uuid": "42580030-a170-4ce9-a057-67b93cd4d8dc",
+    "severity": "medium"
+   },
+   {
+    "t": "2026-11-28T21:51:41.411Z",
+    "pid": 86209,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:51:41.407Z",
+    "uuid": "948bf6fa-1058-4d96-93bf-265345e797ec",
+    "severity": "critical"
+   },
+   {
+    "t": "2026-11-28T21:51:41.830Z",
+    "pid": 86209,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:51:41.826Z",
+    "uuid": "e5c6148a-e2df-408d-a4f9-d22be6296fb2",
+    "severity": "medium"
+   }
+  ],
+  "pids": {
+   "api": [
+    86209
+   ],
+   "bf": [
+    86387
+   ]
+  }
+ },
+ "parent_325e4fb2d": {
+  "seeded": {
+   "R1": {
+    "rule": "08 files; use the injected logger. Variant B.",
+    "severity": "medium",
+    "detector": null,
+    "fileScope": null,
+    "contextNeed": null,
+    "gate": {
+     "rule": "les; use the injected logger. Variant B.",
+     "attemptHash": "",
+     "attemptedAt": null,
+     "outcome": null,
+     "detector": null,
+     "caCurrent": false,
+     "cnCurrent": false,
+     "gateWouldSkip": false
+    }
+   },
+   "R2": {
+    "rule": "Grade export must include the campus id.",
+    "severity": "medium",
+    "detector": null,
+    "fileScope": null,
+    "contextNeed": null,
+    "gate": {
+     "rule": "Grade export must include the campus id.",
+     "attemptHash": "",
+     "attemptedAt": null,
+     "outcome": null,
+     "detector": null,
+     "caCurrent": false,
+     "cnCurrent": false,
+     "gateWouldSkip": false
+    }
+   },
+   "R3": {
+    "rule": "log in qa2308 files; use the injected logger.",
+    "severity": "medium",
+    "detector": null,
+    "fileScope": null,
+    "contextNeed": null,
+    "gate": {
+     "rule": "n qa2308 files; use the injected logger.",
+     "attemptHash": "",
+     "attemptedAt": null,
+     "outcome": null,
+     "detector": null,
+     "caCurrent": false,
+     "cnCurrent": false,
+     "gateWouldSkip": false
+    }
+   }
+  },
+  "bfHeldRequests": [
+   "2026-11-28T21:52:07.767Z",
+   "2026-11-28T21:52:07.771Z",
+   "2026-11-28T21:52:07.771Z"
+  ],
+  "apiEdit": [
+   201,
+   {
+    "uuid": "0b484216-6c76-49b8-9c3e-80ffcd02a0fe",
+    "start": "2026-11-28T21:52:08.462Z",
+    "end": "2026-11-28T21:52:08.473Z"
+   }
+  ],
+  "apiSeverity": [
+   201,
+   {
+    "uuid": "69c400b9-86ac-4be1-82e6-7854c46e8073",
+    "start": "2026-11-28T21:52:08.869Z",
+    "end": "2026-11-28T21:52:08.875Z"
+   }
+  ],
+  "midBeforeRelease": {
+   "R1": {
+    "rule": "08 files; use the injected logger. Variant C.",
+    "severity": "medium",
+    "detector": "console\\.log\\(",
+    "fileScope": [
+     ".ts"
+    ],
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "les; use the injected logger. Variant C.",
+     "attemptHash": "586ceac2d31c",
+     "attemptedAt": "2026-11-28T21:52:08.480Z",
+     "outcome": "compiled",
+     "detector": "console\\.log\\(",
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   },
+   "R2": {
+    "rule": "Grade export must include the campus id.",
+    "severity": "critical",
+    "detector": null,
+    "fileScope": [
+     ".ts",
+     ".js"
+    ],
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "Grade export must include the campus id.",
+     "attemptHash": "86b4a74313ea",
+     "attemptedAt": "2026-11-28T21:52:08.878Z",
+     "outcome": "declined",
+     "detector": null,
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   },
+   "R3": {
+    "rule": "log in qa2308 files; use the injected logger.",
+    "severity": "medium",
+    "detector": null,
+    "fileScope": null,
+    "contextNeed": null,
+    "gate": {
+     "rule": "n qa2308 files; use the injected logger.",
+     "attemptHash": "",
+     "attemptedAt": null,
+     "outcome": null,
+     "detector": null,
+     "caCurrent": false,
+     "cnCurrent": false,
+     "gateWouldSkip": false
+    }
+   },
+   "apiCalls": 5
+  },
+  "afterRelease": {
+   "R1": {
+    "rule": "08 files; use the injected logger. Variant C.",
+    "severity": "medium",
+    "detector": "\\bconsole\\.log\\s*\\(",
+    "fileScope": [
+     ".ts"
+    ],
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "les; use the injected logger. Variant C.",
+     "attemptHash": "a2c5c721f1ef",
+     "attemptedAt": "2026-11-28T21:52:15.420Z",
+     "outcome": "compiled",
+     "detector": "\\bconsole\\.log\\s*\\(",
+     "caCurrent": false,
+     "cnCurrent": false,
+     "gateWouldSkip": false
+    }
+   },
+   "R2": {
+    "rule": "Grade export must include the campus id.",
+    "severity": "critical",
+    "detector": null,
+    "fileScope": [
+     ".ts",
+     ".js"
+    ],
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "Grade export must include the campus id.",
+     "attemptHash": "86b4a74313ea",
+     "attemptedAt": "2026-11-28T21:52:15.422Z",
+     "outcome": "declined",
+     "detector": null,
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   },
+   "R3": {
+    "rule": "log in qa2308 files; use the injected logger.",
+    "severity": "medium",
+    "detector": "console\\.log\\s*\\(",
+    "fileScope": null,
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "n qa2308 files; use the injected logger.",
+     "attemptHash": "de72513e7b48",
+     "attemptedAt": "2026-11-28T21:52:15.423Z",
+     "outcome": "compiled",
+     "detector": "console\\.log\\s*\\(",
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   }
+  },
+  "bfWrites": [
+   {
+    "t": "2026-11-28T21:52:15.382Z",
+    "pid": 86775,
+    "tag": "bf",
+    "ev": "llm.response",
+    "status": "ok"
+   },
+   {
+    "t": "2026-11-28T21:52:15.387Z",
+    "pid": 86775,
+    "tag": "bf",
+    "ev": "llm.response",
+    "status": "ok"
+   },
+   {
+    "t": "2026-11-28T21:52:15.389Z",
+    "pid": 86775,
+    "tag": "bf",
+    "ev": "llm.response",
+    "status": "ok"
+   },
+   {
+    "t": "2026-11-28T21:52:15.409Z",
+    "pid": 86775,
+    "tag": "bf",
+    "ev": "db.detectorWritten",
+    "pattern": "\\bconsole\\.log\\s*\\("
+   },
+   {
+    "t": "2026-11-28T21:52:15.417Z",
+    "pid": 86775,
+    "tag": "bf",
+    "ev": "db.detectorWritten",
+    "pattern": "console\\.log\\s*\\("
+   },
+   {
+    "t": "2026-11-28T21:52:15.423Z",
+    "pid": 86775,
+    "tag": "bf",
+    "ev": "db.attemptWritten",
+    "hash": "a2c5c721f1ef"
+   },
+   {
+    "t": "2026-11-28T21:52:15.424Z",
+    "pid": 86775,
+    "tag": "bf",
+    "ev": "db.attemptWritten",
+    "hash": "86b4a74313ea"
+   },
+   {
+    "t": "2026-11-28T21:52:15.425Z",
+    "pid": 86775,
+    "tag": "bf",
+    "ev": "db.attemptWritten",
+    "hash": "de72513e7b48"
+   },
+   {
+    "t": "2026-11-28T21:52:15.456Z",
+    "pid": 86775,
+    "tag": "bf",
+    "ev": "backfill.end",
+    "i": 0,
+    "total": 3,
+    "processed": 3,
+    "skipped": 0,
+    "llmCalls": 3
+   }
+  ],
+  "nextUnchangedSaves": {
+   "calls": 1,
+   "R1": {
+    "rule": "08 files; use the injected logger. Variant C.",
+    "severity": "medium",
+    "detector": "console\\.log\\(",
+    "fileScope": [
+     ".ts"
+    ],
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "les; use the injected logger. Variant C.",
+     "attemptHash": "586ceac2d31c",
+     "attemptedAt": "2026-11-28T21:52:24.270Z",
+     "outcome": "compiled",
+     "detector": "console\\.log\\(",
+     "caCurrent": true,
+     "cnCurrent": false,
+     "gateWouldSkip": false
+    }
+   },
+   "R2": {
+    "rule": "Grade export must include the campus id.",
+    "severity": "critical",
+    "detector": null,
+    "fileScope": [
+     ".ts",
+     ".js"
+    ],
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "Grade export must include the campus id.",
+     "attemptHash": "86b4a74313ea",
+     "attemptedAt": "2026-11-28T21:52:15.422Z",
+     "outcome": "declined",
+     "detector": null,
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   },
+   "R3": {
+    "rule": "log in qa2308 files; use the injected logger.",
+    "severity": "medium",
+    "detector": "console\\.log\\s*\\(",
+    "fileScope": null,
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "n qa2308 files; use the injected logger.",
+     "attemptHash": "de72513e7b48",
+     "attemptedAt": "2026-11-28T21:52:15.423Z",
+     "outcome": "compiled",
+     "detector": "console\\.log\\s*\\(",
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   }
+  },
+  "apiSaveEvents": [
+   {
+    "t": "2026-11-28T21:51:57.450Z",
+    "pid": 86658,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:51:57.430Z",
+    "uuid": "0b484216-6c76-49b8-9c3e-80ffcd02a0fe",
+    "severity": "medium"
+   },
+   {
+    "t": "2026-11-28T21:51:57.468Z",
+    "pid": 86658,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:51:57.457Z",
+    "uuid": "69c400b9-86ac-4be1-82e6-7854c46e8073",
+    "severity": "medium"
+   },
+   {
+    "t": "2026-11-28T21:51:57.488Z",
+    "pid": 86658,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:51:57.471Z",
+    "uuid": "94855d4a-805c-4f20-8839-d4564632ca59",
+    "severity": "medium"
+   },
+   {
+    "t": "2026-11-28T21:52:08.472Z",
+    "pid": 86658,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:52:08.462Z",
+    "uuid": "0b484216-6c76-49b8-9c3e-80ffcd02a0fe",
+    "severity": "medium"
+   },
+   {
+    "t": "2026-11-28T21:52:08.875Z",
+    "pid": 86658,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:52:08.869Z",
+    "uuid": "69c400b9-86ac-4be1-82e6-7854c46e8073",
+    "severity": "critical"
+   },
+   {
+    "t": "2026-11-28T21:52:24.236Z",
+    "pid": 86658,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:52:24.212Z",
+    "uuid": "0b484216-6c76-49b8-9c3e-80ffcd02a0fe",
+    "severity": "medium"
+   },
+   {
+    "t": "2026-11-28T21:52:25.032Z",
+    "pid": 86658,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:52:25.024Z",
+    "uuid": "69c400b9-86ac-4be1-82e6-7854c46e8073",
+    "severity": "critical"
+   },
+   {
+    "t": "2026-11-28T21:52:25.569Z",
+    "pid": 86658,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:52:25.563Z",
+    "uuid": "94855d4a-805c-4f20-8839-d4564632ca59",
+    "severity": "medium"
+   }
+  ],
+  "pids": {
+   "api": [
+    86658
+   ],
+   "bf": [
+    86775
+   ]
+  }
+ },
+ "mutant_conditional_filter_removed (kodyRules.repository.ts:547 expectedInput ignored)": {
+  "seeded": {
+   "R1": {
+    "rule": "08 files; use the injected logger. Variant B.",
+    "severity": "medium",
+    "detector": null,
+    "fileScope": null,
+    "contextNeed": null,
+    "gate": {
+     "rule": "les; use the injected logger. Variant B.",
+     "attemptHash": "",
+     "attemptedAt": null,
+     "outcome": null,
+     "detector": null,
+     "caCurrent": false,
+     "cnCurrent": false,
+     "gateWouldSkip": false
+    }
+   },
+   "R2": {
+    "rule": "Grade export must include the campus id.",
+    "severity": "medium",
+    "detector": null,
+    "fileScope": null,
+    "contextNeed": null,
+    "gate": {
+     "rule": "Grade export must include the campus id.",
+     "attemptHash": "",
+     "attemptedAt": null,
+     "outcome": null,
+     "detector": null,
+     "caCurrent": false,
+     "cnCurrent": false,
+     "gateWouldSkip": false
+    }
+   },
+   "R3": {
+    "rule": "log in qa2308 files; use the injected logger.",
+    "severity": "medium",
+    "detector": null,
+    "fileScope": null,
+    "contextNeed": null,
+    "gate": {
+     "rule": "n qa2308 files; use the injected logger.",
+     "attemptHash": "",
+     "attemptedAt": null,
+     "outcome": null,
+     "detector": null,
+     "caCurrent": false,
+     "cnCurrent": false,
+     "gateWouldSkip": false
+    }
+   }
+  },
+  "bfHeldRequests": [
+   "2026-11-28T21:52:51.410Z",
+   "2026-11-28T21:52:51.413Z",
+   "2026-11-28T21:52:51.413Z"
+  ],
+  "apiEdit": [
+   201,
+   {
+    "uuid": "714c62ec-c038-4c2d-bb8d-8f4122b5ed96",
+    "start": "2026-11-28T21:52:51.924Z",
+    "end": "2026-11-28T21:52:51.944Z"
+   }
+  ],
+  "apiSeverity": [
+   201,
+   {
+    "uuid": "9a2bc65c-9d4f-4280-8ed5-feb852691874",
+    "start": "2026-11-28T21:52:52.351Z",
+    "end": "2026-11-28T21:52:52.356Z"
+   }
+  ],
+  "midBeforeRelease": {
+   "R1": {
+    "rule": "08 files; use the injected logger. Variant C.",
+    "severity": "medium",
+    "detector": "console\\.log\\(",
+    "fileScope": [
+     ".ts"
+    ],
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "les; use the injected logger. Variant C.",
+     "attemptHash": "586ceac2d31c",
+     "attemptedAt": "2026-11-28T21:52:51.951Z",
+     "outcome": "compiled",
+     "detector": "console\\.log\\(",
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   },
+   "R2": {
+    "rule": "Grade export must include the campus id.",
+    "severity": "critical",
+    "detector": null,
+    "fileScope": [
+     ".ts",
+     ".js"
+    ],
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "Grade export must include the campus id.",
+     "attemptHash": "86b4a74313ea",
+     "attemptedAt": "2026-11-28T21:52:52.359Z",
+     "outcome": "declined",
+     "detector": null,
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   },
+   "R3": {
+    "rule": "log in qa2308 files; use the injected logger.",
+    "severity": "medium",
+    "detector": null,
+    "fileScope": null,
+    "contextNeed": null,
+    "gate": {
+     "rule": "n qa2308 files; use the injected logger.",
+     "attemptHash": "",
+     "attemptedAt": null,
+     "outcome": null,
+     "detector": null,
+     "caCurrent": false,
+     "cnCurrent": false,
+     "gateWouldSkip": false
+    }
+   },
+   "apiCalls": 5
+  },
+  "afterRelease": {
+   "R1": {
+    "rule": "08 files; use the injected logger. Variant C.",
+    "severity": "medium",
+    "detector": "\\bconsole\\.log\\s*\\(",
+    "fileScope": [
+     ".ts"
+    ],
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "les; use the injected logger. Variant C.",
+     "attemptHash": "a2c5c721f1ef",
+     "attemptedAt": "2026-11-28T21:52:59.227Z",
+     "outcome": "compiled",
+     "detector": "\\bconsole\\.log\\s*\\(",
+     "caCurrent": false,
+     "cnCurrent": false,
+     "gateWouldSkip": false
+    }
+   },
+   "R2": {
+    "rule": "Grade export must include the campus id.",
+    "severity": "critical",
+    "detector": null,
+    "fileScope": [
+     ".ts",
+     ".js"
+    ],
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "Grade export must include the campus id.",
+     "attemptHash": "86b4a74313ea",
+     "attemptedAt": "2026-11-28T21:52:59.224Z",
+     "outcome": "declined",
+     "detector": null,
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   },
+   "R3": {
+    "rule": "log in qa2308 files; use the injected logger.",
+    "severity": "medium",
+    "detector": "console\\.log\\s*\\(",
+    "fileScope": null,
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "n qa2308 files; use the injected logger.",
+     "attemptHash": "de72513e7b48",
+     "attemptedAt": "2026-11-28T21:52:59.223Z",
+     "outcome": "compiled",
+     "detector": "console\\.log\\s*\\(",
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   }
+  },
+  "bfWrites": [
+   {
+    "t": "2026-11-28T21:52:59.211Z",
+    "pid": 87492,
+    "tag": "bf",
+    "ev": "llm.response",
+    "status": "ok"
+   },
+   {
+    "t": "2026-11-28T21:52:59.215Z",
+    "pid": 87492,
+    "tag": "bf",
+    "ev": "llm.response",
+    "status": "ok"
+   },
+   {
+    "t": "2026-11-28T21:52:59.217Z",
+    "pid": 87492,
+    "tag": "bf",
+    "ev": "llm.response",
+    "status": "ok"
+   },
+   {
+    "t": "2026-11-28T21:52:59.221Z",
+    "pid": 87492,
+    "tag": "bf",
+    "ev": "db.detectorWritten",
+    "pattern": "console\\.log\\s*\\("
+   },
+   {
+    "t": "2026-11-28T21:52:59.225Z",
+    "pid": 87492,
+    "tag": "bf",
+    "ev": "db.detectorWritten",
+    "pattern": "\\bconsole\\.log\\s*\\("
+   },
+   {
+    "t": "2026-11-28T21:52:59.225Z",
+    "pid": 87492,
+    "tag": "bf",
+    "ev": "db.attemptWritten",
+    "hash": "de72513e7b48"
+   },
+   {
+    "t": "2026-11-28T21:52:59.226Z",
+    "pid": 87492,
+    "tag": "bf",
+    "ev": "db.attemptWritten",
+    "hash": "86b4a74313ea"
+   },
+   {
+    "t": "2026-11-28T21:52:59.228Z",
+    "pid": 87492,
+    "tag": "bf",
+    "ev": "db.attemptWritten",
+    "hash": "a2c5c721f1ef"
+   },
+   {
+    "t": "2026-11-28T21:52:59.258Z",
+    "pid": 87492,
+    "tag": "bf",
+    "ev": "backfill.end",
+    "i": 0,
+    "total": 3,
+    "processed": 3,
+    "skipped": 0,
+    "llmCalls": 3
+   }
+  ],
+  "nextUnchangedSaves": {
+   "calls": 1,
+   "R1": {
+    "rule": "08 files; use the injected logger. Variant C.",
+    "severity": "medium",
+    "detector": "console\\.log\\(",
+    "fileScope": [
+     ".ts"
+    ],
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "les; use the injected logger. Variant C.",
+     "attemptHash": "586ceac2d31c",
+     "attemptedAt": "2026-11-28T21:53:05.634Z",
+     "outcome": "compiled",
+     "detector": "console\\.log\\(",
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   },
+   "R2": {
+    "rule": "Grade export must include the campus id.",
+    "severity": "critical",
+    "detector": null,
+    "fileScope": [
+     ".ts",
+     ".js"
+    ],
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "Grade export must include the campus id.",
+     "attemptHash": "86b4a74313ea",
+     "attemptedAt": "2026-11-28T21:52:59.224Z",
+     "outcome": "declined",
+     "detector": null,
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   },
+   "R3": {
+    "rule": "log in qa2308 files; use the injected logger.",
+    "severity": "medium",
+    "detector": "console\\.log\\s*\\(",
+    "fileScope": null,
+    "contextNeed": "diff-only",
+    "gate": {
+     "rule": "n qa2308 files; use the injected logger.",
+     "attemptHash": "de72513e7b48",
+     "attemptedAt": "2026-11-28T21:52:59.223Z",
+     "outcome": "compiled",
+     "detector": "console\\.log\\s*\\(",
+     "caCurrent": true,
+     "cnCurrent": true,
+     "gateWouldSkip": true
+    }
+   }
+  },
+  "apiSaveEvents": [
+   {
+    "t": "2026-11-28T21:52:41.289Z",
+    "pid": 87363,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:52:41.257Z",
+    "uuid": "714c62ec-c038-4c2d-bb8d-8f4122b5ed96",
+    "severity": "medium"
+   },
+   {
+    "t": "2026-11-28T21:52:41.310Z",
+    "pid": 87363,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:52:41.298Z",
+    "uuid": "9a2bc65c-9d4f-4280-8ed5-feb852691874",
+    "severity": "medium"
+   },
+   {
+    "t": "2026-11-28T21:52:41.321Z",
+    "pid": 87363,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:52:41.313Z",
+    "uuid": "885dbcaf-133d-4ba8-a041-cbe95b32ac7b",
+    "severity": "medium"
+   },
+   {
+    "t": "2026-11-28T21:52:51.944Z",
+    "pid": 87363,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:52:51.924Z",
+    "uuid": "714c62ec-c038-4c2d-bb8d-8f4122b5ed96",
+    "severity": "medium"
+   },
+   {
+    "t": "2026-11-28T21:52:52.356Z",
+    "pid": 87363,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:52:52.351Z",
+    "uuid": "9a2bc65c-9d4f-4280-8ed5-feb852691874",
+    "severity": "critical"
+   },
+   {
+    "t": "2026-11-28T21:53:05.624Z",
+    "pid": 87363,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:53:05.614Z",
+    "uuid": "714c62ec-c038-4c2d-bb8d-8f4122b5ed96",
+    "severity": "medium"
+   },
+   {
+    "t": "2026-11-28T21:53:06.133Z",
+    "pid": 87363,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:53:06.129Z",
+    "uuid": "9a2bc65c-9d4f-4280-8ed5-feb852691874",
+    "severity": "critical"
+   },
+   {
+    "t": "2026-11-28T21:53:06.645Z",
+    "pid": 87363,
+    "tag": "api",
+    "ev": "http.save",
+    "start": "2026-11-28T21:53:06.642Z",
+    "uuid": "885dbcaf-133d-4ba8-a041-cbe95b32ac7b",
+    "severity": "medium"
+   }
+  ],
+  "pids": {
+   "api": [
+    87363
+   ],
+   "bf": [
+    87492
+   ]
+  }
+ }
+}
