@@ -1,0 +1,19 @@
+Azure Kodus QA/claude-athena PR 227 description:
+QA for kodustech/kodus-ai#1844 (ENOTFOUND failover regression).
+
+<!-- kody-pr-summary:start -->
+## Summary
+Adds a grade service module for recording student grades and deriving a per-student average and honor-roll status through a repository abstraction.
+
+## Changes
+- Added `GradeRecord` and `GradeRepository` interfaces for grade persistence and lookup by student.
+- Added `GradeService` with:
+  - `recordGrade` to save a grade record.
+  - `averageFor` to calculate a student's average from repository results.
+  - `isHonorRoll` to determine honor-roll eligibility from the calculated average.
+
+## Review findings
+- `averageFor` iterates with `i <= grades.length`, reading past the end of the array.
+- `isHonorRoll` does not await `averageFor`, so the honor-roll check always evaluates as false and can leave a rejected promise unhandled.
+- `averageFor` returns `NaN` when a student has no grades.
+<!-- kody-pr-summary:end -->
