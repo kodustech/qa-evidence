@@ -1,0 +1,61 @@
+{
+ "query": "observability_logs_ts since 2026-11-28T18:24:00Z, components CodeReviewAgent/ReviewOrchestratorService/AgentReviewStage, warn+error grouped by message prefix; plus count of agent context-window lines",
+ "queriedAt": "2026-11-28T21:23:39.264Z",
+ "agentRunsSinceDeploy": 27,
+ "warnErrorGroups": [
+  {
+   "_id": {
+    "l": "warn",
+    "c": "AgentReviewStage",
+    "m": "[DEDUP-GUARD] embedding unavailable, falling back to the tiebreak"
+   },
+   "n": 8,
+   "last": "2026-11-28T21:18:00.390Z"
+  },
+  {
+   "_id": {
+    "l": "warn",
+    "c": "AgentReviewStage",
+    "m": "[PARSE-SCHEMA] PR#10: discarded 3 finder suggestions missing lean fields"
+   },
+   "n": 1,
+   "last": "2026-11-28T20:18:03.420Z"
+  },
+  {
+   "_id": {
+    "l": "error",
+    "c": "CodeReviewAgent",
+    "m": "[AGENT] kodus-generalist-review-agent failed for PR#226 after 114473ms: Failed after 4 attempts. Last error: AI_APICallError: Cannot connect"
+   },
+   "n": 1,
+   "last": "2026-11-28T20:09:59.298Z"
+  },
+  {
+   "_id": {
+    "l": "error",
+    "c": "ReviewOrchestratorService",
+    "m": "[AGENT] generalist agent failed for PR#226"
+   },
+   "n": 1,
+   "last": "2026-11-28T20:09:59.300Z"
+  },
+  {
+   "_id": {
+    "l": "error",
+    "c": "ReviewOrchestratorService",
+    "m": "[AGENT] generalist failed: Failed after 4 attempts. Last error: AI_APICallError: Cannot connect to API: Connect Timeout Error (attempted add"
+   },
+   "n": 1,
+   "last": "2026-11-28T20:09:59.301Z"
+  },
+  {
+   "_id": {
+    "l": "warn",
+    "c": "AgentReviewStage",
+    "m": "[PARSE-SCHEMA] PR#26: discarded 2 finder suggestions missing lean fields"
+   },
+   "n": 1,
+   "last": "2026-11-28T20:18:28.594Z"
+  }
+ ]
+}
