@@ -1,0 +1,250 @@
+{
+ "mr": "https://gitlab.com/sartorijr/claude-athena/-/merge_requests/27",
+ "org": "jr-claude-gitlab",
+ "cmd1_first_run_2afc85a": {
+  "cmd": "@kody -v business-logic Late fee for overdue tuition. AC1: a tuition invoice still unpaid 10 days after its due date gets a late fee of 2% of its amount. AC2: the late fee is added only once per invoice. AC3: the guardian receives an email that names the late fee and the new invoice total.",
+  "cmd_id": 4347190632,
+  "cmd_at": "2026-11-28T20:58:48.040Z",
+  "new_or_updated": [
+   {
+    "id": 4347190989,
+    "user": "sartorijr",
+    "created": "2026-11-28T20:59:00.151Z",
+    "updated": "2026-11-28T20:59:00.151Z",
+    "body": "<!-- kody-business-logic -->\n## Kody \u00b7 Business Logic\n\n**Task in the command \u00b7 Late fee for overdue tuition. AC1: a tuition invoice still unpaid 10 days after its due date gets a late fee of 2% of it**\nAll requirements met\n<sub>Task read 2026-11-28 20:58 UTC \u00b7 re-checked on request at `2afc85a`</sub>\n\n\u2705 3 of 3 met: AC01, AC02, AC03\n\n<sub>Disagree with a line? Reply here and mention @kody. Fixed it? Comment `@kody -v business-logic` and this comment is updated.</sub>"
+   },
+   {
+    "id": 4347190995,
+    "user": "sartorijr",
+    "created": "2026-11-28T20:59:00.463Z",
+    "updated": "2026-11-28T20:59:00.463Z",
+    "body": "Business logic checked. The result is in the Kody \u00b7 Business Logic comment on this pull request."
+   }
+  ]
+ },
+ "push_7a95c01_AC3_partial": "email no longer names the new total",
+ "cmd2_changed_partial": {
+  "cmd": "@kody -v business-logic Late fee for overdue tuition. AC1: a tuition invoice still unpaid 10 days after its due date gets a late fee of 2% of its amount. AC2: the late fee is added only once per invoice. AC3: the guardian receives an email that names the late fee and the new invoice total.",
+  "cmd_id": 4347192483,
+  "cmd_at": "2026-11-28T20:59:52.228Z",
+  "new_or_updated": [
+   {
+    "id": 4347190989,
+    "user": "sartorijr",
+    "created": "2026-11-28T20:59:00.151Z",
+    "updated": "2026-11-28T21:00:08.918Z",
+    "body": "<!-- kody-business-logic -->\n## Kody \u00b7 Business Logic\n\n**Task in the command \u00b7 Late fee for overdue tuition. AC1: a tuition invoice still unpaid 10 days after its due date gets a late fee of 2% of it**\n1 partial\n<sub>Task read 2026-11-28 20:59 UTC \u00b7 re-checked on request at `7a95c01`</sub>\n\n| | Requirement | In this PR |\n|---|---|---|\n| \u2705 **MET** | a tuition invoice still unpaid 10 days after its due date gets a late fee of 2% of its amount <sub>AC01</sub> | `src/qa2423/late-fee.service.ts:13`, `src/qa2423/late-fee.service.ts:20`, `src/qa2423/late-fee.service.ts:24` \u00b7 The service skips invoices that are already paid, counts 10 days of grace from the due date and then adds 2% of the invoice amount, rounded to cents. |\n| \u2705 **MET** | the late fee is added only once per invoice <sub>AC02</sub> | `src/qa2423/late-fee.service.ts:20` \u00b7 An invoice that already carries a late fee is returned untouched, so the fee is never added a second time. |\n| \ud83d\udfe1 **PARTIAL** | the guardian receives an email that names the late fee and the new invoice total <sub>AC03</sub> | `src/qa2423/late-fee.service.ts:26`, `src/qa2423/late-fee.service.ts:29` \u00b7 The email is sent to the guardian and mentions the late fee, but it does not state the new invoice total (amount plus late fee). \u00b7 **Do:** Include the new invoice total in the email body alongside the late fee, and make sure that total is available on the updated invoice. |\n\n<sub>Earlier checks: `2afc85a` 3/3 met \u2713</sub>\n\n<sub>Disagree with a line? Reply here and mention @kody. Fixed it? Comment `@kody -v business-logic` and this comment is updated.</sub>"
+   },
+   {
+    "id": 4347192919,
+    "user": "sartorijr",
+    "created": "2026-11-28T21:00:09.537Z",
+    "updated": "2026-11-28T21:00:09.537Z",
+    "body": "Business logic re-checked: the result changed, Task in the command has 1 partial requirement and none missing. The Kody \u00b7 Business Logic comment on this pull request is updated."
+   }
+  ]
+ },
+ "cmd3_same_head_7a95c01": {
+  "cmd": "@kody -v business-logic Late fee for overdue tuition. AC1: a tuition invoice still unpaid 10 days after its due date gets a late fee of 2% of its amount. AC2: the late fee is added only once per invoice. AC3: the guardian receives an email that names the late fee and the new invoice total.",
+  "cmd_id": 4347193466,
+  "cmd_at": "2026-11-28T21:00:29.617Z",
+  "new_or_updated": [
+   {
+    "id": 4347190989,
+    "user": "sartorijr",
+    "created": "2026-11-28T20:59:00.151Z",
+    "updated": "2026-11-28T21:00:41.987Z",
+    "body": "<!-- kody-business-logic -->\n## Kody \u00b7 Business Logic\n\n**Task in the command \u00b7 Late fee for overdue tuition. AC1: a tuition invoice still unpaid 10 days after its due date gets a late fee of 2% of it**\n1 partial\n<sub>Task read 2026-11-28 21:00 UTC \u00b7 re-checked on request at `7a95c01`</sub>\n\n| | Requirement | In this PR |\n|---|---|---|\n| \u2705 **MET** | AC1: a tuition invoice still unpaid 10 days after its due date gets a late fee of 2% of its amount <sub>AC01</sub> | `src/qa2423/late-fee.service.ts:12`, `src/qa2423/late-fee.service.ts:19`, `src/qa2423/late-fee.service.ts:21` \u00b7 Invoices that are already paid are skipped, the fee is only applied once the 10-day grace period has passed, and the late fee is calculated as 2% of the invoice amount, rounded to cents. |\n| \u2705 **MET** | AC2: the late fee is added only once per invoice <sub>AC02</sub> | `src/qa2423/late-fee.service.ts:19` \u00b7 If the invoice already carries a late fee, the service returns it unchanged, so the fee is not charged a second time. |\n| \ud83d\udfe1 **PARTIAL** | AC3: the guardian receives an email that names the late fee and the new invoice total <sub>AC03</sub> | `src/qa2423/late-fee.service.ts:24`, `src/qa2423/late-fee.service.ts:26` \u00b7 An email is sent to the guardian and it names the late fee amount, but the message never states the new invoice total after the fee is added. \u00b7 **Do:** Include the new invoice total (invoice amount plus the late fee) in the email body, so the guardian sees both the fee and the updated total. |\n\n<sub>Earlier checks: `2afc85a` 3/3 met \u2713</sub>\n\n<sub>Disagree with a line? Reply here and mention @kody. Fixed it? Comment `@kody -v business-logic` and this comment is updated.</sub>"
+   },
+   {
+    "id": 4347194859,
+    "user": "sartorijr",
+    "created": "2026-11-28T21:00:42.410Z",
+    "updated": "2026-11-28T21:00:42.410Z",
+    "body": "Business logic re-checked: the result changed, Task in the command has 1 partial requirement and none missing. The Kody \u00b7 Business Logic comment on this pull request is updated."
+   }
+  ]
+ },
+ "cmd4_same_head_7a95c01_rerun": {
+  "cmd": "@kody -v business-logic Late fee for overdue tuition. AC1: a tuition invoice still unpaid 10 days after its due date gets a late fee of 2% of its amount. AC2: the late fee is added only once per invoice. AC3: the guardian receives an email that names the late fee and the new invoice total.",
+  "cmd_id": 4347195867,
+  "cmd_at": "2026-11-28T21:01:14.712Z",
+  "new_or_updated": [
+   {
+    "id": 4347190989,
+    "user": "sartorijr",
+    "created": "2026-11-28T20:59:00.151Z",
+    "updated": "2026-11-28T21:01:31.333Z",
+    "body": "<!-- kody-business-logic -->\n## Kody \u00b7 Business Logic\n\n**Task in the command \u00b7 Late fee for overdue tuition. AC1: a tuition invoice still unpaid 10 days after its due date gets a late fee of 2% of it**\n1 partial\n<sub>Task read 2026-11-28 21:01 UTC \u00b7 re-checked on request at `7a95c01`</sub>\n\n| | Requirement | In this PR |\n|---|---|---|\n| \u2705 **MET** | a tuition invoice still unpaid 10 days after its due date gets a late fee of 2% of its amount <sub>AC01</sub> | `src/qa2423/late-fee.service.ts:13`, `src/qa2423/late-fee.service.ts:24`, `src/qa2423/late-fee.service.ts:25` \u00b7 The service skips invoices that are already paid, waits 10 days past the due date and then adds 2% of the invoice amount as the late fee, rounded to cents. Note that at the exact 10-day mark the fee is still not applied (it starts just after). |\n| \u2705 **MET** | the late fee is added only once per invoice <sub>AC02</sub> | `src/qa2423/late-fee.service.ts:24`, `src/qa2423/late-fee.service.ts:27` \u00b7 An invoice that already carries a late fee is returned unchanged, so the fee is not added twice. |\n| \ud83d\udfe1 **PARTIAL** | the guardian receives an email that names the late fee and the new invoice total <sub>AC03</sub> | `src/qa2423/late-fee.service.ts:29`, `src/qa2423/late-fee.service.ts:32` \u00b7 The email sent to the guardian mentions the late fee amount, but it does not state the new invoice total, and no total is calculated in the change. \u00b7 **Do:** Calculate the new invoice total (original amount plus late fee) and include it in the email body alongside the late fee amount. |\n\n<sub>Earlier checks: `2afc85a` 3/3 met \u2713</sub>\n\n<sub>Disagree with a line? Reply here and mention @kody. Fixed it? Comment `@kody -v business-logic` and this comment is updated.</sub>"
+   },
+   {
+    "id": 4347196408,
+    "user": "sartorijr",
+    "created": "2026-11-28T21:01:31.829Z",
+    "updated": "2026-11-28T21:01:31.829Z",
+    "body": "Business logic re-checked: the result changed, Task in the command has 1 partial requirement and none missing. The Kody \u00b7 Business Logic comment on this pull request is updated."
+   }
+  ]
+ },
+ "runs": [
+  {
+   "id": "6b0b40947641962f4e3939b1",
+   "createdAt": "2026-11-28T20:59:00.304Z",
+   "door": "command",
+   "trigger": "command",
+   "headSha": "2afc85a34732785c33af398922fb1f88d1d71954",
+   "outcome": "validated",
+   "passed": true,
+   "attempts": [],
+   "comment": {
+    "id": 4347190989
+   },
+   "tasks": [
+    {
+     "id": "Task in the command",
+     "tracker": "the command",
+     "passed": true,
+     "textHash": "b51e41b035",
+     "reqs": [
+      {
+       "source": "AC1",
+       "state": "met",
+       "requirement": "AC1: a tuition invoice still unpaid 10 days after its due date gets a late fee of 2% of its amount."
+      },
+      {
+       "source": "AC2",
+       "state": "met",
+       "requirement": "AC2: the late fee is added only once per invoice."
+      },
+      {
+       "source": "AC3",
+       "state": "met",
+       "requirement": "AC3: the guardian receives an email that names the late fee and the new invoice total."
+      }
+     ],
+     "outOfScope": []
+    }
+   ]
+  },
+  {
+   "id": "6b0b40d97641962f4e393a12",
+   "createdAt": "2026-11-28T21:00:09.324Z",
+   "door": "command",
+   "trigger": "command",
+   "headSha": "7a95c01d9edf38b0eaa4acf12e49ebe42e15561b",
+   "outcome": "validated",
+   "passed": true,
+   "attempts": [],
+   "comment": {
+    "id": 4347190989
+   },
+   "tasks": [
+    {
+     "id": "Task in the command",
+     "tracker": "the command",
+     "passed": true,
+     "textHash": "b51e41b035",
+     "reqs": [
+      {
+       "source": "AC1",
+       "state": "met",
+       "requirement": "a tuition invoice still unpaid 10 days after its due date gets a late fee of 2% of its amount"
+      },
+      {
+       "source": "AC2",
+       "state": "met",
+       "requirement": "the late fee is added only once per invoice"
+      },
+      {
+       "source": "AC3",
+       "state": "partial",
+       "requirement": "the guardian receives an email that names the late fee and the new invoice total"
+      }
+     ],
+     "outOfScope": []
+    }
+   ]
+  },
+  {
+   "id": "6b0b40fa0f5fe3f0ff432cc4",
+   "createdAt": "2026-11-28T21:00:42.232Z",
+   "door": "command",
+   "trigger": "command",
+   "headSha": "7a95c01d9edf38b0eaa4acf12e49ebe42e15561b",
+   "outcome": "validated",
+   "passed": true,
+   "attempts": [],
+   "comment": {
+    "id": 4347190989
+   },
+   "tasks": [
+    {
+     "id": "Task in the command",
+     "tracker": "the command",
+     "passed": true,
+     "textHash": "b51e41b035",
+     "reqs": [
+      {
+       "source": "AC1",
+       "state": "met",
+       "requirement": "AC1: a tuition invoice still unpaid 10 days after its due date gets a late fee of 2% of its amount"
+      },
+      {
+       "source": "AC2",
+       "state": "met",
+       "requirement": "AC2: the late fee is added only once per invoice"
+      },
+      {
+       "source": "AC3",
+       "state": "partial",
+       "requirement": "AC3: the guardian receives an email that names the late fee and the new invoice total"
+      }
+     ],
+     "outOfScope": []
+    }
+   ]
+  },
+  {
+   "id": "6b0b412b7641962f4e393a5b",
+   "createdAt": "2026-11-28T21:01:31.607Z",
+   "door": "command",
+   "trigger": "command",
+   "headSha": "7a95c01d9edf38b0eaa4acf12e49ebe42e15561b",
+   "outcome": "validated",
+   "passed": true,
+   "attempts": [],
+   "comment": {
+    "id": 4347190989
+   },
+   "tasks": [
+    {
+     "id": "Task in the command",
+     "tracker": "the command",
+     "passed": true,
+     "textHash": "b51e41b035",
+     "reqs": [
+      {
+       "source": "AC1",
+       "state": "met",
+       "requirement": "a tuition invoice still unpaid 10 days after its due date gets a late fee of 2% of its amount"
+      },
+      {
+       "source": "AC2",
+       "state": "met",
+       "requirement": "the late fee is added only once per invoice"
+      },
+      {
+       "source": "AC3",
+       "state": "partial",
+       "requirement": "the guardian receives an email that names the late fee and the new invoice total"
+      }
+     ],
+     "outOfScope": []
+    }
+   ]
+  }
+ ],
+ "sameResult_on_these_runs_merge_vs_parent": "== m\n2026-11-28T20:59:00.304Z -> 2026-11-28T21:00:09.324Z sameHead=false sameResult=false\n2026-11-28T21:00:09.324Z -> 2026-11-28T21:00:42.232Z sameHead=true sameResult=false\n2026-11-28T21:00:42.232Z -> 2026-11-28T21:01:31.607Z sameHead=true sameResult=false\n== p\n2026-11-28T20:59:00.304Z -> 2026-11-28T21:00:09.324Z sameHead=false sameResult=false\n2026-11-28T21:00:09.324Z -> 2026-11-28T21:00:42.232Z sameHead=true sameResult=false\n2026-11-28T21:00:42.232Z -> 2026-11-28T21:01:31.607Z sameHead=true sameResult=false\n",
+ "label_prefix_harness": "== m\nsame commit, judge adds \"AC2:\" label prefix (no other number): sameResult = false (expected true)\nmatchPrevious([\"AC2: the late fee is added only once per invoice\"], [\"the late fee is added only once per invoice\"]) = [null]\ncontrol, prefix without digit (\"Req: ...\"): sameResult = true\n== p\nsame commit, judge adds \"AC2:\" label prefix (no other number): sameResult = false (expected true)\nmatchPrevious([\"AC2: the late fee is added only once per invoice\"], [\"the late fee is added only once per invoice\"]) = [null]\ncontrol, prefix without digit (\"Req: ...\"): sameResult = true\n",
+ "label_prefix_harness_source": "import { sameResult } from '@libs/agents/business-validation/runs/run-mapping';\nimport { matchPrevious } from '@libs/agents/business-validation/carry-over';\nconst req = (requirement: string, source: string, state = 'met') => ({ requirement, source, state, evidence: [], confidence: 'high' });\nconst run = (reqs: any[], sha = 's') => ({ outcome: 'validated', passed: true, headSha: sha, attempts: [], references: [], unseenFiles: [], tasks: [{ tracker: 'the command', id: 'Task in the command', passed: true, textHash: 'h1', requirements: reqs, outOfScope: [] }] });\nconst plain = [req('the late fee is added only once per invoice', 'AC2')];\nconst label = [req('AC2: the late fee is added only once per invoice', 'AC2')];\nconsole.log('same commit, judge adds \"AC2:\" label prefix (no other number): sameResult =', sameResult(run(plain), run(label)), '(expected true)');\nconsole.log('matchPrevious([\"AC2: the late fee is added only once per invoice\"], [\"the late fee is added only once per invoice\"]) =', JSON.stringify(matchPrevious(['AC2: the late fee is added only once per invoice'], ['the late fee is added only once per invoice'])));\nconsole.log('control, prefix without digit (\"Req: ...\"): sameResult =', sameResult(run(plain), run([req('Req: the late fee is added only once per invoice', 'AC2')])));\n"
+}
