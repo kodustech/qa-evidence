@@ -1,0 +1,116 @@
+diff -ru fix/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts fixm_wait/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts
+--- fix/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts	2026-11-28 18:26:59
++++ fixm_wait/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts	2026-11-28 18:43:41
+@@ -529,13 +529,13 @@
+                         baseInterval: POLL_INTERVAL_MS,
+                         maxInterval: MAX_POLL_INTERVAL_MS,
+                     }),
+-                    signal,
++                    undefined /* MUTANT */,
+                 );
+                 if (outcome === 'aborted') break;
+                 const check = await this.leaseRepo.findByPrKey(prKey);
+                 if (!check) break; // Doc deleted — cleanup complete
+             }
+-            if (signal?.aborted) {
++            if (false /* MUTANT */ && signal?.aborted) {
+                 throw new SandboxWaitAbortedError(
+                     prKey,
+                     Date.now() - startedAt,
+diff -ru fix/libs/code-review/workflow/graph-job-sandbox.ts fixm_late/libs/code-review/workflow/graph-job-sandbox.ts
+--- fix/libs/code-review/workflow/graph-job-sandbox.ts	2026-11-28 17:12:13
++++ fixm_late/libs/code-review/workflow/graph-job-sandbox.ts	2026-11-28 18:43:32
+@@ -62,7 +62,7 @@
+         const cleanup = handoff
+             .then(
+                 () => {},
+-                () => acquisition.then(release, () => {}),
++                () => {} /* MUTANT: no late release */,
+             )
+             .catch((error) => {
+                 this.logger.error({
+diff -ru fix/libs/code-review/workflow/graph-job-sandbox.ts fixm_both/libs/code-review/workflow/graph-job-sandbox.ts
+--- fix/libs/code-review/workflow/graph-job-sandbox.ts	2026-11-28 17:12:13
++++ fixm_both/libs/code-review/workflow/graph-job-sandbox.ts	2026-11-28 18:43:32
+@@ -62,7 +62,7 @@
+         const cleanup = handoff
+             .then(
+                 () => {},
+-                () => acquisition.then(release, () => {}),
++                () => {} /* MUTANT: no late release */,
+             )
+             .catch((error) => {
+                 this.logger.error({
+diff -ru fix/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts fixm_both/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts
+--- fix/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts	2026-11-28 18:26:59
++++ fixm_both/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts	2026-11-28 18:43:41
+@@ -529,13 +529,13 @@
+                         baseInterval: POLL_INTERVAL_MS,
+                         maxInterval: MAX_POLL_INTERVAL_MS,
+                     }),
+-                    signal,
++                    undefined /* MUTANT */,
+                 );
+                 if (outcome === 'aborted') break;
+                 const check = await this.leaseRepo.findByPrKey(prKey);
+                 if (!check) break; // Doc deleted — cleanup complete
+             }
+-            if (signal?.aborted) {
++            if (false /* MUTANT */ && signal?.aborted) {
+                 throw new SandboxWaitAbortedError(
+                     prKey,
+                     Date.now() - startedAt,
+diff -ru fix/libs/code-review/workflow/ast-graph-build-job.processor.ts fixm_complete/libs/code-review/workflow/ast-graph-build-job.processor.ts
+--- fix/libs/code-review/workflow/ast-graph-build-job.processor.ts	2026-11-28 17:12:13
++++ fixm_complete/libs/code-review/workflow/ast-graph-build-job.processor.ts	2026-11-28 18:43:32
+@@ -559,8 +559,8 @@
+                 currentStage: 'DONE',
+                 result,
+             },
+-            JobStatus.PROCESSING,
+-            attemptId,
++            undefined /* MUTANT */,
++            undefined /* MUTANT */,
+         );
+         if (updated === null) throw new StaleGraphJobError(jobId);
+     }
+diff -ru fix/libs/code-review/workflow/ast-graph-incremental-job.processor.ts fixm_complete/libs/code-review/workflow/ast-graph-incremental-job.processor.ts
+--- fix/libs/code-review/workflow/ast-graph-incremental-job.processor.ts	2026-11-28 17:12:13
++++ fixm_complete/libs/code-review/workflow/ast-graph-incremental-job.processor.ts	2026-11-28 18:43:32
+@@ -430,8 +430,8 @@
+                 currentStage: 'DONE',
+                 result,
+             },
+-            JobStatus.PROCESSING,
+-            attemptId,
++            undefined /* MUTANT */,
++            undefined /* MUTANT */,
+         );
+         if (updated === null) throw new StaleGraphJobError(jobId);
+     }
+diff -ru fix/libs/sandbox/infrastructure/repositories/sandbox-lease.repository.ts fixm_reaper/libs/sandbox/infrastructure/repositories/sandbox-lease.repository.ts
+--- fix/libs/sandbox/infrastructure/repositories/sandbox-lease.repository.ts	2026-11-28 17:12:13
++++ fixm_reaper/libs/sandbox/infrastructure/repositories/sandbox-lease.repository.ts	2026-11-28 18:43:32
+@@ -320,10 +320,7 @@
+ 
+         const detached = await this.leaseModel
+             .findOneAndDelete({
+-                _id: leaseId,
+-                sandboxId,
+-                killAt: { $lte: now },
+-                leaseCount: { $not: { $gt: 0 } },
++                _id: leaseId /* MUTANT: by key only */,
+             })
+             .select('killRetryCount')
+             .lean();
+
+### harness knobs (identical env overrides in every tree)
+fix/libs/code-review/domain/graph-job-attempt.ts:4:export const AST_GRAPH_BUILD_TIMEOUT_MS = Number(process.env.QA_BUILD_TIMEOUT_MS || 19 * 60 * 1000);
+fix/libs/code-review/domain/graph-job-attempt.ts:5:export const AST_GRAPH_INCREMENTAL_TIMEOUT_MS = Number(process.env.QA_INCR_TIMEOUT_MS || 9 * 60 * 1000);
+fix/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts:150:const MAX_POLL_WAIT_MS = Number(process.env.QA_MAX_POLL_WAIT_MS || 30_000); // 30 seconds
+before/libs/core/workflow/infrastructure/job-processor-router.service.ts:37:const AST_GRAPH_BUILD_TIMEOUT_MS = Number(process.env.QA_BUILD_TIMEOUT_MS || 19 * 60 * 1000); // 19 min
+before/libs/core/workflow/infrastructure/job-processor-router.service.ts:38:const AST_GRAPH_INCREMENTAL_TIMEOUT_MS = Number(process.env.QA_INCR_TIMEOUT_MS || 9 * 60 * 1000); // 9 min
+before/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts:145:const MAX_POLL_WAIT_MS = Number(process.env.QA_MAX_POLL_WAIT_MS || 30_000); // 30 seconds
+pre2742/libs/core/workflow/infrastructure/job-processor-router.service.ts:37:const AST_GRAPH_BUILD_TIMEOUT_MS = Number(process.env.QA_BUILD_TIMEOUT_MS || 19 * 60 * 1000); // 19 min
+pre2742/libs/core/workflow/infrastructure/job-processor-router.service.ts:38:const AST_GRAPH_INCREMENTAL_TIMEOUT_MS = Number(process.env.QA_INCR_TIMEOUT_MS || 9 * 60 * 1000); // 9 min
+pre2742/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts:109:const MAX_POLL_WAIT_MS = Number(process.env.QA_MAX_POLL_WAIT_MS || 30_000); // 30 seconds
