@@ -1,0 +1,233 @@
+### C1-C3: kodus-installer origin/main d365d57 (exported with git archive, checkout untouched): cp .env.example .env && ./scripts/generate-secrets.sh, then provision.sh's remote blocks, then 'docker compose config' on the installer's docker-compose.yml (api service).
+docker compose 5.1.2 locally. Installer pins no compose version (install.sh:17 uses whatever 'docker compose' exists); provision.sh:526 installs Docker via get.docker.com, so the VM gets the current compose plugin.
+Operator render: /bin/bash 3.2.57, 'set -euo pipefail', LANG/LC_ALL=en_US.UTF-8. VM: mongo:7 image (Ubuntu 22.04, bash 5.1.16, mawk, openssl), --network none. Fake keys only.
+
+##### C nasty (m = merge 1a3904bb1)
+--- render: /bin/bash 3.2, set -euo pipefail, LANG=en_US.UTF-8: exit 0; stderr: (none)
+    env_set RESEND_API_KEY re_\$x\"y\`z\`\'w\&
+    env_set API_LLM_PROVIDER openai_compatible
+    env_set API_LLM_PROVIDER_MODEL model\$HOME
+    env_set API_LLM_API_KEY ab\$cd\"ef\`id\`g\'h\\i\|j\&k%l\;m\ é\ \$\(touch\ /opt/kodus-installer/PWNED\)
+    env_set API_LLM_BASE_URL https://x.example/v1\?a=1\&b=2\|c\\d
+    env_set API_LLM_REASONING_EFFORT low
+    env_set API_OPEN_AI_API_KEY sk\ tick\`touch\ /opt/kodus-installer/PWNED2\`y\ z
+    selfhosted_env_set KODUS_LICENSE_KEY lic\$\(touch\ /opt/kodus-installer/PWNED3\)\'\"\&\|\\x
+--- VM (mongo:7 = Ubuntu 22.04, bash 5.1, mawk):
+generate-secrets exit=0
+main block exit=0
+license block exit=0
+no canary file
+
+--- installer .env lines for these keys (after .env.example + generate-secrets + remote block):
+    'API_LLM_PROVIDER=openai_compatible'
+    'API_LLM_PROVIDER_MODEL=model$HOME'
+    'API_LLM_API_KEY=ab$cd"ef`id`g\'h\\i|j&k%l;m é $(touch /opt/kodus-installer/PWNED)'
+    'API_LLM_BASE_URL=https://x.example/v1?a=1&b=2|c\\d'
+    'API_LLM_REASONING_EFFORT=low'
+    'API_OPEN_AI_API_KEY=sk tick`touch /opt/kodus-installer/PWNED2`y z'
+    'API_OPENAI_FORCE_BASE_URL='
+    'RESEND_API_KEY=re_$x"y`z`\'w&'
+    '# KODUS_LICENSE_KEY='
+    'KODUS_LICENSE_KEY=lic$(touch /opt/kodus-installer/PWNED3)\'"&|\\x'
+--- docker compose config exit 0 | warnings: 18
+    time="2026-11-28T16:12:14-03:00" level=warning msg="The \"cd\" variable is not set. Defaulting to a blank string."
+    time="2026-11-28T16:12:14-03:00" level=warning msg="The \"x\" variable is not set. Defaulting to a blank string."
+    time="2026-11-28T16:12:14-03:00" level=warning msg="The \"cd\" variable is not set. Defaulting to a blank string."
+    time="2026-11-28T16:12:14-03:00" level=warning msg="The \"x\" variable is not set. Defaulting to a blank string."
+    time="2026-11-28T16:12:14-03:00" level=warning msg="The \"cd\" variable is not set. Defaulting to a blank string."
+    time="2026-11-28T16:12:14-03:00" level=warning msg="The \"x\" variable is not set. Defaulting to a blank string."
+--- compare (expected = config value):
+    .env OK   | api container OK   | API_LLM_PROVIDER: expected 'openai_compatible' .env ['openai_compatible'] container 'openai_compatible'
+    .env OK   | api container FAIL | API_LLM_PROVIDER_MODEL: expected 'model$HOME' .env ['model$HOME'] container 'model/home/operator'
+    .env OK   | api container FAIL | API_LLM_API_KEY: expected 'ab$cd"ef`id`g\'h\\i|j&k%l;m é $(touch /opt/kodus-installer/PWNED)' .env ['ab$cd"ef`id`g\'h\\i|j&k%l;m é $(touch /opt/kodus-installer/PWNED)'] container 'ab"ef`id`g\'h\\i|j&k%l;m é $(touch /opt/kodus-installer/PWNED)'
+    .env OK   | api container OK   | API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2|c\\d' .env ['https://x.example/v1?a=1&b=2|c\\d'] container 'https://x.example/v1?a=1&b=2|c\\d'
+    .env OK   | api container OK   | API_LLM_REASONING_EFFORT: expected 'low' .env ['low'] container 'low'
+    .env OK   | api container OK   | API_OPEN_AI_API_KEY: expected 'sk tick`touch /opt/kodus-installer/PWNED2`y z' .env ['sk tick`touch /opt/kodus-installer/PWNED2`y z'] container 'sk tick`touch /opt/kodus-installer/PWNED2`y z'
+    .env OK   | api container FAIL | RESEND_API_KEY: expected 're_$x"y`z`\'w&' .env ['re_$x"y`z`\'w&'] container 're_"y`z`\'w&'
+    .env OK   | api container OK   | KODUS_LICENSE_KEY: expected 'lic$(touch /opt/kodus-installer/PWNED3)\'"&|\\x' .env ['lic$(touch /opt/kodus-installer/PWNED3)\'"&|\\x'] container 'lic$(touch /opt/kodus-installer/PWNED3)\'"&|\\x'
+RESULT .env PASS | container FAIL
+
+##### C nasty (p = parent 684d57c54)
+--- render: /bin/bash 3.2, set -euo pipefail, LANG=en_US.UTF-8: exit 0; stderr: (none)
+    env_set RESEND_API_KEY "re_$x"y`z`'w&"
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "model$HOME"
+    env_set API_LLM_API_KEY "ab$cd"ef`id`g'h\i|j&k%l;m é $(touch /opt/kodus-installer/PWNED)"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2|c\d"
+    env_set API_LLM_REASONING_EFFORT "low"
+    env_set API_OPEN_AI_API_KEY "sk tick`touch /opt/kodus-installer/PWNED2`y z"
+--- VM (mongo:7 = Ubuntu 22.04, bash 5.1, mawk):
+generate-secrets exit=0
+main block exit=2
+license block exit=2
+no canary file
+bash: line 47: unexpected EOF while looking for matching `"'
+bash: line 1: syntax error near unexpected token `|'
+bash: line 1: `cd /opt/kodus-installer && grep -qE '^KODUS_LICENSE_KEY=' .env             && sed -i 's|^KODUS_LICENSE_KEY=.*|KODUS_LICENSE_KEY=lic$(touch /opt/kodus-installer/PWNED3)'"&|\x|' .env             || echo 'KODUS_LICENSE_KEY=lic$(touch /opt/kodus-installer/PWNED3)'"&|\x' >> .env'
+--- installer .env lines for these keys (after .env.example + generate-secrets + remote block):
+    'API_LLM_PROVIDER='
+    'API_LLM_PROVIDER_MODEL=auto'
+    'API_LLM_API_KEY='
+    'API_LLM_BASE_URL='
+    'API_LLM_REASONING_EFFORT='
+    'API_OPEN_AI_API_KEY='
+    'API_OPENAI_FORCE_BASE_URL='
+    'RESEND_API_KEY='
+    '# KODUS_LICENSE_KEY='
+--- docker compose config exit 0 | warnings: 0
+--- compare (expected = config value):
+    .env FAIL | api container FAIL | API_LLM_PROVIDER: expected 'openai_compatible' .env [''] container ''
+    .env FAIL | api container FAIL | API_LLM_PROVIDER_MODEL: expected 'model$HOME' .env ['auto'] container 'auto'
+    .env FAIL | api container FAIL | API_LLM_API_KEY: expected 'ab$cd"ef`id`g\'h\\i|j&k%l;m é $(touch /opt/kodus-installer/PWNED)' .env [''] container ''
+    .env FAIL | api container FAIL | API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2|c\\d' .env [''] container ''
+    .env FAIL | api container FAIL | API_LLM_REASONING_EFFORT: expected 'low' .env [''] container ''
+    .env FAIL | api container FAIL | API_OPEN_AI_API_KEY: expected 'sk tick`touch /opt/kodus-installer/PWNED2`y z' .env [''] container ''
+    .env FAIL | api container FAIL | RESEND_API_KEY: expected 're_$x"y`z`\'w&' .env [''] container ''
+    .env FAIL | api container FAIL | KODUS_LICENSE_KEY: expected 'lic$(touch /opt/kodus-installer/PWNED3)\'"&|\\x' .env [] container None
+RESULT .env FAIL | container FAIL
+
+##### C traps (m = merge 1a3904bb1)
+--- render: /bin/bash 3.2, set -euo pipefail, LANG=en_US.UTF-8: exit 0; stderr: (none)
+    env_set RESEND_API_KEY plain\$1dollar-digit
+    env_set API_LLM_PROVIDER openai_compatible
+    env_set API_LLM_PROVIDER_MODEL \ lead-space
+    env_set API_LLM_API_KEY k\ #frag
+    env_set API_LLM_BASE_URL \"https://q.example/v1
+    env_set API_LLM_REASONING_EFFORT trail-space\ 
+    env_set API_OPEN_AI_API_KEY \'sq-start
+    selfhosted_env_set KODUS_LICENSE_KEY ab\$cd
+--- VM (mongo:7 = Ubuntu 22.04, bash 5.1, mawk):
+generate-secrets exit=0
+main block exit=0
+license block exit=0
+no canary file
+
+--- installer .env lines for these keys (after .env.example + generate-secrets + remote block):
+    'API_LLM_PROVIDER=openai_compatible'
+    'API_LLM_PROVIDER_MODEL= lead-space'
+    'API_LLM_API_KEY=k #frag'
+    'API_LLM_BASE_URL="https://q.example/v1'
+    'API_LLM_REASONING_EFFORT=trail-space '
+    "API_OPEN_AI_API_KEY='sq-start"
+    'API_OPENAI_FORCE_BASE_URL='
+    'RESEND_API_KEY=plain$1dollar-digit'
+    '# KODUS_LICENSE_KEY='
+    'KODUS_LICENSE_KEY=ab$cd'
+--- docker compose config exit 1 | warnings: 0
+    failed to read <run>/harness/c/scratch/m-traps/vm/.env: line 290: key cannot contain a space
+--- compare (expected = config value):
+    .env OK   | api container FAIL | API_LLM_PROVIDER: expected 'openai_compatible' .env ['openai_compatible'] container None
+    .env OK   | api container FAIL | API_LLM_PROVIDER_MODEL: expected ' lead-space' .env [' lead-space'] container None
+    .env OK   | api container FAIL | API_LLM_API_KEY: expected 'k #frag' .env ['k #frag'] container None
+    .env OK   | api container FAIL | API_LLM_BASE_URL: expected '"https://q.example/v1' .env ['"https://q.example/v1'] container None
+    .env OK   | api container FAIL | API_LLM_REASONING_EFFORT: expected 'trail-space ' .env ['trail-space '] container None
+    .env OK   | api container FAIL | API_OPEN_AI_API_KEY: expected "'sq-start" .env ["'sq-start"] container None
+    .env OK   | api container FAIL | RESEND_API_KEY: expected 'plain$1dollar-digit' .env ['plain$1dollar-digit'] container None
+    .env OK   | api container FAIL | KODUS_LICENSE_KEY: expected 'ab$cd' .env ['ab$cd'] container None
+RESULT .env PASS | container FAIL
+
+##### C traps (p = parent 684d57c54)
+--- render: /bin/bash 3.2, set -euo pipefail, LANG=en_US.UTF-8: exit 0; stderr: (none)
+    env_set RESEND_API_KEY "plain$1dollar-digit"
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL " lead-space"
+    env_set API_LLM_API_KEY "k #frag"
+    env_set API_LLM_BASE_URL ""https://q.example/v1"
+    env_set API_LLM_REASONING_EFFORT "trail-space "
+    env_set API_OPEN_AI_API_KEY "'sq-start"
+--- VM (mongo:7 = Ubuntu 22.04, bash 5.1, mawk):
+generate-secrets exit=0
+main block exit=2
+license block exit=0
+no canary file
+bash: line 47: unexpected EOF while looking for matching `''
+--- installer .env lines for these keys (after .env.example + generate-secrets + remote block):
+    'API_LLM_PROVIDER=openai_compatible'
+    'API_LLM_PROVIDER_MODEL= lead-space'
+    'API_LLM_API_KEY=k #frag'
+    'API_LLM_BASE_URL='
+    'API_LLM_REASONING_EFFORT='
+    'API_OPEN_AI_API_KEY='
+    'API_OPENAI_FORCE_BASE_URL='
+    'RESEND_API_KEY=plaindollar-digit'
+    '# KODUS_LICENSE_KEY='
+    'KODUS_LICENSE_KEY=ab$cd'
+--- docker compose config exit 0 | warnings: 9
+    time="2026-11-28T16:12:15-03:00" level=warning msg="The \"cd\" variable is not set. Defaulting to a blank string."
+    time="2026-11-28T16:12:15-03:00" level=warning msg="The \"cd\" variable is not set. Defaulting to a blank string."
+    time="2026-11-28T16:12:15-03:00" level=warning msg="The \"cd\" variable is not set. Defaulting to a blank string."
+    time="2026-11-28T16:12:15-03:00" level=warning msg="The \"cd\" variable is not set. Defaulting to a blank string."
+    time="2026-11-28T16:12:15-03:00" level=warning msg="The \"cd\" variable is not set. Defaulting to a blank string."
+    time="2026-11-28T16:12:15-03:00" level=warning msg="The \"cd\" variable is not set. Defaulting to a blank string."
+--- compare (expected = config value):
+    .env OK   | api container OK   | API_LLM_PROVIDER: expected 'openai_compatible' .env ['openai_compatible'] container 'openai_compatible'
+    .env OK   | api container FAIL | API_LLM_PROVIDER_MODEL: expected ' lead-space' .env [' lead-space'] container 'lead-space'
+    .env OK   | api container FAIL | API_LLM_API_KEY: expected 'k #frag' .env ['k #frag'] container 'k'
+    .env FAIL | api container FAIL | API_LLM_BASE_URL: expected '"https://q.example/v1' .env [''] container ''
+    .env FAIL | api container FAIL | API_LLM_REASONING_EFFORT: expected 'trail-space ' .env [''] container ''
+    .env FAIL | api container FAIL | API_OPEN_AI_API_KEY: expected "'sq-start" .env [''] container ''
+    .env FAIL | api container FAIL | RESEND_API_KEY: expected 'plain$1dollar-digit' .env ['plaindollar-digit'] container 'plaindollar-digit'
+    .env OK   | api container FAIL | KODUS_LICENSE_KEY: expected 'ab$cd' .env ['ab$cd'] container 'ab'
+RESULT .env FAIL | container FAIL
+
+##### C unicode (m = merge 1a3904bb1)
+--- render: /bin/bash 3.2, set -euo pipefail, LANG=en_US.UTF-8: exit 0; stderr: (none)
+    env_set RESEND_API_KEY disabled-for-dev
+    env_set API_LLM_PROVIDER openai_compatible
+    env_set API_LLM_PROVIDER_MODEL kimi-k2.6
+    env_set API_LLM_API_KEY chave-é-ü
+    env_set API_LLM_BASE_URL https://x.example/v1\?a=1\&b=2
+--- VM (mongo:7 = Ubuntu 22.04, bash 5.1, mawk):
+generate-secrets exit=0
+main block exit=0
+no canary file
+
+--- installer .env lines for these keys (after .env.example + generate-secrets + remote block):
+    'API_LLM_PROVIDER=openai_compatible'
+    'API_LLM_PROVIDER_MODEL=kimi-k2.6'
+    'API_LLM_API_KEY=chave-é-ü'
+    'API_LLM_BASE_URL=https://x.example/v1?a=1&b=2'
+    'API_LLM_REASONING_EFFORT='
+    'API_OPEN_AI_API_KEY='
+    'API_OPENAI_FORCE_BASE_URL='
+    'RESEND_API_KEY=disabled-for-dev'
+    '# KODUS_LICENSE_KEY='
+--- docker compose config exit 0 | warnings: 0
+--- compare (expected = config value):
+    .env OK   | api container OK   | API_LLM_PROVIDER: expected 'openai_compatible' .env ['openai_compatible'] container 'openai_compatible'
+    .env OK   | api container OK   | API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' .env ['kimi-k2.6'] container 'kimi-k2.6'
+    .env OK   | api container OK   | API_LLM_API_KEY: expected 'chave-é-ü' .env ['chave-é-ü'] container 'chave-é-ü'
+    .env OK   | api container OK   | API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' .env ['https://x.example/v1?a=1&b=2'] container 'https://x.example/v1?a=1&b=2'
+    .env OK   | api container OK   | RESEND_API_KEY: expected 'disabled-for-dev' .env ['disabled-for-dev'] container 'disabled-for-dev'
+RESULT .env PASS | container PASS
+
+##### C unicode (p = parent 684d57c54)
+--- render: /bin/bash 3.2, set -euo pipefail, LANG=en_US.UTF-8: exit 0; stderr: (none)
+    env_set RESEND_API_KEY "disabled-for-dev"
+    env_set API_LLM_PROVIDER "openai_compatible"
+    env_set API_LLM_PROVIDER_MODEL "kimi-k2.6"
+    env_set API_LLM_API_KEY "chave-é-ü"
+    env_set API_LLM_BASE_URL "https://x.example/v1?a=1&b=2"
+--- VM (mongo:7 = Ubuntu 22.04, bash 5.1, mawk):
+generate-secrets exit=0
+main block exit=0
+no canary file
+
+--- installer .env lines for these keys (after .env.example + generate-secrets + remote block):
+    'API_LLM_PROVIDER=openai_compatible'
+    'API_LLM_PROVIDER_MODEL=kimi-k2.6'
+    'API_LLM_API_KEY=chave-é-ü'
+    'API_LLM_BASE_URL=https://x.example/v1?a=1API_LLM_BASE_URL=b=2'
+    'API_LLM_REASONING_EFFORT='
+    'API_OPEN_AI_API_KEY='
+    'API_OPENAI_FORCE_BASE_URL='
+    'RESEND_API_KEY=disabled-for-dev'
+    '# KODUS_LICENSE_KEY='
+--- docker compose config exit 0 | warnings: 0
+--- compare (expected = config value):
+    .env OK   | api container OK   | API_LLM_PROVIDER: expected 'openai_compatible' .env ['openai_compatible'] container 'openai_compatible'
+    .env OK   | api container OK   | API_LLM_PROVIDER_MODEL: expected 'kimi-k2.6' .env ['kimi-k2.6'] container 'kimi-k2.6'
+    .env OK   | api container OK   | API_LLM_API_KEY: expected 'chave-é-ü' .env ['chave-é-ü'] container 'chave-é-ü'
+    .env FAIL | api container FAIL | API_LLM_BASE_URL: expected 'https://x.example/v1?a=1&b=2' .env ['https://x.example/v1?a=1API_LLM_BASE_URL=b=2'] container 'https://x.example/v1?a=1API_LLM_BASE_URL=b=2'
+    .env OK   | api container OK   | RESEND_API_KEY: expected 'disabled-for-dev' .env ['disabled-for-dev'] container 'disabled-for-dev'
+RESULT .env FAIL | container FAIL
