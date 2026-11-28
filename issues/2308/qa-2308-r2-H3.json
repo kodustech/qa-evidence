@@ -1,0 +1,1615 @@
+{
+ "what": "X2 alternation/legacy CLI-order hash, title/cosmetic renames, legacy cosmetic recheck, MCP KODUS_UPDATE_KODY_RULE, version-1 hashes across 2 sweeps",
+ "merge": {
+  "X2": {
+   "a": [
+    {
+     "name": "web create",
+     "calls": 1
+    },
+    {
+     "name": "cycle 0: CLI PATCH same content, {isCorrect,snippet}",
+     "calls": 0,
+     "err": null,
+     "detector": null,
+     "attempt": {
+      "outcome": "declined",
+      "declineReason": "not-mechanical",
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "snippet,isCorrect",
+      "snippet,isCorrect"
+     ]
+    },
+    {
+     "name": "cycle 0: web full save",
+     "calls": 0,
+     "err": null,
+     "detector": null,
+     "attempt": {
+      "outcome": "declined",
+      "declineReason": "not-mechanical",
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "snippet,isCorrect",
+      "snippet,isCorrect"
+     ]
+    },
+    {
+     "name": "cycle 1: CLI PATCH same content, {isCorrect,snippet}",
+     "calls": 0,
+     "err": null,
+     "detector": null,
+     "attempt": {
+      "outcome": "declined",
+      "declineReason": "not-mechanical",
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "snippet,isCorrect",
+      "snippet,isCorrect"
+     ]
+    },
+    {
+     "name": "cycle 1: web full save",
+     "calls": 0,
+     "err": null,
+     "detector": null,
+     "attempt": {
+      "outcome": "declined",
+      "declineReason": "not-mechanical",
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "snippet,isCorrect",
+      "snippet,isCorrect"
+     ]
+    },
+    {
+     "name": "cycle 2: CLI PATCH same content, {isCorrect,snippet}",
+     "calls": 0,
+     "err": null,
+     "detector": null,
+     "attempt": {
+      "outcome": "declined",
+      "declineReason": "not-mechanical",
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "snippet,isCorrect",
+      "snippet,isCorrect"
+     ]
+    },
+    {
+     "name": "cycle 2: web full save",
+     "calls": 0,
+     "err": null,
+     "detector": null,
+     "attempt": {
+      "outcome": "declined",
+      "declineReason": "not-mechanical",
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "snippet,isCorrect",
+      "snippet,isCorrect"
+     ]
+    }
+   ],
+   "b": [
+    {
+     "name": "CLI POST create reversed keys",
+     "calls": 1
+    },
+    {
+     "name": "web full save after CLI create",
+     "calls": 0,
+     "err": null,
+     "detector": null,
+     "attempt": {
+      "outcome": "declined",
+      "declineReason": "not-mechanical",
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "isCorrect,snippet",
+      "isCorrect,snippet"
+     ]
+    },
+    {
+     "name": "CLI PATCH again reversed",
+     "calls": 0,
+     "err": null,
+     "detector": null,
+     "attempt": {
+      "outcome": "declined",
+      "declineReason": "not-mechanical",
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "isCorrect,snippet",
+      "isCorrect,snippet"
+     ]
+    }
+   ],
+   "c": [
+    {
+     "name": "seeded legacy",
+     "storedKeys": [
+      "isCorrect,snippet",
+      "isCorrect,snippet"
+     ],
+     "legacyHash": true,
+     "detector": "console\\.log\\s*\\("
+    },
+    {
+     "name": "backfill onlyMissing over legacy hash",
+     "calls": 0,
+     "err": null,
+     "detector": "console\\.log\\s*\\(",
+     "attempt": {
+      "outcome": "compiled",
+      "declineReason": null,
+      "cosmeticSource": null,
+      "hashCanonical": false
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "isCorrect,snippet",
+      "isCorrect,snippet"
+     ]
+    },
+    {
+     "name": "CLI PATCH same content, same stored order",
+     "calls": 0,
+     "err": null,
+     "detector": "console\\.log\\s*\\(",
+     "attempt": {
+      "outcome": "compiled",
+      "declineReason": null,
+      "cosmeticSource": null,
+      "hashCanonical": false
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "isCorrect,snippet",
+      "isCorrect,snippet"
+     ]
+    },
+    {
+     "name": "web full save (canonical order) over legacy hash",
+     "calls": 0,
+     "err": null,
+     "detector": "console\\.log\\s*\\(",
+     "attempt": {
+      "outcome": "compiled",
+      "declineReason": null,
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "isCorrect,snippet",
+      "isCorrect,snippet"
+     ]
+    },
+    {
+     "name": "CLI PATCH reversed after translation",
+     "calls": 0,
+     "err": null,
+     "detector": "console\\.log\\s*\\(",
+     "attempt": {
+      "outcome": "compiled",
+      "declineReason": null,
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "isCorrect,snippet",
+      "isCorrect,snippet"
+     ]
+    },
+    {
+     "name": "real examples edit",
+     "calls": 1,
+     "err": null,
+     "detector": "console\\.log\\s*\\(",
+     "attempt": {
+      "outcome": "compiled",
+      "declineReason": null,
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "snippet,isCorrect",
+      "snippet,isCorrect"
+     ]
+    },
+    {
+     "name": "unchanged save after edit",
+     "calls": 0,
+     "err": null,
+     "detector": "console\\.log\\s*\\(",
+     "attempt": {
+      "outcome": "compiled",
+      "declineReason": null,
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "snippet,isCorrect",
+      "snippet,isCorrect"
+     ]
+    }
+   ]
+  },
+  "T": [
+   {
+    "name": "create",
+    "calls": 1,
+    "detector": "console\\.log\\s*\\("
+   },
+   {
+    "name": "title-only rename (non-cosmetic)",
+    "calls": 0,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   },
+   {
+    "name": "title -> \"Avoid trailing whitespace\" (cosmetic)",
+    "calls": 0,
+    "err": null,
+    "detector": null,
+    "attempt": {
+     "outcome": "declined",
+     "declineReason": "cosmetic",
+     "cosmeticSource": "gate",
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ],
+    "detectorRightAfterSaveReturned": null
+   },
+   {
+    "name": "unchanged save with cosmetic title",
+    "calls": 0,
+    "err": null,
+    "detector": null,
+    "attempt": {
+     "outcome": "declined",
+     "declineReason": "cosmetic",
+     "cosmeticSource": "gate",
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   },
+   {
+    "name": "title back to non-cosmetic",
+    "calls": 1,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   },
+   {
+    "name": "unchanged save after re-arm",
+    "calls": 0,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   },
+   {
+    "name": "gate-cosmetic rule: unchanged save",
+    "calls": 0,
+    "err": null,
+    "detector": null,
+    "attempt": {
+     "outcome": "declined",
+     "declineReason": "cosmetic",
+     "cosmeticSource": "gate",
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": []
+   }
+  ],
+  "L": {
+   "omits-cosmetic": {
+    "seq": [
+     {
+      "name": "unchanged save 1",
+      "calls": 1,
+      "err": null,
+      "detector": null,
+      "attempt": {
+       "outcome": "declined",
+       "declineReason": "cosmetic",
+       "cosmeticSource": "model",
+       "hashCanonical": true
+      },
+      "ctxCurrent": true,
+      "storedExampleKeys": [
+       "snippet,isCorrect",
+       "snippet,isCorrect"
+      ]
+     },
+     {
+      "name": "unchanged save 2",
+      "calls": 0,
+      "err": null,
+      "detector": null,
+      "attempt": {
+       "outcome": "declined",
+       "declineReason": "cosmetic",
+       "cosmeticSource": "model",
+       "hashCanonical": true
+      },
+      "ctxCurrent": true,
+      "storedExampleKeys": [
+       "snippet,isCorrect",
+       "snippet,isCorrect"
+      ]
+     },
+     {
+      "name": "unchanged save 3",
+      "calls": 0,
+      "err": null,
+      "detector": null,
+      "attempt": {
+       "outcome": "declined",
+       "declineReason": "cosmetic",
+       "cosmeticSource": "model",
+       "hashCanonical": true
+      },
+      "ctxCurrent": true,
+      "storedExampleKeys": [
+       "snippet,isCorrect",
+       "snippet,isCorrect"
+      ]
+     }
+    ],
+    "recheckLineInPrompt": [
+     true
+    ]
+   },
+   "cosmetic-false": {
+    "seq": [
+     {
+      "name": "unchanged save 1",
+      "calls": 1,
+      "err": null,
+      "detector": "console\\.log\\s*\\(",
+      "attempt": {
+       "outcome": "compiled",
+       "declineReason": null,
+       "cosmeticSource": null,
+       "hashCanonical": true
+      },
+      "ctxCurrent": true,
+      "storedExampleKeys": [
+       "snippet,isCorrect",
+       "snippet,isCorrect"
+      ]
+     },
+     {
+      "name": "unchanged save 2",
+      "calls": 0,
+      "err": null,
+      "detector": "console\\.log\\s*\\(",
+      "attempt": {
+       "outcome": "compiled",
+       "declineReason": null,
+       "cosmeticSource": null,
+       "hashCanonical": true
+      },
+      "ctxCurrent": true,
+      "storedExampleKeys": [
+       "snippet,isCorrect",
+       "snippet,isCorrect"
+      ]
+     },
+     {
+      "name": "unchanged save 3",
+      "calls": 0,
+      "err": null,
+      "detector": "console\\.log\\s*\\(",
+      "attempt": {
+       "outcome": "compiled",
+       "declineReason": null,
+       "cosmeticSource": null,
+       "hashCanonical": true
+      },
+      "ctxCurrent": true,
+      "storedExampleKeys": [
+       "snippet,isCorrect",
+       "snippet,isCorrect"
+      ]
+     }
+    ],
+    "recheckLineInPrompt": [
+     true
+    ]
+   },
+   "null-output": {
+    "seq": [
+     {
+      "name": "unchanged save 1",
+      "calls": 1,
+      "err": null,
+      "detector": null,
+      "attempt": {
+       "outcome": "declined",
+       "declineReason": "cosmetic",
+       "cosmeticSource": null,
+       "hashCanonical": true
+      },
+      "ctxCurrent": true,
+      "storedExampleKeys": [
+       "snippet,isCorrect",
+       "snippet,isCorrect"
+      ]
+     },
+     {
+      "name": "unchanged save 2",
+      "calls": 1,
+      "err": null,
+      "detector": null,
+      "attempt": {
+       "outcome": "declined",
+       "declineReason": "cosmetic",
+       "cosmeticSource": null,
+       "hashCanonical": true
+      },
+      "ctxCurrent": true,
+      "storedExampleKeys": [
+       "snippet,isCorrect",
+       "snippet,isCorrect"
+      ]
+     },
+     {
+      "name": "unchanged save 3",
+      "calls": 1,
+      "err": null,
+      "detector": null,
+      "attempt": {
+       "outcome": "declined",
+       "declineReason": "cosmetic",
+       "cosmeticSource": null,
+       "hashCanonical": true
+      },
+      "ctxCurrent": true,
+      "storedExampleKeys": [
+       "snippet,isCorrect",
+       "snippet,isCorrect"
+      ]
+     }
+    ],
+    "recheckLineInPrompt": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  "MCP": [
+   {
+    "name": "create",
+    "calls": 1
+   },
+   {
+    "name": "MCP update same rule text",
+    "calls": 0,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   },
+   {
+    "name": "MCP update severity only",
+    "calls": 0,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   },
+   {
+    "name": "MCP update same examples",
+    "calls": 0,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   },
+   {
+    "name": "MCP update changed text",
+    "calls": 1,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   },
+   {
+    "name": "MCP update same changed text again",
+    "calls": 0,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   }
+  ],
+  "V": {
+   "created": 5,
+   "sweeps": [
+    {
+     "calls": 0,
+     "processed": 0,
+     "skipped": 5
+    },
+    {
+     "calls": 0,
+     "processed": 0,
+     "skipped": 5
+    }
+   ],
+   "mechDetector": "console\\.log\\s*\\(",
+   "mechFileScope": {
+    "extensions": [
+     ".ts"
+    ],
+    "sourceHash": "2891225986316062501fdb428399eaa9f4281aa50fee894677c8a7ba3a3d2ddd",
+    "source": "compiler",
+    "inferredAt": "2026-11-28T20:49:45.250Z",
+    "model": "byok"
+   }
+  }
+ },
+ "parent": {
+  "X2": {
+   "a": [
+    {
+     "name": "web create",
+     "calls": 1
+    },
+    {
+     "name": "cycle 0: CLI PATCH same content, {isCorrect,snippet}",
+     "calls": 1,
+     "err": null,
+     "detector": null,
+     "attempt": {
+      "outcome": "declined",
+      "declineReason": "not-mechanical",
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "isCorrect,snippet",
+      "isCorrect,snippet"
+     ]
+    },
+    {
+     "name": "cycle 0: web full save",
+     "calls": 1,
+     "err": null,
+     "detector": null,
+     "attempt": {
+      "outcome": "declined",
+      "declineReason": "not-mechanical",
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "snippet,isCorrect",
+      "snippet,isCorrect"
+     ]
+    },
+    {
+     "name": "cycle 1: CLI PATCH same content, {isCorrect,snippet}",
+     "calls": 1,
+     "err": null,
+     "detector": null,
+     "attempt": {
+      "outcome": "declined",
+      "declineReason": "not-mechanical",
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "isCorrect,snippet",
+      "isCorrect,snippet"
+     ]
+    },
+    {
+     "name": "cycle 1: web full save",
+     "calls": 1,
+     "err": null,
+     "detector": null,
+     "attempt": {
+      "outcome": "declined",
+      "declineReason": "not-mechanical",
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "snippet,isCorrect",
+      "snippet,isCorrect"
+     ]
+    },
+    {
+     "name": "cycle 2: CLI PATCH same content, {isCorrect,snippet}",
+     "calls": 1,
+     "err": null,
+     "detector": null,
+     "attempt": {
+      "outcome": "declined",
+      "declineReason": "not-mechanical",
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "isCorrect,snippet",
+      "isCorrect,snippet"
+     ]
+    },
+    {
+     "name": "cycle 2: web full save",
+     "calls": 1,
+     "err": null,
+     "detector": null,
+     "attempt": {
+      "outcome": "declined",
+      "declineReason": "not-mechanical",
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "snippet,isCorrect",
+      "snippet,isCorrect"
+     ]
+    }
+   ],
+   "b": [
+    {
+     "name": "CLI POST create reversed keys",
+     "calls": 1
+    },
+    {
+     "name": "web full save after CLI create",
+     "calls": 1,
+     "err": null,
+     "detector": null,
+     "attempt": {
+      "outcome": "declined",
+      "declineReason": "not-mechanical",
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "snippet,isCorrect",
+      "snippet,isCorrect"
+     ]
+    },
+    {
+     "name": "CLI PATCH again reversed",
+     "calls": 1,
+     "err": null,
+     "detector": null,
+     "attempt": {
+      "outcome": "declined",
+      "declineReason": "not-mechanical",
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "isCorrect,snippet",
+      "isCorrect,snippet"
+     ]
+    }
+   ],
+   "c": [
+    {
+     "name": "seeded legacy",
+     "storedKeys": [
+      "isCorrect,snippet",
+      "isCorrect,snippet"
+     ],
+     "legacyHash": true,
+     "detector": "console\\.log\\s*\\("
+    },
+    {
+     "name": "backfill onlyMissing over legacy hash",
+     "calls": 1,
+     "err": null,
+     "detector": "console\\.log\\s*\\(",
+     "attempt": {
+      "outcome": "compiled",
+      "declineReason": null,
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "isCorrect,snippet",
+      "isCorrect,snippet"
+     ]
+    },
+    {
+     "name": "CLI PATCH same content, same stored order",
+     "calls": 0,
+     "err": null,
+     "detector": "console\\.log\\s*\\(",
+     "attempt": {
+      "outcome": "compiled",
+      "declineReason": null,
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "isCorrect,snippet",
+      "isCorrect,snippet"
+     ]
+    },
+    {
+     "name": "web full save (canonical order) over legacy hash",
+     "calls": 1,
+     "err": null,
+     "detector": "console\\.log\\s*\\(",
+     "attempt": {
+      "outcome": "compiled",
+      "declineReason": null,
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "snippet,isCorrect",
+      "snippet,isCorrect"
+     ]
+    },
+    {
+     "name": "CLI PATCH reversed after translation",
+     "calls": 1,
+     "err": null,
+     "detector": "console\\.log\\s*\\(",
+     "attempt": {
+      "outcome": "compiled",
+      "declineReason": null,
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "isCorrect,snippet",
+      "isCorrect,snippet"
+     ]
+    },
+    {
+     "name": "real examples edit",
+     "calls": 1,
+     "err": null,
+     "detector": "console\\.log\\s*\\(",
+     "attempt": {
+      "outcome": "compiled",
+      "declineReason": null,
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "snippet,isCorrect",
+      "snippet,isCorrect"
+     ]
+    },
+    {
+     "name": "unchanged save after edit",
+     "calls": 0,
+     "err": null,
+     "detector": "console\\.log\\s*\\(",
+     "attempt": {
+      "outcome": "compiled",
+      "declineReason": null,
+      "cosmeticSource": null,
+      "hashCanonical": true
+     },
+     "ctxCurrent": true,
+     "storedExampleKeys": [
+      "snippet,isCorrect",
+      "snippet,isCorrect"
+     ]
+    }
+   ]
+  },
+  "T": [
+   {
+    "name": "create",
+    "calls": 1,
+    "detector": "console\\.log\\s*\\("
+   },
+   {
+    "name": "title-only rename (non-cosmetic)",
+    "calls": 0,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   },
+   {
+    "name": "title -> \"Avoid trailing whitespace\" (cosmetic)",
+    "calls": 0,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ],
+    "detectorRightAfterSaveReturned": "console\\.log\\s*\\("
+   },
+   {
+    "name": "unchanged save with cosmetic title",
+    "calls": 0,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   },
+   {
+    "name": "title back to non-cosmetic",
+    "calls": 0,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   },
+   {
+    "name": "unchanged save after re-arm",
+    "calls": 0,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   },
+   {
+    "name": "gate-cosmetic rule: unchanged save",
+    "calls": 0,
+    "err": null,
+    "detector": null,
+    "attempt": {
+     "outcome": "declined",
+     "declineReason": "cosmetic",
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": []
+   }
+  ],
+  "L": {
+   "omits-cosmetic": {
+    "seq": [
+     {
+      "name": "unchanged save 1",
+      "calls": 0,
+      "err": null,
+      "detector": null,
+      "attempt": {
+       "outcome": "declined",
+       "declineReason": "cosmetic",
+       "cosmeticSource": null,
+       "hashCanonical": true
+      },
+      "ctxCurrent": true,
+      "storedExampleKeys": [
+       "snippet,isCorrect",
+       "snippet,isCorrect"
+      ]
+     },
+     {
+      "name": "unchanged save 2",
+      "calls": 0,
+      "err": null,
+      "detector": null,
+      "attempt": {
+       "outcome": "declined",
+       "declineReason": "cosmetic",
+       "cosmeticSource": null,
+       "hashCanonical": true
+      },
+      "ctxCurrent": true,
+      "storedExampleKeys": [
+       "snippet,isCorrect",
+       "snippet,isCorrect"
+      ]
+     },
+     {
+      "name": "unchanged save 3",
+      "calls": 0,
+      "err": null,
+      "detector": null,
+      "attempt": {
+       "outcome": "declined",
+       "declineReason": "cosmetic",
+       "cosmeticSource": null,
+       "hashCanonical": true
+      },
+      "ctxCurrent": true,
+      "storedExampleKeys": [
+       "snippet,isCorrect",
+       "snippet,isCorrect"
+      ]
+     }
+    ],
+    "recheckLineInPrompt": []
+   },
+   "cosmetic-false": {
+    "seq": [
+     {
+      "name": "unchanged save 1",
+      "calls": 0,
+      "err": null,
+      "detector": null,
+      "attempt": {
+       "outcome": "declined",
+       "declineReason": "cosmetic",
+       "cosmeticSource": null,
+       "hashCanonical": true
+      },
+      "ctxCurrent": true,
+      "storedExampleKeys": [
+       "snippet,isCorrect",
+       "snippet,isCorrect"
+      ]
+     },
+     {
+      "name": "unchanged save 2",
+      "calls": 0,
+      "err": null,
+      "detector": null,
+      "attempt": {
+       "outcome": "declined",
+       "declineReason": "cosmetic",
+       "cosmeticSource": null,
+       "hashCanonical": true
+      },
+      "ctxCurrent": true,
+      "storedExampleKeys": [
+       "snippet,isCorrect",
+       "snippet,isCorrect"
+      ]
+     },
+     {
+      "name": "unchanged save 3",
+      "calls": 0,
+      "err": null,
+      "detector": null,
+      "attempt": {
+       "outcome": "declined",
+       "declineReason": "cosmetic",
+       "cosmeticSource": null,
+       "hashCanonical": true
+      },
+      "ctxCurrent": true,
+      "storedExampleKeys": [
+       "snippet,isCorrect",
+       "snippet,isCorrect"
+      ]
+     }
+    ],
+    "recheckLineInPrompt": []
+   },
+   "null-output": {
+    "seq": [
+     {
+      "name": "unchanged save 1",
+      "calls": 0,
+      "err": null,
+      "detector": null,
+      "attempt": {
+       "outcome": "declined",
+       "declineReason": "cosmetic",
+       "cosmeticSource": null,
+       "hashCanonical": true
+      },
+      "ctxCurrent": true,
+      "storedExampleKeys": [
+       "snippet,isCorrect",
+       "snippet,isCorrect"
+      ]
+     },
+     {
+      "name": "unchanged save 2",
+      "calls": 0,
+      "err": null,
+      "detector": null,
+      "attempt": {
+       "outcome": "declined",
+       "declineReason": "cosmetic",
+       "cosmeticSource": null,
+       "hashCanonical": true
+      },
+      "ctxCurrent": true,
+      "storedExampleKeys": [
+       "snippet,isCorrect",
+       "snippet,isCorrect"
+      ]
+     },
+     {
+      "name": "unchanged save 3",
+      "calls": 0,
+      "err": null,
+      "detector": null,
+      "attempt": {
+       "outcome": "declined",
+       "declineReason": "cosmetic",
+       "cosmeticSource": null,
+       "hashCanonical": true
+      },
+      "ctxCurrent": true,
+      "storedExampleKeys": [
+       "snippet,isCorrect",
+       "snippet,isCorrect"
+      ]
+     }
+    ],
+    "recheckLineInPrompt": []
+   }
+  },
+  "MCP": [
+   {
+    "name": "create",
+    "calls": 1
+   },
+   {
+    "name": "MCP update same rule text",
+    "calls": 0,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   },
+   {
+    "name": "MCP update severity only",
+    "calls": 0,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   },
+   {
+    "name": "MCP update same examples",
+    "calls": 0,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   },
+   {
+    "name": "MCP update changed text",
+    "calls": 0,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": false
+    },
+    "ctxCurrent": false,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   },
+   {
+    "name": "MCP update same changed text again",
+    "calls": 0,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": false
+    },
+    "ctxCurrent": false,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   }
+  ],
+  "V": {
+   "created": 5,
+   "sweeps": [
+    {
+     "calls": 1,
+     "processed": 1,
+     "skipped": 4
+    },
+    {
+     "calls": 0,
+     "processed": 0,
+     "skipped": 5
+    }
+   ],
+   "mechDetector": "console\\.log\\s*\\(",
+   "mechFileScope": {
+    "extensions": [
+     ".ts"
+    ],
+    "sourceHash": "2891225986316062501fdb428399eaa9f4281aa50fee894677c8a7ba3a3d2ddd",
+    "source": "compiler",
+    "inferredAt": "2026-11-28T20:50:20.998Z",
+    "model": "byok"
+   }
+  }
+ },
+ "mutant_hashIgnoresFieldOrder": {
+  "a": [
+   {
+    "name": "web create",
+    "calls": 1
+   },
+   {
+    "name": "cycle 0: CLI PATCH same content, {isCorrect,snippet}",
+    "calls": 1,
+    "err": null,
+    "detector": null,
+    "attempt": {
+     "outcome": "declined",
+     "declineReason": "not-mechanical",
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   },
+   {
+    "name": "cycle 0: web full save",
+    "calls": 0,
+    "err": null,
+    "detector": null,
+    "attempt": {
+     "outcome": "declined",
+     "declineReason": "not-mechanical",
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   },
+   {
+    "name": "cycle 1: CLI PATCH same content, {isCorrect,snippet}",
+    "calls": 1,
+    "err": null,
+    "detector": null,
+    "attempt": {
+     "outcome": "declined",
+     "declineReason": "not-mechanical",
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   },
+   {
+    "name": "cycle 1: web full save",
+    "calls": 0,
+    "err": null,
+    "detector": null,
+    "attempt": {
+     "outcome": "declined",
+     "declineReason": "not-mechanical",
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   },
+   {
+    "name": "cycle 2: CLI PATCH same content, {isCorrect,snippet}",
+    "calls": 1,
+    "err": null,
+    "detector": null,
+    "attempt": {
+     "outcome": "declined",
+     "declineReason": "not-mechanical",
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   },
+   {
+    "name": "cycle 2: web full save",
+    "calls": 0,
+    "err": null,
+    "detector": null,
+    "attempt": {
+     "outcome": "declined",
+     "declineReason": "not-mechanical",
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   }
+  ],
+  "b": [
+   {
+    "name": "CLI POST create reversed keys",
+    "calls": 1
+   },
+   {
+    "name": "web full save after CLI create",
+    "calls": 1,
+    "err": null,
+    "detector": null,
+    "attempt": {
+     "outcome": "declined",
+     "declineReason": "not-mechanical",
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "isCorrect,snippet",
+     "isCorrect,snippet"
+    ]
+   },
+   {
+    "name": "CLI PATCH again reversed",
+    "calls": 0,
+    "err": null,
+    "detector": null,
+    "attempt": {
+     "outcome": "declined",
+     "declineReason": "not-mechanical",
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "isCorrect,snippet",
+     "isCorrect,snippet"
+    ]
+   }
+  ],
+  "c": [
+   {
+    "name": "seeded legacy",
+    "storedKeys": [
+     "isCorrect,snippet",
+     "isCorrect,snippet"
+    ],
+    "legacyHash": true,
+    "detector": "console\\.log\\s*\\("
+   },
+   {
+    "name": "backfill onlyMissing over legacy hash",
+    "calls": 0,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "isCorrect,snippet",
+     "isCorrect,snippet"
+    ]
+   },
+   {
+    "name": "CLI PATCH same content, same stored order",
+    "calls": 0,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "isCorrect,snippet",
+     "isCorrect,snippet"
+    ]
+   },
+   {
+    "name": "web full save (canonical order) over legacy hash",
+    "calls": 1,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "isCorrect,snippet",
+     "isCorrect,snippet"
+    ]
+   },
+   {
+    "name": "CLI PATCH reversed after translation",
+    "calls": 0,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "isCorrect,snippet",
+     "isCorrect,snippet"
+    ]
+   },
+   {
+    "name": "real examples edit",
+    "calls": 1,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   },
+   {
+    "name": "unchanged save after edit",
+    "calls": 0,
+    "err": null,
+    "detector": "console\\.log\\s*\\(",
+    "attempt": {
+     "outcome": "compiled",
+     "declineReason": null,
+     "cosmeticSource": null,
+     "hashCanonical": true
+    },
+    "ctxCurrent": true,
+    "storedExampleKeys": [
+     "snippet,isCorrect",
+     "snippet,isCorrect"
+    ]
+   }
+  ]
+ },
+ "compilerVersion2_V": {
+  "created": 5,
+  "sweeps": [
+   {
+    "calls": 5,
+    "processed": 5,
+    "skipped": 0
+   },
+   {
+    "calls": 0,
+    "processed": 0,
+    "skipped": 5
+   }
+  ],
+  "mechDetector": "console\\.log\\s*\\(",
+  "mechFileScope": {
+   "extensions": [
+    ".ts"
+   ],
+   "sourceHash": "2891225986316062501fdb428399eaa9f4281aa50fee894677c8a7ba3a3d2ddd",
+   "source": "compiler",
+   "inferredAt": "2026-11-28T20:50:41.132Z",
+   "model": "byok"
+  }
+ }
+}
