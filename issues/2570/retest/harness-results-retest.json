@@ -1,0 +1,5288 @@
+{
+ "base-dup": {
+  "tree": "2570-base",
+  "case": "dup",
+  "result": {
+   "verifyBefore": false,
+   "setup": {
+    "success": true,
+    "status": "SUCCESS"
+   },
+   "pairsAfter": [
+    {
+     "which": "higher-uuid",
+     "token": "unchanged"
+    },
+    {
+     "which": "lowest-uuid (holds selection)",
+     "token": "rotated to submitted"
+    }
+   ],
+   "verifyAfter": false
+  }
+ },
+ "base-m13r": {
+  "tree": "2570-base",
+  "case": "m13r",
+  "result": [
+   {
+    "label": "auth insert fails: first call",
+    "ok": true,
+    "ms": 37,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:09.289Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okB/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "93db4fcd-e808-45cc-a3e0-5c8c9c1b0e0b",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": null,
+      "auth_status": null,
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": false,
+      "int_created": "2026-11-28T22:21:09.314Z",
+      "auth_updated": null
+     }
+    ]
+   },
+   {
+    "label": "auth insert fails: retry",
+    "ok": true,
+    "ms": 6,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:09.474Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okB/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "93db4fcd-e808-45cc-a3e0-5c8c9c1b0e0b",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": null,
+      "auth_status": null,
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": false,
+      "int_created": "2026-11-28T22:21:09.314Z",
+      "auth_updated": null
+     }
+    ]
+   },
+   {
+    "label": "auth insert fails: listing after retry",
+    "names": "GET /2.0/user/workspaces failed with 401: {\"error\":{\"message\":\"Unauthorized\"}}",
+    "dcHosts": []
+   },
+   {
+    "label": "integration insert fails: first call",
+    "ok": true,
+    "ms": 24,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:09.659Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okB/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": null,
+      "int_status": null,
+      "platform": null,
+      "auth_uuid": "54d4f43c-6431-4636-9038-30d2b5c67382",
+      "auth_status": true,
+      "host": "<dc>/okB",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": null,
+      "auth_updated": "2026-11-28T22:21:09.672Z"
+     }
+    ]
+   },
+   {
+    "label": "integration insert fails: retry",
+    "ok": true,
+    "ms": 8,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:09.835Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okB/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": null,
+      "int_status": null,
+      "platform": null,
+      "auth_uuid": "54d4f43c-6431-4636-9038-30d2b5c67382",
+      "auth_status": true,
+      "host": "<dc>/okB",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": null,
+      "auth_updated": "2026-11-28T22:21:09.672Z"
+     },
+     {
+      "int_uuid": "892152f9-0862-4e7e-814b-000a65dc0855",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "1e99239d-6066-4040-8b26-104d0b822c40",
+      "auth_status": true,
+      "host": "<dc>/okB",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:21:09.840Z",
+      "auth_updated": "2026-11-28T22:21:09.837Z"
+     }
+    ]
+   },
+   {
+    "label": "integration insert fails: listing after retry",
+    "names": [
+     "okB-repo0",
+     "okB-repo1"
+    ],
+    "dcHosts": [
+     "okB"
+    ]
+   },
+   {
+    "label": "auth update fails (existing DC): seed valid DC",
+    "ok": true,
+    "ms": 5,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:10.002Z",
+      "mode": "okA",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okA/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "93c624eb-415f-4949-bcef-de63ed29e9d0",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "686fb46e-06c6-4f27-a887-932b79e9850c",
+      "auth_status": true,
+      "host": "<dc>/okA",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:21:10.005Z",
+      "auth_updated": "2026-11-28T22:21:10.004Z"
+     }
+    ]
+   },
+   {
+    "label": "auth update fails (existing DC): first call",
+    "ok": true,
+    "ms": 6,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:10.162Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okB/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "93c624eb-415f-4949-bcef-de63ed29e9d0",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "686fb46e-06c6-4f27-a887-932b79e9850c",
+      "auth_status": true,
+      "host": "<dc>/okA",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:21:10.005Z",
+      "auth_updated": "2026-11-28T22:21:10.004Z"
+     }
+    ]
+   },
+   {
+    "label": "auth update fails (existing DC): retry",
+    "ok": true,
+    "ms": 5,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:10.320Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okB/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "93c624eb-415f-4949-bcef-de63ed29e9d0",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "686fb46e-06c6-4f27-a887-932b79e9850c",
+      "auth_status": true,
+      "host": "<dc>/okB",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:21:10.005Z",
+      "auth_updated": "2026-11-28T22:21:10.323Z"
+     }
+    ]
+   },
+   {
+    "label": "auth update fails (existing DC): listing after retry",
+    "names": [
+     "okB-repo0",
+     "okB-repo1"
+    ],
+    "dcHosts": [
+     "okB"
+    ]
+   },
+   {
+    "label": "integration update fails (existing DC): seed valid DC",
+    "ok": true,
+    "ms": 6,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:10.486Z",
+      "mode": "okA",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okA/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "9e0f75fb-39dc-477c-92a2-31a505c35de0",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "b8324b29-d0c5-42ae-a23f-6e77a33b9657",
+      "auth_status": true,
+      "host": "<dc>/okA",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:21:10.489Z",
+      "auth_updated": "2026-11-28T22:21:10.487Z"
+     }
+    ]
+   },
+   {
+    "label": "integration update fails (existing DC): first call",
+    "ok": true,
+    "ms": 5,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:10.647Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okB/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "9e0f75fb-39dc-477c-92a2-31a505c35de0",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "b8324b29-d0c5-42ae-a23f-6e77a33b9657",
+      "auth_status": true,
+      "host": "<dc>/okB",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:21:10.489Z",
+      "auth_updated": "2026-11-28T22:21:10.649Z"
+     }
+    ]
+   },
+   {
+    "label": "integration update fails (existing DC): retry",
+    "ok": true,
+    "ms": 5,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:10.804Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okB/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "9e0f75fb-39dc-477c-92a2-31a505c35de0",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "b8324b29-d0c5-42ae-a23f-6e77a33b9657",
+      "auth_status": true,
+      "host": "<dc>/okB",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:21:10.489Z",
+      "auth_updated": "2026-11-28T22:21:10.807Z"
+     }
+    ]
+   },
+   {
+    "label": "integration update fails (existing DC): listing after retry",
+    "names": [
+     "okB-repo0",
+     "okB-repo1"
+    ],
+    "dcHosts": [
+     "okB"
+    ]
+   },
+   {
+    "label": "socket reset mid-body",
+    "ok": false,
+    "ms": 55,
+    "httpStatus": 500,
+    "name": "AxiosError",
+    "message": "stream has been aborted",
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:10.966Z",
+      "mode": "reset",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/reset/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "error",
+      "message": "Failed to create Bitbucket Data Center integration",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/reset",
+      "org": "3a865df8-4396-4228-9559-8e456056caf4",
+      "errMsg": "stream has been aborted"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "seeded broken pair (integration with auth NULL, as the old bug left it)",
+    "rows": [
+     {
+      "int_uuid": "53fc4ecc-e77e-4ad1-9a32-d41562320d12",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": null,
+      "auth_status": null,
+      "appPasswordIsPlain": true,
+      "decryptsToSubmitted": null,
+      "int_created": "2026-11-28T22:21:11.176Z",
+      "auth_updated": null
+     }
+    ]
+   },
+   {
+    "label": "DC setup on the broken pair",
+    "ok": true,
+    "ms": 4,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:11.178Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okB/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "error",
+      "message": "Error creating Kodus MCP integration",
+      "service": "MCPManagerService",
+      "org": "f16df676-3a02-4e03-ae31-25c0cfbc8829",
+      "errMsg": "qa2570 MCP transport down"
+     }
+    ],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "53fc4ecc-e77e-4ad1-9a32-d41562320d12",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": null,
+      "auth_status": null,
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": false,
+      "int_created": "2026-11-28T22:21:11.176Z",
+      "auth_updated": null
+     }
+    ]
+   },
+   {
+    "label": "listing after heal",
+    "names": "GET /2.0/user/workspaces failed with 401: {\"error\":{\"message\":\"Unauthorized\"}}",
+    "dcHosts": []
+   }
+  ]
+ },
+ "base-m20": {
+  "tree": "2570-base",
+  "case": "m20",
+  "result": [
+   {
+    "label": "trailing slash",
+    "submitted": "<base>/ok/",
+    "ok": true,
+    "dcPaths": [
+     "/repos?limit=1"
+    ],
+    "cloud": 0,
+    "storedHost": "<base>/ok/",
+    "logs": []
+   },
+   {
+    "label": "double trailing slash",
+    "submitted": "<base>/ok//",
+    "ok": true,
+    "dcPaths": [
+     "/repos?limit=1"
+    ],
+    "cloud": 0,
+    "storedHost": "<base>/ok//",
+    "logs": []
+   },
+   {
+    "label": "context path",
+    "submitted": "<base>/ctx/bitbucket/ok",
+    "ok": true,
+    "dcPaths": [
+     "/repos?limit=1"
+    ],
+    "cloud": 0,
+    "storedHost": "<base>/ctx/bitbucket/ok",
+    "logs": []
+   },
+   {
+    "label": "surrounding spaces",
+    "submitted": "  <base>/ok  ",
+    "ok": true,
+    "dcPaths": [
+     "/repos?limit=1"
+    ],
+    "cloud": 0,
+    "storedHost": "  <base>/ok  ",
+    "logs": []
+   },
+   {
+    "label": "no scheme",
+    "submitted": "127.0.0.1:50184/ok",
+    "ok": false,
+    "httpStatus": 500,
+    "dcPaths": [],
+    "cloud": 0,
+    "logs": [
+     "undefined: Failed to create Bitbucket Data Center integration Invalid URL"
+    ]
+   },
+   {
+    "label": "/rest/api/1.0 appended",
+    "submitted": "<base>/ok/rest/api/1.0",
+    "ok": false,
+    "httpStatus": 400,
+    "dcPaths": [
+     "/rest/api/1.0/repos?limit=1"
+    ],
+    "cloud": 0,
+    "logs": [
+     "undefined: Bitbucket Data Center integration refused "
+    ]
+   },
+   {
+    "label": "whitespace only",
+    "submitted": "   ",
+    "ok": false,
+    "httpStatus": 400,
+    "dcPaths": [],
+    "cloud": 0,
+    "logs": []
+   },
+   {
+    "label": "http + private IP (127.0.0.1 here)",
+    "submitted": "<base>/ok",
+    "ok": true,
+    "dcPaths": [
+     "/repos?limit=1"
+    ],
+    "cloud": 0,
+    "storedHost": "<base>/ok",
+    "logs": []
+   }
+  ]
+ },
+ "base-m21": {
+  "tree": "2570-base",
+  "case": "m21",
+  "result": [
+   {
+    "label": "host number",
+    "ok": false,
+    "httpStatus": 500,
+    "name": "TypeError",
+    "message": "requestedHost?.trim is not a function",
+    "rows": 0,
+    "dc": [],
+    "logs": []
+   },
+   {
+    "label": "host array",
+    "ok": false,
+    "httpStatus": 500,
+    "name": "TypeError",
+    "message": "requestedHost?.trim is not a function",
+    "rows": 0,
+    "dc": [],
+    "logs": []
+   },
+   {
+    "label": "host object",
+    "ok": false,
+    "httpStatus": 500,
+    "name": "TypeError",
+    "message": "requestedHost?.trim is not a function",
+    "rows": 0,
+    "dc": [],
+    "logs": []
+   },
+   {
+    "label": "host ftp scheme",
+    "ok": false,
+    "httpStatus": 400,
+    "name": "GitServerUrlRefusedException",
+    "message": "The git server URL must use http:// or https://.",
+    "rows": 0,
+    "dc": [],
+    "logs": [
+     "undefined: Bitbucket Data Center integration refused"
+    ]
+   },
+   {
+    "label": "token number",
+    "ok": false,
+    "httpStatus": 500,
+    "name": "TypeError",
+    "message": "The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received type number (12345)",
+    "rows": 0,
+    "dc": [],
+    "logs": [
+     "undefined: Failed to create Bitbucket Data Center integration"
+    ]
+   },
+   {
+    "label": "Basic without username",
+    "ok": false,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+    "rows": 0,
+    "dc": [
+     "/repos?limit=1 Basic match=false"
+    ],
+    "logs": [
+     "undefined: Bitbucket Data Center integration refused"
+    ]
+   },
+   {
+    "label": "DC oauth",
+    "ok": false,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "OAuth not natively supported in standard Data Center setup. Use PAT or Basic.",
+    "rows": 0,
+    "dc": [],
+    "logs": []
+   },
+   {
+    "label": "DC missing token",
+    "ok": false,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Token or password required for Data Center integration.",
+    "rows": 0,
+    "dc": [],
+    "logs": []
+   },
+   {
+    "label": "no-host re-create with stored DC",
+    "ok": false,
+    "httpStatus": 400,
+    "message": "Host is required for Bitbucket Data Center.",
+    "dc": 0,
+    "cloud": 0,
+    "rows": [
+     {
+      "host": "<base>/okA",
+      "authMode": "basic"
+     }
+    ],
+    "logs": [
+     "undefined: Bitbucket Data Center integration refused "
+    ]
+   }
+  ]
+ },
+ "base-m24b": {
+  "tree": "2570-base",
+  "case": "m24b",
+  "result": {
+   "dcSetup": true,
+   "dcSelectViaService": "ok",
+   "dcConfigRows": [
+    {
+     "configKey": "repositories",
+     "n": 1
+    }
+   ],
+   "dcVerify": {
+    "platformName": "BITBUCKET",
+    "isSetupComplete": false,
+    "hasConnection": true,
+    "config": {
+     "hasRepositories": false,
+     "host": "<dc>"
+    },
+    "category": "CODE_MANAGEMENT"
+   },
+   "dcGetConfig": "ConfigurationMissingException {\"message\":\"No repository has been configured for this team.\",\"code\":\"REPOSITORY_CONFIGURATION_MISSING\"}",
+   "cloudSetup": true,
+   "cloudVerify": {
+    "platformName": "BITBUCKET",
+    "isSetupComplete": true,
+    "hasConnection": true,
+    "config": {
+     "hasRepositories": true
+    },
+    "category": "CODE_MANAGEMENT"
+   },
+   "cloudGetConfig": "guard passed, later error: Error: Error getting code review config parameters",
+   "seededDcVerify": {
+    "platformName": "BITBUCKET",
+    "isSetupComplete": false,
+    "hasConnection": true,
+    "config": {
+     "hasRepositories": false,
+     "host": "<dc>"
+    },
+    "category": "CODE_MANAGEMENT"
+   },
+   "seededDcGetConfig": "ConfigurationMissingException {\"message\":\"No repository has been configured for this team.\",\"code\":\"REPOSITORY_CONFIGURATION_MISSING\"}"
+  }
+ },
+ "base-m24team": {
+  "tree": "2570-base",
+  "case": "m24team",
+  "result": {
+   "setup": true,
+   "ownTeam": {
+    "platformName": "BITBUCKET",
+    "isSetupComplete": false,
+    "hasConnection": true,
+    "config": {
+     "hasRepositories": false,
+     "host": "<dc>"
+    },
+    "category": "CODE_MANAGEMENT"
+   },
+   "otherTeam": null,
+   "otherTeamRepos": {
+    "ok": false,
+    "n": "GET /2.0/user/workspaces failed with 401: {\"error\":{\"message\":\"Unauthorized\"}}",
+    "dc": 0,
+    "cloud": [
+     "/2.0/user/workspaces?pagelen=50"
+    ]
+   }
+  }
+ },
+ "base-m5": {
+  "tree": "2570-base",
+  "case": "m5",
+  "result": [
+   {
+    "label": "probe 401",
+    "ok": false,
+    "ms": 20,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+    "response": {
+     "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:03.428Z",
+      "mode": "s401",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/s401/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/s401",
+      "org": "e72ad25a-628a-4da1-9964-c30086622bb8"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "probe 403",
+    "ok": false,
+    "ms": 2,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center refused access with these credentials (403). Check the token's scopes or the app's permissions.",
+    "response": {
+     "message": "Bitbucket Data Center refused access with these credentials (403). Check the token's scopes or the app's permissions.",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:03.600Z",
+      "mode": "s403",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/s403/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/s403",
+      "org": "840f5022-27b0-46c0-86c4-e12df3c18e6b"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "probe 429",
+    "ok": false,
+    "ms": 2,
+    "httpStatus": 503,
+    "name": "ServiceUnavailableException",
+    "message": "Bitbucket Data Center is rate-limiting Kodus (429). Try again in a few minutes.",
+    "response": {
+     "message": "Bitbucket Data Center is rate-limiting Kodus (429). Try again in a few minutes.",
+     "statusCode": 503
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:03.758Z",
+      "mode": "s429",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/s429/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "error",
+      "message": "Failed to create Bitbucket Data Center integration",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/s429",
+      "org": "ff7fb4f9-572e-4d73-83be-3aeeab5ab9f7",
+      "errMsg": "Request failed with status code 429"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "probe 500",
+    "ok": false,
+    "ms": 3,
+    "httpStatus": 500,
+    "name": "AxiosError",
+    "message": "Request failed with status code 500",
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:03.916Z",
+      "mode": "s500",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/s500/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "error",
+      "message": "Failed to create Bitbucket Data Center integration",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/s500",
+      "org": "dbe13678-3b13-4b2b-b786-68ca6edeae97",
+      "errMsg": "Request failed with status code 500"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "probe 404",
+    "ok": false,
+    "ms": 2,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center could not find what the connection points at (404). Check the host, the organization and the installation.",
+    "response": {
+     "message": "Bitbucket Data Center could not find what the connection points at (404). Check the host, the organization and the installation.",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:04.099Z",
+      "mode": "s404",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/s404/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/s404",
+      "org": "b366954c-5ecc-4195-b02d-e63ecc98e493"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "probe dns",
+    "ok": false,
+    "ms": 6,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Kodus could not reach the Bitbucket Data Center host (ENOTFOUND). Check the URL and that the host is reachable from Kodus.",
+    "response": {
+     "message": "Kodus could not reach the Bitbucket Data Center host (ENOTFOUND). Check the URL and that the host is reachable from Kodus.",
+     "statusCode": 400
+    },
+    "dcRequests": [],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "http://qa2570-nohost.invalid",
+      "org": "64d815d6-1df4-4dc1-850e-59483215f8fc"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "probe refused",
+    "ok": false,
+    "ms": 2,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Kodus could not reach the Bitbucket Data Center host (ECONNREFUSED). Check the URL and that the host is reachable from Kodus.",
+    "response": {
+     "message": "Kodus could not reach the Bitbucket Data Center host (ECONNREFUSED). Check the URL and that the host is reachable from Kodus.",
+     "statusCode": 400
+    },
+    "dcRequests": [],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "http://127.0.0.1:1",
+      "org": "1000d004-d652-47d1-a86c-2ab3b52d2090"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "valid retry on the last tenant",
+    "ok": true,
+    "ms": 17,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:04.634Z",
+      "mode": "ok",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/ok/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "4d5d1fbe-158a-4be6-96b5-26420ed5b607",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "e48b5822-8624-4d1a-9c45-e7acab37d307",
+      "auth_status": true,
+      "host": "<dc>/ok",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:21:04.645Z",
+      "auth_updated": "2026-11-28T22:21:04.640Z"
+     }
+    ]
+   }
+  ]
+ },
+ "base-m6": {
+  "tree": "2570-base",
+  "case": "m6",
+  "result": [
+   {
+    "label": "200 non-page: html",
+    "ok": false,
+    "ms": 13,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center failed to validate the provided token.",
+    "response": {
+     "message": "Bitbucket Data Center failed to validate the provided token.",
+     "error": "Bad Request",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:06.348Z",
+      "mode": "html",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/html/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/html",
+      "org": "8844cf39-85e0-41c8-b383-3aa9432946f8"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "200 non-page: errjson",
+    "ok": false,
+    "ms": 2,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center failed to validate the provided token.",
+    "response": {
+     "message": "Bitbucket Data Center failed to validate the provided token.",
+     "error": "Bad Request",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:06.514Z",
+      "mode": "errjson",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/errjson/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/errjson",
+      "org": "462164cb-c9f7-421d-9a5c-f35fdc8268bd"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "200 non-page: nullbody",
+    "ok": false,
+    "ms": 2,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center failed to validate the provided token.",
+    "response": {
+     "message": "Bitbucket Data Center failed to validate the provided token.",
+     "error": "Bad Request",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:06.673Z",
+      "mode": "nullbody",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/nullbody/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/nullbody",
+      "org": "c7330ad0-9404-4f75-a875-8d1e11ea9494"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "200 non-page: vnull",
+    "ok": false,
+    "ms": 1,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center failed to validate the provided token.",
+    "response": {
+     "message": "Bitbucket Data Center failed to validate the provided token.",
+     "error": "Bad Request",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:06.832Z",
+      "mode": "vnull",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/vnull/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/vnull",
+      "org": "f8d5feaa-85e2-461a-ae55-4fe22f453bdd"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "200 non-page: vobj",
+    "ok": false,
+    "ms": 2,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center failed to validate the provided token.",
+    "response": {
+     "message": "Bitbucket Data Center failed to validate the provided token.",
+     "error": "Bad Request",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:06.988Z",
+      "mode": "vobj",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/vobj/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/vobj",
+      "org": "e56f753e-326a-47e9-905c-0b145f9c71cf"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "200 non-page: vstr",
+    "ok": false,
+    "ms": 1,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center failed to validate the provided token.",
+    "response": {
+     "message": "Bitbucket Data Center failed to validate the provided token.",
+     "error": "Bad Request",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:07.146Z",
+      "mode": "vstr",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/vstr/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/vstr",
+      "org": "dfda4e86-deb3-44c3-988f-c5b0b1754308"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "200 non-page: redirect",
+    "ok": false,
+    "ms": 3,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center failed to validate the provided token.",
+    "response": {
+     "message": "Bitbucket Data Center failed to validate the provided token.",
+     "error": "Bad Request",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:07.303Z",
+      "mode": "redirect",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/redirect/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     },
+     {
+      "t": "2026-11-28T19:21:07.304Z",
+      "mode": "html",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/html/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/redirect",
+      "org": "023dfd1d-d740-4f3d-b322-47c964581f1f"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "seed: valid DC connect",
+    "ok": true,
+    "ms": 17,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:07.464Z",
+      "mode": "okA",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okA/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "9159675d-0f1d-486d-a3e5-4ffb8a8754fb",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "fecc77fe-4b7d-4cac-9715-9e08830c9736",
+      "auth_status": true,
+      "host": "<dc>/okA",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:21:07.477Z",
+      "auth_updated": "2026-11-28T22:21:07.471Z"
+     }
+    ]
+   },
+   {
+    "label": "existing valid integration, then 200 HTML submit",
+    "ok": false,
+    "ms": 2,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center failed to validate the provided token.",
+    "response": {
+     "message": "Bitbucket Data Center failed to validate the provided token.",
+     "error": "Bad Request",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:07.634Z",
+      "mode": "html",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/html/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/html",
+      "org": "382f3479-2002-4e8f-913a-0f7c8f250f89"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "9159675d-0f1d-486d-a3e5-4ffb8a8754fb",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "fecc77fe-4b7d-4cac-9715-9e08830c9736",
+      "auth_status": true,
+      "host": "<dc>/okA",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:21:07.477Z",
+      "auth_updated": "2026-11-28T22:21:07.471Z"
+     }
+    ]
+   },
+   {
+    "label": "listing after the refused resubmit",
+    "names": [
+     "okA-repo0",
+     "okA-repo1"
+    ],
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:07.791Z",
+      "mode": "okA",
+      "method": "GET",
+      "path": "/repos?limit=1000&start=0",
+      "fullPath": "/okA/rest/api/1.0/repos?limit=1000&start=0",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 1
+   }
+  ]
+ },
+ "base-sel": {
+  "tree": "2570-base",
+  "case": "sel",
+  "result": {
+   "a_dcA": {
+    "ids": [
+     "54fc5092/c0cdd0a7 host=dc mode=basic dec=null"
+    ],
+    "selection": [
+     [
+      {
+       "id": "9000",
+       "name": "okA-repo0"
+      }
+     ]
+    ]
+   },
+   "b_dcB_ok": true,
+   "c_afterDcAtoB": {
+    "ids": [
+     "54fc5092/c0cdd0a7 host=dc mode=basic dec=null"
+    ],
+    "selection": [
+     [
+      {
+       "id": "9000",
+       "name": "okA-repo0"
+      }
+     ]
+    ]
+   },
+   "d_cloud": {
+    "success": true,
+    "status": "SUCCESS"
+   },
+   "e_cloudSelected": {
+    "ids": [
+     "d18f5613/96ae8550 host=none mode=token dec=true"
+    ],
+    "selection": [
+     [
+      {
+       "id": "{r1}",
+       "name": "cloud-repo"
+      }
+     ]
+    ]
+   },
+   "f_cloudReauth": {
+    "success": true,
+    "status": "SUCCESS"
+   },
+   "g_afterCloudReauth": {
+    "ids": [
+     "d18f5613/96ae8550 host=none mode=token dec=true"
+    ],
+    "selection": [
+     [
+      {
+       "id": "{r1}",
+       "name": "cloud-repo"
+      }
+     ]
+    ]
+   },
+   "h_cloudToDc": {
+    "success": true,
+    "status": "SUCCESS"
+   },
+   "i_afterCloudToDc": {
+    "ids": [
+     "d18f5613/96ae8550 host=dc mode=basic dec=null"
+    ],
+    "selection": [
+     [
+      {
+       "id": "{r1}",
+       "name": "cloud-repo"
+      }
+     ]
+    ]
+   },
+   "k_afterDcToCloud": {
+    "ids": [
+     "d18f5613/96ae8550 host=dc mode=basic dec=false"
+    ],
+    "selection": [
+     [
+      {
+       "id": "{r1}",
+       "name": "cloud-repo"
+      }
+     ],
+     [
+      {
+       "id": "9000",
+       "name": "okC-repo0"
+      }
+     ]
+    ]
+   },
+   "l_refusedCloud": 400,
+   "m_afterRefused": {
+    "ids": [
+     "d18f5613/96ae8550 host=dc mode=basic dec=false"
+    ],
+    "selection": [
+     [
+      {
+       "id": "{r1}",
+       "name": "cloud-repo"
+      }
+     ],
+     [
+      {
+       "id": "9000",
+       "name": "okC-repo0"
+      }
+     ]
+    ]
+   }
+  }
+ },
+ "base-x2": {
+  "tree": "2570-base",
+  "case": "x2",
+  "result": [
+   {
+    "label": "public DC, wrong password",
+    "mode": "public",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=false"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "public DC, right password",
+    "mode": "public",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "public DC without labels route, wrong password",
+    "mode": "publicnolabels",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=false"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "public DC without labels route, right password",
+    "mode": "publicnolabels",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "public DC that serves /labels anonymously, wrong password (modelled limit)",
+    "mode": "publicopen",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=false"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "X-AUSERID on /repos, right password",
+    "mode": "auserid",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "labels 404 -> profile, right password",
+    "mode": "nolabels",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "labels 404 and profile 404, right password",
+    "mode": "nolabelsnoprofile",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "labels 403 -> profile, right password",
+    "mode": "labels403",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "labels 500, right password",
+    "mode": "labels500",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "labels answers HTML 200, right password",
+    "mode": "labelshtml",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "auth-checking DC, wrong password",
+    "mode": "ok",
+    "ok": false,
+    "httpStatus": 400,
+    "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+    "rows": 0,
+    "dc": [
+     "/repos?limit=1 Basic match=false"
+    ],
+    "logs": [
+     "warn:Bitbucket Data Center integration refused"
+    ],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "auth-checking DC, right password",
+    "mode": "ok",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true"
+    ],
+    "logs": [
+     "error:Error creating Kodus MCP integration"
+    ],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "seed working DC okA",
+    "ok": true,
+    "ms": 5,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:22.062Z",
+      "mode": "okA",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okA/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "error",
+      "message": "Error creating Kodus MCP integration",
+      "service": "MCPManagerService",
+      "org": "5d403e71-48b0-4692-b7c1-99af539173e8",
+      "errMsg": "qa2570 MCP transport down"
+     }
+    ],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "25c13a4a-c267-4f1c-a48b-832778cd3bbf",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "e64db3a7-bac0-4467-a556-4ba7b1c05493",
+      "auth_status": true,
+      "host": "<dc>/okA",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:21:22.066Z",
+      "auth_updated": "2026-11-28T22:21:22.064Z"
+     }
+    ]
+   },
+   {
+    "label": "public DC resubmit with wrong password on the working org",
+    "ok": true,
+    "ms": 6,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:21:22.219Z",
+      "mode": "public",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/public/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": false
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "error",
+      "message": "Error creating Kodus MCP integration",
+      "service": "MCPManagerService",
+      "org": "a077326d-1adb-4182-9f14-1093e74f76fd",
+      "errMsg": "qa2570 MCP transport down"
+     }
+    ],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "25c13a4a-c267-4f1c-a48b-832778cd3bbf",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "e64db3a7-bac0-4467-a556-4ba7b1c05493",
+      "auth_status": true,
+      "host": "<dc>/public",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": false,
+      "int_created": "2026-11-28T22:21:22.066Z",
+      "auth_updated": "2026-11-28T22:21:22.223Z"
+     }
+    ]
+   },
+   {
+    "label": "listing after the refused resubmit",
+    "names": [
+     "public-repo0"
+    ],
+    "dcModes": [
+     "public"
+    ]
+   },
+   {
+    "label": "self-signed TLS host",
+    "ok": false,
+    "httpStatus": 400,
+    "response": {
+     "message": "Kodus could not reach the Bitbucket Data Center host (DEPTH_ZERO_SELF_SIGNED_CERT). Check the URL and that the host is reachable from Kodus.",
+     "statusCode": 400
+    },
+    "rows": 0
+   }
+  ]
+ },
+ "merge-dup": {
+  "tree": "2570-merge",
+  "case": "dup",
+  "result": {
+   "verifyBefore": true,
+   "setup": {
+    "success": true,
+    "status": "SUCCESS"
+   },
+   "pairsAfter": [
+    {
+     "which": "higher-uuid",
+     "token": "unchanged"
+    },
+    {
+     "which": "lowest-uuid (holds selection)",
+     "token": "rotated to submitted"
+    }
+   ],
+   "verifyAfter": true
+  }
+ },
+ "merge-m13r": {
+  "tree": "2570-merge",
+  "case": "m13r",
+  "result": [
+   {
+    "label": "auth insert fails: first call",
+    "ok": false,
+    "ms": 38,
+    "httpStatus": 500,
+    "name": "QueryFailedError",
+    "message": "qa2570 injected INSERT failure on auth_integrations",
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:42.060Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okB/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     },
+     {
+      "t": "2026-11-28T19:20:42.064Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/labels?limit=1",
+      "fullPath": "/okB/rest/api/1.0/labels?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "error",
+      "message": "Failed to create Bitbucket Data Center integration",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/okB",
+      "org": "8be2e6e7-d8b9-4b61-ad19-4e831a239cf5",
+      "errMsg": "qa2570 injected INSERT failure on auth_integrations"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "auth insert fails: retry",
+    "ok": true,
+    "ms": 10,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:42.247Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okB/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     },
+     {
+      "t": "2026-11-28T19:20:42.248Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/labels?limit=1",
+      "fullPath": "/okB/rest/api/1.0/labels?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "f08d8155-923b-4531-ba0c-3771df0d7bff",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "2fa2a274-1f68-448e-8441-27a706d8a634",
+      "auth_status": true,
+      "host": "<dc>/okB",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:20:42.249Z",
+      "auth_updated": "2026-11-28T22:20:42.249Z"
+     }
+    ]
+   },
+   {
+    "label": "auth insert fails: listing after retry",
+    "names": [
+     "okB-repo0",
+     "okB-repo1"
+    ],
+    "dcHosts": [
+     "okB"
+    ]
+   },
+   {
+    "label": "integration insert fails: first call",
+    "ok": false,
+    "ms": 5,
+    "httpStatus": 500,
+    "name": "QueryFailedError",
+    "message": "qa2570 injected INSERT failure on integrations",
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:42.420Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okB/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     },
+     {
+      "t": "2026-11-28T19:20:42.421Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/labels?limit=1",
+      "fullPath": "/okB/rest/api/1.0/labels?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "error",
+      "message": "Failed to create Bitbucket Data Center integration",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/okB",
+      "org": "9a4ca160-3dba-40be-bba8-9f784d225248",
+      "errMsg": "qa2570 injected INSERT failure on integrations"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "integration insert fails: retry",
+    "ok": true,
+    "ms": 8,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:42.579Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okB/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     },
+     {
+      "t": "2026-11-28T19:20:42.580Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/labels?limit=1",
+      "fullPath": "/okB/rest/api/1.0/labels?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "e94a73c3-a3ea-4ac3-a61d-37816ebf4c60",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "7cd61a1a-8132-465a-a5da-eaf2497778e5",
+      "auth_status": true,
+      "host": "<dc>/okB",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:20:42.580Z",
+      "auth_updated": "2026-11-28T22:20:42.580Z"
+     }
+    ]
+   },
+   {
+    "label": "integration insert fails: listing after retry",
+    "names": [
+     "okB-repo0",
+     "okB-repo1"
+    ],
+    "dcHosts": [
+     "okB"
+    ]
+   },
+   {
+    "label": "auth update fails (existing DC): seed valid DC",
+    "ok": true,
+    "ms": 8,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:42.748Z",
+      "mode": "okA",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okA/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     },
+     {
+      "t": "2026-11-28T19:20:42.749Z",
+      "mode": "okA",
+      "method": "GET",
+      "path": "/labels?limit=1",
+      "fullPath": "/okA/rest/api/1.0/labels?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "d65d626a-1df6-4504-857a-5189f9c7c129",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "a4c011e0-99ee-4d35-a345-db3600d6a67d",
+      "auth_status": true,
+      "host": "<dc>/okA",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:20:42.749Z",
+      "auth_updated": "2026-11-28T22:20:42.749Z"
+     }
+    ]
+   },
+   {
+    "label": "auth update fails (existing DC): first call",
+    "ok": false,
+    "ms": 9,
+    "httpStatus": 500,
+    "name": "QueryFailedError",
+    "message": "qa2570 injected UPDATE failure on auth_integrations",
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:42.910Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okB/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     },
+     {
+      "t": "2026-11-28T19:20:42.911Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/labels?limit=1",
+      "fullPath": "/okB/rest/api/1.0/labels?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "error",
+      "message": "Failed to create Bitbucket Data Center integration",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/okB",
+      "org": "c8ffd8ed-d5fa-46da-a9b7-d6f341092421",
+      "errMsg": "qa2570 injected UPDATE failure on auth_integrations"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "d65d626a-1df6-4504-857a-5189f9c7c129",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "a4c011e0-99ee-4d35-a345-db3600d6a67d",
+      "auth_status": true,
+      "host": "<dc>/okA",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:20:42.749Z",
+      "auth_updated": "2026-11-28T22:20:42.749Z"
+     }
+    ]
+   },
+   {
+    "label": "auth update fails (existing DC): retry",
+    "ok": true,
+    "ms": 10,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:43.071Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okB/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     },
+     {
+      "t": "2026-11-28T19:20:43.072Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/labels?limit=1",
+      "fullPath": "/okB/rest/api/1.0/labels?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "d65d626a-1df6-4504-857a-5189f9c7c129",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "a4c011e0-99ee-4d35-a345-db3600d6a67d",
+      "auth_status": true,
+      "host": "<dc>/okB",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:20:42.749Z",
+      "auth_updated": "2026-11-28T22:20:43.072Z"
+     }
+    ]
+   },
+   {
+    "label": "auth update fails (existing DC): listing after retry",
+    "names": [
+     "okB-repo0",
+     "okB-repo1"
+    ],
+    "dcHosts": [
+     "okB"
+    ]
+   },
+   {
+    "label": "integration update fails (existing DC): seed valid DC",
+    "ok": true,
+    "ms": 5,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:43.247Z",
+      "mode": "okA",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okA/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     },
+     {
+      "t": "2026-11-28T19:20:43.247Z",
+      "mode": "okA",
+      "method": "GET",
+      "path": "/labels?limit=1",
+      "fullPath": "/okA/rest/api/1.0/labels?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "cea6fdf8-aade-444d-a00f-669ad9e0a5ce",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "746cf5e6-0585-40c4-8eb1-051be2ffb9ad",
+      "auth_status": true,
+      "host": "<dc>/okA",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:20:43.248Z",
+      "auth_updated": "2026-11-28T22:20:43.248Z"
+     }
+    ]
+   },
+   {
+    "label": "integration update fails (existing DC): first call",
+    "ok": true,
+    "ms": 6,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:43.408Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okB/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     },
+     {
+      "t": "2026-11-28T19:20:43.409Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/labels?limit=1",
+      "fullPath": "/okB/rest/api/1.0/labels?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "cea6fdf8-aade-444d-a00f-669ad9e0a5ce",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "746cf5e6-0585-40c4-8eb1-051be2ffb9ad",
+      "auth_status": true,
+      "host": "<dc>/okB",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:20:43.248Z",
+      "auth_updated": "2026-11-28T22:20:43.409Z"
+     }
+    ]
+   },
+   {
+    "label": "integration update fails (existing DC): retry",
+    "ok": true,
+    "ms": 8,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:43.567Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okB/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     },
+     {
+      "t": "2026-11-28T19:20:43.568Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/labels?limit=1",
+      "fullPath": "/okB/rest/api/1.0/labels?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "cea6fdf8-aade-444d-a00f-669ad9e0a5ce",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "746cf5e6-0585-40c4-8eb1-051be2ffb9ad",
+      "auth_status": true,
+      "host": "<dc>/okB",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:20:43.248Z",
+      "auth_updated": "2026-11-28T22:20:43.568Z"
+     }
+    ]
+   },
+   {
+    "label": "integration update fails (existing DC): listing after retry",
+    "names": [
+     "okB-repo0",
+     "okB-repo1"
+    ],
+    "dcHosts": [
+     "okB"
+    ]
+   },
+   {
+    "label": "socket reset mid-body",
+    "ok": false,
+    "ms": 58,
+    "httpStatus": 500,
+    "name": "AxiosError",
+    "message": "stream has been aborted",
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:43.754Z",
+      "mode": "reset",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/reset/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "error",
+      "message": "Failed to create Bitbucket Data Center integration",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/reset",
+      "org": "3d0ae318-40eb-4373-9601-5e0423b6090f",
+      "errMsg": "stream has been aborted"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "seeded broken pair (integration with auth NULL, as the old bug left it)",
+    "rows": [
+     {
+      "int_uuid": "abc972db-100b-46a1-8a27-a4200434c13b",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": null,
+      "auth_status": null,
+      "appPasswordIsPlain": true,
+      "decryptsToSubmitted": null,
+      "int_created": "2026-11-28T22:20:43.968Z",
+      "auth_updated": null
+     }
+    ]
+   },
+   {
+    "label": "DC setup on the broken pair",
+    "ok": true,
+    "ms": 6,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:43.970Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okB/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     },
+     {
+      "t": "2026-11-28T19:20:43.971Z",
+      "mode": "okB",
+      "method": "GET",
+      "path": "/labels?limit=1",
+      "fullPath": "/okB/rest/api/1.0/labels?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "abc972db-100b-46a1-8a27-a4200434c13b",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "76792725-a6ab-4f2f-9e3e-66949111df93",
+      "auth_status": true,
+      "host": "<dc>/okB",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:20:43.968Z",
+      "auth_updated": "2026-11-28T22:20:43.971Z"
+     }
+    ]
+   },
+   {
+    "label": "listing after heal",
+    "names": [
+     "okB-repo0",
+     "okB-repo1"
+    ],
+    "dcHosts": [
+     "okB"
+    ]
+   }
+  ]
+ },
+ "merge-m20": {
+  "tree": "2570-merge",
+  "case": "m20",
+  "result": [
+   {
+    "label": "trailing slash",
+    "submitted": "<base>/ok/",
+    "ok": true,
+    "dcPaths": [
+     "/repos?limit=1",
+     "/labels?limit=1"
+    ],
+    "cloud": 0,
+    "storedHost": "<base>/ok/",
+    "logs": []
+   },
+   {
+    "label": "double trailing slash",
+    "submitted": "<base>/ok//",
+    "ok": true,
+    "dcPaths": [
+     "/repos?limit=1",
+     "/labels?limit=1"
+    ],
+    "cloud": 0,
+    "storedHost": "<base>/ok//",
+    "logs": []
+   },
+   {
+    "label": "context path",
+    "submitted": "<base>/ctx/bitbucket/ok",
+    "ok": true,
+    "dcPaths": [
+     "/repos?limit=1",
+     "/labels?limit=1"
+    ],
+    "cloud": 0,
+    "storedHost": "<base>/ctx/bitbucket/ok",
+    "logs": []
+   },
+   {
+    "label": "surrounding spaces",
+    "submitted": "  <base>/ok  ",
+    "ok": true,
+    "dcPaths": [
+     "/repos?limit=1",
+     "/labels?limit=1"
+    ],
+    "cloud": 0,
+    "storedHost": "<base>/ok",
+    "logs": []
+   },
+   {
+    "label": "no scheme",
+    "submitted": "127.0.0.1:50011/ok",
+    "ok": false,
+    "httpStatus": 400,
+    "dcPaths": [],
+    "cloud": 0,
+    "logs": [
+     "undefined: Bitbucket Data Center integration refused "
+    ]
+   },
+   {
+    "label": "/rest/api/1.0 appended",
+    "submitted": "<base>/ok/rest/api/1.0",
+    "ok": false,
+    "httpStatus": 400,
+    "dcPaths": [
+     "/rest/api/1.0/repos?limit=1"
+    ],
+    "cloud": 0,
+    "logs": [
+     "undefined: Bitbucket Data Center integration refused "
+    ]
+   },
+   {
+    "label": "whitespace only",
+    "submitted": "   ",
+    "ok": false,
+    "httpStatus": 400,
+    "dcPaths": [],
+    "cloud": 0,
+    "logs": []
+   },
+   {
+    "label": "http + private IP (127.0.0.1 here)",
+    "submitted": "<base>/ok",
+    "ok": true,
+    "dcPaths": [
+     "/repos?limit=1",
+     "/labels?limit=1"
+    ],
+    "cloud": 0,
+    "storedHost": "<base>/ok",
+    "logs": []
+   }
+  ]
+ },
+ "merge-m21": {
+  "tree": "2570-merge",
+  "case": "m21",
+  "result": [
+   {
+    "label": "host number",
+    "ok": false,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket host must be a string.",
+    "rows": 0,
+    "dc": [],
+    "logs": []
+   },
+   {
+    "label": "host array",
+    "ok": false,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket host must be a string.",
+    "rows": 0,
+    "dc": [],
+    "logs": []
+   },
+   {
+    "label": "host object",
+    "ok": false,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket host must be a string.",
+    "rows": 0,
+    "dc": [],
+    "logs": []
+   },
+   {
+    "label": "host ftp scheme",
+    "ok": false,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Include https:// in the Bitbucket Data Center URL, for example https://bitbucket.example.com.",
+    "rows": 0,
+    "dc": [],
+    "logs": [
+     "undefined: Bitbucket Data Center integration refused"
+    ]
+   },
+   {
+    "label": "token number",
+    "ok": false,
+    "httpStatus": 500,
+    "name": "TypeError",
+    "message": "The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received type number (12345)",
+    "rows": 0,
+    "dc": [],
+    "logs": []
+   },
+   {
+    "label": "Basic without username",
+    "ok": false,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+    "rows": 0,
+    "dc": [
+     "/repos?limit=1 Basic match=false"
+    ],
+    "logs": [
+     "undefined: Bitbucket Data Center integration refused"
+    ]
+   },
+   {
+    "label": "DC oauth",
+    "ok": false,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "OAuth not natively supported in standard Data Center setup. Use PAT or Basic.",
+    "rows": 0,
+    "dc": [],
+    "logs": []
+   },
+   {
+    "label": "DC missing token",
+    "ok": false,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Token or password required for Data Center integration.",
+    "rows": 0,
+    "dc": [],
+    "logs": []
+   },
+   {
+    "label": "no-host re-create with stored DC",
+    "ok": false,
+    "httpStatus": 400,
+    "message": "Host is required for Bitbucket Data Center.",
+    "dc": 0,
+    "cloud": 0,
+    "rows": [
+     {
+      "host": "<base>/okA",
+      "authMode": "basic"
+     }
+    ],
+    "logs": [
+     "undefined: Bitbucket Data Center integration refused "
+    ]
+   }
+  ]
+ },
+ "merge-m24b": {
+  "tree": "2570-merge",
+  "case": "m24b",
+  "result": {
+   "dcSetup": true,
+   "dcSelectViaService": "ok",
+   "dcConfigRows": [
+    {
+     "configKey": "repositories",
+     "n": 1
+    }
+   ],
+   "dcVerify": {
+    "platformName": "BITBUCKET",
+    "isSetupComplete": true,
+    "hasConnection": true,
+    "config": {
+     "hasRepositories": true,
+     "host": "<dc>"
+    },
+    "category": "CODE_MANAGEMENT"
+   },
+   "dcGetConfig": "guard passed, later error: Error: Error getting code review config parameters",
+   "cloudSetup": true,
+   "cloudVerify": {
+    "platformName": "BITBUCKET",
+    "isSetupComplete": true,
+    "hasConnection": true,
+    "config": {
+     "hasRepositories": true
+    },
+    "category": "CODE_MANAGEMENT"
+   },
+   "cloudGetConfig": "guard passed, later error: Error: Error getting code review config parameters",
+   "seededDcVerify": {
+    "platformName": "BITBUCKET",
+    "isSetupComplete": true,
+    "hasConnection": true,
+    "config": {
+     "hasRepositories": true,
+     "host": "<dc>"
+    },
+    "category": "CODE_MANAGEMENT"
+   },
+   "seededDcGetConfig": "guard passed, later error: Error: Error getting code review config parameters"
+  }
+ },
+ "merge-m24team": {
+  "tree": "2570-merge",
+  "case": "m24team",
+  "result": {
+   "setup": true,
+   "ownTeam": {
+    "platformName": "BITBUCKET",
+    "isSetupComplete": true,
+    "hasConnection": true,
+    "config": {
+     "hasRepositories": true,
+     "host": "<dc>"
+    },
+    "category": "CODE_MANAGEMENT"
+   },
+   "otherTeam": null,
+   "otherTeamRepos": {
+    "ok": false,
+    "n": "GET /2.0/user/workspaces failed with 401: {\"error\":{\"message\":\"Unauthorized\"}}",
+    "dc": 0,
+    "cloud": [
+     "/2.0/user/workspaces?pagelen=50"
+    ]
+   }
+  }
+ },
+ "merge-m3": {
+  "tree": "2570-merge",
+  "case": "m3",
+  "result": {
+   "a": {
+    "label": "first-time Basic+host via use case",
+    "ok": true,
+    "ms": 28,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:30.540Z",
+      "mode": "ok",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/ok/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     },
+     {
+      "t": "2026-11-28T19:20:30.543Z",
+      "mode": "ok",
+      "method": "GET",
+      "path": "/labels?limit=1",
+      "fullPath": "/ok/rest/api/1.0/labels?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "01a7aab3-90ea-41ec-b7f6-ae4d5905ba9a",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "9ffa13f1-171f-4e26-9cf9-82fa975a812f",
+      "auth_status": true,
+      "host": "<dc>/ok",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:20:30.544Z",
+      "auth_updated": "2026-11-28T22:20:30.544Z"
+     }
+    ]
+   },
+   "repoListing": {
+    "ok": true,
+    "names": [
+     "ok-repo0",
+     "ok-repo1"
+    ],
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:30.717Z",
+      "mode": "ok",
+      "method": "GET",
+      "path": "/repos?limit=1000&start=0",
+      "fullPath": "/ok/rest/api/1.0/repos?limit=1000&start=0",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 1
+   }
+  }
+ },
+ "merge-m5": {
+  "tree": "2570-merge",
+  "case": "m5",
+  "result": [
+   {
+    "label": "probe 401",
+    "ok": false,
+    "ms": 20,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+    "response": {
+     "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:36.197Z",
+      "mode": "s401",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/s401/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/s401",
+      "org": "4e1c112a-f810-473f-a40f-8d497f78aae9"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "probe 403",
+    "ok": false,
+    "ms": 3,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center refused access with these credentials (403). Check the token's scopes or the app's permissions.",
+    "response": {
+     "message": "Bitbucket Data Center refused access with these credentials (403). Check the token's scopes or the app's permissions.",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:36.369Z",
+      "mode": "s403",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/s403/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/s403",
+      "org": "867c670b-a919-4f5a-b8a5-9a066526fc88"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "probe 429",
+    "ok": false,
+    "ms": 3,
+    "httpStatus": 503,
+    "name": "ServiceUnavailableException",
+    "message": "Bitbucket Data Center is rate-limiting Kodus (429). Try again in a few minutes.",
+    "response": {
+     "message": "Bitbucket Data Center is rate-limiting Kodus (429). Try again in a few minutes.",
+     "statusCode": 503
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:36.525Z",
+      "mode": "s429",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/s429/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "error",
+      "message": "Failed to create Bitbucket Data Center integration",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/s429",
+      "org": "c44b62cf-a581-4708-9088-b13d1b292d59",
+      "errMsg": "Request failed with status code 429"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "probe 500",
+    "ok": false,
+    "ms": 2,
+    "httpStatus": 500,
+    "name": "AxiosError",
+    "message": "Request failed with status code 500",
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:36.683Z",
+      "mode": "s500",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/s500/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "error",
+      "message": "Failed to create Bitbucket Data Center integration",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/s500",
+      "org": "8ec3f7de-9d9b-4740-a741-a515b9f73be8",
+      "errMsg": "Request failed with status code 500"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "probe 404",
+    "ok": false,
+    "ms": 3,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center could not find what the connection points at (404). Check the host, the organization and the installation.",
+    "response": {
+     "message": "Bitbucket Data Center could not find what the connection points at (404). Check the host, the organization and the installation.",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:36.847Z",
+      "mode": "s404",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/s404/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/s404",
+      "org": "0d5dd04f-36b0-487a-842c-b2394b911d23"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "probe dns",
+    "ok": false,
+    "ms": 156,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Kodus could not reach the Bitbucket Data Center host (ENOTFOUND). Check the URL and that the host is reachable from Kodus.",
+    "response": {
+     "message": "Kodus could not reach the Bitbucket Data Center host (ENOTFOUND). Check the URL and that the host is reachable from Kodus.",
+     "statusCode": 400
+    },
+    "dcRequests": [],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "http://qa2570-nohost.invalid",
+      "org": "5e3fc51a-8d5a-40ae-9428-4e2093979fc6"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "probe refused",
+    "ok": false,
+    "ms": 2,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Kodus could not reach the Bitbucket Data Center host (ECONNREFUSED). Check the URL and that the host is reachable from Kodus.",
+    "response": {
+     "message": "Kodus could not reach the Bitbucket Data Center host (ECONNREFUSED). Check the URL and that the host is reachable from Kodus.",
+     "statusCode": 400
+    },
+    "dcRequests": [],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "http://127.0.0.1:1",
+      "org": "f165303a-c4b6-423b-9e89-1807ac7870f0"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "valid retry on the last tenant",
+    "ok": true,
+    "ms": 16,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:37.474Z",
+      "mode": "ok",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/ok/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     },
+     {
+      "t": "2026-11-28T19:20:37.475Z",
+      "mode": "ok",
+      "method": "GET",
+      "path": "/labels?limit=1",
+      "fullPath": "/ok/rest/api/1.0/labels?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "8e29d2af-81c4-4d87-b1fd-89ba328d17aa",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "30ef9091-c0ca-449a-a301-51315df2e300",
+      "auth_status": true,
+      "host": "<dc>/ok",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:20:37.476Z",
+      "auth_updated": "2026-11-28T22:20:37.476Z"
+     }
+    ]
+   }
+  ]
+ },
+ "merge-m6": {
+  "tree": "2570-merge",
+  "case": "m6",
+  "result": [
+   {
+    "label": "200 non-page: html",
+    "ok": false,
+    "ms": 17,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center failed to validate the provided token.",
+    "response": {
+     "message": "Bitbucket Data Center failed to validate the provided token.",
+     "error": "Bad Request",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:39.135Z",
+      "mode": "html",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/html/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/html",
+      "org": "3459e6f1-95a2-4051-95b8-c1d42b035132"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "200 non-page: errjson",
+    "ok": false,
+    "ms": 2,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center failed to validate the provided token.",
+    "response": {
+     "message": "Bitbucket Data Center failed to validate the provided token.",
+     "error": "Bad Request",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:39.301Z",
+      "mode": "errjson",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/errjson/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/errjson",
+      "org": "d3147fad-d929-438b-89a4-62aeeb87850c"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "200 non-page: nullbody",
+    "ok": false,
+    "ms": 2,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center failed to validate the provided token.",
+    "response": {
+     "message": "Bitbucket Data Center failed to validate the provided token.",
+     "error": "Bad Request",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:39.459Z",
+      "mode": "nullbody",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/nullbody/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/nullbody",
+      "org": "3c538338-0333-4212-ab85-971e4b79991c"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "200 non-page: vnull",
+    "ok": false,
+    "ms": 2,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center failed to validate the provided token.",
+    "response": {
+     "message": "Bitbucket Data Center failed to validate the provided token.",
+     "error": "Bad Request",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:39.616Z",
+      "mode": "vnull",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/vnull/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/vnull",
+      "org": "aeb4b8ca-a758-4057-b898-4ee8f2fb881d"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "200 non-page: vobj",
+    "ok": false,
+    "ms": 2,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center failed to validate the provided token.",
+    "response": {
+     "message": "Bitbucket Data Center failed to validate the provided token.",
+     "error": "Bad Request",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:39.774Z",
+      "mode": "vobj",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/vobj/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/vobj",
+      "org": "36cab08d-726f-4683-b054-910d67d65b09"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "200 non-page: vstr",
+    "ok": false,
+    "ms": 1,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center failed to validate the provided token.",
+    "response": {
+     "message": "Bitbucket Data Center failed to validate the provided token.",
+     "error": "Bad Request",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:39.932Z",
+      "mode": "vstr",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/vstr/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/vstr",
+      "org": "452c15da-8557-40b1-b99e-1beae9afff1e"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "200 non-page: redirect",
+    "ok": false,
+    "ms": 3,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center failed to validate the provided token.",
+    "response": {
+     "message": "Bitbucket Data Center failed to validate the provided token.",
+     "error": "Bad Request",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:40.089Z",
+      "mode": "redirect",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/redirect/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     },
+     {
+      "t": "2026-11-28T19:20:40.090Z",
+      "mode": "html",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/html/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/redirect",
+      "org": "f2d13ca1-18d2-4155-b44f-588adde6312b"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": []
+   },
+   {
+    "label": "seed: valid DC connect",
+    "ok": true,
+    "ms": 15,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:40.250Z",
+      "mode": "okA",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okA/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     },
+     {
+      "t": "2026-11-28T19:20:40.251Z",
+      "mode": "okA",
+      "method": "GET",
+      "path": "/labels?limit=1",
+      "fullPath": "/okA/rest/api/1.0/labels?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "ab8b6a64-8c23-4dce-bc49-4bc3967449b0",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "87d6066d-31b7-4dc5-b7ac-0d1c3092551f",
+      "auth_status": true,
+      "host": "<dc>/okA",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:20:40.252Z",
+      "auth_updated": "2026-11-28T22:20:40.252Z"
+     }
+    ]
+   },
+   {
+    "label": "existing valid integration, then 200 HTML submit",
+    "ok": false,
+    "ms": 2,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center failed to validate the provided token.",
+    "response": {
+     "message": "Bitbucket Data Center failed to validate the provided token.",
+     "error": "Bad Request",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:40.418Z",
+      "mode": "html",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/html/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/html",
+      "org": "dbf32795-aaa2-4ecd-8eca-f91816df4ec4"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "ab8b6a64-8c23-4dce-bc49-4bc3967449b0",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "87d6066d-31b7-4dc5-b7ac-0d1c3092551f",
+      "auth_status": true,
+      "host": "<dc>/okA",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:20:40.252Z",
+      "auth_updated": "2026-11-28T22:20:40.252Z"
+     }
+    ]
+   },
+   {
+    "label": "listing after the refused resubmit",
+    "names": [
+     "okA-repo0",
+     "okA-repo1"
+    ],
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:40.576Z",
+      "mode": "okA",
+      "method": "GET",
+      "path": "/repos?limit=1000&start=0",
+      "fullPath": "/okA/rest/api/1.0/repos?limit=1000&start=0",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 1
+   }
+  ]
+ },
+ "merge-sel": {
+  "tree": "2570-merge",
+  "case": "sel",
+  "result": {
+   "a_dcA": {
+    "ids": [
+     "09846778/1d2f9d20 host=dc mode=basic dec=null"
+    ],
+    "selection": [
+     [
+      {
+       "id": "9000",
+       "name": "okA-repo0"
+      }
+     ]
+    ]
+   },
+   "b_dcB_ok": true,
+   "c_afterDcAtoB": {
+    "ids": [
+     "09846778/1d2f9d20 host=dc mode=basic dec=null"
+    ],
+    "selection": [
+     [
+      {
+       "id": "9000",
+       "name": "okA-repo0"
+      }
+     ]
+    ]
+   },
+   "d_cloud": {
+    "success": true,
+    "status": "SUCCESS"
+   },
+   "e_cloudSelected": {
+    "ids": [
+     "e06bc49c/8c1b172c host=none mode=token dec=true"
+    ],
+    "selection": [
+     [
+      {
+       "id": "{r1}",
+       "name": "cloud-repo"
+      }
+     ]
+    ]
+   },
+   "f_cloudReauth": {
+    "success": true,
+    "status": "SUCCESS"
+   },
+   "g_afterCloudReauth": {
+    "ids": [
+     "e06bc49c/8c1b172c host=none mode=token dec=true"
+    ],
+    "selection": [
+     [
+      {
+       "id": "{r1}",
+       "name": "cloud-repo"
+      }
+     ]
+    ]
+   },
+   "h_cloudToDc": {
+    "success": true,
+    "status": "SUCCESS"
+   },
+   "i_afterCloudToDc": {
+    "ids": [
+     "e06bc49c/8c1b172c host=dc mode=basic dec=null"
+    ],
+    "selection": []
+   },
+   "k_afterDcToCloud": {
+    "ids": [
+     "e06bc49c/8c1b172c host=dc mode=basic dec=false"
+    ],
+    "selection": [
+     [
+      {
+       "id": "9000",
+       "name": "okC-repo0"
+      }
+     ]
+    ]
+   },
+   "l_refusedCloud": 400,
+   "m_afterRefused": {
+    "ids": [
+     "e06bc49c/8c1b172c host=dc mode=basic dec=false"
+    ],
+    "selection": [
+     [
+      {
+       "id": "9000",
+       "name": "okC-repo0"
+      }
+     ]
+    ]
+   }
+  }
+ },
+ "merge-x2": {
+  "tree": "2570-merge",
+  "case": "x2",
+  "result": [
+   {
+    "label": "public DC, wrong password",
+    "mode": "public",
+    "ok": false,
+    "httpStatus": 400,
+    "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+    "rows": 0,
+    "dc": [
+     "/repos?limit=1 Basic match=false",
+     "/labels?limit=1 Basic match=false"
+    ],
+    "logs": [
+     "warn:Bitbucket Data Center integration refused"
+    ],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "public DC, right password",
+    "mode": "public",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "public DC without labels route, wrong password",
+    "mode": "publicnolabels",
+    "ok": false,
+    "httpStatus": 400,
+    "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+    "rows": 0,
+    "dc": [
+     "/repos?limit=1 Basic match=false",
+     "/labels?limit=1 Basic match=false",
+     "/profile/recent/repos?limit=1 Basic match=false"
+    ],
+    "logs": [
+     "warn:Bitbucket Data Center integration refused"
+    ],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "public DC without labels route, right password",
+    "mode": "publicnolabels",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true",
+     "/profile/recent/repos?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "public DC that serves /labels anonymously, wrong password (modelled limit)",
+    "mode": "publicopen",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=false",
+     "/labels?limit=1 Basic match=false"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "X-AUSERID on /repos, right password",
+    "mode": "auserid",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "labels 404 -> profile, right password",
+    "mode": "nolabels",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true",
+     "/profile/recent/repos?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "labels 404 and profile 404, right password",
+    "mode": "nolabelsnoprofile",
+    "ok": false,
+    "httpStatus": 400,
+    "message": "Bitbucket Data Center could not find what the connection points at (404). Check the host, the organization and the installation.",
+    "rows": 0,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true",
+     "/profile/recent/repos?limit=1 Basic match=true"
+    ],
+    "logs": [
+     "warn:Bitbucket Data Center integration refused"
+    ],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "labels 403 -> profile, right password",
+    "mode": "labels403",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true",
+     "/profile/recent/repos?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "labels 500, right password",
+    "mode": "labels500",
+    "ok": false,
+    "httpStatus": 500,
+    "message": "Request failed with status code 500",
+    "rows": 0,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true"
+    ],
+    "logs": [
+     "error:Failed to create Bitbucket Data Center integration"
+    ],
+    "pwInLogs": false,
+    "b64InLogs": true
+   },
+   {
+    "label": "labels answers HTML 200, right password",
+    "mode": "labelshtml",
+    "ok": false,
+    "httpStatus": 400,
+    "message": "Bitbucket Data Center failed to validate the provided token.",
+    "rows": 0,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true"
+    ],
+    "logs": [
+     "warn:Bitbucket Data Center integration refused"
+    ],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "auth-checking DC, wrong password",
+    "mode": "ok",
+    "ok": false,
+    "httpStatus": 400,
+    "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+    "rows": 0,
+    "dc": [
+     "/repos?limit=1 Basic match=false"
+    ],
+    "logs": [
+     "warn:Bitbucket Data Center integration refused"
+    ],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "auth-checking DC, right password",
+    "mode": "ok",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false
+   },
+   {
+    "label": "seed working DC okA",
+    "ok": true,
+    "ms": 5,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:55.170Z",
+      "mode": "okA",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okA/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     },
+     {
+      "t": "2026-11-28T19:20:55.170Z",
+      "mode": "okA",
+      "method": "GET",
+      "path": "/labels?limit=1",
+      "fullPath": "/okA/rest/api/1.0/labels?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "error",
+      "message": "Error creating Kodus MCP integration",
+      "service": "MCPManagerService",
+      "org": "50622fb4-39b1-48d3-a08f-ef8a08e28733",
+      "errMsg": "qa2570 MCP transport down"
+     }
+    ],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "73c781f2-b1eb-412e-b511-bccee5b18380",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "e6272c0c-be58-4507-9d9d-0b3789e0cd9c",
+      "auth_status": true,
+      "host": "<dc>/okA",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:20:55.171Z",
+      "auth_updated": "2026-11-28T22:20:55.171Z"
+     }
+    ]
+   },
+   {
+    "label": "public DC resubmit with wrong password on the working org",
+    "ok": false,
+    "ms": 2,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+    "response": {
+     "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:20:55.327Z",
+      "mode": "public",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/public/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": false
+     },
+     {
+      "t": "2026-11-28T19:20:55.327Z",
+      "mode": "public",
+      "method": "GET",
+      "path": "/labels?limit=1",
+      "fullPath": "/public/rest/api/1.0/labels?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": false
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/public",
+      "org": "c5ce4b0f-0ebe-439e-8bec-29d5c8e7e544"
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "73c781f2-b1eb-412e-b511-bccee5b18380",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "e6272c0c-be58-4507-9d9d-0b3789e0cd9c",
+      "auth_status": true,
+      "host": "<dc>/okA",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:20:55.171Z",
+      "auth_updated": "2026-11-28T22:20:55.171Z"
+     }
+    ]
+   },
+   {
+    "label": "listing after the refused resubmit",
+    "names": [
+     "okA-repo0",
+     "okA-repo1"
+    ],
+    "dcModes": [
+     "okA"
+    ]
+   },
+   {
+    "label": "self-signed TLS host",
+    "ok": false,
+    "httpStatus": 400,
+    "response": {
+     "message": "Kodus could not reach the Bitbucket Data Center host (DEPTH_ZERO_SELF_SIGNED_CERT). Check the URL and that the host is reachable from Kodus.",
+     "statusCode": 400
+    },
+    "rows": 0
+   }
+  ]
+ },
+ "merge-x2b": {
+  "tree": "2570-merge",
+  "case": "x2",
+  "result": [
+   {
+    "label": "public DC, wrong password",
+    "mode": "public",
+    "ok": false,
+    "httpStatus": 400,
+    "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+    "rows": 0,
+    "dc": [
+     "/repos?limit=1 Basic match=false",
+     "/labels?limit=1 Basic match=false"
+    ],
+    "logs": [
+     "warn:Bitbucket Data Center integration refused"
+    ],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "public DC, right password",
+    "mode": "public",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "public DC without labels route, wrong password",
+    "mode": "publicnolabels",
+    "ok": false,
+    "httpStatus": 400,
+    "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+    "rows": 0,
+    "dc": [
+     "/repos?limit=1 Basic match=false",
+     "/labels?limit=1 Basic match=false",
+     "/profile/recent/repos?limit=1 Basic match=false"
+    ],
+    "logs": [
+     "warn:Bitbucket Data Center integration refused"
+    ],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "public DC without labels route, right password",
+    "mode": "publicnolabels",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true",
+     "/profile/recent/repos?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "public DC that serves /labels anonymously, wrong password (modelled limit)",
+    "mode": "publicopen",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=false",
+     "/labels?limit=1 Basic match=false"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "X-AUSERID on /repos, right password",
+    "mode": "auserid",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "labels 404 -> profile, right password",
+    "mode": "nolabels",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true",
+     "/profile/recent/repos?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "labels 404 and profile 404, right password",
+    "mode": "nolabelsnoprofile",
+    "ok": false,
+    "httpStatus": 400,
+    "message": "Bitbucket Data Center could not find what the connection points at (404). Check the host, the organization and the installation.",
+    "rows": 0,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true",
+     "/profile/recent/repos?limit=1 Basic match=true"
+    ],
+    "logs": [
+     "warn:Bitbucket Data Center integration refused"
+    ],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "labels 403 -> profile, right password",
+    "mode": "labels403",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true",
+     "/profile/recent/repos?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "labels 500, right password",
+    "mode": "labels500",
+    "ok": false,
+    "httpStatus": 500,
+    "message": "Request failed with status code 500",
+    "rows": 0,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true"
+    ],
+    "logs": [
+     "error:Failed to create Bitbucket Data Center integration"
+    ],
+    "pwInLogs": false,
+    "b64InLogs": true,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": true
+   },
+   {
+    "label": "labels answers HTML 200, right password",
+    "mode": "labelshtml",
+    "ok": false,
+    "httpStatus": 400,
+    "message": "Bitbucket Data Center failed to validate the provided token.",
+    "rows": 0,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true"
+    ],
+    "logs": [
+     "warn:Bitbucket Data Center integration refused"
+    ],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "auth-checking DC, wrong password",
+    "mode": "ok",
+    "ok": false,
+    "httpStatus": 400,
+    "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+    "rows": 0,
+    "dc": [
+     "/repos?limit=1 Basic match=false"
+    ],
+    "logs": [
+     "warn:Bitbucket Data Center integration refused"
+    ],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "auth-checking DC, right password",
+    "mode": "ok",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "seed working DC okA",
+    "ok": true,
+    "ms": 6,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:22:14.326Z",
+      "mode": "okA",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okA/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     },
+     {
+      "t": "2026-11-28T19:22:14.327Z",
+      "mode": "okA",
+      "method": "GET",
+      "path": "/labels?limit=1",
+      "fullPath": "/okA/rest/api/1.0/labels?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "error",
+      "message": "Error creating Kodus MCP integration",
+      "service": "MCPManagerService",
+      "org": "0c0715d1-6213-44bd-8dac-b3375e6dbbff",
+      "errMsg": "qa2570 MCP transport down",
+      "_meta": {
+       "organizationId": "0c0715d1-6213-44bd-8dac-b3375e6dbbff",
+       "component": "MCPManagerService"
+      }
+     }
+    ],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "43937506-acc4-456c-a4e4-f82a44f39ab6",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "084ab329-3f50-474f-9514-50da7e812eaf",
+      "auth_status": true,
+      "host": "<dc>/okA",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:22:14.328Z",
+      "auth_updated": "2026-11-28T22:22:14.328Z"
+     }
+    ]
+   },
+   {
+    "label": "public DC resubmit with wrong password on the working org",
+    "ok": false,
+    "ms": 2,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+    "response": {
+     "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:22:14.484Z",
+      "mode": "public",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/public/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": false
+     },
+     {
+      "t": "2026-11-28T19:22:14.485Z",
+      "mode": "public",
+      "method": "GET",
+      "path": "/labels?limit=1",
+      "fullPath": "/public/rest/api/1.0/labels?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": false
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/public",
+      "org": "d6d7820a-5cfb-4e4e-a0cf-97eb36a801f2",
+      "_meta": {
+       "organizationAndTeamData": {
+        "organizationId": "d6d7820a-5cfb-4e4e-a0cf-97eb36a801f2",
+        "teamId": "eb10d493-7f5f-40a9-a879-79c677e675a5"
+       },
+       "host": "<dc>/public",
+       "reason": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+       "component": "BitbucketDataCenterService"
+      }
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "43937506-acc4-456c-a4e4-f82a44f39ab6",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "084ab329-3f50-474f-9514-50da7e812eaf",
+      "auth_status": true,
+      "host": "<dc>/okA",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:22:14.328Z",
+      "auth_updated": "2026-11-28T22:22:14.328Z"
+     }
+    ]
+   },
+   {
+    "label": "listing after the refused resubmit",
+    "names": [
+     "okA-repo0",
+     "okA-repo1"
+    ],
+    "dcModes": [
+     "okA"
+    ]
+   },
+   {
+    "label": "self-signed TLS host",
+    "ok": false,
+    "httpStatus": 400,
+    "response": {
+     "message": "Kodus could not reach the Bitbucket Data Center host (DEPTH_ZERO_SELF_SIGNED_CERT). Check the URL and that the host is reachable from Kodus.",
+     "statusCode": 400
+    },
+    "rows": 0
+   }
+  ]
+ },
+ "merge-x2c": {
+  "tree": "2570-merge",
+  "case": "x2",
+  "result": [
+   {
+    "label": "public DC, wrong password",
+    "mode": "public",
+    "ok": false,
+    "httpStatus": 400,
+    "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+    "rows": 0,
+    "dc": [
+     "/repos?limit=1 Basic match=false",
+     "/labels?limit=1 Basic match=false"
+    ],
+    "logs": [
+     "warn:Bitbucket Data Center integration refused"
+    ],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "public DC, right password",
+    "mode": "public",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "public DC without labels route, wrong password",
+    "mode": "publicnolabels",
+    "ok": false,
+    "httpStatus": 400,
+    "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+    "rows": 0,
+    "dc": [
+     "/repos?limit=1 Basic match=false",
+     "/labels?limit=1 Basic match=false",
+     "/profile/recent/repos?limit=1 Basic match=false"
+    ],
+    "logs": [
+     "warn:Bitbucket Data Center integration refused"
+    ],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "public DC without labels route, right password",
+    "mode": "publicnolabels",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true",
+     "/profile/recent/repos?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "public DC that serves /labels anonymously, wrong password (modelled limit)",
+    "mode": "publicopen",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=false",
+     "/labels?limit=1 Basic match=false"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "X-AUSERID on /repos, right password",
+    "mode": "auserid",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "labels 404 -> profile, right password",
+    "mode": "nolabels",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true",
+     "/profile/recent/repos?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "labels 404 and profile 404, right password",
+    "mode": "nolabelsnoprofile",
+    "ok": false,
+    "httpStatus": 400,
+    "message": "Bitbucket Data Center could not find what the connection points at (404). Check the host, the organization and the installation.",
+    "rows": 0,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true",
+     "/profile/recent/repos?limit=1 Basic match=true"
+    ],
+    "logs": [
+     "warn:Bitbucket Data Center integration refused"
+    ],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "labels 403 -> profile, right password",
+    "mode": "labels403",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true",
+     "/profile/recent/repos?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "labels 500, right password",
+    "mode": "labels500",
+    "ok": false,
+    "httpStatus": 500,
+    "message": "Request failed with status code 500",
+    "rows": 0,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true"
+    ],
+    "logs": [
+     "error:Failed to create Bitbucket Data Center integration"
+    ],
+    "pwInLogs": false,
+    "b64InLogs": true,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": true
+   },
+   {
+    "label": "labels answers HTML 200, right password",
+    "mode": "labelshtml",
+    "ok": false,
+    "httpStatus": 400,
+    "message": "Bitbucket Data Center failed to validate the provided token.",
+    "rows": 0,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true"
+    ],
+    "logs": [
+     "warn:Bitbucket Data Center integration refused"
+    ],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "auth-checking DC, wrong password",
+    "mode": "ok",
+    "ok": false,
+    "httpStatus": 400,
+    "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+    "rows": 0,
+    "dc": [
+     "/repos?limit=1 Basic match=false"
+    ],
+    "logs": [
+     "warn:Bitbucket Data Center integration refused"
+    ],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "auth-checking DC, right password",
+    "mode": "ok",
+    "ok": true,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "rows": 1,
+    "dc": [
+     "/repos?limit=1 Basic match=true",
+     "/labels?limit=1 Basic match=true"
+    ],
+    "logs": [],
+    "pwInLogs": false,
+    "b64InLogs": false,
+    "b64InLoggerStdout": false,
+    "pwInLoggerStdout": false,
+    "b64InLoggerMetadata": false,
+    "b64InErrorObjectOnly": false
+   },
+   {
+    "label": "seed working DC okA",
+    "ok": true,
+    "ms": 5,
+    "result": {
+     "success": true,
+     "status": "SUCCESS"
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:22:30.628Z",
+      "mode": "okA",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/okA/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     },
+     {
+      "t": "2026-11-28T19:22:30.629Z",
+      "mode": "okA",
+      "method": "GET",
+      "path": "/labels?limit=1",
+      "fullPath": "/okA/rest/api/1.0/labels?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": true
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "error",
+      "message": "Error creating Kodus MCP integration",
+      "service": "MCPManagerService",
+      "org": "4f742134-0fdd-4fb4-b554-f6066aae85f1",
+      "errMsg": "qa2570 MCP transport down",
+      "_meta": {
+       "organizationId": "4f742134-0fdd-4fb4-b554-f6066aae85f1",
+       "component": "MCPManagerService"
+      }
+     }
+    ],
+    "auditEvents": 1,
+    "mcpCalls": 1,
+    "telemetryCalls": 1,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "e612467b-308f-4d0e-93d6-819845a07c23",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "ef504de9-afec-4ee9-90ff-735a48e4db38",
+      "auth_status": true,
+      "host": "<dc>/okA",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:22:30.629Z",
+      "auth_updated": "2026-11-28T22:22:30.629Z"
+     }
+    ]
+   },
+   {
+    "label": "public DC resubmit with wrong password on the working org",
+    "ok": false,
+    "ms": 2,
+    "httpStatus": 400,
+    "name": "BadRequestException",
+    "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+    "response": {
+     "message": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+     "statusCode": 400
+    },
+    "dcRequests": [
+     {
+      "t": "2026-11-28T19:22:30.786Z",
+      "mode": "public",
+      "method": "GET",
+      "path": "/repos?limit=1",
+      "fullPath": "/public/rest/api/1.0/repos?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": false
+     },
+     {
+      "t": "2026-11-28T19:22:30.786Z",
+      "mode": "public",
+      "method": "GET",
+      "path": "/labels?limit=1",
+      "fullPath": "/public/rest/api/1.0/labels?limit=1",
+      "prefixOk": true,
+      "scheme": "Basic",
+      "authMatches": false
+     }
+    ],
+    "cloudRequests": [],
+    "logs": [
+     {
+      "level": "warn",
+      "message": "Bitbucket Data Center integration refused",
+      "service": "BitbucketDataCenterService",
+      "host": "<dc>/public",
+      "org": "741ffdd0-3a70-40d1-b7ee-37fb4781708a",
+      "_meta": {
+       "organizationAndTeamData": {
+        "organizationId": "741ffdd0-3a70-40d1-b7ee-37fb4781708a",
+        "teamId": "4a895b2f-22dd-4c24-984e-3983f98259a2"
+       },
+       "host": "<dc>/public",
+       "reason": "Bitbucket Data Center did not accept the credentials (401). Check the token and try again.",
+       "component": "BitbucketDataCenterService"
+      }
+     }
+    ],
+    "auditEvents": 0,
+    "mcpCalls": 0,
+    "telemetryCalls": 0,
+    "routingLookups": 0,
+    "rows": [
+     {
+      "int_uuid": "e612467b-308f-4d0e-93d6-819845a07c23",
+      "int_status": true,
+      "platform": "BITBUCKET",
+      "auth_uuid": "ef504de9-afec-4ee9-90ff-735a48e4db38",
+      "auth_status": true,
+      "host": "<dc>/okA",
+      "authMode": "basic",
+      "username": "qa2570user",
+      "appPasswordIsPlain": false,
+      "decryptsToSubmitted": true,
+      "int_created": "2026-11-28T22:22:30.629Z",
+      "auth_updated": "2026-11-28T22:22:30.629Z"
+     }
+    ]
+   },
+   {
+    "label": "listing after the refused resubmit",
+    "names": [
+     "okA-repo0",
+     "okA-repo1"
+    ],
+    "dcModes": [
+     "okA"
+    ]
+   },
+   {
+    "label": "self-signed TLS host",
+    "ok": false,
+    "httpStatus": 400,
+    "response": {
+     "message": "Kodus could not reach the Bitbucket Data Center host (DEPTH_ZERO_SELF_SIGNED_CERT). Check the URL and that the host is reachable from Kodus.",
+     "statusCode": 400
+    },
+    "rows": 0
+   }
+  ]
+ },
+ "mutant-m24b": {
+  "tree": "2570-merge",
+  "case": "m24b",
+  "result": {
+   "dcSetup": true,
+   "dcSelectViaService": "ok",
+   "dcConfigRows": [
+    {
+     "configKey": "repositories",
+     "n": 1
+    }
+   ],
+   "dcVerify": {
+    "platformName": "BITBUCKET",
+    "isSetupComplete": false,
+    "hasConnection": true,
+    "config": {
+     "hasRepositories": false,
+     "host": "<dc>"
+    },
+    "category": "CODE_MANAGEMENT"
+   },
+   "dcGetConfig": "ConfigurationMissingException {\"message\":\"No repository has been configured for this team.\",\"code\":\"REPOSITORY_CONFIGURATION_MISSING\"}",
+   "cloudSetup": true,
+   "cloudVerify": {
+    "platformName": "BITBUCKET",
+    "isSetupComplete": true,
+    "hasConnection": true,
+    "config": {
+     "hasRepositories": true
+    },
+    "category": "CODE_MANAGEMENT"
+   },
+   "cloudGetConfig": "guard passed, later error: Error: Error getting code review config parameters",
+   "seededDcVerify": {
+    "platformName": "BITBUCKET",
+    "isSetupComplete": false,
+    "hasConnection": true,
+    "config": {
+     "hasRepositories": false,
+     "host": "<dc>"
+    },
+    "category": "CODE_MANAGEMENT"
+   },
+   "seededDcGetConfig": "ConfigurationMissingException {\"message\":\"No repository has been configured for this team.\",\"code\":\"REPOSITORY_CONFIGURATION_MISSING\"}"
+  }
+ },
+ "_meta": {
+  "merge": "7461ed3607c58774a0f011a962847bbcd60eef63",
+  "firstParent": "4b7be9b9026bcb41fbc8990be6bf45bf8a3e5c01",
+  "db": "disposable Postgres 16 (pgvector image) with the merge tree TypeORM migrations; failure injection via BEFORE INSERT/UPDATE trigger qa2570_fail_fn",
+  "mode": "API_CLOUD_MODE=false (self-hosted, as the customer in the issue) so 127.0.0.1 fake DC is allowed",
+  "mutants": {
+   "mutant-m24b": "416,417c416\n<                 Array.isArray(bitbucketRepositories) &&\n<                 bitbucketRepositories.length > 0;\n---\n>                 bitbucketRepositories?.configValue?.length > 0;\n",
+   "race-mutant-nolock-dc4": "212c212\n<                     'SELECT 1 FROM teams WHERE uuid = $1 AND organization_id = $2 FOR NO KEY UPDATE',\n---\n>                     'SELECT 1 FROM teams WHERE uuid = $1 AND organization_id = $2',\n"
+  }
+ }
+}
