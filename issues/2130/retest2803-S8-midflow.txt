@@ -1,0 +1,45 @@
+===== S8-m-full
+commit=m started=2026-11-29T15:50:38.137Z
+S8a: 429 "20s" -> re-issue 1: 429 "20s" -> re-issue 2: 500 -> then 200
+S8b: unparseable prose reply -> re-ask (reissueDowngraded) gets per-minute 429 "20s" -> then 200
+S8bF: same as S8b with a fallback slot
+S8c-glm: reroute-json probe: model glm-5.3-flash, 429 "20s" for 20 s then 200
+S8c-kimi: reroute-json probe: model kimi-k2.7-code, 429 "20s" for 20 s then 200
+S8c-ak: reroute-json: anthropic_compatible kimi-k2.7-code, 429 "20s" for 20 s then 200
+S8c-ag: reroute-json: anthropic_compatible glm-5.3, 429 "20s" for 20 s then 200
+S8c-ak2: reroute-json: anthropic_compatible kimi-k2.7-code, always 429 "20s" (bound on the reroute door)
+S8c-ctl: control: default model (not rerouted), 429 "20s" for 20 s then 200
+---
+S8a | THREW AI_APICallError: Internal server error keys=name,cause,url,requestBodyValues,statusCode,responseHeaders,responseBody,isRetryable,data | cat=TRANSIENT exhaustedFlag=false | main n=3 [+0:429{rf:json_object}, +20168:429{rf:json_object}, +41002:500{rf:json_object}] | wall=41049ms
+S8b | THREW AI_APICallError: You exceeded your current quota, please check your plan and  keys=name,cause,url,requestBodyValues,statusCode,responseHeaders,responseBody,isRetryable,data | cat=RATE_LIMIT exhaustedFlag=true | main n=2 [+0:200{rf:json_object}, +7:429{rf:json_object}] | wall=85ms
+S8bF | OK {"description":"Served by the fallback."} | cat=- exhaustedFlag=- | main n=2 [+0:200{rf:json_object}, +4:429{rf:json_object}] | fallback n=1 first at +11 | wall=95ms
+S8c-glm | OK {"description":"ok"} | cat=- exhaustedFlag=- | main n=2 [+0:429{rf:json_object}, +20297:200{rf:json_object}] | wall=20388ms
+S8c-kimi | OK {"description":"ok"} | cat=- exhaustedFlag=- | main n=2 [+0:429{rf:json_schema}, +20118:200{rf:json_schema}] | wall=20202ms
+S8c-ak | OK {"description":"ok"} | cat=- exhaustedFlag=- | main n=2 [+0:429{thinking}, +20128:200{thinking}] | wall=20220ms
+S8c-ag | OK {"description":"ok"} | cat=- exhaustedFlag=- | main n=2 [+0:429{thinking}, +20052:200{thinking}] | wall=20159ms
+S8c-ak2 | THREW AI_APICallError:  keys=name,cause,url,requestBodyValues,statusCode,responseHeaders,responseBody,isRetryable,data | cat=RATE_LIMIT exhaustedFlag=true | main n=9 [+0:429{thinking}, +20713:429{thinking}, +41000:429{thinking}, +61069:429{thinking}, +81505:429{thinking}, +102032:429{thinking}, +122196:429{thinking}, +143108:429{thinking}, +163166:429{thinking}] | wall=163264ms
+S8c-ctl | OK {"description":"ok"} | cat=- exhaustedFlag=- | main n=2 [+0:429{rf:json_object}, +20826:200{rf:json_object}] | wall=20911ms
+===== S8-p
+commit=p started=2026-11-29T15:49:27.698Z
+S8a: 429 "20s" -> re-issue 1: 429 "20s" -> re-issue 2: 500 -> then 200
+S8b: unparseable prose reply -> re-ask (reissueDowngraded) gets per-minute 429 "20s" -> then 200
+S8bF: same as S8b with a fallback slot
+S8c-glm: reroute-json probe: model glm-5.3-flash, 429 "20s" for 20 s then 200
+S8c-kimi: reroute-json probe: model kimi-k2.7-code, 429 "20s" for 20 s then 200
+S8c-ctl: control: default model (not rerouted), 429 "20s" for 20 s then 200
+---
+S8a | THREW AI_APICallError: You exceeded your current quota, please check your plan and  keys=name,cause,url,requestBodyValues,statusCode,responseHeaders,responseBody,isRetryable,data | cat=RATE_LIMIT exhaustedFlag=true | main n=2 [+0:429{rf:json_object}, +20048:429{rf:json_object}] | wall=20071ms
+S8b | THREW AI_APICallError: You exceeded your current quota, please check your plan and  keys=name,cause,url,requestBodyValues,statusCode,responseHeaders,responseBody,isRetryable,data | cat=RATE_LIMIT exhaustedFlag=true | main n=2 [+0:200{rf:json_object}, +15:429{rf:json_object}] | wall=77ms
+S8bF | OK {"description":"Served by the fallback."} | cat=- exhaustedFlag=- | main n=2 [+0:200{rf:json_object}, +3:429{rf:json_object}] | fallback n=1 first at +5 | wall=79ms
+S8c-glm | OK {"description":"ok"} | cat=- exhaustedFlag=- | main n=2 [+0:429{rf:json_object}, +20004:200{rf:json_object}] | wall=20082ms
+S8c-kimi | OK {"description":"ok"} | cat=- exhaustedFlag=- | main n=2 [+0:429{rf:json_schema}, +20004:200{rf:json_schema}] | wall=20081ms
+S8c-ctl | OK {"description":"ok"} | cat=- exhaustedFlag=- | main n=2 [+0:429{rf:json_object}, +20005:200{rf:json_object}] | wall=20081ms
+===== S8c-p
+commit=p started=2026-11-29T15:50:13.748Z
+S8c-ak: reroute-json: anthropic_compatible kimi-k2.7-code, 429 "20s" for 20 s then 200
+S8c-ag: reroute-json: anthropic_compatible glm-5.3, 429 "20s" for 20 s then 200
+S8c-ak2: reroute-json: anthropic_compatible kimi-k2.7-code, always 429 "20s" (bound on the reroute door)
+---
+S8c-ak | OK {"description":"ok"} | cat=- exhaustedFlag=- | main n=2 [+0:429{thinking}, +20040:200{thinking}] | wall=20067ms
+S8c-ag | OK {"description":"ok"} | cat=- exhaustedFlag=- | main n=2 [+0:429{thinking}, +20016:200{thinking}] | wall=20064ms
+S8c-ak2 | THREW AI_APICallError:  keys=name,cause,url,requestBodyValues,statusCode,responseHeaders,responseBody,isRetryable,data | cat=RATE_LIMIT exhaustedFlag=true | main n=2 [+0:429{thinking}, +20016:429{thinking}] | wall=20065ms
