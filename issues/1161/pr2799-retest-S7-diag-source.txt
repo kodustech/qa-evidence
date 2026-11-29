@@ -1,0 +1,31 @@
+# S7: diag.sh:68-71 sourcing (set -a; . ./.env) on ubuntu:24.04, merge / parent / 2.2.18
+===== merge render rc=0 
+after-provision markers: 
+source rc=0
+PG_ok=yes PG_len=32
+API_LLM_API_KEY sourced as: ab
+API_OPEN_AI_API_KEY sourced as: 160\(touch\ /tmp/qa1161-diag-cs\)
+after-source markers: /tmp/qa1161-diag-bt 
+API_OPEN_AI_API_KEY="$$(touch /tmp/qa1161-diag-cs)"
+API_LLM_API_KEY="a`touch /tmp/qa1161-diag-bt`b"
+
+===== parent render rc=0 
+after-provision markers: 
+source rc=0
+PG_ok=yes PG_len=32
+API_LLM_API_KEY sourced as: ab
+API_OPEN_AI_API_KEY sourced as: ''
+after-source markers: /tmp/qa1161-diag-bt /tmp/qa1161-diag-cs 
+API_OPEN_AI_API_KEY=$(touch /tmp/qa1161-diag-cs)
+API_LLM_API_KEY=a`touch /tmp/qa1161-diag-bt`b
+
+===== t2218 render rc=0 
+after-provision markers: /tmp/qa1161-diag-cs 
+source rc=0
+PG_ok=yes PG_len=32
+API_LLM_API_KEY sourced as: ''
+API_OPEN_AI_API_KEY sourced as: ''
+after-source markers: 
+API_OPEN_AI_API_KEY=
+API_LLM_API_KEY=
+
