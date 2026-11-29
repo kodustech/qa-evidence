@@ -1,0 +1,44 @@
+// Plain-node probe (no jest): real GitlabService + Gitbeaker + gitlabRequesterFn + classifier, undici aliased to 8.10.0.
+import * as http from 'node:http';
+import { encrypt } from '@libs/common/utils/crypto';
+import { GitlabService } from '@libs/platform/infrastructure/adapters/services/gitlab.service';
+import { isTransientProviderError } from '@libs/platform/infrastructure/adapters/services/transient-provider-error';
+import CodeBaseConfigService from '@libs/ee/codeBase/codeBaseConfig.service';
+
+const mode = { lookup: 'ok', read: 'reset' };
+const srv = http.createServer((req, res) => {
+    const read = /repository\/files/.test(req.url ?? '');
+    const m = read ? mode.read : mode.lookup;
+    if (m === 'reset') return req.socket.destroy();
+    res.writeHead(200, { 'content-type': 'application/json' });
+    res.end(JSON.stringify(read ? { content: Buffer.from('showStatusFeedback: false\n').toString('base64'), encoding: 'base64' } : { id: 1, default_branch: 'main' }));
+});
+srv.listen(0, '127.0.0.1', async () => {
+    const port = (srv.address() as any).port;
+    const auth = { authMode: 'token', accessToken: encrypt('qa-fake-token'), host: `http://127.0.0.1:${port}` };
+    const integrationService: any = { getPlatformAuthDetails: async () => auth, findOne: async () => ({ platform: 'GITLAB' }) };
+    const gl: any = new (GitlabService as any)(integrationService, null, null, { get: () => undefined }, { getFromCache: async () => undefined, addToCache: async () => undefined });
+    gl.logger = { warn() {}, error() {}, log() {}, info() {}, debug() {} };
+    const cms: any = { getTypeIntegration: async () => 'GITLAB', getDefaultBranch: (p: any) => gl.getDefaultBranch(p), getRepositoryContentFile: (p: any) => gl.getRepositoryContentFile(p) };
+    const cbcs: any = new (CodeBaseConfigService as any)(null, null, null, null, null, null, cms, null, null, null);
+    const out: any = { node: process.version, undici: require('undici/package.json').version };
+    const org = { organizationId: 'o', teamId: 't' };
+    for (const [ph, m] of [['read', { lookup: 'ok', read: 'reset' }], ['lookup', { lookup: 'reset', read: 'ok' }]] as const) {
+        Object.assign(mode, m);
+        try {
+            const r = await gl.getRepositoryContentFile({ organizationAndTeamData: org, repository: { id: '1', name: 'r' }, file: { filename: 'kodus-config.yml' }, pullRequest: { head: { ref: 'main' }, base: { ref: 'main' } }, throwOnReadError: true });
+            out[`${ph}.adapter`] = r ? 'content' : `returned ${r}`;
+        } catch (e: any) {
+            out[`${ph}.adapter`] = { name: e.name, causeName: e.cause?.name, causeCode: e.cause?.code, transient: isTransientProviderError(e) };
+        }
+        try {
+            const f = await cbcs.getKodusConfigFile({ organizationAndTeamData: org, repository: { id: '1', name: 'r' }, overrideConfig: true, tolerateReviewSettingsErrors: true, throwOnReadError: true });
+            out[`${ph}.configService`] = f === undefined ? 'undefined -> web settings apply -> NOTICE' : `file ${JSON.stringify(f)}`;
+        } catch (e: any) {
+            out[`${ph}.configService`] = `${e.name} -> ${e.name === 'KodusConfigFileReadError' ? 'HELD' : 'web settings apply -> NOTICE'} (cause ${e.cause?.name}/${e.cause?.cause?.code ?? e.cause?.code})`;
+        }
+    }
+    console.log('PROBE ' + JSON.stringify(out));
+    srv.close();
+    process.exit(0);
+});
