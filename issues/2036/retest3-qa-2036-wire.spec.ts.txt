@@ -1,0 +1,127 @@
+jest.mock('@libs/common/utils/crypto', () => ({
+    decrypt: (v: string) => v,
+    encrypt: (v: string) => v,
+}));
+
+import { shardViolationsWireSchema } from '@libs/code-review/infrastructure/agents/collaborators/kody-rules-sharded.judge';
+import { captureByokWire } from '@libs/llm/testing/byok-wire';
+import { REGISTRY } from '@libs/llm/providers/kernel/registry';
+import {
+    planStructuredCall,
+    NON_REASONING_TRAITS,
+} from '@libs/llm/providers/kernel/reasoning-traits';
+import { resolveTemperaturePolicy } from '@libs/llm/providers/kernel/temperature';
+import { defaultReasoningEffortFor, buildProviderOptions } from '@libs/llm/reasoning-options';
+import { validateModelTuning } from '@libs/llm/validate-model-tuning';
+import { GetModelCapabilitiesUseCase } from '@libs/organization/application/use-cases/organizationParameters/get-model-capabilities.use-case';
+import '@libs/llm/providers';
+
+const OUT = process.env.QA_OUT;
+const lines: string[] = [];
+const log = (s: string) => lines.push(s);
+afterAll(() => {
+    if (OUT) require('fs').writeFileSync(OUT, lines.join('\n') + '\n');
+});
+
+const MODELS = [
+    'MiniMax-M3.1-Flash',
+    'MiniMax-M3.1-Flash-Preview',
+    'MiniMax-M3',
+    'MiniMax-M2.7',
+    'minimax-m3.2',
+    'MiniMax-M4',
+    'minimax-m4-preview',
+    'claude-sonnet-5-5',
+    'kimi-k2.7-code',
+    'kimi-k2.6',
+    'glm-5.3',
+    'glm-5.1',
+    'deepseek-v4.1-flash',
+];
+const EFFORTS: Array<[string, any]> = [
+    ['unset', {}],
+    ['none', { reasoningEffort: 'none' }],
+    ['low', { reasoningEffort: 'low' }],
+    ['medium', { reasoningEffort: 'medium' }],
+    ['high', { reasoningEffort: 'high' }],
+    ['custom-adaptive', { reasoningConfigOverride: '{"thinking":{"type":"adaptive"},"effort":"high"}' }],
+    ['custom-enabled-budget', { reasoningConfigOverride: '{"thinking":{"type":"enabled","budgetTokens":20000}}' }],
+];
+const TEMPS: Array<[string, any]> = [
+    ['t-unset', {}],
+    ['t0.2', { temperature: 0.2 }],
+];
+const TRANSPORTS: Array<[string, any]> = [
+    ['anthropic_compatible', { baseURL: 'https://api.minimax.io/anthropic' }],
+    ['openai_compatible', { baseURL: 'https://api.minimax.io/v1' }],
+    ['open_router', {}],
+    ['novita', {}],
+    ['amazon_bedrock', { awsRegion: 'us-east-1' }],
+];
+const uc = new GetModelCapabilitiesUseCase({ isProviderSupported: () => true } as any);
+
+const pick = (w: any) => {
+    if (!w || typeof w.body !== 'object') return w?.body;
+    const b = w.body;
+    const o: any = {};
+    for (const k of ['thinking', 'output_config', 'reasoning_effort', 'reasoning', 'temperature', 'tool_choice', 'max_tokens', 'max_completion_tokens', 'response_format', 'additionalModelRequestFields', 'inferenceConfig']) {
+        if (b[k] !== undefined) o[k] = b[k];
+    }
+    if (b.tools) o.tools = b.tools.map((t: any) => t.name ?? t.function?.name ?? t.toolSpec?.name);
+    if (b.toolConfig) o.toolConfig = { tools: b.toolConfig.tools?.map((t: any) => t.toolSpec?.name), toolChoice: b.toolConfig.toolChoice };
+    const beta = w.headers?.['anthropic-beta'];
+    if (beta) o['h:anthropic-beta'] = beta;
+    return o;
+};
+
+async function row(provider: string, model: string, el: string, e: any, tl: string, t: any, base: any) {
+    const slot: any = { provider, model, apiKey: 'k', ...base, ...e, ...t };
+    const mod = REGISTRY.get(provider);
+    let plan = '-';
+    try {
+        plan = planStructuredCall(mod.capabilities(model).structuredOutput, mod.reasoningTraits?.(slot) ?? NON_REASONING_TRAITS);
+    } catch (err) { plan = 'ERR'; }
+    const tp = (() => { try { return JSON.stringify(resolveTemperaturePolicy(mod, slot)); } catch { return 'ERR'; } })();
+    const loop = await captureByokWire(slot).catch((err) => ({ body: `ERR ${String(err).slice(0, 100)}` }) as any);
+    const st = await captureByokWire(slot, { schema: shardViolationsWireSchema as any, cannedText: '{"violations":[]}' }).catch((err) => ({ body: `ERR ${String(err).slice(0, 100)}` }) as any);
+    log([provider, model, el, tl, `defEffort=${defaultReasoningEffortFor(slot) ?? '-'}`, `plan=${plan}`, `tempPolicy=${tp}`, `LOOP=${JSON.stringify(pick(loop))}`, `STRUCT=${JSON.stringify(pick(st))}`].join(' | '));
+}
+
+describe('qa-2036 wire', () => {
+    for (const [p, base] of TRANSPORTS) {
+        it(p, async () => {
+            log(`## ${p}`);
+            for (const m of MODELS) for (const [el, e] of EFFORTS) for (const [tl, t] of TEMPS) await row(p, m, el, e, tl, t, base);
+        }, 600000);
+    }
+    it('capabilities', () => {
+        log('## capabilities');
+        for (const [p] of TRANSPORTS) for (const m of MODELS) {
+            try { log(`cap | ${p} | ${m} | ${JSON.stringify(uc.execute(p, m))}`); } catch (err) { log(`cap | ${p} | ${m} | ERR ${String(err).slice(0, 80)}`); }
+        }
+        for (const m of MODELS) { try { log(`cap | anthropic | ${m} | ${JSON.stringify(uc.execute('anthropic', m))}`); } catch (err) { log(`cap | anthropic | ${m} | ERR`); } }
+    });
+    it('tuning validation (test-byok/doctor)', () => {
+        log('## validateModelTuning');
+        for (const [p] of TRANSPORTS) for (const m of MODELS) for (const temp of [undefined, 0.7, 1]) for (const eff of [undefined, 'none', 'high']) {
+            const iss = validateModelTuning({ provider: p, model: m, temperature: temp, reasoningEffort: eff as any });
+            log(`tune | ${p} | ${m} | temp=${temp ?? '-'} | eff=${eff ?? '-'} | ${JSON.stringify(iss)}`);
+        }
+    });
+    it('S11 internal callers that pass their own effort', () => {
+        log('## S11 buildProviderOptions as each caller passes it (unset slot effort)');
+        for (const m of ['MiniMax-M3.1-Flash', 'MiniMax-M3.1-Flash-Preview', 'MiniMax-M3']) {
+            const callers: Array<[string, any]> = [
+                ['finder/verify (slot.reasoningEffort, unset)', undefined],
+                ['repeat-check (REPEAT_CHECK_EFFORT low)', 'low'],
+                ['security-scan (?? high)', 'high'],
+                ['kody-rule-evidence (none)', 'none'],
+                ['rejected-reasoning-field retry (none)', 'none'],
+            ];
+            for (const [c, eff] of callers) {
+                const po = buildProviderOptions('qa', undefined, { reasoningEffort: eff, byokProvider: 'anthropic_compatible', modelName: m });
+                log(`S11 | anthropic_compatible | ${m} | ${c} | ${JSON.stringify(po)}`);
+            }
+        }
+    });
+});
