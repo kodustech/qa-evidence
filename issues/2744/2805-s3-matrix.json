@@ -1999,5 +1999,135 @@
    "m2Ms": 0.000375,
    "m2Leaks": false
   }
+ ],
+ "credentialForms": [
+  {
+   "command": "API_KEY=\"${API_KEY:-\"sk-live-abc123\"}\" curl x",
+   "merge": "curl",
+   "parent": "curl",
+   "mergeLeaks": false,
+   "parentLeaks": false,
+   "bashRunsProgram": true
+  },
+  {
+   "command": "TOKEN=\"${TOKEN:-\"ghp_abc123xyz\"}\" git log",
+   "merge": "git",
+   "parent": "git",
+   "mergeLeaks": false,
+   "parentLeaks": false,
+   "bashRunsProgram": true
+  },
+  {
+   "command": "DB_URL=\"${DB_URL:-\"postgres://u:abc123@localhost/db\"}\" npm test",
+   "merge": "npm",
+   "parent": "npm",
+   "mergeLeaks": false,
+   "parentLeaks": false,
+   "bashRunsProgram": true
+  },
+  {
+   "command": "API_KEY=sk-live-abc123 curl x",
+   "merge": "curl",
+   "parent": "curl",
+   "mergeLeaks": false,
+   "parentLeaks": false,
+   "bashRunsProgram": true
+  },
+  {
+   "command": "GITHUB_TOKEN=ghp_abc123xyz gh api x",
+   "merge": "gh",
+   "parent": "gh",
+   "mergeLeaks": false,
+   "parentLeaks": false,
+   "bashRunsProgram": true
+  },
+  {
+   "command": "DATABASE_URL=postgres://u:abc123@db:5432/app npm test",
+   "merge": "npm",
+   "parent": "npm",
+   "mergeLeaks": false,
+   "parentLeaks": false,
+   "bashRunsProgram": true
+  },
+  {
+   "command": "DATABASE_URL=\"postgres://u:abc123@db/app?sslmode=require\" npm test",
+   "merge": "npm",
+   "parent": "npm",
+   "mergeLeaks": false,
+   "parentLeaks": false,
+   "bashRunsProgram": true
+  },
+  {
+   "command": "AWS_SECRET_ACCESS_KEY=abc123/xYz+q AWS_ACCESS_KEY_ID=AKIAabc123 aws s3 ls",
+   "merge": "aws",
+   "parent": "aws",
+   "mergeLeaks": false,
+   "parentLeaks": false,
+   "bashRunsProgram": true
+  },
+  {
+   "command": "OPENAI_API_KEY=\"sk-proj-abc123\" python3 x.py",
+   "merge": "python3",
+   "parent": "python3",
+   "mergeLeaks": false,
+   "parentLeaks": false,
+   "bashRunsProgram": true
+  },
+  {
+   "command": "TOKEN=$(cat /run/secrets/abc123) curl x",
+   "merge": "curl",
+   "parent": "",
+   "mergeLeaks": false,
+   "parentLeaks": false,
+   "bashRunsProgram": true
+  },
+  {
+   "command": "API_KEY+=sk-abc123 node x",
+   "merge": "node",
+   "parent": "API_KEY+=sk-abc123",
+   "mergeLeaks": false,
+   "parentLeaks": true,
+   "bashRunsProgram": true
+  },
+  {
+   "command": "env -i API_KEY=sk-abc123 node x",
+   "merge": "node",
+   "parent": "node",
+   "mergeLeaks": false,
+   "parentLeaks": false,
+   "bashRunsProgram": false
+  },
+  {
+   "command": "AUTH=\"Bearer abc123\" curl x",
+   "merge": "curl",
+   "parent": "curl",
+   "mergeLeaks": false,
+   "parentLeaks": false,
+   "bashRunsProgram": true
+  },
+  {
+   "command": "AUTH='Bearer abc123' curl x",
+   "merge": "curl",
+   "parent": "curl",
+   "mergeLeaks": false,
+   "parentLeaks": false,
+   "bashRunsProgram": true
+  },
+  {
+   "command": "TOKEN=${TOKEN:-\"abc123\"} curl x",
+   "merge": "curl",
+   "parent": "curl",
+   "mergeLeaks": false,
+   "parentLeaks": false,
+   "bashRunsProgram": true
+  },
+  {
+   "command": "TOKEN=\"${TOKEN:-abc123}\" curl x",
+   "merge": "curl",
+   "parent": "curl",
+   "mergeLeaks": false,
+   "parentLeaks": false,
+   "bashRunsProgram": true
+  }
  ]
 }
