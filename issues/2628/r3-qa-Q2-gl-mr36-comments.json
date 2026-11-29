@@ -1,0 +1,38 @@
+[
+ {
+  "user": "sartorijr",
+  "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**seatsLeft counts dropped enrollments and adds taken seats instead of subtracting**\n\nDropped enrollments still count against `capacity`, so availability is understated for any class with dropouts. Add `e.status === 'active'` to the filter before counting.\n\n<details>\n<summary>Prompt for LLM</summary>\n\n````text\nFile src/qa2628r3/class-roster.ts, lines 4-6:\n\nseatsLeft counts dropped enrollments and adds taken seats instead of subtracting\n\n`seatsLeft` counts every enrollment matching `classId` without checking `status`, so enrollments the interface explicitly models as `'dropped'` still consume a seat and the reported availability is understated for any class with dropouts. Filter on `e.classId === classId && e.status === 'active'` before counting.\n````\n\n</details>\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with \ud83d\udc4d or \ud83d\udc4e to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;",
+  "path": "src/qa2628r3/class-roster.ts",
+  "line": 4
+ },
+ {
+  "user": "sartorijr",
+  "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**Roster filter uses || instead of &&, including other classes' active students**\n\nThe roster picks up active students from every other class and dropped students in the target class. Change the predicate to `e.classId === classId && e.status === 'active'`.\n\n<details>\n<summary>Prompt for LLM</summary>\n\n````text\nFile src/qa2628r3/class-roster.ts, line 11:\n\nRoster filter uses || instead of &&, including other classes' active students\n\nThe filter predicate `e.classId === classId || e.status === 'active'` unions the two conditions, so the roster includes every active student from every other class and every dropped student in the target class. It must be `e.classId === classId && e.status === 'active'` to return only active students of the requested class.\n\nSuggested code:\n\nconst ids = enrollments.filter((e) => e.classId === classId && e.status === 'active').map((e) => e.studentId);\n````\n\n</details>\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with \ud83d\udc4d or \ud83d\udc4e to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;",
+  "path": "src/qa2628r3/class-roster.ts",
+  "line": 11
+ },
+ {
+  "user": "sartorijr",
+  "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**seatsLeft adds taken seats to capacity instead of subtracting**\n\n`seatsLeft` reports more availability the fuller a class gets, and the `Math.max(0, ...)` clamp can never trigger. Subtract the taken count from `capacity` instead of adding it.\n\n<details>\n<summary>Prompt for LLM</summary>\n\n````text\nFile src/qa2628r3/class-roster.ts, lines 5-6:\n\nseatsLeft adds taken seats to capacity instead of subtracting\n\n`seatsLeft` adds the number of taken seats to `capacity` (`capacity + taken`) instead of subtracting it, so seats remaining increase as students enroll (capacity 10 with 3 enrollments returns 13), making the `Math.max(0, ...)` clamp dead code. Use `Math.max(0, capacity - taken)`.\n\nSuggested code:\n\nconst taken = enrollments.filter((e) => e.classId === classId).length;\nreturn Math.max(0, capacity - taken);\n````\n\n</details>\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with \ud83d\udc4d or \ud83d\udc4e to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;",
+  "path": "src/qa2628r3/class-roster.ts",
+  "line": 5
+ },
+ {
+  "user": "sartorijr",
+  "body": "@kody start-review",
+  "path": null,
+  "line": null
+ },
+ {
+  "user": "sartorijr",
+  "body": "@kody start-review",
+  "path": null,
+  "line": null
+ },
+ {
+  "user": "sartorijr",
+  "body": "## Code Review Completed! \ud83d\udd25\n\nThe code review was successfully completed based on your current configurations.\n\n\n\n<details>\n<summary>Kody Guide: Usage and Configuration</summary>\n\n<details>\n<summary>Interacting with Kody</summary>\n\n- **Request a Review:** Ask Kody to review your PR manually by adding a comment with the `@kody start-review` command at the root of your PR.\n\n- **Validate Business Logic:** Ask Kody to validate your code against business rules by adding a comment with the `@kody -v business-logic` command.\n\n- **Provide Feedback:** Help Kody learn and improve by reacting to its comments with a \ud83d\udc4d for helpful suggestions or a \ud83d\udc4e if improvements are needed.\n\n</details>\n\n<details>\n<summary>Current Kody Configuration</summary>\n\n<details>\n<summary>Review Options</summary>\n\nThe following review options are enabled or disabled:\n\n| Options                        | Enabled |\n|-------------------------------|---------|\n| **Bug** | \u2705 |\n| **Performance** | \u2705 |\n| **Security** | \u2705 |\n| **Business Logic** | \u2705 |\n\n</details>\n\n**[Access your configuration settings here.](https://qa.web.kodus.io/settings/code-review/global/general)**\n\n</details>\n</details>\n\n<!-- kody-codereview-completed-1795977014779-wvaupklkteb -->\n<!-- kody-codereview -->\n&#8203;",
+  "path": null,
+  "line": null
+ }
+]
