@@ -1,0 +1,396 @@
+===== harness/S2/S2-merge.txt
+{"case":"a_cited80k","window":24000,"room":16200,"calls":0,"result":"null","warn":[{"message":"[ENRICH] src/enrollment/discount.ts:3 not enriched: its cited code does not fit the model window","metadata":{"organizationId":"org-test","teamId":"team-test","prNumber":1}}]}
+{"case":"b_80kInWindowDiff","window":24000,"room":16200,"calls":1,"result":"local","warn":[],"rawTextTokens":3642,"promptTokensJson":3722,"rawWithinRoom":true,"jsonPlusAnswerWithinWindow":true,"lineCut":true,"leftOutCount":0,"loneSurrogate":false,"citedKept":true}
+{"case":"c_dropDiff","window":24000,"room":16200,"calls":1,"result":"local","warn":[],"rawTextTokens":4881,"promptTokensJson":5206,"rawWithinRoom":true,"jsonPlusAnswerWithinWindow":true,"lineCut":false,"leftOutCount":1,"loneSurrogate":false,"citedKept":true}
+{"case":"d_dropBoth","window":24000,"room":16200,"calls":1,"result":"local","warn":[],"rawTextTokens":641,"promptTokensJson":717,"rawWithinRoom":true,"jsonPlusAnswerWithinWindow":true,"lineCut":false,"leftOutCount":2,"loneSurrogate":false,"citedKept":true}
+{"case":"e_emoji","window":24000,"room":16200,"calls":1,"result":"local","warn":[],"rawTextTokens":2652,"promptTokensJson":2729,"rawWithinRoom":true,"jsonPlusAnswerWithinWindow":true,"lineCut":true,"leftOutCount":0,"loneSurrogate":false,"citedKept":true}
+{"case":"f1_out4000","window":24000,"room":18000,"declaredAnswer":4000,"calls":1,"result":"local","warn":[],"rawTextTokens":15071,"promptTokensJson":15995,"rawWithinRoom":true,"jsonPlusAnswerWithinWindow":true,"lineCut":false,"leftOutCount":0,"loneSurrogate":false,"citedKept":true}
+{"case":"f2_fallback16k","window":16000,"room":10800,"calls":1,"result":"local","warn":[],"rawTextTokens":4881,"promptTokensJson":5206,"rawWithinRoom":true,"jsonPlusAnswerWithinWindow":true,"lineCut":false,"leftOutCount":1,"loneSurrogate":false,"citedKept":true}
+===== harness/S2/S2-base.txt
+{"case":"a_cited80k","window":24000,"room":16200,"calls":1,"result":"local","warn":[],"rawTextTokens":180660,"promptTokensJson":180743,"rawWithinRoom":false,"jsonPlusAnswerWithinWindow":false,"lineCut":false,"leftOutCount":0,"loneSurrogate":false,"citedKept":true}
+{"case":"b_80kInWindowDiff","window":24000,"room":16200,"calls":1,"result":"local","warn":[],"rawTextTokens":120661,"promptTokensJson":120743,"rawWithinRoom":false,"jsonPlusAnswerWithinWindow":false,"lineCut":false,"leftOutCount":0,"loneSurrogate":false,"citedKept":true}
+{"case":"c_dropDiff","window":24000,"room":16200,"calls":1,"result":"local","warn":[],"rawTextTokens":20171,"promptTokensJson":21395,"rawWithinRoom":false,"jsonPlusAnswerWithinWindow":false,"lineCut":false,"leftOutCount":0,"loneSurrogate":false,"citedKept":true}
+{"case":"d_dropBoth","window":24000,"room":16200,"calls":1,"result":"local","warn":[],"rawTextTokens":32922,"promptTokensJson":34896,"rawWithinRoom":false,"jsonPlusAnswerWithinWindow":false,"lineCut":false,"leftOutCount":0,"loneSurrogate":false,"citedKept":true}
+{"case":"e_emoji","window":24000,"room":16200,"calls":1,"result":"local","warn":[],"rawTextTokens":6637,"promptTokensJson":6714,"rawWithinRoom":true,"jsonPlusAnswerWithinWindow":true,"lineCut":false,"leftOutCount":0,"loneSurrogate":false,"citedKept":true}
+{"case":"f1_out4000","window":24000,"room":18000,"declaredAnswer":4000,"calls":1,"result":"local","warn":[],"rawTextTokens":15071,"promptTokensJson":15995,"rawWithinRoom":true,"jsonPlusAnswerWithinWindow":true,"lineCut":false,"leftOutCount":0,"loneSurrogate":false,"citedKept":true}
+{"case":"f2_fallback16k","window":16000,"room":10800,"calls":1,"result":"local","warn":[],"rawTextTokens":15071,"promptTokensJson":15995,"rawWithinRoom":false,"jsonPlusAnswerWithinWindow":false,"lineCut":false,"leftOutCount":0,"loneSurrogate":false,"citedKept":true}
+===== harness/S2/MUTANT-build-input.txt
+{"case":"a_cited80k","window":24000,"room":16200,"calls":0,"result":"null","warn":[{"message":"[ENRICH] src/enrollment/discount.ts:3 not enriched: its cited code does not fit the model window","metadata":{"organizationId":"org-test","teamId":"team-test","prNumber":1}}]}
+{"case":"b_80kInWindowDiff","window":24000,"room":16200,"calls":1,"result":"local","warn":[],"rawTextTokens":120661,"promptTokensJson":120743,"rawWithinRoom":false,"jsonPlusAnswerWithinWindow":false,"lineCut":false,"leftOutCount":0,"loneSurrogate":false,"citedKept":true}
+{"case":"c_dropDiff","window":24000,"room":16200,"calls":1,"result":"local","warn":[],"rawTextTokens":20171,"promptTokensJson":21395,"rawWithinRoom":false,"jsonPlusAnswerWithinWindow":false,"lineCut":false,"leftOutCount":0,"loneSurrogate":false,"citedKept":true}
+{"case":"d_dropBoth","window":24000,"room":16200,"calls":1,"result":"local","warn":[],"rawTextTokens":32922,"promptTokensJson":34896,"rawWithinRoom":false,"jsonPlusAnswerWithinWindow":false,"lineCut":false,"leftOutCount":0,"loneSurrogate":false,"citedKept":true}
+{"case":"e_emoji","window":24000,"room":16200,"calls":1,"result":"local","warn":[],"rawTextTokens":6637,"promptTokensJson":6714,"rawWithinRoom":true,"jsonPlusAnswerWithinWindow":true,"lineCut":false,"leftOutCount":0,"loneSurrogate":false,"citedKept":true}
+{"case":"f1_out4000","window":24000,"room":18000,"declaredAnswer":4000,"calls":1,"result":"local","warn":[],"rawTextTokens":15071,"promptTokensJson":15995,"rawWithinRoom":true,"jsonPlusAnswerWithinWindow":true,"lineCut":false,"leftOutCount":0,"loneSurrogate":false,"citedKept":true}
+{"case":"f2_fallback16k","window":16000,"room":10800,"calls":1,"result":"local","warn":[],"rawTextTokens":15071,"promptTokensJson":15995,"rawWithinRoom":false,"jsonPlusAnswerWithinWindow":false,"lineCut":false,"leftOutCount":0,"loneSurrogate":false,"citedKept":true}
+===== harness/S5/S5-merge.txt
+{"case":"ans_1M","window":1000000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8577,"maxOutputTokens":20000,"sumWithAnswer":28577,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"ans_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8577,"maxOutputTokens":6000,"sumWithAnswer":14577,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"ans_16k","window":16000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8577,"maxOutputTokens":4000,"sumWithAnswer":12577,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"ans_4k","window":4000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8199,"maxOutputTokens":1024,"sumWithAnswer":9223,"withinWindow":false,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":true,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":false}]}
+{"case":"ans_24k_out4000","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8577,"maxOutputTokens":4000,"sumWithAnswer":12577,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"ans_1M_fb24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8577,"maxOutputTokens":6000,"sumWithAnswer":14577,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"ans_24k_fb1M","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8577,"maxOutputTokens":6000,"sumWithAnswer":14577,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"desc9k_16k","window":16000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":9929,"maxOutputTokens":4000,"sumWithAnswer":13929,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"desc9k_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":9929,"maxOutputTokens":6000,"sumWithAnswer":15929,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"paste30k_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":12574,"maxOutputTokens":6000,"sumWithAnswer":18574,"withinWindow":true,"qsent":true,"traceEnd":true,"truncMark":true,"descLeftOut":true,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":false}]}
+{"case":"paste30k_16k","window":16000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":9849,"maxOutputTokens":4000,"sumWithAnswer":13849,"withinWindow":true,"qsent":true,"traceEnd":true,"truncMark":true,"descLeftOut":true,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":false}]}
+{"case":"c2_desc40k_paste30k_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":12574,"maxOutputTokens":6000,"sumWithAnswer":18574,"withinWindow":true,"qsent":true,"traceEnd":true,"truncMark":true,"descLeftOut":true,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":false}]}
+{"case":"offer_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":13629,"maxOutputTokens":6000,"sumWithAnswer":19629,"withinWindow":true,"qsent":false,"traceEnd":false,"truncMark":true,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":true,"yesDoIt":true,"descEnd":true}]}
+{"case":"offer_16k_paste","window":16000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":9931,"maxOutputTokens":4000,"sumWithAnswer":13931,"withinWindow":true,"qsent":false,"traceEnd":true,"truncMark":true,"descLeftOut":true,"kodySuggestion":true,"identifier":true,"offer":true,"yesDoIt":true,"descEnd":false}]}
+{"case":"literal_marker_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":13958,"maxOutputTokens":6000,"sumWithAnswer":19958,"withinWindow":true,"qsent":true,"traceEnd":true,"truncMark":true,"descLeftOut":true,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":false}]}
+{"case":"tool_big_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7209,"requestTokens":8340,"maxOutputTokens":6000,"sumWithAnswer":14340,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true},{"step":2,"nTools":31,"toolTokens":7209,"requestTokens":9483,"maxOutputTokens":6000,"sumWithAnswer":15483,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":true,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+===== harness/S5/S5-base.txt
+{"case":"ans_1M","window":1000000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8577,"maxOutputTokens":20000,"sumWithAnswer":28577,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"ans_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":7852,"maxOutputTokens":20000,"sumWithAnswer":27852,"withinWindow":false,"qsent":false,"traceEnd":false,"truncMark":true,"descLeftOut":false,"kodySuggestion":false,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"ans_16k","window":16000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8577,"maxOutputTokens":20000,"sumWithAnswer":28577,"withinWindow":false,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"ans_4k","window":4000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8289,"maxOutputTokens":20000,"sumWithAnswer":28289,"withinWindow":false,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"ans_24k_out4000","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8577,"maxOutputTokens":4000,"sumWithAnswer":12577,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"ans_1M_fb24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":7852,"maxOutputTokens":20000,"sumWithAnswer":27852,"withinWindow":false,"qsent":false,"traceEnd":false,"truncMark":true,"descLeftOut":false,"kodySuggestion":false,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"ans_24k_fb1M","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":7852,"maxOutputTokens":20000,"sumWithAnswer":27852,"withinWindow":false,"qsent":false,"traceEnd":false,"truncMark":true,"descLeftOut":false,"kodySuggestion":false,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"desc9k_16k","window":16000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":9929,"maxOutputTokens":20000,"sumWithAnswer":29929,"withinWindow":false,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"desc9k_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":7852,"maxOutputTokens":20000,"sumWithAnswer":27852,"withinWindow":false,"qsent":false,"traceEnd":false,"truncMark":true,"descLeftOut":false,"kodySuggestion":false,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"paste30k_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":7852,"maxOutputTokens":20000,"sumWithAnswer":27852,"withinWindow":false,"qsent":false,"traceEnd":false,"truncMark":true,"descLeftOut":false,"kodySuggestion":false,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"paste30k_16k","window":16000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":17950,"maxOutputTokens":20000,"sumWithAnswer":37950,"withinWindow":false,"qsent":true,"traceEnd":true,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"c2_desc40k_paste30k_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":7852,"maxOutputTokens":20000,"sumWithAnswer":27852,"withinWindow":false,"qsent":false,"traceEnd":false,"truncMark":true,"descLeftOut":false,"kodySuggestion":false,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"offer_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":7852,"maxOutputTokens":20000,"sumWithAnswer":27852,"withinWindow":false,"qsent":false,"traceEnd":false,"truncMark":true,"descLeftOut":false,"kodySuggestion":false,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"offer_16k_paste","window":16000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":19374,"maxOutputTokens":20000,"sumWithAnswer":39374,"withinWindow":false,"qsent":false,"traceEnd":true,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":true,"yesDoIt":true,"descEnd":true}]}
+{"case":"literal_marker_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":7852,"maxOutputTokens":20000,"sumWithAnswer":27852,"withinWindow":false,"qsent":false,"traceEnd":false,"truncMark":true,"descLeftOut":false,"kodySuggestion":false,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"tool_big_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7209,"requestTokens":7615,"maxOutputTokens":20000,"sumWithAnswer":27615,"withinWindow":false,"qsent":false,"traceEnd":false,"truncMark":true,"descLeftOut":false,"kodySuggestion":false,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true},{"step":2,"nTools":31,"toolTokens":7209,"requestTokens":7682,"maxOutputTokens":20000,"sumWithAnswer":27682,"withinWindow":false,"qsent":false,"traceEnd":false,"truncMark":true,"descLeftOut":false,"kodySuggestion":false,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":false}]}
+===== harness/S5/MUTANT1-buildUserPrompt.txt
+{"case":"ans_1M","window":1000000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8577,"maxOutputTokens":20000,"sumWithAnswer":28577,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"ans_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8577,"maxOutputTokens":6000,"sumWithAnswer":14577,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"ans_16k","window":16000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8577,"maxOutputTokens":4000,"sumWithAnswer":12577,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"ans_4k","window":4000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8289,"maxOutputTokens":1024,"sumWithAnswer":9313,"withinWindow":false,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"ans_24k_out4000","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8577,"maxOutputTokens":4000,"sumWithAnswer":12577,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"ans_1M_fb24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8577,"maxOutputTokens":6000,"sumWithAnswer":14577,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"ans_24k_fb1M","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8577,"maxOutputTokens":6000,"sumWithAnswer":14577,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"desc9k_16k","window":16000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":9929,"maxOutputTokens":4000,"sumWithAnswer":13929,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"desc9k_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":9929,"maxOutputTokens":6000,"sumWithAnswer":15929,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"paste30k_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":15464,"maxOutputTokens":6000,"sumWithAnswer":21464,"withinWindow":true,"qsent":true,"traceEnd":true,"truncMark":true,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"paste30k_16k","window":16000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":10490,"maxOutputTokens":4000,"sumWithAnswer":14490,"withinWindow":true,"qsent":true,"traceEnd":true,"truncMark":true,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"c2_desc40k_paste30k_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":15763,"maxOutputTokens":6000,"sumWithAnswer":21763,"withinWindow":true,"qsent":false,"traceEnd":true,"truncMark":true,"descLeftOut":false,"kodySuggestion":false,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"offer_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":15976,"maxOutputTokens":6000,"sumWithAnswer":21976,"withinWindow":true,"qsent":false,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":true,"yesDoIt":true,"descEnd":true}]}
+{"case":"offer_16k_paste","window":16000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":10368,"maxOutputTokens":4000,"sumWithAnswer":14368,"withinWindow":true,"qsent":false,"traceEnd":true,"truncMark":true,"descLeftOut":false,"kodySuggestion":false,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"literal_marker_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":15448,"maxOutputTokens":6000,"sumWithAnswer":21448,"withinWindow":true,"qsent":true,"traceEnd":true,"truncMark":true,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"tool_big_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7209,"requestTokens":8340,"maxOutputTokens":6000,"sumWithAnswer":14340,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true},{"step":2,"nTools":31,"toolTokens":7209,"requestTokens":9483,"maxOutputTokens":6000,"sumWithAnswer":15483,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":true,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+===== harness/S5/MUTANT2-list.txt
+{"case":"ans_1M","window":1000000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8577,"maxOutputTokens":20000,"sumWithAnswer":28577,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"ans_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8577,"maxOutputTokens":6000,"sumWithAnswer":14577,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"ans_16k","window":16000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8577,"maxOutputTokens":4000,"sumWithAnswer":12577,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"ans_4k","window":4000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8289,"maxOutputTokens":1024,"sumWithAnswer":9313,"withinWindow":false,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"ans_24k_out4000","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8577,"maxOutputTokens":4000,"sumWithAnswer":12577,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"ans_1M_fb24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8577,"maxOutputTokens":6000,"sumWithAnswer":14577,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"ans_24k_fb1M","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":8577,"maxOutputTokens":6000,"sumWithAnswer":14577,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"desc9k_16k","window":16000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":9929,"maxOutputTokens":4000,"sumWithAnswer":13929,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"desc9k_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":9929,"maxOutputTokens":6000,"sumWithAnswer":15929,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"paste30k_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":17950,"maxOutputTokens":6000,"sumWithAnswer":23950,"withinWindow":true,"qsent":true,"traceEnd":true,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"paste30k_16k","window":16000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":12701,"maxOutputTokens":4000,"sumWithAnswer":16701,"withinWindow":false,"qsent":true,"traceEnd":true,"truncMark":true,"descLeftOut":true,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":false}]}
+{"case":"c2_desc40k_paste30k_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":18362,"maxOutputTokens":6000,"sumWithAnswer":24362,"withinWindow":false,"qsent":true,"traceEnd":true,"truncMark":true,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"offer_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":15976,"maxOutputTokens":6000,"sumWithAnswer":21976,"withinWindow":true,"qsent":false,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":true,"yesDoIt":true,"descEnd":true}]}
+{"case":"offer_16k_paste","window":16000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":12788,"maxOutputTokens":4000,"sumWithAnswer":16788,"withinWindow":false,"qsent":false,"traceEnd":true,"truncMark":true,"descLeftOut":true,"kodySuggestion":true,"identifier":true,"offer":true,"yesDoIt":true,"descEnd":false}]}
+{"case":"literal_marker_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":17975,"maxOutputTokens":6000,"sumWithAnswer":23975,"withinWindow":true,"qsent":true,"traceEnd":true,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+{"case":"tool_big_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7209,"requestTokens":8340,"maxOutputTokens":6000,"sumWithAnswer":14340,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":false,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true},{"step":2,"nTools":31,"toolTokens":7209,"requestTokens":9483,"maxOutputTokens":6000,"sumWithAnswer":15483,"withinWindow":true,"qsent":true,"traceEnd":false,"truncMark":true,"descLeftOut":false,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":true}]}
+===== harness/S5/X1-force-merge.txt
+{"case":"force_120k_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":12647,"maxOutputTokens":6000,"sumWithAnswer":18647,"withinWindow":true,"qsent":true,"traceEnd":true,"truncMark":true,"descLeftOut":true,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":false},{"step":2,"nTools":0,"toolTokens":1,"requestTokens":38822,"maxOutputTokens":6000,"sumWithAnswer":44822,"withinWindow":false,"qsent":true,"traceEnd":true,"truncMark":false,"descLeftOut":false,"kodySuggestion":false,"identifier":false,"offer":false,"yesDoIt":false,"descEnd":false}]}
+{"case":"force_30k_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":12574,"maxOutputTokens":6000,"sumWithAnswer":18574,"withinWindow":true,"qsent":true,"traceEnd":true,"truncMark":true,"descLeftOut":true,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":false},{"step":2,"nTools":0,"toolTokens":1,"requestTokens":9563,"maxOutputTokens":6000,"sumWithAnswer":15563,"withinWindow":true,"qsent":true,"traceEnd":true,"truncMark":false,"descLeftOut":false,"kodySuggestion":false,"identifier":false,"offer":false,"yesDoIt":false,"descEnd":false}]}
+===== harness/S7/S7-merge.txt
+{
+ "deepseek_noMax": {
+  "budget": 1000000,
+  "smallPR_chunks": 1,
+  "r3_six80k_chunks": 1,
+  "twelve80k_chunks": 1,
+  "promptAloneTooBig": "null"
+ },
+ "managed_undefined": {
+  "budget": 1048576,
+  "smallPR_chunks": 1,
+  "r3_six80k_chunks": 1,
+  "twelve80k_chunks": 1,
+  "promptAloneTooBig": "null"
+ },
+ "unknown_model": {
+  "budget": 128000,
+  "smallPR_chunks": 1,
+  "r3_six80k_chunks": 3,
+  "twelve80k_chunks": null,
+  "promptAloneTooBig": "null"
+ },
+ "unknown_fb24k": {
+  "budget": 24000,
+  "smallPR_chunks": 1,
+  "r3_six80k_chunks": null,
+  "twelve80k_chunks": null,
+  "promptAloneTooBig": "null"
+ },
+ "deepseek_24k": {
+  "budget": 24000,
+  "smallPR_chunks": 1,
+  "r3_six80k_chunks": null,
+  "twelve80k_chunks": null,
+  "promptAloneTooBig": "null"
+ }
+}
+===== harness/S7/S7-base.txt
+{
+ "deepseek_noMax": {
+  "budget": 1000000,
+  "smallPR_chunks": 1,
+  "r3_six80k_chunks": 1,
+  "twelve80k_chunks": 1,
+  "promptAloneTooBig": "null"
+ },
+ "managed_undefined": {
+  "budget": 1048576,
+  "smallPR_chunks": 1,
+  "r3_six80k_chunks": 1,
+  "twelve80k_chunks": 1,
+  "promptAloneTooBig": "null"
+ },
+ "unknown_model": {
+  "smallPR_chunks": 1,
+  "r3_six80k_chunks": 1,
+  "twelve80k_chunks": 1,
+  "promptAloneTooBig": 1
+ },
+ "unknown_fb24k": {
+  "budget": 24000,
+  "smallPR_chunks": 1,
+  "r3_six80k_chunks": null,
+  "twelve80k_chunks": null,
+  "promptAloneTooBig": "null"
+ },
+ "deepseek_24k": {
+  "budget": 24000,
+  "smallPR_chunks": 1,
+  "r3_six80k_chunks": null,
+  "twelve80k_chunks": null,
+  "promptAloneTooBig": "null"
+ }
+}
+===== harness/S9/S9-merge.txt
+{"case":"R1_24k_noFallback","model":"opencode_go/deepseek-v4.1-flash","fallback":null,"primaryWindow":24000,"primarySource":"byok","agentWindow":24000,"agentLogSuffix":"","stageWindow":24000,"stageProfile":"{\"kind\":\"compact\",\"contextWindowTokens\":24000,\"dropCallGraph","stageWindowIfFallbackNotStamped":24000}
+{"case":"R3_unknown_noMax","model":"local/qwen-coder","fallback":null,"primaryWindow":128000,"primarySource":"default","agentWindow":128000,"agentLogSuffix":"","stageWindow":128000,"stageProfile":"{\"kind\":\"full\",\"contextWindowTokens\":128000,\"dropCallGraph\":","stageWindowIfFallbackNotStamped":128000}
+{"case":"R2_1M_fb24k","model":"opencode_go/deepseek-v4.1-flash","fallback":"local/fallback-24k/24000","primaryWindow":1000000,"primarySource":"litellm","agentWindow":24000,"agentLogSuffix":" (its fallback's, the smaller)","stageWindow":24000,"stageProfile":"{\"kind\":\"compact\",\"contextWindowTokens\":24000,\"dropCallGraph","stageWindowIfFallbackNotStamped":1000000}
+{"case":"fbLarger","model":"opencode_go/deepseek-v4.1-flash","fallback":"opencode_go/glm-5.3-flash/-","primaryWindow":24000,"primarySource":"byok","agentWindow":24000,"agentLogSuffix":"","stageWindow":24000,"stageProfile":"{\"kind\":\"compact\",\"contextWindowTokens\":24000,\"dropCallGraph","stageWindowIfFallbackNotStamped":24000}
+{"case":"unknownFb_on1M","model":"opencode_go/deepseek-v4.1-flash","fallback":"local/other/-","primaryWindow":1000000,"primarySource":"litellm","agentWindow":128000,"agentLogSuffix":" (its fallback's, the smaller)","stageWindow":128000,"stageProfile":"{\"kind\":\"full\",\"contextWindowTokens\":128000,\"dropCallGraph\":","stageWindowIfFallbackNotStamped":1000000}
+===== harness/S9/S9-base.txt
+{"case":"R1_24k_noFallback","model":"opencode_go/deepseek-v4.1-flash","fallback":null,"primaryWindow":24000,"primarySource":"byok","agentWindow":24000,"agentLogSuffix":"","stageWindow":24000,"stageProfile":"{\"kind\":\"compact\",\"contextWindowTokens\":24000,\"dropCallGraph","stageWindowIfFallbackNotStamped":24000}
+{"case":"R3_unknown_noMax","model":"local/qwen-coder","fallback":null,"primaryWindow":128000,"primarySource":"default","agentWindow":128000,"agentLogSuffix":"","stageWindow":128000,"stageProfile":"{\"kind\":\"full\",\"contextWindowTokens\":128000,\"dropCallGraph\":","stageWindowIfFallbackNotStamped":128000}
+{"case":"R2_1M_fb24k","model":"opencode_go/deepseek-v4.1-flash","fallback":"local/fallback-24k/24000","primaryWindow":1000000,"primarySource":"litellm","agentWindow":1000000,"agentLogSuffix":"","stageWindow":1000000,"stageProfile":"{\"kind\":\"full\",\"contextWindowTokens\":1000000,\"dropCallGraph\"","stageWindowIfFallbackNotStamped":1000000}
+{"case":"fbLarger","model":"opencode_go/deepseek-v4.1-flash","fallback":"opencode_go/glm-5.3-flash/-","primaryWindow":24000,"primarySource":"byok","agentWindow":24000,"agentLogSuffix":"","stageWindow":24000,"stageProfile":"{\"kind\":\"compact\",\"contextWindowTokens\":24000,\"dropCallGraph","stageWindowIfFallbackNotStamped":24000}
+{"case":"unknownFb_on1M","model":"opencode_go/deepseek-v4.1-flash","fallback":"local/other/-","primaryWindow":1000000,"primarySource":"litellm","agentWindow":1000000,"agentLogSuffix":"","stageWindow":1000000,"stageProfile":"{\"kind\":\"full\",\"contextWindowTokens\":1000000,\"dropCallGraph\"","stageWindowIfFallbackNotStamped":1000000}
+===== harness/S12/S12-merge.txt
+{
+ "A_checkGaps": {
+  "inUnseenPRFile": {
+   "state": "met",
+   "foundOutsideDiff": false
+  },
+  "notInPR": {
+   "state": "met",
+   "foundOutsideDiff": true
+  },
+  "mixed": {
+   "state": "met",
+   "foundOutsideDiff": false
+  },
+  "inKeptPRFile": {
+   "state": "met",
+   "foundOutsideDiff": false
+  },
+  "stillMissing": {
+   "state": "missing",
+   "foundOutsideDiff": false
+  }
+ },
+ "B_render7": "<sub>Too large to read with the rest of this PR: `fixtures/students.min.json`, `src/enrollment/discount-lookup.ts`, `apps/web/src/app/(app)/page.tsx`, `src/gen/a.ts`, `src/gen/b.ts` and 2 more.</sub>",
+ "B_render2": "<sub>Too large to read with the rest of this PR: `fixtures/students.min.json`, `src/enrollment/discount-lookup.ts`.</sub>",
+ "B_renderRest": "<sub>Too large to read with the rest of this PR: (rest of the diff).</sub>",
+ "B_render0": "(none)",
+ "B_lineOrder": [
+  "<sub>Too large to read with the rest of ",
+  "<sub>Disagree with a line? Reply here an"
+ ],
+ "C_budgetOneFile": {
+  "kept": [
+   "src/a.ts"
+  ],
+  "unseen": [
+   "pnpm-lock.yaml",
+   "x.svg",
+   "__snapshots__/a.snap",
+   "config.yml"
+  ]
+ },
+ "C_budgetTwoFiles": {
+  "kept": [
+   "config.yml",
+   "src/a.ts"
+  ],
+  "unseen": [
+   "pnpm-lock.yaml",
+   "x.svg",
+   "__snapshots__/a.snap"
+  ]
+ },
+ "C_R1shape_12kTokens": {
+  "kept": [
+   "src/enrollment/discount.ts",
+   "src/enrollment/fee.service.ts"
+  ],
+  "unseen": [
+   "fixtures/students.min.json",
+   "src/enrollment/discount-lookup.ts"
+  ],
+  "cutByTokens": true
+ },
+ "readingTier": {
+  "src/a.ts": 0,
+  "config.yml": 1,
+  "x.svg": 2,
+  "pnpm-lock.yaml": 2,
+  "__snapshots__/a.snap": 2,
+  "fixtures/students.min.json": 2,
+  "src/generated/table0.ts": 2,
+  "src/Fixtures.ts": 0,
+  "docs/vendor/notes.md": 2,
+  "migrations/001.sql": 0,
+  "src/data.json": 1
+ }
+}
+===== harness/S12/S12-base.txt
+{
+ "A_checkGaps": {
+  "inUnseenPRFile": {
+   "state": "met",
+   "foundOutsideDiff": true
+  },
+  "notInPR": {
+   "state": "met",
+   "foundOutsideDiff": true
+  },
+  "mixed": {
+   "state": "met",
+   "foundOutsideDiff": true
+  },
+  "inKeptPRFile": {
+   "state": "met",
+   "foundOutsideDiff": true
+  },
+  "stillMissing": {
+   "state": "missing",
+   "foundOutsideDiff": false
+  }
+ },
+ "B_render7": "(none)",
+ "B_render2": "(none)",
+ "B_renderRest": "(none)",
+ "B_render0": "(none)",
+ "B_lineOrder": [
+  "<sub>Disagree with a line? Reply here an"
+ ],
+ "C_budgetOneFile": {
+  "kept": [
+   "pnpm-lock.yaml"
+  ],
+  "unseen": [
+   "x.svg",
+   "__snapshots__/a.snap",
+   "config.yml",
+   "src/a.ts"
+  ]
+ },
+ "C_budgetTwoFiles": {
+  "kept": [
+   "pnpm-lock.yaml",
+   "x.svg"
+  ],
+  "unseen": [
+   "__snapshots__/a.snap",
+   "config.yml",
+   "src/a.ts"
+  ]
+ },
+ "C_R1shape_12kTokens": {
+  "kept": [
+   "src/enrollment/discount.ts",
+   "src/enrollment/fee.service.ts"
+  ],
+  "unseen": [
+   "fixtures/students.min.json",
+   "src/enrollment/discount-lookup.ts"
+  ],
+  "cutByTokens": true
+ },
+ "readingTier": "n/a"
+}
+===== harness/S12/S12-r1shape-merge.txt
+8000 {"kept":["src/enrollment/discount.ts","src/enrollment/fee.service.ts"],"unseen":["fixtures/students.min.json","src/enrollment/discount-lookup.ts"]}
+10000 {"kept":["src/enrollment/discount.ts","src/enrollment/fee.service.ts"],"unseen":["fixtures/students.min.json","src/enrollment/discount-lookup.ts"]}
+12000 {"kept":["src/enrollment/discount.ts","src/enrollment/fee.service.ts"],"unseen":["fixtures/students.min.json","src/enrollment/discount-lookup.ts"]}
+14000 {"kept":["fixtures/students.min.json","src/enrollment/discount.ts","src/enrollment/fee.service.ts"],"unseen":["src/enrollment/discount-lookup.ts"]}
+16000 {"kept":["fixtures/students.min.json","src/enrollment/discount.ts","src/enrollment/fee.service.ts"],"unseen":["src/enrollment/discount-lookup.ts"]}
+===== harness/S12/S12-r1shape-base.txt
+8000 {"kept":["src/enrollment/discount.ts","src/enrollment/fee.service.ts"],"unseen":["fixtures/students.min.json","src/enrollment/discount-lookup.ts"]}
+10000 {"kept":["src/enrollment/discount.ts","src/enrollment/fee.service.ts"],"unseen":["fixtures/students.min.json","src/enrollment/discount-lookup.ts"]}
+12000 {"kept":["fixtures/students.min.json","src/enrollment/discount.ts"],"unseen":["src/enrollment/discount-lookup.ts","src/enrollment/fee.service.ts"]}
+14000 {"kept":["fixtures/students.min.json","src/enrollment/discount.ts","src/enrollment/fee.service.ts"],"unseen":["src/enrollment/discount-lookup.ts"]}
+16000 {"kept":["fixtures/students.min.json","src/enrollment/discount.ts","src/enrollment/fee.service.ts"],"unseen":["src/enrollment/discount-lookup.ts"]}
+===== harness/S15/S15-merge.txt
+{"variant":"string","budget":8000,"ms":137,"estimate":100156,"withinBudget":false,"userChars":93,"userHead":true,"userTail":true,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"string","budget":16000,"ms":55,"estimate":100156,"withinBudget":false,"userChars":93,"userHead":true,"userTail":true,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"string","budget":128000,"ms":109,"estimate":127900,"withinBudget":true,"userChars":73986,"userHead":true,"userTail":true,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"parts","budget":8000,"ms":50,"estimate":100164,"withinBudget":false,"userChars":93,"userHead":true,"userTail":true,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"parts","budget":16000,"ms":52,"estimate":100164,"withinBudget":false,"userChars":93,"userHead":true,"userTail":true,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"parts","budget":128000,"ms":120,"estimate":125304,"withinBudget":true,"userChars":67007,"userHead":true,"userTail":true,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"emoji","budget":8000,"ms":23,"estimate":100179,"withinBudget":false,"userChars":92,"userHead":true,"userTail":true,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"emoji","budget":16000,"ms":23,"estimate":100179,"withinBudget":false,"userChars":92,"userHead":true,"userTail":true,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"emoji","budget":128000,"ms":24,"estimate":125992,"withinBudget":true,"userChars":11024,"userHead":true,"userTail":true,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"string-small","budget":8000,"ms":48,"estimate":7513,"withinBudget":true,"userChars":19251,"userHead":true,"userTail":true,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"string-small","budget":16000,"ms":50,"estimate":14682,"withinBudget":true,"userChars":38490,"userHead":true,"userTail":true,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"string-small","budget":128000,"ms":44,"estimate":74872,"withinBudget":true,"userChars":200060,"userHead":true,"userTail":true,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"parts-small","budget":8000,"ms":48,"estimate":7662,"withinBudget":true,"userChars":19629,"userHead":true,"userTail":true,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"parts-small","budget":16000,"ms":51,"estimate":14969,"withinBudget":true,"userChars":39245,"userHead":true,"userTail":true,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"parts-small","budget":128000,"ms":44,"estimate":74880,"withinBudget":true,"userChars":200060,"userHead":true,"userTail":true,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"emoji-small","budget":8000,"ms":20,"estimate":7497,"withinBudget":true,"userChars":3095,"userHead":true,"userTail":true,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"emoji-small","budget":16000,"ms":19,"estimate":14693,"withinBudget":true,"userChars":6179,"userHead":true,"userTail":true,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"emoji-small","budget":128000,"ms":19,"estimate":115423,"withinBudget":true,"userChars":49349,"userHead":true,"userTail":true,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+===== harness/S15/S15-base.txt
+{"variant":"string","budget":8000,"ms":141,"estimate":100159,"withinBudget":false,"userChars":92,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"string","budget":16000,"ms":49,"estimate":100159,"withinBudget":false,"userChars":92,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"string","budget":128000,"ms":48,"estimate":100524,"withinBudget":true,"userChars":512,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"parts","budget":8000,"ms":50,"estimate":100167,"withinBudget":false,"userChars":92,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"parts","budget":16000,"ms":49,"estimate":100167,"withinBudget":false,"userChars":92,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"parts","budget":128000,"ms":48,"estimate":100532,"withinBudget":true,"userChars":512,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"emoji","budget":8000,"ms":28,"estimate":100183,"withinBudget":false,"userChars":92,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"emoji","budget":16000,"ms":22,"estimate":100183,"withinBudget":false,"userChars":92,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"emoji","budget":128000,"ms":21,"estimate":100673,"withinBudget":true,"userChars":512,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"string-small","budget":8000,"ms":46,"estimate":530,"withinBudget":true,"userChars":512,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"string-small","budget":16000,"ms":45,"estimate":530,"withinBudget":true,"userChars":512,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"string-small","budget":128000,"ms":44,"estimate":74872,"withinBudget":true,"userChars":200060,"userHead":true,"userTail":true,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"parts-small","budget":8000,"ms":44,"estimate":538,"withinBudget":true,"userChars":512,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"parts-small","budget":16000,"ms":45,"estimate":538,"withinBudget":true,"userChars":512,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"parts-small","budget":128000,"ms":43,"estimate":74880,"withinBudget":true,"userChars":200060,"userHead":true,"userTail":true,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"emoji-small","budget":8000,"ms":19,"estimate":679,"withinBudget":true,"userChars":512,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"emoji-small","budget":16000,"ms":18,"estimate":679,"withinBudget":true,"userChars":512,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"emoji-small","budget":128000,"ms":18,"estimate":679,"withinBudget":true,"userChars":512,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+===== harness/S15/MUTANT-user-truncateText.txt
+{"variant":"string","budget":8000,"ms":133,"estimate":100159,"withinBudget":false,"userChars":92,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"string","budget":16000,"ms":54,"estimate":100159,"withinBudget":false,"userChars":92,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"string","budget":128000,"ms":108,"estimate":127899,"withinBudget":true,"userChars":73988,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"parts","budget":8000,"ms":51,"estimate":100167,"withinBudget":false,"userChars":92,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"parts","budget":16000,"ms":52,"estimate":100167,"withinBudget":false,"userChars":92,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"parts","budget":128000,"ms":118,"estimate":125306,"withinBudget":true,"userChars":67008,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"emoji","budget":8000,"ms":22,"estimate":100183,"withinBudget":false,"userChars":92,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"emoji","budget":16000,"ms":23,"estimate":100183,"withinBudget":false,"userChars":92,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"emoji","budget":128000,"ms":25,"estimate":126004,"withinBudget":true,"userChars":11017,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"string-small","budget":8000,"ms":47,"estimate":7513,"withinBudget":true,"userChars":19250,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"string-small","budget":16000,"ms":52,"estimate":14680,"withinBudget":true,"userChars":38489,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"string-small","budget":128000,"ms":45,"estimate":74872,"withinBudget":true,"userChars":200060,"userHead":true,"userTail":true,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"parts-small","budget":8000,"ms":48,"estimate":7661,"withinBudget":true,"userChars":19628,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"parts-small","budget":16000,"ms":51,"estimate":14970,"withinBudget":true,"userChars":39244,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"parts-small","budget":128000,"ms":44,"estimate":74880,"withinBudget":true,"userChars":200060,"userHead":true,"userTail":true,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"emoji-small","budget":8000,"ms":19,"estimate":7524,"withinBudget":true,"userChars":3095,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"emoji-small","budget":16000,"ms":20,"estimate":14720,"withinBudget":true,"userChars":6179,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
+{"variant":"emoji-small","budget":128000,"ms":20,"estimate":115449,"withinBudget":true,"userChars":49348,"userHead":true,"userTail":false,"toolCallInputEqual":true,"loneSurrogate":false,"msgs":3}
