@@ -1,0 +1,424 @@
+/* QA #2594 retest 3 — harness H.
+ * Real ValidatePrerequisitesStage -> real CodeBaseConfigService -> real
+ * CodeManagementService -> real PlatformIntegrationFactory -> real adapters
+ * (GitHub, GitLab, BitbucketService router -> Cloud / Data Center, Azure,
+ * Forgejo) -> real client libs (Octokit+retry+throttling, Gitbeaker +
+ * gitlabRequesterFn, Bitbucket SDK via safeFetch, axios, forgejo-ts) against
+ * local fake HTTP servers. Only HTTP answers are faked; DB lookups
+ * (integration / repo config / billing / parameters) are stubbed.
+ * Env: H_MODE=matrix|s5|s12, H_OUT=<json>, H_REAL_LOGGER=1 (S13).
+ */
+import * as http from 'node:http';
+import * as fs from 'node:fs';
+import axios from 'axios';
+import { encrypt } from '@libs/common/utils/crypto';
+import { PlatformType } from '@libs/core/domain/enums';
+import { ValidationErrorType } from '@libs/ee/shared/services/permissionValidation.service';
+import CodeBaseConfigService from '@libs/ee/codeBase/codeBaseConfig.service';
+import { CodeManagementService } from '@libs/platform/infrastructure/adapters/services/codeManagement.service';
+import { PlatformIntegrationFactory } from '@libs/platform/infrastructure/adapters/services/platformIntegration.factory';
+import { GithubService } from '@libs/platform/infrastructure/adapters/services/github/github.service';
+import { GitlabService } from '@libs/platform/infrastructure/adapters/services/gitlab.service';
+import { BitbucketService } from '@libs/platform/infrastructure/adapters/services/bitbucket.service';
+import { BitbucketCloudService } from '@libs/platform/infrastructure/adapters/services/bitbucket/bitbucket-cloud.service';
+import { BitbucketDataCenterService } from '@libs/platform/infrastructure/adapters/services/bitbucket/bitbucket-data-center.service';
+import { AzureReposService } from '@libs/platform/infrastructure/adapters/services/azureRepos/azureRepos.service';
+import { AzureReposRequestHelper } from '@libs/platform/infrastructure/adapters/services/azureRepos/azure-repos-request-helper';
+import { ForgejoService } from '@libs/platform/infrastructure/adapters/services/forgejo.service';
+import { ValidatePrerequisitesStage } from '@libs/code-review/pipeline/stages/validate-prerequisites.stage';
+import { CodeReviewPipelineContext } from '@libs/code-review/pipeline/context/code-review-pipeline.context';
+
+jest.setTimeout(120000);
+
+const MODE = process.env.H_MODE ?? 'matrix';
+const OUT = process.env.H_OUT ?? '/tmp/h.json';
+const TOKEN = 'qa-fake-token-2594';
+const YAML_FALSE = 'version: "1.3"\nshowStatusFeedback: false\n';
+const b64 = (s: string) => Buffer.from(s).toString('base64');
+
+type Phase = 'lookup' | 'read' | 'aux';
+type Prov = 'GITHUB' | 'GITLAB' | 'BITBUCKET' | 'BITBUCKET_DC' | 'AZURE_REPOS' | 'FORGEJO';
+const PROVIDERS: Prov[] = ['GITHUB', 'GITLAB', 'BITBUCKET', 'BITBUCKET_DC', 'AZURE_REPOS', 'FORGEJO'];
+
+// ---------------------------------------------------------------- fake servers
+const state: Record<string, { lookup: string; read: string; hits: string[]; auth: string[] }> = {};
+const ports: Record<string, number> = {};
+const servers: http.Server[] = [];
+
+const phaseOf = (prov: Prov, url: string): Phase => {
+    if (/\/contents\/|\/repository\/files\/|\/src\/|\/raw\/|\/items\?/.test(url)) return 'read';
+    if (/\/commits/.test(url)) return 'aux';
+    return 'lookup';
+};
+
+const okBody = (prov: Prov, phase: Phase, fileExists: boolean): { status: number; body: any; text?: boolean } => {
+    if (phase === 'aux') return { status: 200, body: { values: [{ hash: 'abc123' }] } };
+    if (phase === 'lookup') {
+        switch (prov) {
+            case 'GITHUB': return { status: 200, body: { default_branch: 'main', name: 'claude-athena' } };
+            case 'GITLAB': return { status: 200, body: { id: 1, default_branch: 'main' } };
+            case 'BITBUCKET': return { status: 200, body: { mainbranch: { name: 'main' } } };
+            case 'BITBUCKET_DC': return { status: 200, body: { displayId: 'main', id: 'refs/heads/main' } };
+            case 'AZURE_REPOS': return { status: 200, body: { defaultBranch: 'refs/heads/main' } };
+            case 'FORGEJO': return { status: 200, body: { default_branch: 'main' } };
+        }
+    }
+    if (!fileExists) return failBody(prov, '404');
+    switch (prov) {
+        case 'GITHUB': return { status: 200, body: { type: 'file', encoding: 'base64', content: b64(YAML_FALSE), name: 'kodus-config.yml', path: 'kodus-config.yml', sha: 's' } };
+        case 'GITLAB': return { status: 200, body: { file_name: 'kodus-config.yml', encoding: 'base64', content: b64(YAML_FALSE) } };
+        case 'BITBUCKET': return { status: 200, body: YAML_FALSE, text: true };
+        case 'BITBUCKET_DC': return { status: 200, body: YAML_FALSE, text: true };
+        case 'AZURE_REPOS': return { status: 200, body: { content: YAML_FALSE } };
+        case 'FORGEJO': return { status: 200, body: { type: 'file', encoding: 'base64', content: b64(YAML_FALSE), name: 'kodus-config.yml', path: 'kodus-config.yml' } };
+    }
+};
+
+const failBody = (prov: Prov, mode: string): { status: number; body: any; headers?: Record<string, string> } => {
+    const reset = String(Math.floor(Date.now() / 1000) + 600);
+    switch (mode) {
+        case '404': return { status: 404, body: { message: prov === 'GITLAB' ? '404 File Not Found' : 'Not Found' } };
+        case '401': return { status: 401, body: { message: 'Bad credentials' } };
+        case '403': return { status: 403, body: { message: 'Resource not accessible' } };
+        case '400': return { status: 400, body: { message: prov === 'AZURE_REPOS' ? 'TF401175: The version descriptor <Branch: main> could not be resolved to a version commit.' : 'Bad Request' } };
+        case '403rl': return { status: 403, body: { message: 'API rate limit exceeded' }, headers: { 'x-ratelimit-remaining': '0', 'x-ratelimit-limit': '5000', 'x-ratelimit-reset': reset } };
+        case '403ra': return { status: 403, body: { message: 'You have exceeded a secondary rate limit' }, headers: { 'retry-after': '1' } };
+        case '429': return { status: 429, body: { message: 'Too Many Requests' }, headers: { 'retry-after': '1' } };
+        default: return { status: Number(mode), body: { message: `upstream ${mode}` } };
+    }
+};
+
+const startServer = (prov: Prov) =>
+    new Promise<void>((resolve) => {
+        const srv = http.createServer((req, res) => {
+            const s = state[prov];
+            const phase = phaseOf(prov, req.url ?? '');
+            s.hits.push(`${phase} ${req.method} ${req.url}`);
+            const a = String(req.headers['authorization'] ?? req.headers['private-token'] ?? '');
+            s.auth.push(a);
+            const mode = phase === 'aux' ? 'ok' : (s as any)[phase];
+            if (mode === 'reset') {
+                req.socket.destroy();
+                return;
+            }
+            const r = mode === 'ok' || mode === 'nofile' ? okBody(prov, phase, mode === 'ok') : failBody(prov, mode);
+            res.writeHead(r.status, { 'content-type': (r as any).text ? 'text/plain' : 'application/json', ...((r as any).headers ?? {}) });
+            res.end((r as any).text ? r.body : JSON.stringify(r.body));
+        });
+        srv.listen(0, '127.0.0.1', () => {
+            ports[prov] = (srv.address() as any).port;
+            servers.push(srv);
+            resolve();
+        });
+    });
+
+// GitHub (api.github.com) and Bitbucket Cloud (api.bitbucket.org) keep their
+// cloud code paths: only the socket target is rewritten. Azure's axios base
+// (dev.azure.com) likewise.
+const realFetch = globalThis.fetch;
+const rewrite = (url: string): string =>
+    url
+        .replace('https://api.github.com', `http://127.0.0.1:${ports.GITHUB}`)
+        .replace('https://api.bitbucket.org', `http://127.0.0.1:${ports.BITBUCKET}`);
+
+// ---------------------------------------------------------------- wiring
+let cell: { prov: Prov; org: string; n: number } = { prov: 'GITHUB', org: 'o', n: 0 };
+const posts: any[] = [];
+const adapterLogs: any[] = [];
+const execStore = new Map<string, string>();
+
+const authFor = (prov: Prov) => {
+    const tok = encrypt(`${TOKEN}-${cell.n}`);
+    switch (prov) {
+        case 'GITHUB': return { authMode: 'token', authToken: tok, org: 'claude-org', authIntegrationId: `auth-row-${cell.n}`, authUpdatedAt: '2026-11-29T00:00:00.000Z' };
+        case 'GITLAB': return { authMode: 'token', accessToken: tok, host: `http://127.0.0.1:${ports.GITLAB}` };
+        case 'BITBUCKET': return { authMode: 'token', username: 'qa-user', appPassword: tok };
+        case 'BITBUCKET_DC': return { authMode: 'token', appPassword: tok, host: `http://127.0.0.1:${ports.BITBUCKET_DC}` };
+        case 'AZURE_REPOS': return { authMode: 'token', orgName: 'claude-org', token: tok };
+        case 'FORGEJO': return { authMode: 'token', accessToken: tok, host: `http://127.0.0.1:${ports.FORGEJO}` };
+    }
+};
+const platformOf = (p: Prov) => (p === 'BITBUCKET_DC' ? PlatformType.BITBUCKET : (p as PlatformType));
+const repoFor = (p: Prov) => ({ id: 'repo-1', name: p === 'FORGEJO' ? 'claude-org/claude-athena' : 'claude-athena' });
+
+const integrationService: any = {
+    getPlatformAuthDetails: async () => authFor(cell.prov),
+    findOne: async () => ({ platform: platformOf(cell.prov), authIntegration: { authDetails: authFor(cell.prov) } }),
+};
+const integrationConfigService: any = {
+    findOne: async () => ({ configValue: [{ id: 'repo-1', name: 'claude-athena', workspaceId: 'ws-1', project: { id: 'proj-1' }, organizationName: 'claude-org' }] }),
+};
+const cache = new Map<string, any>();
+const cacheService: any = {
+    getFromCache: async (k: string) => cache.get(k),
+    addToCache: async (k: string, v: any) => void cache.set(k, v),
+};
+const configService: any = { get: () => undefined };
+
+const recordingLogger = (name: string) => {
+    const push = (level: string) => (m: any) =>
+        adapterLogs.push({ adapter: name, level, message: m?.message, errName: m?.error?.name, errStatus: m?.error?.status ?? m?.error?.response?.status ?? m?.error?.cause?.response?.status });
+    return { warn: push('warn'), error: push('error'), log: () => undefined, info: () => undefined, debug: () => undefined, verbose: () => undefined };
+};
+
+const recordPosts = (svc: any, name: string) => {
+    for (const m of ['addReactionToPR', 'addReactionToComment', 'createIssueComment', 'createResponseToComment']) {
+        svc[m] = async (p: any) => {
+            posts.push({ adapter: name, method: m, reaction: p?.reaction, body: typeof p?.body === 'string' ? p.body.slice(0, 40) : undefined });
+            return { id: 1 };
+        };
+    }
+};
+
+const useRealLogger = process.env.H_REAL_LOGGER === '1';
+const withLogger = (svc: any, name: string) => {
+    svc.logger = useRealLogger ? jest.requireActual('@libs/core/log/logger').createLogger(name) : recordingLogger(name);
+    return svc;
+};
+
+const github = withLogger(new (GithubService as any)(integrationService, null, integrationConfigService, cacheService, configService), 'github');
+const gitlab = withLogger(new (GitlabService as any)(integrationService, integrationConfigService, null, configService, cacheService), 'gitlab');
+const bbCloud = withLogger(new (BitbucketCloudService as any)(integrationService, integrationConfigService, null, configService), 'bitbucket-cloud');
+bbCloud.getRepoById = async () => ({ id: 'repo-1', workspaceId: 'ws-1', name: 'claude-athena' });
+bbCloud.getWorkspaceFromRepository = async () => 'ws-1';
+const bbDc = withLogger(new (BitbucketDataCenterService as any)(integrationService, integrationConfigService, null, configService), 'bitbucket-dc');
+const bitbucket: any = new (BitbucketService as any)(bbCloud, bbDc, integrationService, integrationConfigService, null);
+const azure = withLogger(new (AzureReposService as any)(integrationService, integrationConfigService, null, new (AzureReposRequestHelper as any)(), configService), 'azure');
+const forgejo = withLogger(new (ForgejoService as any)(integrationService, integrationConfigService, null, configService), 'forgejo');
+for (const [s, n] of [[github, 'github'], [gitlab, 'gitlab'], [bitbucket, 'bitbucket'], [azure, 'azure'], [forgejo, 'forgejo']] as const) recordPosts(s, n);
+
+const factory = new PlatformIntegrationFactory();
+factory.registerCodeManagementService(PlatformType.GITHUB, github);
+factory.registerCodeManagementService(PlatformType.GITLAB, gitlab);
+factory.registerCodeManagementService(PlatformType.BITBUCKET, bitbucket);
+factory.registerCodeManagementService(PlatformType.AZURE_REPOS, azure);
+factory.registerCodeManagementService(PlatformType.FORGEJO, forgejo);
+const cms: any = new (CodeManagementService as any)(integrationService, factory);
+const cbcs: any = new (CodeBaseConfigService as any)(integrationService, integrationConfigService, null, null, null, null, cms, null, null, cacheService);
+
+const stageWarns: any[] = [];
+const parametersService: any = {
+    findByKey: async () => ({ configValue: { configs: {}, repositories: [{ id: 'repo-1', configs: { kodusConfigFileOverridesWebPreferences: true } }] } }),
+};
+const stage: any = new (ValidatePrerequisitesStage as any)(
+    {
+        validateExecutionPermissions: async () => ({ allowed: false, errorType: ValidationErrorType.USER_NOT_LICENSED }),
+        getBYOKConfig: async () => null,
+        resolveTaskSlot: async () => null,
+    },
+    { execute: async () => ({ shouldProceed: false, reason: 'AUTO_ASSIGN_DISABLED' }) },
+    { findByKey: async () => undefined },
+    { find: async () => [], countByAuthor: async () => 0 },
+    parametersService,
+    cms,
+    { emit: async () => undefined },
+    { shouldEmit: async () => true },
+    { resolve: async () => null },
+    { find: async () => [] },
+    { startTrial: async () => false, getAllUsersWithLicense: async () => [] },
+    cbcs,
+    { getChangedFilesMetadata: async () => [{ filename: 'src/a.ts' }] },
+    {
+        hasPullRequestExecutionWithDataKey: async (p: any) => execStore.has(`${cell.org}:${p.repositoryId}:${p.pullRequestNumber}:${p.key}`),
+    },
+);
+if (useRealLogger) {
+    stage.logger = jest.requireActual('@libs/core/log/logger').createLogger('ValidatePrerequisitesStage');
+} else {
+    const sl = stage.logger;
+    stage.logger = {
+        ...sl,
+        log: () => undefined,
+        error: (m: any) => stageWarns.push({ level: 'error', message: m?.message }),
+        warn: (m: any) => stageWarns.push({ level: 'warn', message: m?.message, errName: m?.error?.name, causeName: m?.error?.cause?.name, causeStatus: m?.error?.cause?.status ?? m?.error?.cause?.response?.status ?? m?.error?.cause?.cause?.response?.status, causeCode: m?.error?.cause?.code, meta: m?.metadata ? { org: m.metadata.organizationAndTeamData?.organizationId, team: m.metadata.organizationAndTeamData?.teamId, repositoryId: m.metadata.repositoryId, prNumber: m.metadata.prNumber } : undefined }),
+    };
+}
+
+const ctx = (prov: Prov): CodeReviewPipelineContext =>
+    ({
+        organizationAndTeamData: { organizationId: cell.org, teamId: 'team-1' },
+        repository: repoFor(prov),
+        pullRequest: { number: 42, state: 'open', locked: false },
+        userGitId: 'user-1',
+        platformType: platformOf(prov),
+        branch: 'feature/x',
+        teamAutomationId: 'automation-1',
+        origin: 'opened',
+        action: 'opened',
+        errors: [],
+        preparedFileContexts: [],
+        validSuggestions: [],
+        discardedSuggestions: [],
+        validSuggestionsByPR: [],
+        validCrossFileSuggestions: [],
+        pipelineMetadata: {},
+        statusInfo: { status: 'in_progress', message: 'started' },
+        pipelineVersion: '1.0.0',
+    }) as any;
+
+const journal: any[] = [];
+let N = 0;
+const seqN = new Map<string, number>();
+const runStage = async (prov: Prov, lookup: string, read: string, label: string, org?: string) => {
+    N += 1;
+    // A sequence (same org) keeps one credential, as a real org does: the
+    // GitHub content gate and the Bitbucket rate gate are keyed by it.
+    if (org && !seqN.has(org)) seqN.set(org, N);
+    cell = { prov, org: org ?? `org-${label}`, n: org ? seqN.get(org)! : N };
+    if (!org) cache.clear();
+    state[prov].lookup = lookup;
+    state[prov].read = read;
+    state[prov].hits = [];
+    state[prov].auth = [];
+    posts.length = 0;
+    adapterLogs.length = 0;
+    stageWarns.length = 0;
+    const t0 = Date.now();
+    let r: any;
+    let thrown: any;
+    try {
+        r = await stage.execute(ctx(prov));
+    } catch (e) {
+        thrown = e;
+    }
+    const held = stageWarns.find((w) => /Provider failed to read kodus-config.yml/.test(w.message ?? ''));
+    const noticePosted = posts.filter((p) => /createIssueComment|createResponseToComment/.test(p.method)).length;
+    const reaction = posts.filter((p) => /Reaction/.test(p.method)).length;
+    const outcome = noticePosted ? 'NOTICE' : held ? 'HELD' : 'SILENT';
+    if (r?.licenseNoticePostedAt) execStore.set(`${cell.org}:repo-1:42:licenseNoticePostedAt`, r.licenseNoticePostedAt);
+    const row = {
+        label, provider: prov, lookup, read, outcome, noticePosted, reaction,
+        licenseNoticePostedAt: r?.licenseNoticePostedAt ?? null,
+        status: r?.statusInfo?.status ?? null, thrown: thrown ? String(thrown?.message ?? thrown) : undefined,
+        heldWarn: held ?? null,
+        stageWarns: stageWarns.map((w) => w.message),
+        adapterLogs: [...adapterLogs],
+        serverHits: [...state[prov].hits],
+        authSent: state[prov].auth.some((a) => a.length > 0),
+        ms: Date.now() - t0,
+    };
+    journal.push(row);
+    return row;
+};
+
+beforeAll(async () => {
+    if (useRealLogger) {
+        // Same shape the Mongo exporter (observability_logs_ts) stores:
+        // sanitized metadata + error name/message/stack.
+        const { addLogProcessor } = jest.requireActual('@libs/core/log/logger');
+        const sink = process.env.H_PROC_OUT ?? '/tmp/h-proc.jsonl';
+        addLogProcessor((level: string, message: string, component: string, metadata: any, error: any) => {
+            let meta: string;
+            try { meta = JSON.stringify(metadata); } catch { meta = '[unserializable]'; }
+            fs.appendFileSync(sink, JSON.stringify({ level, message, component, metadata: meta, error: error ? { name: error.name, message: error.message, stack: error.stack } : undefined }) + '\n');
+        });
+    }
+    for (const p of PROVIDERS) {
+        state[p] = { lookup: 'ok', read: 'ok', hits: [], auth: [] };
+        await startServer(p);
+    }
+    (globalThis as any).fetch = (url: any, opts: any) =>
+        realFetch(typeof url === 'string' ? rewrite(url) : url instanceof URL ? rewrite(url.toString()) : url, opts);
+    const origCreate = axios.create.bind(axios);
+    jest.spyOn(axios, 'create').mockImplementation((cfg: any = {}) => {
+        if (typeof cfg.baseURL === 'string' && cfg.baseURL.startsWith('https://dev.azure.com')) {
+            cfg = { ...cfg, baseURL: cfg.baseURL.replace('https://dev.azure.com', `http://127.0.0.1:${ports.AZURE_REPOS}`) };
+        }
+        return origCreate(cfg);
+    });
+});
+afterAll(async () => {
+    fs.writeFileSync(OUT, JSON.stringify(journal, null, 1));
+    (globalThis as any).fetch = realFetch;
+    for (const s of servers) s.close();
+});
+
+const TRANSIENT = ['500', '502', '503', '429', '403rl', '403ra', 'reset'];
+const LASTING = ['404', '401', '403', '400'];
+
+if (MODE === 'matrix') {
+    describe('S2/S3/S4/S6/S7 matrix', () => {
+        for (const prov of PROVIDERS) {
+            it(`${prov} baseline: file present says false`, () => runStage(prov, 'ok', 'ok', `${prov}-baseline-ok`));
+            it(`${prov} baseline: no file (404)`, () => runStage(prov, 'ok', 'nofile', `${prov}-baseline-nofile`));
+            for (const m of [...TRANSIENT, ...LASTING]) {
+                it(`${prov} read ${m}`, () => runStage(prov, 'ok', m, `${prov}-read-${m}`));
+                it(`${prov} lookup ${m}`, () => runStage(prov, m, 'ok', `${prov}-lookup-${m}`));
+            }
+        }
+        it('S7 GitHub content rate gate open, then a read that would succeed', async () => {
+            const org = 'org-S7';
+            cache.clear();
+            await runStage('GITHUB', 'ok', '403rl', 'S7-arm-gate', org);
+            await runStage('GITHUB', 'ok', 'ok', 'S7-gate-open-read-ok', org);
+        });
+    });
+}
+
+if (MODE === 's5') {
+    describe('S5 held run leaves no state; later runs read again', () => {
+        for (const prov of PROVIDERS) {
+            it(`${prov} sequence 502 -> file false -> removed -> removed`, async () => {
+                const org = `org-S5-${prov}`;
+                cache.clear();
+                await runStage(prov, 'ok', '502', `S5-${prov}-run1-read502`, org);
+                await runStage(prov, 'ok', 'ok', `S5-${prov}-run2-file-false`, org);
+                await runStage(prov, 'ok', 'nofile', `S5-${prov}-run3-file-removed`, org);
+                await runStage(prov, 'ok', 'nofile', `S5-${prov}-run4-file-removed`, org);
+            });
+        }
+    });
+}
+
+if (MODE === 's12') {
+    describe('S12 flag-off callers unchanged', () => {
+        for (const prov of PROVIDERS) {
+            for (const m of ['502', '429', 'ok', 'nofile']) {
+                it(`${prov} no flag, read ${m}`, async () => {
+                    N += 1;
+                    cell = { prov, org: `org-S12-${prov}-${m}`, n: N };
+                    cache.clear();
+                    state[prov].lookup = 'ok';
+                    state[prov].read = m;
+                    const row: any = { label: `S12-${prov}-${m}`, provider: prov, read: m };
+                    try {
+                        const r = await cms.getRepositoryContentFile({
+                            organizationAndTeamData: { organizationId: cell.org, teamId: 'team-1' },
+                            repository: repoFor(prov),
+                            file: { filename: 'kodus-config.yml' },
+                            pullRequest: { head: { ref: 'main' }, base: { ref: 'main' } },
+                        });
+                        row.contentFile = r ? (r.data?.content ? 'content' : 'empty') : String(r);
+                    } catch (e: any) {
+                        row.contentFile = `THROWS ${e?.name}:${e?.status ?? e?.response?.status ?? ''}`;
+                    }
+                    try {
+                        const f = await cbcs.getKodusConfigFile({
+                            organizationAndTeamData: { organizationId: cell.org, teamId: 'team-1' },
+                            repository: repoFor(prov),
+                            overrideConfig: true,
+                            tolerateReviewSettingsErrors: true,
+                        });
+                        row.kodusConfigFile = f === undefined ? 'undefined' : `file showStatusFeedback=${f?.showStatusFeedback}`;
+                    } catch (e: any) {
+                        row.kodusConfigFile = `THROWS ${e?.name}`;
+                    }
+                    journal.push(row);
+                });
+            }
+        }
+        it('classifier on real Gitbeaker error classes', async () => {
+            const ru = await import('@gitbeaker/requester-utils');
+            const mk = (C: any, ...a: any[]) => { try { return new C(...a); } catch { return undefined; } };
+            const out: any = {};
+            let classify: any;
+            try { classify = require('@libs/platform/infrastructure/adapters/services/transient-provider-error').isTransientProviderError; } catch { classify = () => 'no classifier at this commit'; }
+            for (const n of ['GitbeakerRetryError', 'GitbeakerTimeoutError', 'GitbeakerRequestError']) {
+                const C = (ru as any)[n];
+                const e = C ? mk(C, 'x') : undefined;
+                out[n] = e ? { name: e.name, transient: classify(e) } : 'class not exported';
+            }
+            journal.push({ label: 'S6-classifier-gitbeaker-classes', out });
+        });
+    });
+}
