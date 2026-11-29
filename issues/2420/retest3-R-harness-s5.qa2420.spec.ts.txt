@@ -59,7 +59,7 @@ it('S5: every QA PR-level rule record, repeat model failing', async () => {
 });
 
 const RULE = 'qa2420-B';
-const LINK = '\n\nKody rule violation: [QA2420 no Console.WriteLine](https://qa.web.kodus.io/settings/code-review/t/kody-rules/qa2420-B?teamId=t)';
+const LINK = '\n\nKody rule violation: [QA2420 no Console.WriteLine](https://qa.web.kodus.io/settings/code-review/<repo>/kody-rules/qa2420-B?teamId=t)';
 const fileRec = (over: any) => ({ id: over.id ?? 'f1', label: 'kody_rules', brokenKodyRulesIds: [RULE], relevantFile: 'qa2420/CheckinReport.cs', relevantLinesStart: 17, relevantLinesEnd: 17, suggestionContent: 'Use ILogger instead.' + LINK, deliveryStatus: 'sent', createdAt: '2026-11-28T00:00:00Z', comment: { id: 11 }, implementationStatus: 'not_implemented', ...over });
 const lined = (text: string, over: any = {}) => ({ label: 'kody_rules', brokenKodyRulesIds: [RULE], relevantFile: 'qa2420/CheckinReport.cs', relevantLinesStart: 17, relevantLinesEnd: 17, suggestionContent: text, existingCode: 'Console.WriteLine("checkin");', ...over });
 const S9: Array<{ id: string; files?: any[]; pr?: any[]; findings: any[]; expect: string[] }> = [
