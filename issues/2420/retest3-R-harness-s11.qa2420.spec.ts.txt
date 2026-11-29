@@ -1,0 +1,183 @@
+/* QA #2420 retest 3, S11 (F1): REAL ExecuteCliReviewUseCase builds the CLI
+ * context (pipeline executor spied to capture it, as in the PR's spec), REAL
+ * buildOrchestratorInput, then the REAL KodyRulesAgentProvider.execute with
+ * a file-scoped title rule E and a PR-scoped title rule T. The LLM boundary
+ * (runStructuredReviewCall) records every shard prompt and answers no
+ * violation. createMocks copied verbatim from the spec (identical at M and P). */
+import * as fs from 'fs';
+import { ExecuteCliReviewUseCase } from '../execute-cli-review.use-case';
+import { KodyRulesScope, KodyRulesStatus } from '@libs/kodyRules/domain/interfaces/kodyRules.interface';
+import { buildOrchestratorInput } from '@libs/code-review/pipeline/stages/build-orchestrator-input';
+import { KodyRulesAgentProvider } from '@libs/code-review/infrastructure/agents/providers/kody-rules-agent.provider';
+import { runStructuredReviewCall } from '@libs/llm/structured-review-call';
+import { PlatformType } from '@libs/core/domain/enums/platform-type.enum';
+import { resolveKodyLearningSettings } from '@libs/common/utils/kody-rules/kody-learning-settings';
+jest.mock('@libs/llm/structured-review-call', () => ({ runStructuredReviewCall: jest.fn() }));
+
+/**
+ * We test the private helpers via the public execute() path and
+ * via direct access using (useCase as any) for unit-level coverage.
+ */
+
+// ---------------------------------------------------------------------------
+// Helpers & Mocks
+// ---------------------------------------------------------------------------
+
+function createMocks() {
+    const converter = {
+        convertToFileChanges: jest.fn().mockReturnValue([
+            {
+                filename: 'src/index.ts',
+                patch: '+ hello',
+                status: 'modified',
+                additions: 1,
+                deletions: 0,
+                changes: 1,
+                sha: 'abc',
+            },
+        ]),
+    };
+
+    const pipelineStrategy = {
+        configureStages: jest.fn().mockReturnValue([]),
+        getPipelineName: jest.fn().mockReturnValue('CliReviewPipeline'),
+    };
+
+    const parametersService = {
+        findByKey: jest.fn(),
+    };
+
+    const automationExecutionService = {
+        create: jest
+            .fn()
+            .mockResolvedValue({ uuid: 'exec-1', dataExecution: {} }),
+        update: jest.fn().mockResolvedValue(undefined),
+    };
+
+    const teamAutomationService = {
+        find: jest.fn().mockResolvedValue([{ uuid: 'ta-1' }]),
+    };
+
+    const kodyRulesService = {
+        findLiveRulesByOrganizationId: jest.fn().mockResolvedValue(null),
+        // Default: nothing to reconcile (returns null → caller keeps loaded rules).
+        syncRulesWithPlanLimit: jest.fn().mockResolvedValue(null),
+    };
+
+    const kodyRulesValidationService = {
+        filterKodyRules: jest.fn().mockReturnValue({
+            standardRules: [],
+            memoryRules: [],
+        }),
+    };
+
+    const pipelineObserver = {
+        onPipelineStart: jest.fn().mockResolvedValue(undefined),
+        onPipelineFinish: jest.fn().mockResolvedValue(undefined),
+        onStageStart: jest.fn().mockResolvedValue(undefined),
+        onStageFinish: jest.fn().mockResolvedValue(undefined),
+        onStageError: jest.fn().mockResolvedValue(undefined),
+        onStageSkipped: jest.fn().mockResolvedValue(undefined),
+    };
+
+    const codeManagementService = {
+        getTypeIntegration: jest.fn().mockResolvedValue(null),
+        getDefaultBranch: jest.fn().mockResolvedValue('develop'),
+    };
+
+    // Default: what the stored global and repository levels say, i.e. no
+    // directory override and no kodus-config.yml.
+    const licenseService = {
+        validateOrganizationLicense: jest.fn().mockResolvedValue({
+            valid: true,
+            subscriptionStatus: 'active',
+            planType: 'teams_byok_monthly',
+        }),
+    };
+
+    const codeBaseConfigService = {
+        getMergedCodeReviewConfigs: jest
+            .fn()
+            .mockImplementation(async (_org, repository, parameter) =>
+                resolveKodyLearningSettings(parameter, repository.id),
+            ),
+    };
+
+    const useCase = new ExecuteCliReviewUseCase(
+        converter as any,
+        pipelineStrategy as any,
+        codeManagementService as any,
+        parametersService as any,
+        automationExecutionService as any,
+        teamAutomationService as any,
+        kodyRulesService as any,
+        kodyRulesValidationService as any,
+        pipelineObserver as any,
+        codeBaseConfigService as any,
+        licenseService as any,
+    );
+
+    return {
+        useCase,
+        licenseService,
+        codeManagementService,
+        codeBaseConfigService,
+        converter,
+        pipelineStrategy,
+        parametersService,
+        automationExecutionService,
+        teamAutomationService,
+        kodyRulesService,
+        kodyRulesValidationService,
+        pipelineObserver,
+    };
+}
+
+function makeRule(overrides: Record<string, any> = {}) {
+    return {
+        uuid: 'rule-1',
+        title: 'Test Rule',
+        rule: 'Do not use var',
+        status: KodyRulesStatus.ACTIVE,
+        severity: 'high',
+        repositoryId: 'global',
+        ...overrides,
+    };
+}
+
+// ---------------------------------------------------------------------------
+// Tests: resolveRepositoryFromRemote
+// ---------------------------------------------------------------------------
+
+
+it('S11: CLI context -> Kody Rules shard prompts', async () => {
+    const { useCase, parametersService } = createMocks();
+    parametersService.findByKey.mockResolvedValue(null);
+    let captured: any;
+    const spy = jest.spyOn(require('@libs/core/infrastructure/pipeline/services/pipeline-executor.service').PipelineExecutor.prototype, 'execute')
+        .mockImplementation(async (context: any) => { captured = context; return { cliResponse: { summary: 'ok', issues: [], filesAnalyzed: 1, duration: 1 } }; });
+    try {
+        await useCase.execute({ organizationAndTeamData: { organizationId: 'org-1', teamId: 'team-1' }, input: { diff: 'diff --git a/qa2420/CheckinReport.cs b/qa2420/CheckinReport.cs\nnew file mode 100644\n--- /dev/null\n+++ b/qa2420/CheckinReport.cs\n@@ -0,0 +1,2 @@\n+using System;\n+Console.WriteLine("x");\n' } } as any);
+    } finally { spy.mockRestore(); }
+    const input = buildOrchestratorInput(captured, { changedFiles: captured.changedFiles, prNumber: 0, repositoryId: captured.repository.id, adaptiveProfile: {} } as any);
+    const prompts: Array<{ runName: string; file?: string; user: string }> = [];
+    (runStructuredReviewCall as jest.Mock).mockImplementation(async (p: any) => { prompts.push({ runName: p.runName, file: p.attrs?.file, user: p.user }); return { violations: [] }; });
+    const provider = new KodyRulesAgentProvider({ resolveTaskSlot: jest.fn(async () => undefined) } as any, {} as any);
+    (provider as any).shardLogger = { log() {}, warn() {}, error() {}, debug() {} };
+    await provider.execute({
+        ...input,
+        kodyRules: [
+            { uuid: 'qa2420-E', title: 'QA2420 clear scoped PR title (file scope)', rule: 'The PR title must start with [qa2420-file].', scope: KodyRulesScope.FILE, status: KodyRulesStatus.ACTIVE, severity: 'high', path: '**' },
+            { uuid: 'qa2420-T', title: 'QA2420 PR title prefix', rule: 'The PR title must start with [qa2420].', scope: KodyRulesScope.PULL_REQUEST, status: KodyRulesStatus.ACTIVE, severity: 'high', path: '' },
+        ],
+    } as any);
+    const rec = {
+        tree: process.env.QA_TREE,
+        contextTitle: captured.pullRequest?.title,
+        agentInputPrTitle: input.prTitle,
+        agentInputPrBody: input.prBody ?? null,
+        changedFiles: (input.changedFiles ?? []).map((f: any) => f.filename),
+        shards: prompts.map((p) => ({ runName: p.runName, file: p.file ?? null, prBlock: (p.user.match(/<PR title=[^\n]*>/) || [null])[0], hasDescriptionLine: /\nDescription: /.test(p.user), mentionsCliReview: /CLI Review/.test(p.user) })),
+    };
+    fs.writeFileSync(`${process.env.QA_OUTDIR}/s11-${process.env.QA_TREE}.json`, JSON.stringify({ ...rec, prompts }, null, 2));
+});
