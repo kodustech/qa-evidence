@@ -103,7 +103,7 @@ notices: 0 · reactions: ['eyes']
 - 2026-11-29T21:32:13.932Z warn User not licensed but company has licenses
 - 2026-11-29T21:32:56.731Z warn User not licensed but company has licenses
 - 2026-11-29T21:33:20.638Z warn User not licensed but company has licenses
-- 2026-11-29T21:34:01.030Z info Auto-assigning license to user 1249745
+- 2026-11-29T21:34:01.030Z info Auto-assigning license to user <gitlab-user-id>
 - 2026-11-29T21:34:01.145Z info Proceeding with review after auto-assign check: ASSIGNED
 
 ### bitbucket
