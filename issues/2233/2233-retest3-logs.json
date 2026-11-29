@@ -1,0 +1,76 @@
+{
+ "note": "QA observability_logs_ts, after the 16:17Z restart (main ef7f4ca97). Org ids masked.",
+ "lines": {
+  "R1 (GitHub 24k)": [
+   "2026-11-29T19:22:29.429Z [AGENT] adaptive-fit profile=compact window=24000 model=openai_compatible:opencode_go/deepseek-v4.1-flash",
+   "2026-11-29T19:22:29.442Z [AGENT] kodus-generalist-review-agent context window: 24000 tokens for openai_compatible:opencode_go/deepseek-v4.1-flash",
+   "2026-11-29T19:25:26.882Z [ENRICH] src/enrollment/discount.ts:1 not enriched: its cited code does not fit the model window",
+   "2026-11-29T19:25:36.626Z [ENRICH] PR#51: enriched 4, failed 1, skipped 0",
+   "2026-11-29T19:26:01.002Z Generating PR summary in 2 chunks for PR#51"
+  ],
+  "R3 (GitLab local/qwen-coder, no maxInputTokens)": [
+   "2026-11-29T19:23:48.628Z [AGENT] kodus-generalist-review-agent context window: 128000 tokens for openai_compatible:local/qwen-coder",
+   "2026-11-29T19:34:55.773Z [ENRICH] PR#39: enriched 3, failed 0, skipped 0",
+   "2026-11-29T19:35:10.307Z Generating PR summary in 3 chunks for PR#39"
+  ],
+  "R2 (GitHub primary 1M failing, fallback 24k)": [
+   "2026-11-29T20:22:58.239Z [AGENT] adaptive-fit profile=compact window=24000 model=openai_compatible:opencode_go/deepseek-v4.1-flash",
+   "2026-11-29T20:22:58.249Z [AGENT] kodus-generalist-review-agent context window: 24000 tokens for openai_compatible:opencode_go/deepseek-v4.1-flash (its fallback's, the smaller)",
+   "2026-11-29T20:24:42.232Z [LLM-ERROR] [model-failover] code-review-generalist-verify: \"opencode_go/deepseek-v4.1-flash\" failed (TRANSIENT); cascading to fallback \"local/fallback-24k\"",
+   "2026-11-29T20:25:31.604Z [LLM-ERROR] [model-failover] code-review-enrich: ... cascading to fallback \"local/fallback-24k\"",
+   "2026-11-29T20:26:14.002Z [LLM-ERROR] [model-failover] generateSummaryPR: ... cascading to fallback \"local/fallback-24k\""
+  ],
+  "S14 skip (maxInputTokens 6000)": [
+   "run skipped/too_large_for_model; reply in s14 below; no proxy request between 20:21:03Z and the restore"
+  ]
+ },
+ "s17_enrich_warn_docs": [
+  {
+   "t": "2026-11-29T19:25:26.882Z",
+   "level": "warn",
+   "component": "EnrichContent",
+   "message": "[ENRICH] src/enrollment/discount.ts:1 not enriched: its cited code does not fit the model window",
+   "metadata": {
+    "component": "EnrichContent",
+    "level": "warn",
+    "organizationId": "<org-github>",
+    "teamId": "<team-github>",
+    "tenantId": "<org-github>"
+   }
+  },
+  {
+   "t": "2026-11-29T20:25:30.779Z",
+   "level": "warn",
+   "component": "EnrichContent",
+   "message": "[ENRICH] src/grades/grades-table.ts:2 not enriched: its cited code does not fit the model window",
+   "metadata": {
+    "component": "EnrichContent",
+    "level": "warn",
+    "organizationId": "<org-github>",
+    "teamId": "<team-github>",
+    "tenantId": "<org-github>"
+   }
+  }
+ ],
+ "s16_error_level_count": 0,
+ "s16_warn_groups": [
+  "<org-github> warn 4 20:23:37 [LLM-ERROR] [model-failover] code-review-generalist-verify: \"opencode_go/deepseek-v4.1-flash\" failed (TRANSIEN",
+  "<org-github> warn 4 20:25:54 [LLM-ERROR] [model-failover] SuggestionLLMValidator::checkSuggestionSimplicity: \"opencode_go/deepseek-v4.1-fla",
+  "<org-github> warn 3 20:25:31 [LLM-ERROR] [model-failover] code-review-enrich: \"opencode_go/deepseek-v4.1-flash\" failed (TRANSIENT); cascadi",
+  "<org-gitlab> warn 2 19:22:37 BYOK save: refused to reuse a stored key across endpoints",
+  "<org-github> warn 2 20:23:13 [LLM-ERROR] [model-failover] code-review-generalist: \"opencode_go/deepseek-v4.1-flash\" failed (TRANSIENT); cas",
+  "<org-github> warn 2 19:22:03 BYOK save: refused to reuse a stored key across endpoints",
+  "<org-github> warn 1 19:25:26 [ENRICH] src/enrollment/discount.ts:1 not enriched: its cited code does not fit the model window",
+  "<org-github> warn 1 20:26:12 No valid suggestions to aggregate for PR#52",
+  "<org-github> warn 1 20:25:14 [LLM-ERROR] [model-failover] severity-classifier: \"opencode_go/deepseek-v4.1-flash\" failed (TRANSIENT); cascad",
+  "<org-github> warn 1 19:26:00 No valid suggestions to aggregate for PR#51",
+  "<org-gitlab> warn 1 19:35:09 No valid suggestions to aggregate for PR#39",
+  "<org-github> warn 1 20:14:25 [BUSINESS-LOGIC] Could not judge Task in the command (analyzer_failure)",
+  "<org-github> warn 1 20:25:35 [LLM-ERROR] [model-failover] suggestion-formatter: \"opencode_go/deepseek-v4.1-flash\" failed (TRANSIENT); casca",
+  "<org-gitlab> warn 1 19:26:02 [LLM_ENVELOPE] [DONE-TOOL] FindingsOutput failed Zod validation, falling back to text parsing",
+  "<org-github> warn 1 20:25:30 [ENRICH] src/grades/grades-table.ts:2 not enriched: its cited code does not fit the model window",
+  "<org-github> warn 1 20:25:09 [LLM-ERROR] [model-failover] code-review-dedup: \"opencode_go/deepseek-v4.1-flash\" failed (TRANSIENT); cascadin",
+  "<org-github> warn 1 20:14:25 [LLM-ERROR] businessRulesAnalyzer: \"opencode_go/deepseek-v4.1-flash\" failed (TRANSIENT) \u2014 Failed after 4 attem",
+  "<org-github> warn 1 20:26:14 [LLM-ERROR] [model-failover] generateSummaryPR: \"opencode_go/deepseek-v4.1-flash\" failed (TRANSIENT); cascadin"
+ ]
+}
