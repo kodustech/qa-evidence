@@ -1,0 +1,302 @@
+===== harness/S2/s2-enrich.ts
+// S2: real enrichOneShot (merge vs base); only the model is stubbed (mock.ts records each request).
+const warns: any[] = [];
+const lg = require('@libs/core/log/logger');
+const origCreate = lg.createLogger;
+lg.createLogger = (c: string) => { const l = origCreate(c); return new Proxy(l, { get(t: any, p) { if (p === 'warn') return (x: any) => { warns.push(x); }; return t[p]; } }); };
+import { install, requests, text, tok } from '../mock';
+const mi = require('@libs/llm/model-invocation');
+const seen: any[] = [];
+install((opts) => { seen.push({ maxOutputTokens: opts.maxOutputTokens, body: JSON.stringify(opts.prompt) }); return text(JSON.stringify({ title: 'Fix sibling check', fixStatus: 'local', improvedCode: 'if (siblings === 0) {' })); });
+const ec = require('@libs/code-review/infrastructure/agents/engine/enrich-content');
+
+const LONG = 'export const TABLE = "' + 'a7Zq'.repeat(20_000) + '";'; // ~80k chars, one line
+const normal = (n: number, tag: string) => Array.from({ length: n }, (_, i) => `${i + 1}: const ${tag}${i} = computeFee(student${i}, siblings${i % 7}, rate${i % 13});`).join('\n');
+const emojiLine = 'x' + '😀'.repeat(3000);
+const base24 = { provider: 'openai_compatible', apiKey: 'x', model: 'opencode_go/deepseek-v4.1-flash', maxInputTokens: 24_000, reasoningEffort: 'low' } as any;
+const finding = (code: string) => ({ label: 'bug', relevantFile: 'src/enrollment/discount.ts', relevantLinesStart: 3, relevantLinesEnd: 3, suggestionContent: 'The assignment `siblings = 0` always resets the count.' });
+const cases: Record<string, { slot: any; input: any }> = {
+  a_cited80k: { slot: base24, input: { finding: finding(''), existingCode: LONG, language: 'ts', fileWindow: `1: ${LONG}\n2: \n3: if (siblings = 0) {`, filePatch: `+${LONG}\n+\n+if (siblings = 0) {` } },
+  b_80kInWindowDiff: { slot: base24, input: { finding: finding(''), existingCode: 'if (siblings = 0) {', language: 'ts', fileWindow: `1: ${LONG}\n2: \n3: if (siblings = 0) {`, filePatch: `+${LONG}\n+\n+if (siblings = 0) {` } },
+  c_dropDiff: { slot: base24, input: { finding: finding(''), existingCode: 'if (siblings = 0) {', language: 'ts', fileWindow: normal(250, 'w'), filePatch: normal(900, 'p') } },
+  d_dropBoth: { slot: base24, input: { finding: finding(''), existingCode: 'if (siblings = 0) {', language: 'ts', fileWindow: normal(1000, 'w'), filePatch: normal(900, 'p') } },
+  e_emoji: { slot: base24, input: { finding: finding(''), existingCode: 'if (siblings = 0) {', language: 'ts', fileWindow: `1: ${emojiLine}\n3: if (siblings = 0) {`, filePatch: `+${emojiLine}` } },
+  f1_out4000: { slot: { ...base24, maxOutputTokens: 4000 }, input: { finding: finding(''), existingCode: 'if (siblings = 0) {', language: 'ts', fileWindow: normal(250, 'w'), filePatch: normal(600, 'p') } },
+  f2_fallback16k: { slot: { ...base24, fallback: { ...base24, model: 'local/fallback-16k', maxInputTokens: 16_000 } }, input: { finding: finding(''), existingCode: 'if (siblings = 0) {', language: 'ts', fileWindow: normal(250, 'w'), filePatch: normal(600, 'p') } },
+};
+const lone = (s: string) => /[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/.test(s);
+(async () => {
+  const only = process.argv[2];
+  for (const [name, c] of Object.entries(cases)) {
+    if (only && name !== only) continue;
+    const n0 = requests.length; const w0 = warns.length;
+    let res: any; let err: any;
+    try { res = await ec.enrichOneShot(c.input, { byokConfig: c.slot, organizationId: 'org-test', attrs: { teamId: 'team-test', prNumber: 1 } }); } catch (e: any) { err = e.message; }
+    const calls = requests.slice(n0); const s = seen.slice(n0);
+    const window = Math.min(c.slot.maxInputTokens, c.slot.fallback?.maxInputTokens ?? Infinity);
+    const sw = require('@libs/llm/slot-window'); const src = require('@libs/llm/structured-review-call');
+    let room: any; try { room = Math.floor(0.9 * await sw.slotInputRoom(c.slot, async (m: any) => (await src.structuredCallAnswerTokens(m)) ?? Math.ceil(sw.slotContextWindow(m) * 0.25))); } catch (e: any) { room = 'n/a:' + e.message; }
+    let answers: any; try { answers = await src.structuredCallAnswerTokens(c.slot); } catch { answers = 'n/a'; }
+    const row: any = { case: name, window, room, declaredAnswer: answers, calls: calls.length, result: res ? res.fixStatus : res === null ? 'null' : undefined, err, warn: warns.slice(w0).map((w) => ({ message: w.message, metadata: w.metadata })) };
+    if (calls.length) {
+      const body = s[0].body; let decoded = ''; try { decoded = JSON.parse(body).map((m: any) => typeof m.content === 'string' ? m.content : m.content.map((p: any) => p.text ?? '').join('')).join('\n'); } catch { decoded = body; }
+      Object.assign(row, { rawTextTokens: tok(decoded), promptTokensJson: calls[0].promptTokens, maxOutputTokens: s[0].maxOutputTokens, rawWithinRoom: typeof room === 'number' ? tok(decoded) <= room : 'n/a', jsonPlusAnswerWithinWindow: calls[0].promptTokens + (answers ?? Math.ceil(window*0.25)) <= window, lineCut: decoded.includes('(line cut:'), leftOutCount: (decoded.match(/\(left out: too large for the model window\)/g) || []).length, loneSurrogate: lone(decoded), citedKept: decoded.includes('if (siblings = 0) {') });
+    }
+    console.log(JSON.stringify(row));
+  }
+  process.exit(0);
+})();
+===== harness/S5/s5-chat.ts
+// S5: the real ConversationAgentProvider.execute (merge vs base). Stubbed: the model (records each request, incl. tools
+// and maxOutputTokens), the slot resolver, the parameters service, the conversation store, and connectMcp (26 MCP-like
+// tools with realistic JSON schemas, so the tool list costs what it costs on QA).
+import { requests, tok, text, toolCall } from '../mock';
+import { MockLanguageModelV3 } from 'ai/test';
+import { jsonSchema, tool } from 'ai';
+const mi = require('@libs/llm/model-invocation');
+const realResolve = mi.resolveModelConfig;
+const seen: any[] = []; let resolveErr: any;
+let responder: (n: number, opts: any) => any = () => text('ok');
+let callN = 0;
+const model = new MockLanguageModelV3({ doGenerate: (async (opts: any) => {
+  callN++;
+  const body = JSON.stringify(opts.prompt);
+  const r = { promptTokens: tok(opts.prompt), requestTokens: tok({ prompt: opts.prompt, tools: opts.tools }), nTools: (opts.tools ?? []).length, toolTokens: tok(opts.tools ?? []), maxOutputTokens: opts.maxOutputTokens, body };
+  seen.push(r);
+  const out = responder(callN, opts);
+  const fr = out.content.some((c: any) => c.type === 'tool-call') ? 'tool-calls' : 'stop';
+  return { finishReason: { unified: fr, raw: fr }, usage: { inputTokens: { total: r.promptTokens, noCache: r.promptTokens, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 5, text: 5, reasoning: 0 } }, warnings: [], ...out };
+}) as any });
+mi.resolveModelConfig = (slot: any, o: any) => { let base: any = {}; try { base = realResolve(slot, o); } catch (e: any) { base = { callOptions: require('@libs/llm/slot-call-options').resolveSlotCallOptions(slot), providerOptions: {} }; resolveErr = e.message; } return { ...base, model, modelName: 'mock', usageIdentity: {} }; };
+const { ConversationAgentProvider } = require('@libs/agents/infrastructure/services/agents/conversation/conversationAgent');
+
+// 26 MCP-like tools: names/descriptions/schemas in the shape of Kodus MCP + integrations.
+function mcpTools() {
+  const names = ['KODUS_FIND_MEMORIES','KODUS_CREATE_MEMORY','KODUS_UPDATE_MEMORY','KODUS_DELETE_MEMORY','KODUS_GET_PULL_REQUEST','KODUS_GET_PULL_REQUEST_DIFF','KODUS_LIST_PULL_REQUESTS','KODUS_GET_REPOSITORY_FILES','KODUS_GET_FILE_CONTENT','KODUS_LIST_COMMITS','KODUS_CREATE_KODY_RULE','KODUS_UPDATE_KODY_RULE','KODUS_LIST_KODY_RULES','KODUS_GET_KODY_RULE','KODUS_UPDATE_SUGGESTION','KODUS_GET_SUGGESTION','KODUS_LIST_SUGGESTIONS','KODUS_GET_CODE_REVIEW_CONFIG','KODUS_UPDATE_CODE_REVIEW_CONFIG','KODUS_LIST_REPOSITORIES','JIRA_GET_ISSUE','JIRA_SEARCH_ISSUES','JIRA_CREATE_ISSUE','LINEAR_GET_ISSUE','LINEAR_SEARCH_ISSUES','LINEAR_CREATE_ISSUE'];
+  const t: Record<string, any> = {};
+  for (const n of names) {
+    const props: any = {};
+    for (const p of ['organizationId','teamId','repositoryId','pullRequestNumber','filePath','query','limit','ruleId','title','content','severity','scope','status'].slice(0, Number(process.env.NPROPS ?? 13))) props[p] = { type: p === 'limit' || p === 'pullRequestNumber' ? 'number' : 'string', description: `The ${p} to use for ${n.toLowerCase().replace(/_/g, ' ')}; required when the call targets a specific ${p.replace(/Id$/, '')}.` };
+    t[n] = tool({ description: `${n.replace(/_/g, ' ').toLowerCase()}: ` + 'Use this tool when the developer asks for it or when the answer depends on data only this integration holds. It returns JSON. Never call it for greetings. '.repeat(Number(process.env.DESCREP ?? 2)), inputSchema: jsonSchema({ type: 'object', properties: props, required: ['organizationId', 'teamId'] }) as any, execute: async () => ({ ok: true }) });
+  }
+  return t;
+}
+const big = (n: number, tag: string) => Array.from({ length: Math.ceil(n / 80) }, (_, i) => `    at ${tag}.handler${i} (/app/src/enrollment/fee.service.ts:${100 + i}:17) [frame ${i}]`).join('\n').slice(0, n);
+const kodySummary = (n: number) => ('## Kody summary\nThis PR adds sibling discounts to enrollment fees. `src/enrollment/fee.service.ts` computes the fee; `src/enrollment/discount.ts` applies `applySiblingDiscount`. ' + 'The fixtures file holds the seed students used by the e2e tests and the lookup table maps grade to discount tier. ').padEnd(n, ' Lorem ipsum dolor sit amet, school fee discount details.');
+const suggestion = { suggestionCommentId: 1, suggestionFilePath: 'src/enrollment/discount.ts', suggestionText: 'The condition `if (siblings = 0)` assigns instead of comparing, so `applySiblingDiscount` always returns the full fee. Use `siblings === 0`.', diffHunk: '@@ -1,3 +1,5 @@\n+export function applySiblingDiscount(fee: number, siblings: number) {\n+  if (siblings = 0) {', suggestionId: 'sug-1', label: 'bug' };
+const ctx = (desc: string, extra: any = {}) => ({ gitUser: { username: 'dev' }, platformType: 'GITHUB', repository: { id: 'r1', name: 'claude-athena' }, pullRequestDescription: desc, pullRequest: { pullRequestNumber: 42, headRef: 'feat', baseRef: 'main' }, codeManagementContext: { originalComment: suggestion }, ...extra });
+
+const slotOf = (window: number | undefined, extra: any = {}) => ({ provider: 'openai_compatible', apiKey: 'x', model: 'opencode_go/deepseek-v4.1-flash', reasoningEffort: 'low', ...(window ? { maxInputTokens: window } : {}), ...extra });
+const Q = 'QSENT-2233: why can the fee in fee.service.ts go negative when three siblings enroll? Answer in two sentences.';
+const cases: Record<string, any> = {
+  ans_1M: { slot: slotOf(undefined), msg: Q, desc: kodySummary(2000) },
+  ans_24k: { slot: slotOf(24000), msg: Q, desc: kodySummary(2000) },
+  ans_16k: { slot: slotOf(16000), msg: Q, desc: kodySummary(2000) },
+  ans_4k: { slot: slotOf(4000), msg: Q, desc: kodySummary(500) },
+  ans_24k_out4000: { slot: slotOf(24000, { maxOutputTokens: 4000 }), msg: Q, desc: kodySummary(2000) },
+  ans_1M_fb24k: { slot: slotOf(undefined, { fallback: slotOf(24000, { model: 'local/fallback-24k' }) }), msg: Q, desc: kodySummary(2000) },
+  ans_24k_fb1M: { slot: slotOf(24000, { fallback: slotOf(undefined) }), msg: Q, desc: kodySummary(2000) },
+  desc9k_16k: { slot: slotOf(16000), msg: Q, desc: kodySummary(9000) },
+  desc9k_24k: { slot: slotOf(24000), msg: Q, desc: kodySummary(9000) },
+  paste30k_24k: { slot: slotOf(24000), msg: 'QSENT-2233b: is applySiblingDiscount the cause of this trace?\n' + big(30000, 'Paste') + '\nTRACE-END-2233', desc: kodySummary(2000) },
+  paste30k_16k: { slot: slotOf(16000), msg: 'QSENT-2233b: is applySiblingDiscount the cause of this trace?\n' + big(30000, 'Paste') + '\nTRACE-END-2233', desc: kodySummary(2000) },
+  c2_desc40k_paste30k_24k: { slot: slotOf(24000), msg: 'QSENT-2233b: is applySiblingDiscount the cause of this trace?\n' + big(30000, 'Paste') + '\nTRACE-END-2233', desc: kodySummary(40000) },
+  offer_24k: { slot: slotOf(24000), msg: 'yes, do it', desc: kodySummary(40000), prior: [{ role: 'user', content: '@kody should we remember this convention?' }, { role: 'assistant', content: 'OFFER-2233: I can save a memory that sibling discounts must use strict equality. Want me to create it?' }] },
+  offer_16k_paste: { slot: slotOf(16000), msg: 'yes, do it — and here is the log ' + big(30000, 'Log') + ' END', desc: kodySummary(9000), prior: [{ role: 'user', content: '@kody should we remember this convention?' }, { role: 'assistant', content: 'OFFER-2233: I can save a memory that sibling discounts must use strict equality. Want me to create it?' }] },
+  literal_marker_24k: { slot: slotOf(24000), msg: 'QSENT-2233c: what does this log mean?\n' + big(15000, 'A') + '\nUSER MESSAGE:\n' + big(15000, 'B') + '\nTRACE-END-2233', desc: kodySummary(2000) },
+  force_120k_24k: { slot: slotOf(24000), msg: 'QSENT-2233: why does this fail?\n' + big(120000, 'Paste') + '\nTRACE-END-2233', desc: kodySummary(2000), emptyFirst: true },
+  force_30k_24k: { slot: slotOf(24000), msg: 'QSENT-2233: why does this fail?\n' + big(30000, 'Paste') + '\nTRACE-END-2233', desc: kodySummary(2000), emptyFirst: true },
+  tool_big_24k: { slot: slotOf(24000), msg: Q, desc: kodySummary(2000), toolBig: true },
+};
+const decode = (body: string) => body.replace(/\\n/g, '\n');
+(async () => {
+  const only = process.argv[2];
+  const out: any[] = [];
+  for (const [name, c] of Object.entries(cases)) {
+    if (only && !name.startsWith(only)) continue;
+    seen.length = 0; callN = 0;
+    responder = (n) => c.emptyFirst && n === 1 ? text('') : c.toolBig && n === 1 ? toolCall('t1', 'KODUS_GET_PULL_REQUEST_DIFF', { organizationId: 'o', teamId: 't' }) : text('The fee goes negative because the discount is subtracted per sibling without a floor.');
+    const tools = mcpTools();
+    if (c.toolBig) tools['KODUS_GET_PULL_REQUEST_DIFF'] = tool({ description: 'Get the PR diff', inputSchema: jsonSchema({ type: 'object', properties: {} }) as any, execute: async () => ({ diff: big(400000, 'Diff') }) });
+    const prov = new ConversationAgentProvider({ findByKey: async () => null } as any, { resolveTaskSlot: async () => c.slot } as any, undefined, undefined, { load: async () => c.prior ?? [], append: async () => undefined } as any);
+    (prov as any).connectMcp = async () => ({ tools, metadata: {}, close: async () => undefined });
+    let answer = ''; let err: any;
+    try { answer = await prov.execute(c.msg, { organizationAndTeamData: { organizationId: 'org-test', teamId: 'team-test' }, prepareContext: ctx(c.desc), thread: { id: 'th-1' }, openSandbox: async () => { throw new Error('no sandbox'); } }); } catch (e: any) { err = e.message; }
+    const windows = [c.slot.maxInputTokens ?? 1_000_000, ...(c.slot.fallback ? [c.slot.fallback.maxInputTokens ?? 1_000_000] : [])];
+    const window = Math.min(...windows);
+    const reqs = seen.map((r, i) => { const b = decode(r.body); return { step: i + 1, nTools: r.nTools, toolTokens: r.toolTokens, requestTokens: r.requestTokens, maxOutputTokens: r.maxOutputTokens, sumWithAnswer: r.requestTokens + (r.maxOutputTokens ?? 0), withinWindow: r.requestTokens + (r.maxOutputTokens ?? 0) <= window, qsent: /QSENT-2233[bc]?/.test(b), traceEnd: b.includes('TRACE-END-2233') || b.includes(' END"') , truncMark: b.includes('[truncated]'), descLeftOut: b.includes('The PR description is left out'), kodySuggestion: b.includes('assigns instead of comparing'), identifier: b.includes('applySiblingDiscount'), offer: b.includes('OFFER-2233'), yesDoIt: b.includes('yes, do it'), descEnd: b.includes('school fee discount details') }; });
+    out.push({ case: name, window, answered: answer.slice(0, 60), err, requests: reqs });
+    console.log(JSON.stringify(out[out.length - 1]));
+  }
+  process.exit(0);
+})().catch((e) => { console.error('ERR', e); process.exit(1); });
+===== harness/S7/s7-summary.ts
+// S7: real CommentManagerService.summaryInputBudget + chunkChangedFilesForSummary (prototype, no DI needed).
+const { CommentManagerService } = require('@libs/code-review/infrastructure/adapters/services/commentManager.service');
+const P = CommentManagerService.prototype;
+const warns: any[] = [];
+const ds = (extra: any = {}) => ({ provider: 'openai_compatible', apiKey: 'x', model: 'opencode_go/deepseek-v4.1-flash', reasoningEffort: 'low', ...extra });
+const slots: Record<string, any> = {
+  deepseek_noMax: ds(),
+  managed_undefined: undefined,
+  unknown_model: ds({ model: 'local/qwen-coder' }),
+  unknown_fb24k: ds({ model: 'local/qwen-coder', fallback: ds({ model: 'local/fallback-24k', maxInputTokens: 24000 }) }),
+  deepseek_24k: ds({ maxInputTokens: 24000 }),
+};
+let seed = 7; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648);
+const gen = (n: number) => { let s = 'export const DATA = ['; while (s.length < n) s += `{id:${rnd() % 99999},k:"${rnd().toString(36)}${rnd().toString(36)}"},`; return s.slice(0, n) + '];'; };
+const smallFile = (i: number) => ({ filename: `src/enrollment/f${i}.ts`, status: 'modified', patch: `@@ -1,3 +1,4 @@\n export function fee${i}(n: number) {\n-  return n * 10;\n+  return n * 10 - ${i};\n }` });
+const genFile = (i: number) => ({ filename: `src/generated/table${i}.ts`, status: 'added', patch: '@@ -0,0 +1 @@\n+' + gen(80000) });
+const promptBase = 'You are summarizing a PR. '.repeat(40);
+const sys = 'You write pull request descriptions. Put only the requested description, in Markdown, in the `description` field.';
+(async () => {
+  const out: any = {};
+  for (const [name, slot] of Object.entries(slots)) {
+    let budget: any; try { budget = await P.summaryInputBudget.call({}, slot); } catch (e: any) { budget = 'ERR ' + e.message; }
+    const small = P.chunkChangedFilesForSummary.call({}, [smallFile(1), smallFile(2), smallFile(3)], promptBase, sys, budget);
+    const r3 = P.chunkChangedFilesForSummary.call({}, [...[0,1,2,3,4,5].map(genFile), smallFile(9)], promptBase, sys, budget);
+    const twelve = P.chunkChangedFilesForSummary.call({}, [...Array.from({ length: 12 }, (_, i) => genFile(i))], promptBase, sys, budget);
+    const hugePrompt = P.chunkChangedFilesForSummary.call({}, [smallFile(1)], 'x'.repeat(1_200_000), sys, budget);
+    out[name] = { budget, smallPR_chunks: small?.length ?? null, r3_six80k_chunks: r3 ? r3.length : null, twelve80k_chunks: twelve ? twelve.length : null, promptAloneTooBig: hugePrompt === null ? 'null' : hugePrompt.length };
+  }
+  console.log(JSON.stringify(out, null, 1));
+  process.exit(0);
+})();
+===== harness/S9/s9-cap.ts
+// S9: stored BYOK v2 config → real routeCodeReviewModel → real resolveAgentReviewSettings (stage) and cappedByFallback (agent).
+const { routeCodeReviewModel } = require('@libs/code-review/pipeline/stages/route-code-review-model');
+const { resolveAgentReviewSettings } = require('@libs/code-review/pipeline/stages/agent-review-settings');
+let sw: any = {}; try { sw = require('@libs/llm/slot-window'); } catch {}
+const { resolveContextWindowWithSource } = require('@libs/llm/model-context-window');
+const cred = { id: 'c1', provider: 'openai_compatible', apiKey: 'enc', settings: { baseURL: 'https://x.trycloudflare.com/v1' } };
+const m = (id: string, model: string, extra: any = {}) => ({ id, credentialId: 'c1', model, reasoningEffort: 'low', ...extra });
+const cfg = (models: any[], routing: any) => ({ version: 2, credentials: [cred], models, routing });
+const cases: Record<string, any> = {
+  R1_24k_noFallback: cfg([m('p', 'opencode_go/deepseek-v4.1-flash', { maxInputTokens: 24000 })], { defaultModelId: 'p' }),
+  R3_unknown_noMax: cfg([m('p', 'local/qwen-coder')], { defaultModelId: 'p' }),
+  R2_1M_fb24k: cfg([m('p', 'opencode_go/deepseek-v4.1-flash'), m('f', 'local/fallback-24k', { maxInputTokens: 24000 })], { defaultModelId: 'p', fallbackModelId: 'f' }),
+  fbLarger: cfg([m('p', 'opencode_go/deepseek-v4.1-flash', { maxInputTokens: 24000 }), m('f', 'opencode_go/glm-5.3-flash')], { defaultModelId: 'p', fallbackModelId: 'f' }),
+  unknownFb_on1M: cfg([m('p', 'opencode_go/deepseek-v4.1-flash'), m('f', 'local/other')], { defaultModelId: 'p', fallbackModelId: 'f' }),
+};
+for (const [name, stored] of Object.entries(cases)) {
+  const routed = routeCodeReviewModel(stored, {});
+  const slot = routed.resolvedModelSlot;
+  const stage = resolveAgentReviewSettings({ resolvedModelSlot: slot } as any);
+  // Agent side, as base-code-review-agent.provider.ts:379-391 computes it.
+  const primary = resolveContextWindowWithSource({ byokMaxInputTokens: slot?.maxInputTokens, modelName: slot?.model ?? '' });
+  const agentWin = sw.cappedByFallback ? sw.cappedByFallback(primary.tokens, slot) : primary.tokens;
+  const suffix = agentWin < primary.tokens ? " (its fallback's, the smaller)" : '';
+  // Stage with a slot whose .fallback was not stamped (copy without it) — does the stage still cap?
+  const stageNoFb = resolveAgentReviewSettings({ resolvedModelSlot: slot ? { ...slot, fallback: undefined } : undefined } as any);
+  console.log(JSON.stringify({ case: name, model: slot?.model, fallback: slot?.fallback ? `${slot.fallback.model}/${slot.fallback.maxInputTokens ?? '-'}` : null, primaryWindow: primary.tokens, primarySource: primary.source, agentWindow: agentWin, agentLogSuffix: suffix, stageWindow: stage.effectiveContextWindow, stageProfile: stage.adaptiveProfile?.name ?? stage.adaptiveProfile?.profile ?? JSON.stringify(stage.adaptiveProfile).slice(0, 60), stageWindowIfFallbackNotStamped: stageNoFb.effectiveContextWindow }));
+}
+process.exit(0);
+===== harness/S12/s12-bl.ts
+// S12: real checkGaps (gap check stubbed with fixed answers), renderComment, fitDiff — merge vs base.
+const { BusinessValidationService } = require('@libs/agents/business-validation/business-validation.service');
+const pd = require('@libs/agents/business-validation/pull-request-diff');
+const { renderComment } = require('@libs/agents/business-validation/render');
+const out: any = {};
+(async () => {
+  // A. checkGaps
+  const diff = ['diff --git a/src/enrollment/fee.service.ts b/src/enrollment/fee.service.ts\n@@ -1 +1 @@\n+fee\n', 'diff --git a/src/enrollment/discount.ts b/src/enrollment/discount.ts\n@@ -1 +1 @@\n+d\n'].join('');
+  const unseen = ['fixtures/students.min.json', 'src/enrollment/discount-lookup.ts'];
+  const answers: Record<string, any> = {
+    inUnseenPRFile: { state: 'met', evidence: [{ file: 'src/enrollment/discount-lookup.ts', line: 3 }], note: 'n' },
+    notInPR: { state: 'met', evidence: [{ file: 'src/shared/money.ts', line: 9 }], note: 'n' },
+    mixed: { state: 'met', evidence: [{ file: 'src/shared/money.ts', line: 9 }, { file: 'src/enrollment/discount-lookup.ts', line: 4 }], note: 'n' },
+    inKeptPRFile: { state: 'met', evidence: [{ file: 'src/enrollment/fee.service.ts', line: 1 }], note: 'n' },
+    stillMissing: { state: 'missing', evidence: [{ file: 'src/enrollment/fee.service.ts', line: 1 }], note: 'n' },
+  };
+  const verdict = { status: 'missing', requirements: Object.keys(answers).map((k) => ({ requirement: k, state: 'missing', evidence: [], confidence: 'high' })) };
+  const fake = { gapCheck: () => async ({ requirement }: any) => answers[requirement.requirement], logger: { log() {}, warn() {} } };
+  const req = { repositoryReader: { readFile: async () => '' }, organizationAndTeamData: { organizationId: 'o' }, pullRequest: { number: 1 } };
+  const res = await BusinessValidationService.prototype.checkGaps.call(fake, req, verdict, 'task', diff, 'en-US', async () => ({ modelSlot: undefined }), unseen);
+  out.A_checkGaps = Object.fromEntries(res.requirements.map((r: any) => [r.requirement, { state: r.state, foundOutsideDiff: r.foundOutsideDiff ?? false }]));
+  // B. renderComment
+  const files7 = ['fixtures/students.min.json', 'src/enrollment/discount-lookup.ts', 'apps/web/src/app/(app)/page.tsx', 'src/gen/a.ts', 'src/gen/b.ts', 'src/gen/c.ts', 'src/gen/d.ts'];
+  const outcome = (unseenFiles: string[]) => ({ kind: 'validated', checks: [], thinTasks: [], passed: true, unseenFiles });
+  const unreadOf = (c: string) => c.split('\n').filter((l) => l.includes('Too large to read')).join('\n') || '(none)';
+  out.B_render7 = unreadOf(renderComment(outcome(files7)));
+  out.B_render2 = unreadOf(renderComment(outcome(unseen)));
+  out.B_renderRest = unreadOf(renderComment(outcome([pd.REST_OF_THE_DIFF ?? '(rest of the diff)'])));
+  out.B_render0 = unreadOf(renderComment(outcome([])));
+  out.B_lineOrder = renderComment(outcome(unseen)).split('\n').filter((l: string) => l.startsWith('<sub>')).map((l: string) => l.slice(0, 40));
+  // C. fitDiff tiers
+  const f = (name: string, n: number) => `diff --git a/${name} b/${name}\n@@ -0,0 +1 @@\n+${'x'.repeat(n)}\n`;
+  const tierDiff = [f('pnpm-lock.yaml', 3000), f('x.svg', 3000), f('__snapshots__/a.snap', 3000), f('config.yml', 3000), f('src/a.ts', 3000)].join('');
+  const one = pd.fitDiff(tierDiff, { chars: 3200 });
+  out.C_budgetOneFile = { kept: pd.changedFileNames(one.diff), unseen: one.unseenFiles };
+  const two = pd.fitDiff(tierDiff, { chars: 6400 });
+  out.C_budgetTwoFiles = { kept: pd.changedFileNames(two.diff), unseen: two.unseenFiles };
+  const prOrder = [f('fixtures/students.min.json', 30000), f('src/enrollment/discount-lookup.ts', 80000), f('src/enrollment/discount.ts', 300), f('src/enrollment/fee.service.ts', 2000)].join('');
+  const r1 = pd.fitDiff(prOrder, { chars: 200000, tokens: 12000 });
+  out.C_R1shape_12kTokens = { kept: pd.changedFileNames(r1.diff), unseen: r1.unseenFiles, cutByTokens: r1.cutByTokens };
+  out.readingTier = pd.readingTier ? Object.fromEntries(['src/a.ts', 'config.yml', 'x.svg', 'pnpm-lock.yaml', '__snapshots__/a.snap', 'fixtures/students.min.json', 'src/generated/table0.ts', 'src/Fixtures.ts', 'docs/vendor/notes.md', 'migrations/001.sql', 'src/data.json'].map((p) => [p, pd.readingTier(p)])) : 'n/a';
+  console.log(JSON.stringify(out, null, 1));
+  process.exit(0);
+})().catch((e) => { console.error('ERR', e); process.exit(1); });
+===== harness/S15/s15-clamp.ts
+// S15: real clampMessagesToBudget (last-resort clamp) at merge vs base. Synchronous: its duration is the event-loop stall.
+const cc = require('@libs/agent-harness/infrastructure/compression/context-compressor');
+const lone = (s: string) => /[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/.test(s);
+const bigInput = { path: 'src/x.ts', content: 'K'.repeat(100_000) };
+const smallInput = { path: 'src/enrollment/fee.service.ts', fromLine: 1 };
+const userMsg = 'HEAD-2233 context: ' + 'pasted log line with ids 0x1f3a and paths /app/src\n'.repeat(4000).slice(0, 200_000) + '\nQSENT-END-2233: why is the fee negative?';
+const build = (variant: string) => {
+  const user = variant.startsWith('parts') ? { role: 'user', content: [{ type: 'text', text: userMsg }] } : variant.startsWith('emoji') ? { role: 'user', content: 'HEAD-2233 ' + 'x😀'.repeat(60_000) + ' QSENT-END-2233' } : { role: 'user', content: userMsg };
+  return [
+    user,
+    { role: 'assistant', content: [{ type: 'tool-call', toolCallId: 'c1', toolName: 'readFile', input: variant.endsWith('small') ? smallInput : bigInput }] },
+    { role: 'tool', content: [{ type: 'tool-result', toolCallId: 'c1', toolName: 'readFile', output: { type: 'text', value: 'R'.repeat(3_000_000) } }] },
+  ];
+};
+const rows: any[] = [];
+for (const variant of ['string', 'parts', 'emoji', 'string-small', 'parts-small', 'emoji-small']) for (const budget of [8_000, 16_000, 128_000]) {
+  const msgs = build(variant);
+  const counts = cc.worstCaseTokenCounts ? cc.worstCaseTokenCounts() : undefined;
+  const t0 = process.hrtime.bigint();
+  const out = cc.clampMessagesToBudget(msgs, budget, counts);
+  const ms = Number(process.hrtime.bigint() - t0) / 1e6;
+  const u = out.find((m: any) => m.role === 'user');
+  const uText = typeof u.content === 'string' ? u.content : u.content.map((p: any) => p.text).join('');
+  const call = out.find((m: any) => m.role === 'assistant' && Array.isArray(m.content) && m.content[0].type === 'tool-call');
+  const est = cc.estimateMessagesTokens(out, counts);
+  rows.push({ variant, budget, ms: Math.round(ms), estimate: est, withinBudget: est <= budget, userChars: uText.length, userHead: uText.includes('HEAD-2233'), userTail: uText.includes('QSENT-END-2233'), toolCallInputEqual: call ? JSON.stringify(call.content[0].input) === JSON.stringify(variant.endsWith('small') ? smallInput : bigInput) : 'evicted', loneSurrogate: out.some((m: any) => lone(JSON.stringify(m.content).replace(/\\u[0-9a-f]{4}/gi, ''))) || lone(uText), msgs: out.length });
+}
+for (const r of rows) console.log(JSON.stringify(r));
+process.exit(0);
+===== harness/mock.ts
+// Recording mock model: the only stub. Patches resolveModelConfig (the model factory LLM.run uses).
+import { MockLanguageModelV3 } from 'ai/test';
+import { get_encoding } from 'tiktoken';
+const mi = require('@libs/llm/model-invocation');
+export const enc = get_encoding('o200k_base');
+export const tok = (v: unknown) => enc.encode_ordinary(typeof v === 'string' ? v : JSON.stringify(v)).length;
+export interface Req { t0: number; t1?: number; label: string; promptTokens: number; requestTokens: number; nMsgs: number; }
+export const requests: Req[] = [];
+export type Responder = (opts: any, ctx: { label: string; toolNames: string[] }) => any;
+export function install(responder: Responder, labelOf: (opts: any) => string = () => 'call') {
+    const doGenerate = async (opts: any) => {
+        const label = labelOf(opts);
+        const toolNames = (opts.tools ?? []).map((t: any) => t.name);
+        const r: Req = { t0: Date.now(), label, promptTokens: tok(opts.prompt), requestTokens: tok({ prompt: opts.prompt, tools: opts.tools }), nMsgs: opts.prompt?.length ?? 0 };
+        requests.push(r);
+        await new Promise((res) => setTimeout(res, 15));
+        const out = responder(opts, { label, toolNames });
+        r.t1 = Date.now();
+        const fr = out.content.some((c: any) => c.type === 'tool-call') ? 'tool-calls' : 'stop';
+        return { finishReason: { unified: fr, raw: fr }, usage: { inputTokens: { total: r.promptTokens, noCache: r.promptTokens, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 5, text: 5, reasoning: 0 } }, warnings: [], ...out };
+    };
+    const model = new MockLanguageModelV3({ doGenerate: doGenerate as any });
+    mi.resolveModelConfig = () => ({ model, callOptions: {}, providerOptions: {}, modelName: 'mock', usageIdentity: {} });
+    return model;
+}
+export const toolCall = (id: string, name: string, input: unknown) => ({ content: [{ type: 'tool-call', toolCallId: id, toolName: name, input: JSON.stringify(input) }] });
+export const text = (t: string) => ({ content: [{ type: 'text', text: t }] });
+export function summary(window: number, filter: (r: Req) => boolean = () => true) {
+    const rs = requests.filter(filter);
+    const max = Math.max(0, ...rs.map((r) => r.requestTokens));
+    const over = rs.filter((r) => r.requestTokens > window).length;
+    return { n: rs.length, maxRequestTokens: max, maxPromptTokens: Math.max(0, ...rs.map((r) => r.promptTokens)), overWindow: over, window };
+}
