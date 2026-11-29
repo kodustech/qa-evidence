@@ -1,0 +1,21 @@
+===== merge: jest libs/llm + kody-rules-sharded
+Test Suites: 2 skipped, 138 passed, 138 of 140 total
+Tests:       36 skipped, 3714 passed, 3750 total
+exit=0
+===== merge's changed specs at parent
+  ● providerRetryDelayMs (#2130 QA) › reads the provider's window from a zero RetryInfo alone
+  ● providerRetryDelayMs (#2130 QA) › reads the provider's window from a zero named alone
+  ● providerRetryDelayMs (#2130 QA) › reads the provider's window from the longer of RetryInfo and the text
+  ● providerRetryDelayMs (#2130 QA) › reads the provider's window from the sub-second form
+  ● runStructuredReviewCall — single retry owner (maxRetries:0 + cooldown-aware) › 10 one-shot calls on one limit of 2 per 20 s all answer, with no fallback, whatever the spread
+  ● runStructuredReviewCall — single retry owner (maxRetries:0 + cooldown-aware) › 4 one-shot calls on one limit of 2 per 20 s all answer, with no fallback, whatever the spread
+  ● runStructuredReviewCall — single retry owner (maxRetries:0 + cooldown-aware) › 4 one-shot calls on one limit of 3 per 20 s all answer, with no fallback, whatever the spread
+  ● runStructuredReviewCall — single retry owner (maxRetries:0 + cooldown-aware) › 6 one-shot calls on one limit of 2 per 20 s all answer, with no fallback, whatever the spread
+  ● runStructuredReviewCall — single retry owner (maxRetries:0 + cooldown-aware) › 7 one-shot calls on one limit of 2 per 20 s all answer, with no fallback, whatever the spread
+  ● runStructuredReviewCall — single retry owner (maxRetries:0 + cooldown-aware) › 8 one-shot calls on one limit of 2 per 20 s all answer, with no fallback, whatever the spread
+  ● runStructuredReviewCall — single retry owner (maxRetries:0 + cooldown-aware) › RATE_LIMIT (429) naming 20s every time → the fallback after 180 s of windows
+  ● runStructuredReviewCall — single retry owner (maxRetries:0 + cooldown-aware) › RATE_LIMIT (429) naming 60s every time → the fallback after 180 s of windows
+  ● runStructuredReviewCall — single retry owner (maxRetries:0 + cooldown-aware) › RATE_LIMIT (429) naming its window again → waits it again, then answers
+Test Suites: 2 failed, 2 total
+Tests:       13 failed, 322 passed, 335 total
+exit=1
