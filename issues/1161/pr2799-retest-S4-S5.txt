@@ -1,0 +1,91 @@
+# S4: re-run of the block over a parent-written .env with a duplicate key
+SEED (parent raw output + dup):
+API_OPEN_AI_API_KEY="x"
+API_OPENAI_FORCE_BASE_URL=
+API_LLM_PROVIDER_MODEL=k #frag
+API_LLM_PROVIDER=openai_compatible
+API_LLM_API_KEY=ab$cd
+API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+API_LLM_REASONING_EFFORT=
+API_LLM_TEMPERATURE_OVERRIDE=
+KODUS_LICENSE_KEY=a$b c"d
+API_LLM_BASE_URL=https://dup.example/v1
+
+RUN 1:
+API_OPEN_AI_API_KEY="\"x\""
+API_OPENAI_FORCE_BASE_URL=
+API_LLM_PROVIDER_MODEL="k #frag"
+API_LLM_PROVIDER=openai_compatible
+API_LLM_API_KEY="ab$$cd"
+API_LLM_BASE_URL="https://x.example/v1?a=1&b=2"
+API_LLM_REASONING_EFFORT=
+API_LLM_TEMPERATURE_OVERRIDE=
+KODUS_LICENSE_KEY="a$$b c\"d"
+
+count API_LLM_BASE_URL= after run1: 1 after run2: 1
+run1 == run2 (PG/MG minted passwords masked): True
+lines differing run1 vs run2: ['API_PG_DB_PASSWORD', 'API_MG_DB_PASSWORD']
+api rc 0 mismatched: []
+worker rc 0 mismatched: []
+
+# S5: plain values merge vs parent
+## A-openai-compat-kimi: merge-vs-parent differing lines: none
+    ['IMAGE_TAG=2.2.18']
+    ['NEXTAUTH_URL=http://1.2.3.4:3000']
+    ['API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://x.trycloudflare.com/github/webhook']
+    ['API_LLM_PROVIDER=openai_compatible']
+    ['API_LLM_API_KEY=sk-proj-AbC_123']
+    ['API_LLM_PROVIDER_MODEL=kimi-k2.7-code:free']
+    ['API_LLM_BASE_URL=https://api.moonshot.example/v1']
+    ['API_LLM_REASONING_EFFORT=low']
+    ['API_OPEN_AI_API_KEY=sk-proj-AbC_123']
+    ['API_PG_DB_PASSWORD=<rand>']
+    worker rc 0 mismatched: [] API_LLM_BASE_URL in container: 68747470733a2f2f6170692e6d6f6f6e73686f742e6578616d706c652f7631
+## A2-openrouter-sonnet: merge-vs-parent differing lines: none
+    ['IMAGE_TAG=2.2.18']
+    ['NEXTAUTH_URL=http://1.2.3.4:3000']
+    ['API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://x.trycloudflare.com/github/webhook']
+    ['API_LLM_PROVIDER=openai_compatible']
+    ['API_LLM_API_KEY=sk-or-v1-0123abcdef']
+    ['API_LLM_PROVIDER_MODEL=anthropic/claude-sonnet-5.5']
+    ['API_LLM_BASE_URL=https://openrouter.ai/api/v1']
+    ['API_LLM_REASONING_EFFORT=']
+    ['API_OPEN_AI_API_KEY=']
+    ['API_PG_DB_PASSWORD=<rand>']
+    worker rc 0 mismatched: [] API_LLM_BASE_URL in container: 68747470733a2f2f6f70656e726f757465722e61692f6170692f7631
+## B-gemini-native: merge-vs-parent differing lines: none
+    ['IMAGE_TAG=2.2.18']
+    ['NEXTAUTH_URL=http://1.2.3.4:3000']
+    ['API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://x.trycloudflare.com/github/webhook']
+    ['API_LLM_PROVIDER=google_gemini']
+    ['API_LLM_API_KEY=AIzaSyFAKEfake_Key-0123456789abcdefghi']
+    ['API_LLM_PROVIDER_MODEL=gemini-3.5-flash']
+    ['API_LLM_BASE_URL=']
+    ['API_LLM_REASONING_EFFORT=']
+    ['API_OPEN_AI_API_KEY=']
+    ['API_PG_DB_PASSWORD=<rand>']
+    worker rc 0 mismatched: [] API_LLM_BASE_URL in container: 
+## C-vertex-b64: merge-vs-parent differing lines: none
+    ['IMAGE_TAG=2.2.18']
+    ['NEXTAUTH_URL=http://1.2.3.4:3000']
+    ['API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://x.trycloudflare.com/github/webhook']
+    ['API_LLM_PROVIDER=google_vertex']
+    ['API_LLM_API_KEY=eyJ0eXBlIjoic2VydmljZV9hY2NvdW50IiwicHJvamVjdF9pZCI6ImZha2UifQ+/abc/def+ghi==']
+    ['API_LLM_PROVIDER_MODEL=gemini-3.5-pro']
+    ['API_LLM_BASE_URL=']
+    ['API_LLM_REASONING_EFFORT=']
+    ['API_OPEN_AI_API_KEY=']
+    ['API_PG_DB_PASSWORD=<rand>']
+    worker rc 0 mismatched: [] API_LLM_BASE_URL in container: 
+## D-url-query: merge-vs-parent differing lines: [('API_LLM_BASE_URL=https://x.example/v1?a=1&b=2', 'API_LLM_BASE_URL="https://x.example/v1?a=1&b=2"')]
+    ['IMAGE_TAG=2.2.18']
+    ['NEXTAUTH_URL=http://1.2.3.4:3000']
+    ['API_GITHUB_CODE_MANAGEMENT_WEBHOOK=https://x.trycloudflare.com/github/webhook']
+    ['API_LLM_PROVIDER=openai_compatible']
+    ['API_LLM_API_KEY=sk-x']
+    ['API_LLM_PROVIDER_MODEL=m']
+    ['API_LLM_BASE_URL="https://x.example/v1?a=1&b=2"']
+    ['API_LLM_REASONING_EFFORT=']
+    ['API_OPEN_AI_API_KEY=']
+    ['API_PG_DB_PASSWORD=<rand>']
+    worker rc 0 mismatched: [] API_LLM_BASE_URL in container: 68747470733a2f2f782e6578616d706c652f76313f613d3126623d32
