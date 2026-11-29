@@ -1,0 +1,50 @@
+commit=p started=2026-11-29T15:45:57.780Z
+One shared stub host per scenario (one key, one quota). First 20 s: every request 429 "Please retry in <remaining>s". Then at most N admitted per sliding 20 s; excess 429 names the time until a slot frees. No fallback.
+R1 door=oneshot callers=4 limit=2 per 20 s after a 20 s window | FAIL: 2/4 calls exhausted
+   caller 0: THREW (RATE_LIMIT) You exceeded your current quota, please check your plan and  at +20068ms
+   caller 1: OK at +20039ms
+   caller 2: THREW (RATE_LIMIT) You exceeded your current quota, please check your plan and  at +20033ms
+   caller 3: OK at +20035ms
+   requests n=8: +0:429, +33:429, +35:429, +36:429, +19999:429, +20000:200, +20006:200, +20034:429
+   caller 0 n=2 max-consecutive-429=2 last-req=+20034: +0:429(20.00s), +20034:429(19.97s)
+   caller 1 n=2 max-consecutive-429=1 last-req=+20006: +33:429(19.97s), +20006:200
+   caller 2 n=2 max-consecutive-429=2 last-req=+19999: +35:429(19.96s), +19999:429(0.00s)
+   caller 3 n=2 max-consecutive-429=1 last-req=+20000: +36:429(19.96s), +20000:200
+   re-sends after +1s sorted gaps (ms): 1, 6, 28
+R2 door=oneshot callers=6 limit=2 per 20 s after a 20 s window | FAIL: 4/6 calls exhausted
+   caller 0: THREW (RATE_LIMIT) You exceeded your current quota, please check your plan and  at +20066ms
+   caller 1: THREW (RATE_LIMIT) You exceeded your current quota, please check your plan and  at +20068ms
+   caller 2: THREW (RATE_LIMIT) You exceeded your current quota, please check your plan and  at +20070ms
+   caller 3: THREW (RATE_LIMIT) You exceeded your current quota, please check your plan and  at +20072ms
+   caller 4: OK at +20064ms
+   caller 5: OK at +20065ms
+   requests n=12: +0:429, +2:429, +3:429, +5:429, +6:429, +9:429, +20000:200, +20001:200, +20002:429, +20004:429, +20005:429, +20008:429
+   caller 0 n=2 max-consecutive-429=2 last-req=+20002: +0:429(20.00s), +20002:429(20.00s)
+   caller 1 n=2 max-consecutive-429=2 last-req=+20004: +2:429(20.00s), +20004:429(20.00s)
+   caller 2 n=2 max-consecutive-429=2 last-req=+20005: +3:429(20.00s), +20005:429(20.00s)
+   caller 3 n=2 max-consecutive-429=2 last-req=+20008: +5:429(20.00s), +20008:429(19.99s)
+   caller 4 n=2 max-consecutive-429=1 last-req=+20000: +6:429(19.99s), +20000:200
+   caller 5 n=2 max-consecutive-429=1 last-req=+20001: +9:429(19.99s), +20001:200
+   re-sends after +1s sorted gaps (ms): 1, 1, 2, 1, 3
+R3 door=oneshot callers=4 limit=3 per 20 s after a 20 s window | FAIL: 1/4 calls exhausted
+   caller 0: OK at +20078ms
+   caller 1: OK at +20078ms
+   caller 2: OK at +20079ms
+   caller 3: THREW (RATE_LIMIT) You exceeded your current quota, please check your plan and  at +20081ms
+   requests n=8: +0:429, +1:429, +1:429, +2:429, +20004:200, +20004:200, +20005:200, +20007:429
+   caller 0 n=2 max-consecutive-429=1 last-req=+20004: +0:429(20.00s), +20004:200
+   caller 1 n=2 max-consecutive-429=1 last-req=+20004: +1:429(20.00s), +20004:200
+   caller 2 n=2 max-consecutive-429=1 last-req=+20005: +1:429(20.00s), +20005:200
+   caller 3 n=2 max-consecutive-429=2 last-req=+20007: +2:429(20.00s), +20007:429(20.00s)
+   re-sends after +1s sorted gaps (ms): 0, 1, 2
+R4 door=loop callers=4 limit=2 per 20 s after a 20 s window | all 4 succeeded
+   caller 0: OK at +40093ms
+   caller 1: OK at +40096ms
+   caller 2: OK at +20079ms
+   caller 3: OK at +20079ms
+   requests n=10: +0:429, +1:429, +1:429, +1:429, +20003:200, +20003:200, +20005:429, +20005:429, +40014:200, +40019:200
+   caller 0 n=3 max-consecutive-429=2 last-req=+40014: +0:429(20.00s), +20005:429(20.00s), +40014:200
+   caller 1 n=3 max-consecutive-429=2 last-req=+40019: +1:429(20.00s), +20005:429(20.00s), +40019:200
+   caller 2 n=2 max-consecutive-429=1 last-req=+20003: +1:429(20.00s), +20003:200
+   caller 3 n=2 max-consecutive-429=1 last-req=+20003: +1:429(20.00s), +20003:200
+   re-sends after +1s sorted gaps (ms): 0, 2, 0, 20009, 5
