@@ -1,0 +1,242 @@
+===== S6-M1.diff
+diff --git a/libs/llm/structured-review-call.ts b/libs/llm/structured-review-call.ts
+index 35c423e4e..e56da204c 100644
+--- a/libs/llm/structured-review-call.ts
++++ b/libs/llm/structured-review-call.ts
+@@ -735,7 +735,7 @@ async function runReviewCall<T>(
+             const window = providerRetryDelayMs(last);
+             const again =
+                 reissues === 0 ||
+-                (window !== undefined &&
++                (false && window !== undefined &&
+                     reissues < RATE_LIMIT_WINDOW_MAX_REISSUES &&
+                     windowsWaited + window <= RATE_LIMIT_WINDOW_BUDGET_MS);
+             if (!again || slotInCooldown()) throw markRetriesExhausted(last);
+===== S6-M1-rolling.txt
+commit=mut1 started=2026-11-29T15:51:21.608Z
+One shared stub host per scenario (one key, one quota). First 20 s: every request 429 "Please retry in <remaining>s". Then at most N admitted per sliding 20 s; excess 429 names the time until a slot frees. No fallback.
+R1 door=oneshot callers=4 limit=2 per 20 s after a 20 s window | FAIL: 2/4 calls exhausted
+   caller 0: THREW (RATE_LIMIT) You exceeded your current quota, please check your plan and  at +20435ms
+   caller 1: OK at +20411ms
+   caller 2: OK at +20133ms
+   caller 3: THREW (RATE_LIMIT) You exceeded your current quota, please check your plan and  at +20710ms
+   requests n=8: +0:429, +38:429, +40:429, +41:429, +20055:200, +20338:200, +20361:429, +20636:429
+   caller 0 n=2 max-consecutive-429=2 last-req=+20361: +0:429(20.00s), +20361:429(19.69s)
+   caller 1 n=2 max-consecutive-429=1 last-req=+20338: +38:429(19.96s), +20338:200
+   caller 2 n=2 max-consecutive-429=1 last-req=+20055: +40:429(19.96s), +20055:200
+   caller 3 n=2 max-consecutive-429=2 last-req=+20636: +41:429(19.96s), +20636:429(19.42s)
+   re-sends after +1s sorted gaps (ms): 283, 23, 275
+R2 door=oneshot callers=6 limit=2 per 20 s after a 20 s window | FAIL: 4/6 calls exhausted
+   caller 0: OK at +20811ms
+   caller 1: THREW (RATE_LIMIT) You exceeded your current quota, please check your plan and  at +20852ms
+   caller 2: OK at +20843ms
+   caller 3: THREW (RATE_LIMIT) You exceeded your current quota, please check your plan and  at +20888ms
+   caller 4: THREW (RATE_LIMIT) You exceeded your current quota, please check your plan and  at +21064ms
+   caller 5: THREW (RATE_LIMIT) You exceeded your current quota, please check your plan and  at +21070ms
+   requests n=12: +0:429, +1:429, +1:429, +3:429, +4:429, +4:429, +20709:200, +20741:200, +20749:429, +20786:429, +20961:429, +20968:429
+   caller 0 n=2 max-consecutive-429=1 last-req=+20709: +0:429(20.00s), +20709:200
+   caller 1 n=2 max-consecutive-429=2 last-req=+20749: +1:429(20.00s), +20749:429(19.96s)
+   caller 2 n=2 max-consecutive-429=1 last-req=+20741: +1:429(20.00s), +20741:200
+   caller 3 n=2 max-consecutive-429=2 last-req=+20786: +3:429(20.00s), +20786:429(19.92s)
+   caller 4 n=2 max-consecutive-429=2 last-req=+20961: +4:429(20.00s), +20961:429(19.75s)
+   caller 5 n=2 max-consecutive-429=2 last-req=+20968: +4:429(20.00s), +20968:429(19.74s)
+   re-sends after +1s sorted gaps (ms): 32, 8, 37, 175, 7
+===== S6-M1-S4.txt
+commit=mut1 started=2026-11-29T15:51:21.612Z
+S4o: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4g: same, native google_gemini wire
+---
+S4o openai_compatible oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17710:200] gaps=[17710] | wall=17770ms
+S4o openai_compatible loop | OK "{\"description\":\"Answer after the window cleare | cat=- | main n=2 [+0:429, +17327:200] gaps=[17327] | wall=17418ms
+S4g google_gemini oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17730:200] gaps=[17730] | wall=17817ms
+S4g google_gemini loop | OK "{\"description\":\"Answer after the window cleare | cat=- | main n=2 [+0:429, +17328:200] gaps=[17328] | wall=17421ms
+===== S6-M2.diff
+diff --git a/libs/llm/retry-policy.ts b/libs/llm/retry-policy.ts
+index 824e437f9..77e4295f8 100644
+--- a/libs/llm/retry-policy.ts
++++ b/libs/llm/retry-policy.ts
+@@ -55,7 +55,7 @@ export const RATE_LIMIT_WINDOW_MAX_REISSUES = 8;
+ 
+ /** Added at random to a named window, so the calls one limit held back do not
+  *  all re-send in the same millisecond. */
+-export const RATE_LIMIT_WINDOW_SPREAD_MS = 1_000;
++export const RATE_LIMIT_WINDOW_SPREAD_MS = 0;
+ 
+ /**
+  * Exponential backoff with FULL jitter, capped. `attempt` is 1-based. The delay
+===== S6-M2-rolling.txt
+commit=mut2 started=2026-11-29T15:51:21.410Z
+One shared stub host per scenario (one key, one quota). First 20 s: every request 429 "Please retry in <remaining>s". Then at most N admitted per sliding 20 s; excess 429 names the time until a slot frees. No fallback.
+R1 door=oneshot callers=4 limit=2 per 20 s after a 20 s window | all 4 succeeded
+   caller 0: OK at +40108ms
+   caller 1: OK at +20103ms
+   caller 2: OK at +20106ms
+   caller 3: OK at +40107ms
+   requests n=10: +0:429, +87:429, +91:429, +94:429, +20011:200, +20017:200, +20019:429, +20093:429, +40019:200, +40020:200
+   caller 0 n=3 max-consecutive-429=2 last-req=+40020: +0:429(20.00s), +20093:429(19.92s), +40020:200
+   caller 1 n=2 max-consecutive-429=1 last-req=+20011: +87:429(19.91s), +20011:200
+   caller 2 n=2 max-consecutive-429=1 last-req=+20017: +91:429(19.91s), +20017:200
+   caller 3 n=3 max-consecutive-429=2 last-req=+40019: +94:429(19.91s), +20019:429(19.99s), +40019:200
+   re-sends after +1s sorted gaps (ms): 6, 2, 74, 19926, 1
+R2 door=oneshot callers=6 limit=2 per 20 s after a 20 s window | all 6 succeeded
+   caller 0: OK at +20186ms
+   caller 1: OK at +20187ms
+   caller 2: OK at +60199ms
+   caller 3: OK at +40185ms
+   caller 4: OK at +40186ms
+   caller 5: OK at +60205ms
+   requests n=18: +0:429, +1:429, +1:429, +3:429, +4:429, +5:429, +20006:200, +20006:200, +20007:429, +20017:429, +20018:429, +20018:429, +40011:200, +40012:200, +40013:429, +40017:429, +60022:200, +60029:200
+   caller 0 n=2 max-consecutive-429=1 last-req=+20006: +0:429(20.00s), +20006:200
+   caller 1 n=2 max-consecutive-429=1 last-req=+20006: +1:429(20.00s), +20006:200
+   caller 2 n=4 max-consecutive-429=3 last-req=+60022: +1:429(20.00s), +20007:429(20.00s), +40017:429(19.99s), +60022:200
+   caller 3 n=3 max-consecutive-429=2 last-req=+40011: +3:429(20.00s), +20017:429(19.99s), +40011:200
+   caller 4 n=3 max-consecutive-429=2 last-req=+40012: +4:429(20.00s), +20018:429(19.99s), +40012:200
+   caller 5 n=4 max-consecutive-429=3 last-req=+60029: +5:429(20.00s), +20018:429(19.99s), +40013:429(20.00s), +60029:200
+   re-sends after +1s sorted gaps (ms): 0, 1, 10, 1, 0, 19993, 1, 1, 4, 20005, 7
+===== S6-M2-S4.txt
+commit=mut2 started=2026-11-29T15:51:21.410Z
+S4o: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4g: same, native google_gemini wire
+---
+S4o openai_compatible oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17416:200] gaps=[17416] | wall=17491ms
+S4o openai_compatible loop | OK "{\"description\":\"Answer after the window cleare | cat=- | main n=2 [+0:429, +17339:200] gaps=[17339] | wall=17493ms
+S4g google_gemini oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17334:200] gaps=[17334] | wall=17490ms
+S4g google_gemini loop | OK "{\"description\":\"Answer after the window cleare | cat=- | main n=2 [+0:429, +17339:200] gaps=[17339] | wall=17492ms
+===== S6-M3.diff
+diff --git a/libs/llm/error-classifier.ts b/libs/llm/error-classifier.ts
+index f9f9e3907..59af4be32 100644
+--- a/libs/llm/error-classifier.ts
++++ b/libs/llm/error-classifier.ts
+@@ -795,7 +795,7 @@ export function providerRetryDelayMs(
+         if (
+             n !== undefined &&
+             n >= 0 &&
+-            (seconds === undefined || n > seconds)
++            (n > 0 && seconds === undefined)
+         ) {
+             seconds = n;
+         }
+===== S6-M3-rolling.txt
+commit=mut3 started=2026-11-29T15:51:21.375Z
+One shared stub host per scenario (one key, one quota). First 20 s: every request 429 "Please retry in <remaining>s". Then at most N admitted per sliding 20 s; excess 429 names the time until a slot frees. No fallback.
+R1 door=oneshot callers=4 limit=2 per 20 s after a 20 s window | all 4 succeeded
+   caller 0: OK at +41171ms
+   caller 1: OK at +40827ms
+   caller 2: OK at +20614ms
+   caller 3: OK at +20286ms
+   requests n=10: +0:429, +56:429, +58:429, +59:429, +20214:200, +20544:200, +20924:429, +20946:429, +40756:200, +41101:200
+   caller 0 n=3 max-consecutive-429=2 last-req=+41101: +0:429(20.00s), +20946:429(19.27s), +41101:200
+   caller 1 n=3 max-consecutive-429=2 last-req=+40756: +56:429(19.94s), +20924:429(19.29s), +40756:200
+   caller 2 n=2 max-consecutive-429=1 last-req=+20544: +58:429(19.94s), +20544:200
+   caller 3 n=2 max-consecutive-429=1 last-req=+20214: +59:429(19.94s), +20214:200
+   re-sends after +1s sorted gaps (ms): 330, 380, 22, 19810, 345
+R2 door=oneshot callers=6 limit=2 per 20 s after a 20 s window | all 6 succeeded
+   caller 0: OK at +40308ms
+   caller 1: OK at +60858ms
+   caller 2: OK at +20439ms
+   caller 3: OK at +61225ms
+   caller 4: OK at +40584ms
+   caller 5: OK at +20148ms
+   requests n=19: +0:429, +7:429, +9:429, +11:429, +14:429, +15:429, +20042:200, +20335:200, +20469:429, +20571:429, +20680:429, +20767:429, +40205:200, +40215:429, +40482:200, +40552:429, +40612:429, +60754:200, +61122:200
+   caller 0 n=3 max-consecutive-429=2 last-req=+40205: +0:429(20.00s), +20767:429(19.27s), +40205:200
+   caller 1 n=4 max-consecutive-429=3 last-req=+60754: +7:429(19.99s), +20469:429(19.57s), +40552:429(19.65s), +60754:200
+   caller 2 n=2 max-consecutive-429=1 last-req=+20335: +9:429(19.99s), +20335:200
+   caller 3 n=4 max-consecutive-429=3 last-req=+61122: +11:429(19.99s), +20680:429(19.36s), +40612:429(19.59s), +61122:200
+   caller 4 n=4 max-consecutive-429=3 last-req=+40482: +14:429(19.99s), +20571:429(19.47s), +40215:429(0.12s), +40482:200
+   caller 5 n=2 max-consecutive-429=1 last-req=+20042: +15:429(19.98s), +20042:200
+   re-sends after +1s sorted gaps (ms): 293, 134, 102, 109, 87, 19438, 10, 267, 70, 60, 20142, 368
+===== S6-M3-S4.txt
+commit=mut3 started=2026-11-29T15:51:21.375Z
+S4o: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4g: same, native google_gemini wire
+---
+S4o openai_compatible oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17762:200] gaps=[17762] | wall=17820ms
+S4o openai_compatible loop | OK "{\"description\":\"Answer after the window cleare | cat=- | main n=3 [+0:429, +17008:429, +34019:200] gaps=[17008, 17011] | wall=34142ms
+S4g google_gemini oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17658:200] gaps=[17658] | wall=17782ms
+S4g google_gemini loop | OK "{\"description\":\"Answer after the window cleare | cat=- | main n=3 [+0:429, +17009:429, +34020:200] gaps=[17009, 17011] | wall=34141ms
+===== S6-S4rep-m.txt
+commit=m started=2026-11-29T15:53:09.316Z
+S4or0: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4or1: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4or2: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4or3: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4or4: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4or5: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4or6: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4or7: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4or8: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4or9: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4gr0: same, native google_gemini wire
+S4gr1: same, native google_gemini wire
+S4gr2: same, native google_gemini wire
+S4gr3: same, native google_gemini wire
+S4gr4: same, native google_gemini wire
+S4gr5: same, native google_gemini wire
+S4gr6: same, native google_gemini wire
+S4gr7: same, native google_gemini wire
+S4gr8: same, native google_gemini wire
+S4gr9: same, native google_gemini wire
+---
+S4or0 openai_compatible oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17464:200] gaps=[17464] | wall=17493ms
+S4or1 openai_compatible oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +18183:200] gaps=[18183] | wall=18236ms
+S4or2 openai_compatible oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +18168:200] gaps=[18168] | wall=18222ms
+S4or3 openai_compatible oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17568:200] gaps=[17568] | wall=17623ms
+S4or4 openai_compatible oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17906:200] gaps=[17906] | wall=17961ms
+S4or5 openai_compatible oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17553:200] gaps=[17553] | wall=17608ms
+S4or6 openai_compatible oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17889:200] gaps=[17889] | wall=17945ms
+S4or7 openai_compatible oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17690:200] gaps=[17690] | wall=17746ms
+S4or8 openai_compatible oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17410:200] gaps=[17410] | wall=17470ms
+S4or9 openai_compatible oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17468:200] gaps=[17468] | wall=17525ms
+S4gr0 google_gemini oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17590:200] gaps=[17590] | wall=17648ms
+S4gr1 google_gemini oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17850:200] gaps=[17850] | wall=17909ms
+S4gr2 google_gemini oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17421:200] gaps=[17421] | wall=17484ms
+S4gr3 google_gemini oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17972:200] gaps=[17972] | wall=18032ms
+S4gr4 google_gemini oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +18079:200] gaps=[18079] | wall=18138ms
+S4gr5 google_gemini oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +18188:200] gaps=[18188] | wall=18248ms
+S4gr6 google_gemini oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17846:200] gaps=[17846] | wall=17908ms
+S4gr7 google_gemini oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17713:200] gaps=[17713] | wall=17774ms
+S4gr8 google_gemini oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17461:200] gaps=[17461] | wall=17523ms
+S4gr9 google_gemini oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17934:200] gaps=[17934] | wall=17996ms
+===== S6-M3-S4rep.txt
+commit=mut3 started=2026-11-29T15:53:09.315Z
+S4or0: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4or1: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4or2: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4or3: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4or4: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4or5: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4or6: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4or7: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4or8: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4or9: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4gr0: same, native google_gemini wire
+S4gr1: same, native google_gemini wire
+S4gr2: same, native google_gemini wire
+S4gr3: same, native google_gemini wire
+S4gr4: same, native google_gemini wire
+S4gr5: same, native google_gemini wire
+S4gr6: same, native google_gemini wire
+S4gr7: same, native google_gemini wire
+S4gr8: same, native google_gemini wire
+S4gr9: same, native google_gemini wire
+---
+S4or0 openai_compatible oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17377:200] gaps=[17377] | wall=17404ms
+S4or1 openai_compatible oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17469:200] gaps=[17469] | wall=17520ms
+S4or2 openai_compatible oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17668:200] gaps=[17668] | wall=17719ms
+S4or3 openai_compatible oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17643:200] gaps=[17643] | wall=17694ms
+S4or4 openai_compatible oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17754:200] gaps=[17754] | wall=17807ms
+S4or5 openai_compatible oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17428:200] gaps=[17428] | wall=17481ms
+S4or6 openai_compatible oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=3 [+0:429, +17171:429, +34238:200] gaps=[17171, 17067] | wall=34291ms
+S4or7 openai_compatible oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=3 [+0:429, +17284:429, +34325:200] gaps=[17284, 17041] | wall=34378ms
+S4or8 openai_compatible oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17407:200] gaps=[17407] | wall=17460ms
+S4or9 openai_compatible oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17732:200] gaps=[17732] | wall=17785ms
+S4gr0 google_gemini oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=3 [+0:429, +17270:429, +34701:200] gaps=[17270, 17431] | wall=34756ms
+S4gr1 google_gemini oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17991:200] gaps=[17991] | wall=18044ms
+S4gr2 google_gemini oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17937:200] gaps=[17937] | wall=17992ms
+S4gr3 google_gemini oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17353:200] gaps=[17353] | wall=17410ms
+S4gr4 google_gemini oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17413:200] gaps=[17413] | wall=17467ms
+S4gr5 google_gemini oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17863:200] gaps=[17863] | wall=17919ms
+S4gr6 google_gemini oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17916:200] gaps=[17916] | wall=17971ms
+S4gr7 google_gemini oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17744:200] gaps=[17744] | wall=17800ms
+S4gr8 google_gemini oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=2 [+0:429, +17731:200] gaps=[17731] | wall=17787ms
+S4gr9 google_gemini oneshot | OK {"description":"Answer after the window cleared."} | cat=- | main n=3 [+0:429, +17063:429, +34373:200] gaps=[17063, 17310] | wall=34430ms
