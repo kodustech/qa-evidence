@@ -9,7 +9,7 @@
     "ruleId": "6c1290b5-54aa-45a4-afd5-9c896b0145e8",
     "endLine": 17,
     "fixable": false,
-    "message": "This file under qa2420/ writes to the console, which the rule forbids because output bypasses the application logger and its sinks/levels. Replace the Console.WriteLine call with an ILogger call: add a Microsoft.Extensions.Logging.ILogger parameter to Summarize (or a logger field/DI injection) and log at Information using a structured message template, then delete the Console.WriteLine line and the now-unused `using System;` if nothing else needs it.\n\n**Also found in:**\n- `qa2420/MembershipBilling.cs:36-36`\n\nKody rule violation: [QA2420 no console logging](https://qa.web.kodus.io/settings/code-review/1468014677/kody-rules/6c1290b5-54aa-45a4-afd5-9c896b0145e8?teamId=8aecb3fa-b4e5-46e4-99ea-cdcf7007363d)",
+    "message": "This file under qa2420/ writes to the console, which the rule forbids because output bypasses the application logger and its sinks/levels. Replace the Console.WriteLine call with an ILogger call: add a Microsoft.Extensions.Logging.ILogger parameter to Summarize (or a logger field/DI injection) and log at Information using a structured message template, then delete the Console.WriteLine line and the now-unused `using System;` if nothing else needs it.\n\n**Also found in:**\n- `qa2420/MembershipBilling.cs:36-36`\n\nKody rule violation: [QA2420 no console logging](https://qa.web.kodus.io/settings/code-review/<repo>/kody-rules/6c1290b5-54aa-45a4-afd5-9c896b0145e8?teamId=<team>)",
     "category": "kody_rules",
     "severity": "high",
     "suggestion": "        logger.LogInformation(\"checkin summary {MemberId} {Attended}\", memberId, attended);"
@@ -30,7 +30,7 @@
     "title": "New file name lacks the qa2420_ prefix",
     "ruleId": "68d383d6-1cf9-40ef-ab46-274cf4f0baa9",
     "fixable": false,
-    "message": "`qa2420/CheckinReport.cs` \u2014 This newly added file lives under qa2420/ but its name does not start with the required `qa2420_` prefix. Rename `qa2420/CheckinReport.cs` to `qa2420/qa2420_CheckinReport.cs` and update any references to the file path in project files or build scripts.\n\n**Also found in:**\n- `qa2420/MembershipBilling.cs`\n- `qa2420/AverageDues.cs`\n\nKody rule violation: [QA2420 file name prefix](https://qa.web.kodus.io/settings/code-review/1468014677/kody-rules/68d383d6-1cf9-40ef-ab46-274cf4f0baa9?teamId=8aecb3fa-b4e5-46e4-99ea-cdcf7007363d)",
+    "message": "`qa2420/CheckinReport.cs` \u2014 This newly added file lives under qa2420/ but its name does not start with the required `qa2420_` prefix. Rename `qa2420/CheckinReport.cs` to `qa2420/qa2420_CheckinReport.cs` and update any references to the file path in project files or build scripts.\n\n**Also found in:**\n- `qa2420/MembershipBilling.cs`\n- `qa2420/AverageDues.cs`\n\nKody rule violation: [QA2420 file name prefix](https://qa.web.kodus.io/settings/code-review/<repo>/kody-rules/68d383d6-1cf9-40ef-ab46-274cf4f0baa9?teamId=<team>)",
     "category": "kody_rules",
     "severity": "high"
    }
