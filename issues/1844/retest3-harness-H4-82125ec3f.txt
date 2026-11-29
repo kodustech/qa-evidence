@@ -1,0 +1,86 @@
+=== [H4b generatePRSummary false (model would fail)] src=e401 branch=default shape=clean wall=0.0s modelRequests=
+  errors=[] lastReviewError=none
+  descriptionWrites=0
+  logs: 
+  POSTED:
+    | [updateIssueComment] # Kody Review Complete
+    | **Great news!** 🎉
+    | No issues were found that match your current review configurations.
+    | 
+    | Keep up the excellent work! 🚀
+    | 
+    | 
+    | 
+    | <!-- kody-codereview-completed-1795967315151-bzesfgato0s -->
+    | <!-- kody-codereview -->
+    | &#8203;
+  CHECK hasSummaryLine=false unexpectedError=false lastLine="&#8203;"
+=== [H4c commit run NONE (model would fail)] src=e401 branch=default shape=clean wall=0.0s modelRequests=
+  errors=[] lastReviewError=none
+  descriptionWrites=0
+  logs: 
+  POSTED:
+    | [updateIssueComment] # Kody Review Complete
+    | **Great news!** 🎉
+    | No issues were found that match your current review configurations.
+    | 
+    | Keep up the excellent work! 🚀
+    | 
+    | 
+    | 
+    | <!-- kody-codereview-completed-1795967315151-0triofcwfru -->
+    | <!-- kody-codereview -->
+    | &#8203;
+  CHECK hasSummaryLine=false unexpectedError=false lastLine="&#8203;"
+=== [H4d custom agent only on ignored files (model would fail)] src=e401 branch=default shape=clean wall=0.0s modelRequests=
+  errors=[] lastReviewError=none
+  descriptionWrites=0
+  logs: 
+  POSTED:
+    | [updateIssueComment] ## Code Review Completed! 🔥
+    | 
+    | The code review was successfully completed based on your current configurations.
+    | 
+    | 
+    | 
+    | 
+    | 
+    | <!-- kody-codereview-completed-1795967315152-p9fxxp86zp -->
+    | <!-- kody-codereview -->
+    | &#8203;
+  CHECK hasSummaryLine=false unexpectedError=false lastLine="&#8203;"
+=== [H4a summary written] src=ok branch=default shape=clean wall=0.0s modelRequests=call
+  errors=[] lastReviewError=none
+  descriptionWrites=1 ("<!-- kody-pr-summary:start -->\nQA-1844 generated summary.\n<!-- kody-pr-summary:end -->")
+  logs: log: Generating summary for PR#7 || log: Updated summary for PR#7
+  POSTED:
+    | [updateIssueComment] # Kody Review Complete
+    | **Great news!** 🎉
+    | No issues were found that match your current review configurations.
+    | 
+    | Keep up the excellent work! 🚀
+    | 
+    | 
+    | 
+    | <!-- kody-codereview-completed-1795967315163-8l3trx81zmg -->
+    | <!-- kody-codereview -->
+    | &#8203;
+  CHECK hasSummaryLine=false unexpectedError=false lastLine="&#8203;"
+=== [H4e end OFF + summary fails] src=e401 branch=end-off shape=clean wall=0.0s modelRequests=call,call
+  errors=[{"sev":"partial","reason":"summary_generation_failed","msg":"Failed to generate summary"}] lastReviewError=AUTH_INVALID: The configured API key (openai_compatible) appears invalid or lacks permission. Check the key in your settings.
+  descriptionWrites=0
+  logs: log: Generating summary for PR#7 || warn: Failed to generate summary for PR#7 [summaryStep=generate] | Incorrect API key provided: qa***key.
+  POSTED: (no final comment)
+  CHECK hasSummaryLine=false unexpectedError=false lastLine=""
+=== [H4f end INACTIVE + summary fails] src=e401 branch=end-inactive shape=clean wall=0.0s modelRequests=call,call
+  errors=[{"sev":"partial","reason":"summary_generation_failed","msg":"Failed to generate summary"}] lastReviewError=AUTH_INVALID: The configured API key (openai_compatible) appears invalid or lacks permission. Check the key in your settings.
+  descriptionWrites=0
+  logs: log: Generating summary for PR#7 || warn: Failed to generate summary for PR#7 [summaryStep=generate] | Incorrect API key provided: qa***key.
+  POSTED: (no final comment)
+  CHECK hasSummaryLine=false unexpectedError=false lastLine=""
+=== [H4g end ONLY_WHEN_OPENED commit run + summary fails] src=e401 branch=end-owo shape=clean wall=0.0s modelRequests=call,call
+  errors=[{"sev":"partial","reason":"summary_generation_failed","msg":"Failed to generate summary"}] lastReviewError=AUTH_INVALID: The configured API key (openai_compatible) appears invalid or lacks permission. Check the key in your settings.
+  descriptionWrites=0
+  logs: log: Generating summary for PR#7 || warn: Failed to generate summary for PR#7 [summaryStep=generate] | Incorrect API key provided: qa***key.
+  POSTED: (no final comment)
+  CHECK hasSummaryLine=false unexpectedError=false lastLine=""
