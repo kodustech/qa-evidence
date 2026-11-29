@@ -1,0 +1,18 @@
+M azure     | S7 PR-level thread 1474                                        | reached lookup | id [1474] -> ['sug-E'] | exp sug-E
+M azure     | S7 inline thread 1476                                          | reached lookup | id [1476] -> ['sug-B'] | exp sug-B
+M azure     | S8 legacy PR-level record comment.id=1 (pre-#2751), reply in 1 | reached lookup | id [1474] -> [None] | exp None
+M azure     | S8 payload without thread link                                 | retry | id [] -> [] | exp None
+M gitlab    | PR-level discussion (stored = discussion id)                   | reached lookup | id [7001] -> [None] | exp sug-E
+M gitlab    | inline discussion (stored = first note id)                     | reached lookup | id [7101] -> ['sug-B'] | exp sug-B
+M github    | inline review reply                                            | reached lookup | id [555] -> ['sug-B'] | exp sug-B
+M bitbucket | PR-level comment reply                                         | reached lookup | id [5005] -> ['sug-E'] | exp sug-E
+M forgejo   | inline review reply                                            | reached lookup | id [801] -> ['sug-B'] | exp sug-B
+P azure     | S7 PR-level thread 1474                                        | reached lookup | id [1] -> [None] | exp sug-E
+P azure     | S7 inline thread 1476                                          | reached lookup | id [1] -> [None] | exp sug-B
+P azure     | S8 legacy PR-level record comment.id=1 (pre-#2751), reply in 1 | reached lookup | id [1] -> ['sug-E-legacy'] | exp None
+P azure     | S8 payload without thread link                                 | retry | id [] -> [] | exp None
+P gitlab    | PR-level discussion (stored = discussion id)                   | reached lookup | id [7001] -> [None] | exp sug-E
+P gitlab    | inline discussion (stored = first note id)                     | reached lookup | id [7101] -> ['sug-B'] | exp sug-B
+P github    | inline review reply                                            | reached lookup | id [555] -> ['sug-B'] | exp sug-B
+P bitbucket | PR-level comment reply                                         | reached lookup | id [5005] -> ['sug-E'] | exp sug-E
+P forgejo   | inline review reply                                            | reached lookup | id [801] -> ['sug-B'] | exp sug-B
