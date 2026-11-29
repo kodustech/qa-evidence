@@ -1,0 +1,158 @@
+----- {'path': None, 'user': 'qa-user'}
+# Kody Review Complete
+**Great news!** 🎉
+No issues were found that match your current review configurations.
+
+Keep up the excellent work! 🚀
+
+> ⚠️ Note: some checks couldn't be completed in this run, so auto-approval (when enabled) was skipped. Check the details at https://qa.web.kodus.io/pull-requests and then comment `@kody review` on this PR to retry once the issue is resolved.
+
+
+
+Kody Guide: Usage and Configuration
+
+
+Interacting with Kody
+
+- **Request a Review:** Ask Kody to review your PR manually by adding a comment with the `@kody start-review` command at the root of your PR.
+
+- **Validate Business Logic:** Ask Kody to validate your code against business rules by adding a comment with the `@kody -v business-logic` command.
+
+- **Provide Feedback:** Help Kody learn and improve by reacting to its comments with a 👍 for helpful suggestions or a 👎 if improvements are needed.
+
+
+
+
+Current Kody Configuration
+
+
+Review Options
+
+The following review options are enabled or disabled:
+
+| Options                        | Enabled |
+|-------------------------------|---------|
+| **Bug** | ✅ |
+| **Performance** | ✅ |
+| **Security** | ✅ |
+| **Business Logic** | ✅ |
+
+
+
+**[Access your configuration settings here.](https://qa.web.kodus.io/settings/code-review/global/general)**
+
+
+
+
+<!-- kody-codereview-completed-1795967381157-cptljhvv207 -->
+
+> PR summary: not generated, so the description was left as it was. Couldn't connect to the provider (openai_compatible): the connection to 192.0.2.1:443 timed out after 10 s. If it keeps failing, check the base URL.
+----- {'path': None, 'user': 'qa-user'}
+## Code Review Completed! 🔥
+
+The code review was successfully completed based on your current configurations.
+
+
+
+> ⚠️ Note: some checks couldn't be completed in this run, so auto-approval (when enabled) was skipped. Check the details at https://qa.web.kodus.io/pull-requests and then comment `@kody review` on this PR to retry once the issue is resolved.
+
+
+
+Kody Guide: Usage and Configuration
+
+
+Interacting with Kody
+
+- **Request a Review:** Ask Kody to review your PR manually by adding a comment with the `@kody start-review` command at the root of your PR.
+
+- **Validate Business Logic:** Ask Kody to validate your code against business rules by adding a comment with the `@kody -v business-logic` command.
+
+- **Provide Feedback:** Help Kody learn and improve by reacting to its comments with a 👍 for helpful suggestions or a 👎 if improvements are needed.
+
+
+
+
+Current Kody Configuration
+
+
+Review Options
+
+The following review options are enabled or disabled:
+
+| Options                        | Enabled |
+|-------------------------------|---------|
+| **Bug** | ✅ |
+| **Performance** | ✅ |
+| **Security** | ✅ |
+| **Business Logic** | ✅ |
+
+
+
+**[Access your configuration settings here.](https://qa.web.kodus.io/settings/code-review/global/general)**
+
+
+
+
+<!-- kody-codereview-completed-1795967916020-id7s9prehy8 -->
+
+> PR summary: not generated, so the description was left as it was. Couldn't connect to the provider (openai_compatible): the connection to 192.0.2.1:443 timed out after 10 s. If it keeps failing, check the base URL.
+----- {'path': 'src/Ares.Domain/Members/AttendanceReport.cs', 'user': 'qa-user'}
+`kody|code-review` `bug` `severity-level|medium`
+
+**DaysSinceLastCheckIn throws for an unknown member id**
+
+Guard with a null check (or `TryGetValue`) and return a defined result such as `-1` or throw a domain exception.
+
+Was this suggestion helpful? Reply with 👍 or 👎 to help Kody learn from this interaction.
+
+```
+👍
+```
+
+```
+👎
+```
+----- {'path': 'src/Ares.Domain/Members/AttendanceReport.cs', 'user': 'qa-user'}
+`kody|code-review` **Prompt for LLM**: copy into your coding agent
+
+```text
+File src/Ares.Domain/Members/AttendanceReport.cs, lines 19-20:
+
+DaysSinceLastCheckIn throws for an unknown member id
+
+`GetValueOrDefault` returns `null` for an id that was never added, so `member.LastCheckIn` dereferences a null `Member` and throws `NullReferenceException` instead of reporting an unknown member. Guard with a null check (or `TryGetValue`) and return a defined result such as `-1` or throw a domain exception.
+
+Suggested code:
+
+if (!_members.TryGetValue(memberId, out var member) || member.LastCheckIn is null)
+        {
+            return -1;
+        }
+        return (DateTime.UtcNow - member.LastCheckIn.Value).Days;
+```
+----- {'path': 'src/Ares.Domain/Members/AttendanceReport.cs', 'user': 'qa-user'}
+`kody|code-review` `bug` `severity-level|medium`
+
+**The loop condition `i <= weeklyVisits.Length` reads index `Length`, which is always out of range…**
+
+Iterate `for (var i = weeklyVisits.Length - lastWeeks; i < weeklyVisits.Length; i++)` and clamp/reject `lastWeeks` to `[1, weeklyVisits.Length]`.
+
+Was this suggestion helpful? Reply with 👍 or 👎 to help Kody learn from this interaction.
+
+```
+👍
+```
+
+```
+👎
+```
+----- {'path': 'src/Ares.Domain/Members/AttendanceReport.cs', 'user': 'qa-user'}
+`kody|code-review` **Prompt for LLM**: copy into your coding agent
+
+```text
+File src/Ares.Domain/Members/AttendanceReport.cs, lines 27-30:
+
+The loop condition `i <= weeklyVisits.Length` reads index `Length`, which is always out of range…
+
+The loop condition `i <= weeklyVisits.Length` reads index `Length`, which is always out of range, so this method throws `IndexOutOfRangeException` for any positive `lastWeeks`; the start index `Length - lastWeeks` is also negative when `lastWeeks` exceeds the array length. Iterate `for (var i = weeklyVisits.Length - lastWeeks; i < weeklyVisits.Length; i++)` and clamp/reject `lastWeeks` to `[1, weeklyVisits.Length]`.
+```
