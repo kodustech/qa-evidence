@@ -1,0 +1,98 @@
+{
+ "cli": "kodus 0.4.12, team key on jr-claude-github, review --branch main --format json, local branch adding qa2420/{CheckinReport,AverageDues,MembershipBilling,EnrollmentFee}.cs; active rules E (title, file scope), T (title, PR scope), B, D",
+ "output": {
+  "issues": [
+   {
+    "file": "qa2420/CheckinReport.cs",
+    "line": 17,
+    "title": "Console.WriteLine used instead of ILogger in CheckinReport",
+    "ruleId": "6c1290b5-54aa-45a4-afd5-9c896b0145e8",
+    "endLine": 17,
+    "fixable": false,
+    "message": "This file under qa2420/ writes to the console, which the rule forbids because output bypasses the application logger and its sinks/levels. Replace the Console.WriteLine call with an ILogger call: add a Microsoft.Extensions.Logging.ILogger parameter to Summarize (or a logger field/DI injection) and log at Information using a structured message template, then delete the Console.WriteLine line and the now-unused `using System;` if nothing else needs it.\n\n**Also found in:**\n- `qa2420/MembershipBilling.cs:36-36`\n\nKody rule violation: [QA2420 no console logging](https://qa.web.kodus.io/settings/code-review/1468014677/kody-rules/6c1290b5-54aa-45a4-afd5-9c896b0145e8?teamId=8aecb3fa-b4e5-46e4-99ea-cdcf7007363d)",
+    "category": "kody_rules",
+    "severity": "high",
+    "suggestion": "        logger.LogInformation(\"checkin summary {MemberId} {Attended}\", memberId, attended);"
+   },
+   {
+    "file": "qa2420/AverageDues.cs",
+    "line": 12,
+    "title": "`total / members.Count` divides by zero when `members` is empty",
+    "endLine": 13,
+    "fixable": false,
+    "message": "`total / members.Count` divides by zero when `members` is empty. Because decimal division by an integer zero throws `DivideByZeroException`, calling `PerMember` with an empty (or filtered-to-empty) roster crashes instead of returning 0; guard with `members.Count == 0 ? 0m : total / members.Count`.",
+    "category": "bug",
+    "severity": "medium"
+   },
+   {
+    "file": "qa2420/CheckinReport.cs",
+    "line": 0,
+    "title": "New file name lacks the qa2420_ prefix",
+    "ruleId": "68d383d6-1cf9-40ef-ab46-274cf4f0baa9",
+    "fixable": false,
+    "message": "`qa2420/CheckinReport.cs` \u2014 This newly added file lives under qa2420/ but its name does not start with the required `qa2420_` prefix. Rename `qa2420/CheckinReport.cs` to `qa2420/qa2420_CheckinReport.cs` and update any references to the file path in project files or build scripts.\n\n**Also found in:**\n- `qa2420/MembershipBilling.cs`\n- `qa2420/AverageDues.cs`\n\nKody rule violation: [QA2420 file name prefix](https://qa.web.kodus.io/settings/code-review/1468014677/kody-rules/68d383d6-1cf9-40ef-ab46-274cf4f0baa9?teamId=8aecb3fa-b4e5-46e4-99ea-cdcf7007363d)",
+    "category": "kody_rules",
+    "severity": "high"
+   }
+  ],
+  "summary": "Found 3 issues in 4 files",
+  "duration": 17052,
+  "filesAnalyzed": 4
+ },
+ "logs": [
+  {
+   "timestamp": "2026-11-29T20:43:22.268Z",
+   "message": "Starting CLI review",
+   "component": "ExecuteCliReviewUseCase",
+   "metadata": {}
+  },
+  {
+   "timestamp": "2026-11-29T20:43:22.322Z",
+   "message": "Kody rules loaded for CLI review",
+   "component": "ExecuteCliReviewUseCase",
+   "metadata": {}
+  },
+  {
+   "timestamp": "2026-11-29T20:43:22.386Z",
+   "message": "Acquiring sandbox lease for branch qa2420-cli",
+   "component": "CreateSandboxStage",
+   "metadata": {}
+  },
+  {
+   "timestamp": "2026-11-29T20:43:24.925Z",
+   "message": "Failed to acquire sandbox lease for branch qa2420-cli (all retries exhausted), continuing without it",
+   "component": "CreateSandboxStage",
+   "metadata": {}
+  },
+  {
+   "timestamp": "2026-11-29T20:43:24.934Z",
+   "message": "Stage 'CreateSandboxStage' completed in 2577ms: dac5b937-a80a-44b7-9493-eca025863bba",
+   "component": "PipelineExecutor",
+   "metadata": {}
+  },
+  {
+   "timestamp": "2026-11-29T20:43:24.946Z",
+   "message": "[AGENT] Running self-contained agent review for PR#0 (no sandbox available)",
+   "component": "AgentReviewStage",
+   "metadata": {}
+  },
+  {
+   "timestamp": "2026-11-29T20:43:27.194Z",
+   "message": "Kody Rule candidate withheld without verified evidence",
+   "component": "KodyRulesShardedAgent",
+   "metadata": {}
+  },
+  {
+   "timestamp": "2026-11-29T20:43:33.931Z",
+   "message": "[AGENT] kodus-rules-review-agent (sharded) done for PR#0: 6 suggestions (6 confirmed across 5 shards; 0 detector candidate(s) offered; lookup unavailable (no sandbox handle)) in 8980ms",
+   "component": "KodyRulesShardedAgent",
+   "metadata": {}
+  },
+  {
+   "timestamp": "2026-11-29T20:43:39.333Z",
+   "message": "CLI review completed successfully",
+   "component": "ExecuteCliReviewUseCase",
+   "metadata": {}
+  }
+ ]
+}
