@@ -1,0 +1,355 @@
+########## h/render.sh
+#!/bin/bash
+# render.sh SRC CFG OUTPREFIX -> OUTPREFIX.1 (main block) [OUTPREFIX.2 (license block)]
+set -e
+SRC=$1 CFG=$2 OUT=$3
+H=$(mktemp -d); mkdir -p "$H/.kodus-dev"; cp "$CFG" "$H/.kodus-dev/config"; export HOME="$H"
+. "$SRC/scripts/selfhosted/_common.sh"
+log() { :; }; dim() { :; }
+IMAGE_TAG=${IMAGE_TAG:-2.2.18}; SERVER_IP=1.2.3.4; SERVER_TUNNEL_URL=https://x.trycloudflare.com
+__n=0
+ssh_vm() { __n=$((__n+1)); cat > "$OUT.$__n"; }
+block=$(awk '/^ssh_vm bash -s <<REMOTE$/{p=1} /^# ---------- boot/{p=0} p' "$SRC/scripts/selfhosted/provision.sh" | sed 's#cd /opt/kodus-installer#cd /work#')
+eval "$block"
+rm -rf "$H"
+########## h/vm.sh
+#!/bin/bash
+# runs inside qa1161-vm: /inst (ro installer), /r (rendered parts), writes /o/.env
+set -e
+mkdir -p /work; cp -r /inst/. /work/; cd /work
+if [ -f /r/seed.env ]; then cp /r/seed.env .env; else cp .env.example .env && ./scripts/generate-secrets.sh >/dev/null; fi
+for p in /r/part.1 /r/part.2; do [ -f "$p" ] && bash -s < "$p"; done
+cp .env /o/.env
+ls /tmp/qa1161-* 2>/dev/null && echo "PWNED-FILES-PRESENT" || true
+########## h/dump.sh
+#!/usr/local/bin/bash
+for v in API_LLM_PROVIDER API_LLM_API_KEY API_LLM_PROVIDER_MODEL API_OPEN_AI_API_KEY API_LLM_BASE_URL API_OPENAI_FORCE_BASE_URL API_LLM_REASONING_EFFORT KODUS_LICENSE_KEY RESEND_API_KEY IMAGE_TAG NEXTAUTH_URL API_PG_DB_PASSWORD; do
+  if [ -n "${!v+x}" ]; then printf '%s %s\n' "$v" "$(printf %s "${!v}" | od -An -tx1 | tr -d ' \n')"; else printf '%s UNSET\n' "$v"; fi
+done
+ls /tmp/qa1161-* 2>/dev/null && echo PWNED-IN-CONTAINER || true
+########## h/override.yml
+services:
+  api:
+    image: bash:5.2
+    platform: linux/arm64
+    entrypoint: ["/usr/local/bin/bash","/dump/dump.sh"]
+    volumes: ["<run>/h:/dump:ro"]
+    restart: "no"
+  worker:
+    image: bash:5.2
+    platform: linux/arm64
+    entrypoint: ["/usr/local/bin/bash","/dump/dump.sh"]
+    volumes: ["<run>/h:/dump:ro"]
+    restart: "no"
+networks:
+  monitoring-network:
+    external: false
+    name: qa1161-monitoring
+########## h/drive.py
+import re, json, os, shlex, subprocess, sys, tempfile, shutil
+H = os.path.dirname(os.path.abspath(__file__))
+W = os.path.dirname(H)
+INST = os.path.join(W, 'inst')
+ENV0 = {'PATH': '/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin', 'HOME': os.environ['HOME']}
+
+def sh(cmd, **kw):
+    return subprocess.run(cmd, capture_output=True, text=True, **kw)
+
+def render(src, cfg_lines, outdir, renderer='host', extra_env=None):
+    cfg = os.path.join(outdir, 'cfg')
+    with open(cfg, 'w') as f:
+        f.write(''.join(cfg_lines))
+    env = dict(ENV0); env.update(extra_env or {})
+    if renderer == 'host':
+        r = sh(['/bin/bash', os.path.join(H, 'render.sh'), src, cfg, os.path.join(outdir, 'part')], env=env)
+    else:  # bash 5.2 container renderer
+        envargs = sum([['-e', f'{k}={v}'] for k, v in (extra_env or {}).items()], [])
+        r = sh(['docker', 'run', '--rm', '--platform', 'linux/arm64', *envargs, '-v', f'{H}:/h:ro', '-v', f'{src}:{src}', '-v', f'{outdir}:{outdir}',
+                'bash:5.2', 'bash', '/h/render.sh', src, cfg, os.path.join(outdir, 'part')])
+    return r
+
+def vm(outdir, seed=None):
+    if seed is not None:
+        with open(os.path.join(outdir, 'seed.env'), 'w') as f: f.write(seed)
+    return sh(['docker', 'run', '--rm', '-v', f'{INST}:/inst:ro', '-v', f'{outdir}:/r', '-v', f'{outdir}:/o', '-v', f'{H}:/h:ro', 'qa1161-vm:1', 'bash', '/h/vm.sh'])
+
+def compose(envfile, services=('api', 'worker'), cli=None):
+    c = tempfile.mkdtemp(prefix='c', dir=os.path.join(W, 'tmp'))
+    shutil.copy(os.path.join(INST, 'docker-compose.yml'), c)
+    shutil.copy(envfile, os.path.join(c, '.env'))
+    shutil.copy(os.path.join(H, 'override.yml'), c)
+    out = {}
+    for s in services:
+        if cli == 'loadenv':
+            r = sh(['/bin/bash', '-c', f'. {H}/loadenv.sh; load_env; set +o noglob; exec docker compose -p qa1161 -f docker-compose.yml -f override.yml run --rm --no-deps -T {s}'], cwd=c, env=ENV0)
+        elif cli is None:
+            r = sh(['docker', 'compose', '-p', 'qa1161', '-f', 'docker-compose.yml', '-f', 'override.yml', 'run', '--rm', '--no-deps', '-T', s], cwd=c, env=ENV0)
+        else:
+            r = sh(['docker', 'run', '--rm', '-v', '/var/run/docker.sock:/var/run/docker.sock', '-v', f'{c}:{c}', '-v', f'{H}:{H}:ro', '-w', c, cli,
+                    'docker', 'compose', '-p', 'qa1161', '-f', 'docker-compose.yml', '-f', 'override.yml', 'run', '--rm', '--no-deps', '-T', s])
+        vals = {}
+        for line in r.stdout.splitlines():
+            m = re.match(r'^([A-Z_]+) (\S*)$', line)
+            if m:
+                vals[m.group(1)] = m.group(2)
+        out[s] = {'rc': r.returncode, 'vals': vals, 'stderr': r.stderr[-600:], 'raw': r.stdout}
+    shutil.rmtree(c)
+    return out
+
+def hx(s):
+    return s.encode().hex()
+########## h/s1.py
+import sys, os, json, shlex, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from drive import *
+CASES = [
+ ('dollar', 'ab$cd'), ('dollar-brace', 'ab${cd}'), ('model-home', 'model$HOME'), ('space-hash', 'k #frag'),
+ ('edge-spaces', '  lead trail  '), ('dq-wrapped', '"x"'), ('sq-wrapped', "'x'"), ('dq-open', '"open'), ('sq-open', "'open"),
+ ('backtick', 'a`touch /tmp/qa1161-bt`b'), ('cmdsubst', '$(touch /tmp/qa1161-pwned)'), ('amp', '&'), ('pipe', '|'), ('backslash', '\\'),
+ ('hash-nospace', 'k#frag'), ('utf8', 'é'), ('double-dollar', 'ab$$cd'), ('newline', 'a\nb'), ('tab', 'a\tb'), ('trailing-bs', 'ab\\'),
+]
+LLM = ['API_LLM_API_KEY', 'API_LLM_PROVIDER_MODEL', 'API_OPEN_AI_API_KEY', 'API_LLM_BASE_URL']
+def run(variant, src, renderer='host', cli=None, cases=CASES, tag=None):
+    rows = []
+    for cid, v in cases:
+        d = tempfile.mkdtemp(prefix='s1', dir=os.path.join(W, 'tmp'))
+        cfg = ['API_LLM_PROVIDER=openai_compatible\n'] + [f'{k}={shlex.quote(v)}\n' for k in LLM] + [f'SH_LICENSE_KEY={shlex.quote(v)}\n']
+        r = render(src, cfg, d, renderer, {'RESEND_API_KEY': v})
+        row = {'case': cid, 'value_hex': hx(v)}
+        if r.returncode: row['render_err'] = r.stderr[-400:]; rows.append(row); continue
+        rv = vm(d)
+        row['vm_rc'] = rv.returncode; row['vm_out'] = (rv.stdout + rv.stderr)[-400:]
+        envtxt = open(os.path.join(d, '.env')).read() if os.path.exists(os.path.join(d, '.env')) else ''
+        row['env_lines'] = [l for l in envtxt.split('\n') if re.match(r'^(API_LLM_API_KEY|API_LLM_PROVIDER|KODUS_LICENSE_KEY|RESEND_API_KEY)=', l)]
+        # multi-line safe: grab raw text of API_LLM_API_KEY line
+        out = compose(os.path.join(d, '.env'), cli=cli)
+        ok = True
+        for svc, o in out.items():
+            vals = o['vals']
+            if o['rc'] != 0: ok = False; row[f'{svc}_err'] = o['stderr']; continue
+            bad = [k for k in LLM + ['KODUS_LICENSE_KEY', 'RESEND_API_KEY'] if vals.get(k) != hx(v)]
+            if vals.get('API_LLM_PROVIDER') != hx('openai_compatible'): bad.append('API_LLM_PROVIDER')
+            if vals.get('IMAGE_TAG') != hx('2.2.18'): bad.append('IMAGE_TAG')
+            if vals.get('NEXTAUTH_URL') != hx('http://1.2.3.4:3000'): bad.append('NEXTAUTH_URL')
+            if 'PWNED-IN-CONTAINER' in o['raw']: bad.append('PWNED')
+            row[f'{svc}_bad'] = bad
+            row[f'{svc}_got'] = {k: vals.get(k) for k in bad}
+            if bad: ok = False
+        if 'PWNED' in row['vm_out']: ok = False; row['pwned_vm'] = True
+        row['ok'] = ok
+        rows.append(row)
+        print(variant, cid, 'OK' if ok else 'FAIL', file=sys.stderr)
+    json.dump(rows, open(os.path.join(W, f's1-{tag or variant}.json'), 'w'), indent=1)
+    return rows
+if __name__ == '__main__':
+    variant = sys.argv[1]
+    src = os.path.join(W, 'src', variant)
+    renderer = sys.argv[2] if len(sys.argv) > 2 else 'host'
+    cli = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != '-' else None
+    tag = sys.argv[4] if len(sys.argv) > 4 else None
+    rows = run(variant, src, renderer, cli, tag=tag)
+    print(sum(r.get('ok', False) for r in rows), '/', len(rows))
+########## h/s2.py
+import sys, os, json, shlex, tempfile, filecmp, re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from drive import *
+from s1 import CASES, LLM
+cases = CASES + [('license-mixed', 'a$b c"d')]
+src = os.path.join(W, 'src', 'merge')
+# deterministic seed .env: one installer .env.example + generate-secrets run
+seedd = tempfile.mkdtemp(prefix='seed', dir=os.path.join(W, 'tmp'))
+r = vm(seedd); seed = open(os.path.join(seedd, '.env')).read()
+aw = sh(['docker', 'run', '--rm', 'qa1161-vm:1', 'bash', '-c', 'awk -W version 2>&1 | head -1; readlink -f /usr/bin/awk; bash --version | head -1'])
+print('VM:', aw.stdout.strip().replace('\n', ' | '))
+def strip_rand(t): return re.sub(r'^(API_(PG|MG)_DB_PASSWORD)=.*$', r'\1=<rand>', t, flags=re.M)
+res = []
+for cid, v in cases:
+    envs = {}
+    for rend in ('host', 'bash52'):
+        d = tempfile.mkdtemp(prefix='s2', dir=os.path.join(W, 'tmp'))
+        cfg = ['API_LLM_PROVIDER=openai_compatible\n'] + [f'{k}={shlex.quote(v)}\n' for k in LLM] + [f'SH_LICENSE_KEY={shlex.quote(v)}\n']
+        rr = render(src, cfg, d, rend, {'RESEND_API_KEY': v})
+        if rr.returncode: print(cid, rend, 'RENDER ERR', rr.stderr[-300:]); continue
+        rv = vm(d, seed=seed)
+        envs[rend] = (d, open(os.path.join(d, '.env')).read())
+    same = strip_rand(envs['host'][1]) == strip_rand(envs['bash52'][1])
+    # compose on the bash52-rendered .env
+    out = compose(os.path.join(envs['bash52'][0], '.env'))
+    ok = all(o['rc'] == 0 and all(o['vals'].get(k) == hx(v) for k in LLM + ['KODUS_LICENSE_KEY', 'RESEND_API_KEY']) for o in out.values())
+    lic = [l for l in envs['bash52'][1].split('\n') if l.startswith('KODUS_LICENSE_KEY=')]
+    res.append({'case': cid, 'env_identical_3.2_vs_5.2': same, 'compose_exact_api_worker': ok, 'license_line': lic})
+    print(cid, 'identical' if same else 'DIFF', 'exact' if ok else 'NOT-EXACT', lic if cid == 'license-mixed' else '')
+json.dump(res, open(os.path.join(W, 's2.json'), 'w'), indent=1)
+########## h/s4.py
+import sys, os, json, shlex, tempfile, re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from drive import *
+vals = {'API_LLM_PROVIDER': 'openai_compatible', 'API_LLM_API_KEY': 'ab$cd', 'API_LLM_BASE_URL': 'https://x.example/v1?a=1&b=2',
+        'API_LLM_PROVIDER_MODEL': 'k #frag', 'API_OPEN_AI_API_KEY': '"x"', 'SH_LICENSE_KEY': 'a$b c"d'}
+cfg = [f'{k}={shlex.quote(v)}\n' for k, v in vals.items()]
+def run(variant, seed=None):
+    d = tempfile.mkdtemp(prefix='s4', dir=os.path.join(W, 'tmp'))
+    r = render(os.path.join(W, 'src', variant), cfg, d, 'host', {'RESEND_API_KEY': 'disabled-for-dev'}); assert r.returncode == 0, r.stderr
+    rv = vm(d, seed=seed); assert rv.returncode == 0, rv.stderr
+    return d, open(os.path.join(d, '.env')).read()
+def keylines(t, keys=('API_LLM_', 'API_OPEN', 'KODUS_LICENSE')):
+    return [l for l in t.split('\n') if l.startswith(keys)]
+_, P = run('parent')
+P += 'API_LLM_BASE_URL=https://dup.example/v1\n'
+print('SEED (parent raw output + dup):'); print('\n'.join(keylines(P)))
+d1, E1 = run('merge', seed=P)
+print('\nRUN 1:'); print('\n'.join(keylines(E1)))
+d2, E2 = run('merge', seed=E1)
+mask = lambda t: re.sub(r'^(API_(PG|MG)_DB_PASSWORD)=.*$', r'\1=<rand>', t, flags=re.M)
+print('\ncount API_LLM_BASE_URL= after run1:', len(re.findall(r'^API_LLM_BASE_URL=', E1, re.M)), 'after run2:', len(re.findall(r'^API_LLM_BASE_URL=', E2, re.M)))
+print('run1 == run2 (PG/MG minted passwords masked):', mask(E1) == mask(E2))
+print('lines differing run1 vs run2:', [ (a.split('=')[0]) for a, b in zip(E1.split('\n'), E2.split('\n')) if a != b])
+out = compose(os.path.join(d2, '.env'))
+for s, o in out.items():
+    bad = [k for k, v in vals.items() if (('KODUS_LICENSE_KEY' if k == 'SH_LICENSE_KEY' else k)) and o['vals'].get('KODUS_LICENSE_KEY' if k == 'SH_LICENSE_KEY' else k) != hx(v)]
+    print(s, 'rc', o['rc'], 'mismatched:', bad)
+########## h/s5.py
+import sys, os, json, shlex, tempfile, re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from drive import *
+CFGS = {
+ 'A-openai-compat-kimi': {'API_LLM_PROVIDER': 'openai_compatible', 'API_LLM_API_KEY': 'sk-proj-AbC_123', 'API_LLM_PROVIDER_MODEL': 'kimi-k2.7-code:free', 'API_LLM_BASE_URL': 'https://api.moonshot.example/v1', 'API_OPEN_AI_API_KEY': 'sk-proj-AbC_123', 'API_LLM_REASONING_EFFORT': 'low'},
+ 'A2-openrouter-sonnet': {'API_LLM_PROVIDER': 'openai_compatible', 'API_LLM_API_KEY': 'sk-or-v1-0123abcdef', 'API_LLM_PROVIDER_MODEL': 'anthropic/claude-sonnet-5.5', 'API_LLM_BASE_URL': 'https://openrouter.ai/api/v1'},
+ 'B-gemini-native': {'API_LLM_PROVIDER': 'google_gemini', 'API_LLM_API_KEY': 'AIzaSyFAKEfake_Key-0123456789abcdefghi', 'API_LLM_PROVIDER_MODEL': 'gemini-3.5-flash', 'API_LLM_BASE_URL': ''},
+ 'C-vertex-b64': {'API_LLM_PROVIDER': 'google_vertex', 'API_LLM_API_KEY': 'eyJ0eXBlIjoic2VydmljZV9hY2NvdW50IiwicHJvamVjdF9pZCI6ImZha2UifQ+/abc/def+ghi==', 'API_LLM_PROVIDER_MODEL': 'gemini-3.5-pro'},
+ 'D-url-query': {'API_LLM_PROVIDER': 'openai_compatible', 'API_LLM_API_KEY': 'sk-x', 'API_LLM_PROVIDER_MODEL': 'm', 'API_LLM_BASE_URL': 'https://x.example/v1?a=1&b=2'},
+}
+seedd = tempfile.mkdtemp(prefix='seed', dir=os.path.join(W, 'tmp')); vm(seedd); seed = open(os.path.join(seedd, '.env')).read()
+mask = lambda t: re.sub(r'^(API_(PG|MG)_DB_PASSWORD)=.*$', r'\1=<rand>', t, flags=re.M)
+for name, vals in CFGS.items():
+    cfg = [f'{k}={shlex.quote(v)}\n' for k, v in vals.items()]
+    envs = {}
+    for variant in ('parent', 'merge'):
+        d = tempfile.mkdtemp(prefix='s5', dir=os.path.join(W, 'tmp'))
+        r = render(os.path.join(W, 'src', variant), cfg, d, 'host'); assert r.returncode == 0, r.stderr
+        vm(d, seed=seed); envs[variant] = (d, mask(open(os.path.join(d, '.env')).read()))
+    pl, ml = envs['parent'][1].split('\n'), envs['merge'][1].split('\n')
+    diff = [(a, b) for a, b in zip(pl, ml) if a != b] + ([('LEN', len(pl), len(ml))] if len(pl) != len(ml) else [])
+    print(f'## {name}: merge-vs-parent differing lines: {diff if diff else "none"}')
+    m = envs['merge'][1]
+    for k in ('IMAGE_TAG', 'NEXTAUTH_URL', 'API_GITHUB_CODE_MANAGEMENT_WEBHOOK', 'API_LLM_PROVIDER', 'API_LLM_API_KEY', 'API_LLM_PROVIDER_MODEL', 'API_LLM_BASE_URL', 'API_LLM_REASONING_EFFORT', 'API_OPEN_AI_API_KEY', 'API_PG_DB_PASSWORD'):
+        print('   ', [l for l in m.split('\n') if l.startswith(k + '=')])
+    out = compose(os.path.join(envs['merge'][0], '.env'), services=('worker',))
+    o = out['worker']
+    bad = [k for k, v in vals.items() if v and o['vals'].get(k) != hx(v)]
+    print('    worker rc', o['rc'], 'mismatched:', bad, 'API_LLM_BASE_URL in container:', o['vals'].get('API_LLM_BASE_URL'))
+########## h/s6.py
+import sys, os, shlex, tempfile, re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from drive import *
+vals = {'API_LLM_PROVIDER': 'openai_compatible', 'API_LLM_BASE_URL': 'https://x.example/v1?a=1&b=2', 'API_LLM_REASONING_EFFORT': 'low',
+        'API_LLM_API_KEY': 'sk-ab$cd"ef #gh', 'API_OPEN_AI_API_KEY': 'sk-q"uo$te', 'API_LLM_PROVIDER_MODEL': 'kimi-k2.7-code:free'}
+cfg = [f'{k}={shlex.quote(v)}\n' for k, v in vals.items()]
+for variant in sys.argv[1:]:
+    d = tempfile.mkdtemp(prefix='s6', dir=os.path.join(W, 'tmp'))
+    r = render(os.path.join(W, 'src', variant), cfg, d, 'host'); assert r.returncode == 0, r.stderr
+    vm(d)
+    v = sh(['docker', 'run', '--rm', '-v', f'{W}/inst:/inst:ro', '-v', f'{d}:/d', 'qa1161-vm:1', 'bash', '-c',
+            'cp -r /inst /i && cd /i && ENV_FILE=/d/.env VALIDATE_ENV_REPORT=/d/report.txt bash scripts/validate-env.sh; echo "exit=$?"; echo "--- report:"; cat /d/report.txt 2>/dev/null'])
+    out = v.stdout + v.stderr
+    out = re.sub(r'\x1b\[[0-9;]*m', '', out)
+    print(f'===== {variant}')
+    print('\n'.join(l for l in out.split('\n') if True))
+########## h/x1.py
+import sys, os, shlex, tempfile, re, shutil
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from drive import *
+vals = {'API_LLM_PROVIDER': 'openai_compatible', 'API_LLM_BASE_URL': 'https://x.example/v1?a=1&b=2', 'API_LLM_API_KEY': 'ab$cd',
+        'API_OPEN_AI_API_KEY': 'k #frag', 'API_LLM_PROVIDER_MODEL': '"x"'}
+cfg = [f'{k}={shlex.quote(v)}\n' for k, v in vals.items()]
+variant = sys.argv[1]
+d = tempfile.mkdtemp(prefix='x1', dir=os.path.join(W, 'tmp'))
+r = render(os.path.join(W, 'src', variant), cfg, d, 'host'); assert r.returncode == 0, r.stderr
+vm(d)
+p = os.path.join(d, 'qa1161x1'); shutil.copytree(os.path.join(W, 'inst'), p)
+shutil.copy(os.path.join(d, '.env'), os.path.join(p, '.env'))
+ov = open(os.path.join(H, 'override.yml')).read().replace('["/usr/local/bin/bash","/dump/dump.sh"]', '["sleep","600"]')
+open(os.path.join(p, 'docker-compose.override.yml'), 'w').write(ov)
+dc = ['docker', 'compose']
+u = sh(dc + ['up', '-d', '--no-deps', 'api', 'worker'], cwd=p, env=ENV0); print('up rc', u.returncode, u.stderr[-300:] if u.returncode else '')
+v = sh(['/bin/bash', 'scripts/validate-env.sh'], cwd=p, env=ENV0)
+out = re.sub(r'\x1b\[[0-9;]*m', '', v.stdout + v.stderr)
+print(f'===== {variant} (.env LLM lines)'); print('\n'.join(l for l in open(os.path.join(p, '.env')).read().split('\n') if l.startswith(('API_LLM_API_KEY=', 'API_OPEN_AI_API_KEY=', 'API_LLM_PROVIDER_MODEL=', 'API_LLM_BASE_URL='))).replace('ab$$cd', 'ab$$cd'))
+print('\n'.join(l for l in out.split('\n') if re.search(r'drift|Runtime|Summary|ERROR|validate-env:|match', l)))
+sh(dc + ['down', '-v', '--remove-orphans'], cwd=p, env=ENV0)
+########## h/s7vm.sh
+#!/bin/bash
+set -e
+mkdir -p /work; cp -r /inst/. /work/; cd /work
+cp .env.example .env && ./scripts/generate-secrets.sh >/dev/null
+for p in /r/part.1 /r/part.2; do [ -f "$p" ] && bash -s < "$p"; done
+echo "after-provision markers: $(ls /tmp/qa1161-* 2>/dev/null | tr '\n' ' ')"
+rm -f /tmp/qa1161-*
+pg_file=$(grep -m1 '^API_PG_DB_PASSWORD=' .env | cut -d= -f2-)
+# diag.sh:68-71 verbatim sourcing
+bash -c 'cd /work; set -a; . ./.env; set +a; echo "source rc=$?"; echo "PG_ok=$([ "$API_PG_DB_PASSWORD" = "$1" ] && echo yes || echo no) PG_len=${#API_PG_DB_PASSWORD}"; printf "API_LLM_API_KEY sourced as: %q\n" "$API_LLM_API_KEY"; printf "API_OPEN_AI_API_KEY sourced as: %q\n" "$API_OPEN_AI_API_KEY"' _ "$pg_file" 2>&1
+echo "after-source markers: $(ls /tmp/qa1161-* 2>/dev/null | tr '\n' ' ')"
+grep -E '^(API_LLM_API_KEY|API_OPEN_AI_API_KEY)=' .env
+########## h/s7.py
+import sys, os, shlex, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from drive import *
+vals = {'API_LLM_PROVIDER': 'openai_compatible', 'API_LLM_API_KEY': 'a`touch /tmp/qa1161-diag-bt`b', 'API_OPEN_AI_API_KEY': '$(touch /tmp/qa1161-diag-cs)',
+        'API_LLM_PROVIDER_MODEL': 'm', 'API_LLM_BASE_URL': 'https://x.example/v1'}
+cfg = [f'{k}={shlex.quote(v)}\n' for k, v in vals.items()]
+for variant in sys.argv[1:]:
+    d = tempfile.mkdtemp(prefix='s7', dir=os.path.join(W, 'tmp'))
+    r = render(os.path.join(W, 'src', variant), cfg, d, 'host')
+    print(f'===== {variant} render rc={r.returncode} {r.stderr[-300:]}')
+    v = sh(['docker', 'run', '--rm', '-v', f'{W}/inst:/inst:ro', '-v', f'{d}:/r', '-v', f'{H}:/h:ro', 'qa1161-vm:1', 'bash', '/h/s7vm.sh'])
+    print(v.stdout + v.stderr)
+########## h/s8.py
+import sys, os, json, shlex, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from drive import *
+V = ['ab$cd','ab${cd}','model$HOME','ab$$cd','k #frag','k#frag','  lead trail  ','"x"',"'x'",'"open',"'open",'ends with \\','a\\"b\\\\c\\n',"it's `x` $(y) & | ; é %",'plain-sk_123.abc/+=']
+url = 'https://x.example/v1?a=1&b=2'
+rows = []
+for v in V:
+    row = {'value': v}
+    for variant in ('merge', 'parent'):
+        d = tempfile.mkdtemp(prefix='s8', dir=os.path.join(W, 'tmp'))
+        cfg = ['API_LLM_PROVIDER=openai_compatible\n', 'API_LLM_PROVIDER_MODEL=kimi-k2.6\n', f'API_LLM_API_KEY={shlex.quote(v)}\n', f'API_LLM_BASE_URL={shlex.quote(url)}\n']
+        assert render(os.path.join(W, 'src', variant), cfg, d).returncode == 0
+        vm(d)
+        envp = os.path.join(d, '.env')
+        model = json.loads(sh(['node', os.path.join(H, 'model.js'), envp]).stdout)[envp]
+        real = compose(envp, services=('api',))['api']
+        rk = bytes.fromhex(real['vals']['API_LLM_API_KEY']).decode() if real['rc'] == 0 and real['vals'].get('API_LLM_API_KEY') not in (None, 'UNSET') else ('COMPOSE-REFUSED' if real['rc'] else None)
+        mk = model.get('API_LLM_API_KEY') if 'ERR' not in model else 'MODEL-THROWS:' + model['ERR']
+        row[variant] = {'real': rk, 'model': mk, 'agree': rk == mk or (rk == 'COMPOSE-REFUSED' and str(mk).startswith('MODEL-THROWS')), 'exact': rk == v}
+    rows.append(row)
+    print(json.dumps(row, ensure_ascii=False))
+json.dump(rows, open(os.path.join(W, 's8-model-vs-real.json'), 'w'), indent=1, ensure_ascii=False)
+########## h/s9.sh
+#!/bin/bash
+# s9.sh <case> <answers (| separated)> [preconfig file|-]
+W=$(cd "$(dirname "$0")/.." && pwd)
+name=$1; answers=$2; pre=$3
+H=$W/tmp/s9-$name; rm -rf "$H"; mkdir -p "$H/.kodus-dev"
+echo "##### S9 $name (merge 82125ec3f)"
+if [ -n "$pre" ] && [ "$pre" != "-" ]; then cp "$pre" "$H/.kodus-dev/config"; echo "--- config BEFORE"; cat "$H/.kodus-dev/config"; fi
+printf '%s\n' "$answers" | tr '|' '\n' > "$H/answers"
+env -i HOME="$H" PATH=/usr/bin:/bin:/usr/sbin:/sbin TERM=dumb /bin/bash "$W/src/merge/scripts/selfhosted/setup.sh" < "$H/answers" > "$H/out" 2>&1; rc=$?
+echo "--- exit=$rc"; grep -E '\[warn\]|guessed|thought' "$H/out" | sed 's/\x1b\[[0-9;]*m//g' | sed "s|$W|<run>|g"
+echo "--- config AFTER"; grep -v '^#' "$H/.kodus-dev/config" | grep -v '^$'
+########## h/s9chain.py
+import sys, os, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from drive import *
+for case, exp in (('1-fresh-gemini', {'API_LLM_PROVIDER': 'google_gemini', 'API_LLM_PROVIDER_MODEL': 'gemini-3.5-flash', 'API_LLM_API_KEY': 'fake-ai-studio', 'API_LLM_BASE_URL': '', 'API_OPEN_AI_API_KEY': '', 'API_OPENAI_FORCE_BASE_URL': ''}),
+                  ('3-embeddings-key', {'API_LLM_PROVIDER': 'google_gemini', 'API_LLM_API_KEY': 'fake-google', 'API_OPEN_AI_API_KEY': 'sk-fake-openai', 'API_OPENAI_FORCE_BASE_URL': ''})):
+    cfg = open(os.path.join(W, 'tmp', f's9-{case}', '.kodus-dev', 'config')).readlines()
+    d = tempfile.mkdtemp(prefix='s9c', dir=os.path.join(W, 'tmp'))
+    assert render(os.path.join(W, 'src', 'merge'), cfg, d).returncode == 0
+    vm(d)
+    env = open(os.path.join(d, '.env')).read()
+    print(f'## {case}: VM .env LLM lines:', [l for l in env.split('\n') if l.startswith(('API_LLM_PROVIDER', 'API_LLM_API_KEY', 'API_LLM_BASE_URL', 'API_OPEN_AI_API_KEY', 'API_OPENAI_FORCE_BASE_URL'))])
+    o = compose(os.path.join(d, '.env'), services=('worker',))['worker']
+    got = {k: bytes.fromhex(o['vals'][k]).decode() if o['vals'].get(k) not in (None, 'UNSET') else o['vals'].get(k) for k in exp}
+    print('   worker container:', got, '->', 'EXACT' if got == exp else 'MISMATCH')
