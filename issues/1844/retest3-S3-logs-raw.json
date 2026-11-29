@@ -1,0 +1,146 @@
+[
+ {
+  "t": "2026-11-29T15:56:35.655Z",
+  "level": "info",
+  "component": "RunCodeReviewAutomationUseCase",
+  "message": "RunCodeReviewAutomationUseCase PR#7"
+ },
+ {
+  "t": "2026-11-29T15:56:36.648Z",
+  "level": "info",
+  "component": "ValidateNewCommitsStage",
+  "message": "Processing 1 new commits for PR#7 (1 total)"
+ },
+ {
+  "t": "2026-11-29T15:56:37.331Z",
+  "level": "info",
+  "component": "FetchChangedFilesStage",
+  "message": "Found 1 files to analyze for PR#7 (1 total, 0 ignored)"
+ },
+ {
+  "t": "2026-11-29T15:57:11.627Z",
+  "level": "warn",
+  "component": "ModelFailover",
+  "message": "[LLM-ERROR] code-review-generalist-recovery: \"opencode_go/deepseek-v4.1-flash\" failed (REQUEST_REJECTED) \u2014 litellm.UnsupportedParamsError: opencode_go does not support parameters: ['reasoning_effort', 'thinking'], for model=deepseek-v4.1-flash. To drop these, set `litellm.drop_params=True` or for proxy:\n\n`litellm_settings:\n drop_params: true`\n. \n If you want to use these params dynamically send allowed_openai_params=['reasoning_effort', 'thinking'] in your request.\n\nLiteLLM: model group 'opencode_go/deepseek-v4.1-flash' failed with the error above. No fallback was attempted."
+ },
+ {
+  "t": "2026-11-29T15:57:11.674Z",
+  "level": "warn",
+  "component": "ModelFailover",
+  "message": "[LLM-ERROR] code-review-generalist: \"opencode_go/deepseek-v4.1-flash\" failed (REQUEST_REJECTED) \u2014 litellm.UnsupportedParamsError: opencode_go does not support parameters: ['reasoning_effort', 'thinking'], for model=deepseek-v4.1-flash. To drop these, set `litellm.drop_params=True` or for proxy:\n\n`litellm_settings:\n drop_params: true`\n. \n If you want to use these params dynamically send allowed_openai_params=['reasoning_effort', 'thinking'] in your request.\n\nLiteLLM: model group 'opencode_go/deepseek-v4.1-flash' failed with the error above. No fallback was attempted."
+ },
+ {
+  "t": "2026-11-29T15:57:11.688Z",
+  "level": "info",
+  "component": "AgentReviewStage",
+  "message": "[ENRICH] PR#7: enriched 0, failed 0, skipped 0"
+ },
+ {
+  "t": "2026-11-29T15:57:11.689Z",
+  "level": "info",
+  "component": "AgentReviewStage",
+  "message": "[AGENT] Titled 0 suggestions (from summary 0, from body 0, over the ceiling 0, empty 0)"
+ },
+ {
+  "t": "2026-11-29T15:57:11.719Z",
+  "level": "info",
+  "component": "CreatePrLevelCommentsStage",
+  "message": "No PR-level suggestions to process for PR#7"
+ },
+ {
+  "t": "2026-11-29T15:57:11.756Z",
+  "level": "info",
+  "component": "CreateFileCommentsStage",
+  "message": "No file-level suggestions to process for PR#7"
+ },
+ {
+  "t": "2026-11-29T15:57:11.788Z",
+  "level": "info",
+  "component": "CreateFileCommentsStage",
+  "message": "Saved PR#7 with 1 files and 0 discarded suggestions"
+ },
+ {
+  "t": "2026-11-29T15:57:11.803Z",
+  "level": "warn",
+  "component": "AggregateResultsStage",
+  "message": "No file analysis results to aggregate for PR#7"
+ },
+ {
+  "t": "2026-11-29T15:57:11.803Z",
+  "level": "warn",
+  "component": "AggregateResultsStage",
+  "message": "No valid suggestions to aggregate for PR#7"
+ },
+ {
+  "t": "2026-11-29T15:57:11.818Z",
+  "level": "info",
+  "component": "UpdateCommentsAndGenerateSummaryStage",
+  "message": "Generating summary for PR#7"
+ },
+ {
+  "t": "2026-11-29T15:57:12.426Z",
+  "level": "info",
+  "component": "CommentManagerService",
+  "message": "GenerateSummaryPR: Start PR#7. After get PR data"
+ },
+ {
+  "t": "2026-11-29T15:57:22.922Z",
+  "level": "warn",
+  "component": "ModelFailover",
+  "message": "[LLM-ERROR] generateSummaryPR: \"qa1844-blackhole-model\" failed (TRANSIENT) \u2014 Cannot connect to API: Connect Timeout Error (attempted address: 192.0.2.1:443, timeout: 10000ms)"
+ },
+ {
+  "t": "2026-11-29T15:57:22.924Z",
+  "level": "error",
+  "component": "CommentManagerService",
+  "message": "Error generateOverallComment pull request: PR#7"
+ },
+ {
+  "t": "2026-11-29T15:57:22.925Z",
+  "level": "info",
+  "component": "CommentManagerService",
+  "message": "GenerateSummaryPR: Start PR#7. After get PR data"
+ },
+ {
+  "t": "2026-11-29T15:57:33.419Z",
+  "level": "warn",
+  "component": "ModelFailover",
+  "message": "[LLM-ERROR] generateSummaryPR: \"qa1844-blackhole-model\" failed (TRANSIENT) \u2014 Cannot connect to API: Connect Timeout Error (attempted address: 192.0.2.1:443, timeout: 10000ms)"
+ },
+ {
+  "t": "2026-11-29T15:57:33.420Z",
+  "level": "error",
+  "component": "CommentManagerService",
+  "message": "Error generateOverallComment pull request: PR#7"
+ },
+ {
+  "t": "2026-11-29T15:57:33.422Z",
+  "level": "error",
+  "component": "CommentManagerService",
+  "message": "Error generateOverallComment pull request. Max retries exceeded: PR#7"
+ },
+ {
+  "t": "2026-11-29T15:57:33.423Z",
+  "level": "error",
+  "component": "UpdateCommentsAndGenerateSummaryStage",
+  "message": "Failed to generate summary for PR#7"
+ },
+ {
+  "t": "2026-11-29T15:57:33.959Z",
+  "level": "info",
+  "component": "PipelineExecutor",
+  "message": "Stage 'UpdateCommentsAndGenerateSummaryStage' completed in 22150ms: 0979c4a3-09ed-4b6e-826e-73917d1a9acf"
+ },
+ {
+  "t": "2026-11-29T15:57:34.408Z",
+  "level": "info",
+  "component": "RequestChangesOrApproveStage",
+  "message": "Finished processing PR#7"
+ },
+ {
+  "t": "2026-11-29T15:57:35.392Z",
+  "level": "info",
+  "component": "AutomationCodeReviewService",
+  "message": "Successfully handled pull request for PR#7"
+ }
+]
