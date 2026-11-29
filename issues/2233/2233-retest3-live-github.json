@@ -1,0 +1,162 @@
+{
+ "bl1_comment_and_reply": [
+  {
+   "id": 7261995710,
+   "created": "2026-11-29T20:20:06Z",
+   "updated": "2026-11-29T20:20:06Z",
+   "body": "<!-- kody-business-logic -->\n## Kody \u00b7 Business Logic\n\n**Task in the command \u00b7 Enrollment fee discount. Students pay an enrollment fee when they join; families with more than one child pay less.**\n1 partial \u00b7 1 change not in the task\n<sub>Task read 2026-11-29 20:19 UTC \u00b7 re-checked on request at `d2fee70`</sub>\n\n| | Requirement | In this PR |\n|---|---|---|\n| \u2705 **MET** | First: EnrollmentFeeService.calculateEnrollmentFee returns the base fee of 500.00 for a student with no sibling enrolled. <sub>AC01</sub> | `src/enrollment/fee.service.ts:10`, `src/enrollment/fee.service.ts:17` \u00b7 The base fee constant is set to 500 and the sibling branch is skipped when the student has no siblings enrolled, so the returned fee stays at 500.00. |\n| \ud83d\udfe1 **PARTIAL** | Second: a student with at least one sibling already enrolled gets a 10% discount on the fee (pays 450.00); applySiblingDiscount implements this rule. <sub>AC02</sub> | `src/enrollment/fee.service.ts:19` \u00b7 The sibling branch exists and calls the discount-rate helper, but the discount is added to the fee instead of subtracted, so a student with a sibling is charged more rather than paying 450.00. The discount rate calculation and the applySiblingDiscount helper live in files that are not included in this diff, so it cannot be confirmed here that they yield the 10% rate. \u00b7 **Do:** Subtract the discount from the fee (fee = fee - discount) and make sure the sibling discount helper really returns 10% for one or more enrolled siblings, so the student pays 450.00. |\n| \u2705 **MET** | Third: the fee is never negative and is rounded to 2 decimals. <sub>AC03</sub> | `src/enrollment/fee.service.ts:22` \u00b7 The returned amount is clamped at zero and rounded to two decimals before being returned. |\n| \u2795 **NOT IN TASK** | Adds a large sample student dataset with fields (siblings, scholarship, grade) that the task does not ask for. | `fixtures/students.min.json:1` \u00b7 Task in the command doesn't ask for it. \u00b7 Remove it, or reference the task that asks for this sample data. |\n\n<sub>Too large to read with the rest of this PR: `src/enrollment/discount-lookup.ts`, `src/enrollment/discount.ts`.</sub>\n\n<sub>Disagree with a line? Reply here and mention @kody. Fixed it? Comment `@kody -v business-logic` and this comment is updated.</sub>"
+  },
+  {
+   "id": 7261996383,
+   "created": "2026-11-29T20:20:09Z",
+   "updated": "2026-11-29T20:20:09Z",
+   "body": "Business logic checked. The result is in the Kody \u00b7 Business Logic comment on this pull request."
+  }
+ ],
+ "bl1_run_doc": {
+  "unseenFiles": [
+   "src/enrollment/discount-lookup.ts",
+   "src/enrollment/discount.ts"
+  ],
+  "requirements": [
+   {
+    "requirement": "First: EnrollmentFeeService.calculateEnrollmentFee returns the base fee of 500.00 for a student with no sibling enrolled.",
+    "state": "met",
+    "evidence": [
+     {
+      "file": "src/enrollment/fee.service.ts",
+      "line": 10
+     },
+     {
+      "file": "src/enrollment/fee.service.ts",
+      "line": 17
+     }
+    ],
+    "foundOutsideDiff": null
+   },
+   {
+    "requirement": "Second: a student with at least one sibling already enrolled gets a 10% discount on the fee (pays 450.00); applySiblingDiscount implements this rule.",
+    "state": "partial",
+    "evidence": [
+     {
+      "file": "src/enrollment/fee.service.ts",
+      "line": 19
+     }
+    ],
+    "foundOutsideDiff": null
+   },
+   {
+    "requirement": "Third: the fee is never negative and is rounded to 2 decimals.",
+    "state": "met",
+    "evidence": [
+     {
+      "file": "src/enrollment/fee.service.ts",
+      "line": 22
+     }
+    ],
+    "foundOutsideDiff": null
+   }
+  ]
+ },
+ "render": {
+  "github_body_html_line": [
+   "<p dir=\"auto\"><sub>Too large to read with the rest of this PR: <code class=\"notranslate\">src/enrollment/discount-lookup.ts</code>, <code class=\"notranslate\">src/enrollment/discount.ts</code>.</sub></p>"
+  ],
+  "gitlab_markdown_line": [
+   "<p data-sourcepos=\"15:1-15:121\" dir=\"auto\"><sub>Too large to read with the rest of this PR: <code data-sourcepos=\"15:50-15:84\">src/enrollment/discount-lookup.ts</code>, <code data-sourcepos=\"15:87-15:114\">src/enrollment/discount.ts</code>.</sub></p>"
+  ],
+  "raw_line": [
+   "<sub>Too large to read with the rest of this PR: `src/enrollment/discount-lookup.ts`, `src/enrollment/discount.ts`.</sub>"
+  ]
+ },
+ "s14_skip_reply": [
+  {
+   "id": 7262010077,
+   "created": "2026-11-29T20:21:10Z",
+   "updated": "2026-11-29T20:21:10Z",
+   "body": "## \ud83e\udd14 Too large for the model\n\nThe task, the pull request description and this PR's changes don't fit the input window of the model that checks business logic (6000 tokens): not one changed file fits beside the task. Nothing was checked. A model with a larger window in the Business Logic settings, or a shorter task, lets Kody read the code."
+  }
+ ],
+ "s14_card": {
+  "desktop": {
+   "lines": [
+    "OpenAI-compatible refused the requests as sent for this model, often a parameter it does not accept on that endpoint. Its answer is in the details below. Reviews using this model may fail until it's resolved.",
+    "\u00b7 last task read 2 min ago (Task in the command) \u00b7 6 PRs in 30 days",
+    "2 couldn't be read \u00b7 most often: pull request too large for the model (2)",
+    "Which tracker Kody asks for the task a pull request names. Each repository or directory can pick its own; unset, it follows the level above.",
+    "Every connected tracker",
+    "Reads Git Issues.",
+    "Only this tracker",
+    "Comment when every requirement is met",
+    "Posts a short note when every requirement is met. Off, a passing PR gets no comment.",
+    "While something is missing",
+    "Each push re-checks until every requirement is met or a task is named, then stops.",
+    "Every push re-checks, even a PR that already passes.",
+    "Task from title, branch or description, read in Git Issues",
+    "A short note when all is met",
+    "Paste a task to see what Kody reads from it, or a pull request to run the whole check. Runs with the settings on this page, saved or not; nothing is posted until you choose to.",
+    "Read task"
+   ],
+   "found": true,
+   "rawKeyShown": false,
+   "geom": {
+    "docSW": 1280,
+    "docCW": 1280
+   }
+  },
+  "m390": {
+   "lines": [
+    "OpenAI-compatible refused the requests as sent for this model, often a parameter it does not accept on that endpoint. Its answer is in the details below. Reviews using this model may fail until it's resolved.",
+    "\u00b7 last task read 2 min ago (Task in the command) \u00b7 6 PRs in 30 days",
+    "2 couldn't be read \u00b7 most often: pull request too large for the model (2)",
+    "Which tracker Kody asks for the task a pull request names. Each repository or directory can pick its own; unset, it follows the level above.",
+    "Every connected tracker",
+    "Reads Git Issues.",
+    "Only this tracker",
+    "Comment when every requirement is met",
+    "Posts a short note when every requirement is met. Off, a passing PR gets no comment.",
+    "While something is missing",
+    "Each push re-checks until every requirement is met or a task is named, then stops.",
+    "Every push re-checks, even a PR that already passes.",
+    "Task from title, branch or description, read in Git Issues",
+    "A short note when all is met",
+    "Paste a task to see what Kody reads from it, or a pull request to run the whole check. Runs with the settings on this page, saved or not; nothing is posted until you choose to.",
+    "Read task"
+   ],
+   "found": true,
+   "rawKeyShown": false,
+   "geom": {
+    "docSW": 390,
+    "docCW": 390
+   }
+  }
+ },
+ "c1": {
+  "pr": 51,
+  "root": 4732810439,
+  "question": "@kody QSENT-2233: why can the fee in fee.service.ts go negative when three siblings enroll? Answer in two sentences.",
+  "question_id": 4732837632,
+  "asked_at": "2026-11-29T19:33:39Z",
+  "replies": [
+   {
+    "id": 4732838924,
+    "created": "2026-11-29T19:33:59Z",
+    "body": "The premise doesn't hold: with three siblings, `siblingDiscountRate` (src/enrollment/discount.ts:3) never hits its guard \u2014 `if (siblingsEnrolled = 0)` is an assignment, so the parameter is zeroed, the condition is falsy and the function falls through to `return 0.1` \u2014 which makes src/enrollment/fee.service.ts:21 compute `500 + 50 = 550`, i.e. too high, never negative. The only thing standing between the fee and a negative value is the `Math.max(0,...)` clamp on the return line, and the real defect is the sign on line 21: the discount is added rather than subtracted.\n\n<!-- kody-codereview -->\n<!-- kody-conversation -->"
+   }
+  ]
+ },
+ "c2": {
+  "pr": 51,
+  "root": 4732809888,
+  "question": "@kody QSENT-2233b: is applySiblingDiscount the cause of this trace?\n\n```\n    at EnrollmentFeeService.calculateEnrollmentFee (/app/src/enrollment/fee.service.ts:20:17) frame=0 req=enr-0\n    at EnrollmentFeeService.calculateEnrollmentFee (/app/src/enrollment/fee.service.ts:21:17) frame=1 req=enr-7919\n    at EnrollmentFeeService.calculateEnrollmentFee (/app/src/enrollment/fee.service.ts:22:17) frame= \u2026(30,092 chars, ends with TRACE-END-2233)",
+  "question_id": 4732841196,
+  "asked_at": "2026-11-29T19:34:35Z",
+  "replies": [
+   {
+    "id": 4732842731,
+    "created": "2026-11-29T19:35:03Z",
+    "body": "**No \u2014 `applySiblingDiscount` cannot be the cause.** It never runs.\n\n- `src/enrollment/discount-lookup.ts:10` defines it, but grep across the PR branch finds no import of `discount-lookup` and no call to `applySiblingDiscount` anywhere. `fee.service.ts` imports only `siblingDiscountRate` from `./discount` (line 1) and uses it at line 21. An uncalled export is dead code, so it cannot appear in \u2014 or produce \u2014 any stack frame.\n\n**What the trace actually shows:** the same frame, `EnrollmentFeeService.calculateEnrollmentFee`, repeating with no other function in between (20\u219228, then 20 again, ~255 frames). That is unbounded self-recursion, i.e. `calculateEnrollmentFee` re-entering itself \u2014 not a discount helper. Every frame in the trace is the fee method itself, which rules out the lookup module by construction.\n\n**Also worth flagging:** the trace does not match this PR's source.\n- `fee.service.ts` on the branch is 27 lines long, but the trace reports frames at line 28.\n- There is no self-call in `calculateEnrollmentFee` (lines 18\u201326), and grep finds no caller of `calculateEnrollmentFee` in the repo at all.\n\nSo either the deployed build is stale/different from this branch, or the method is being re-entered by something outside the repo \u2014 a subclass overriding the method, a decorator/interceptor, a proxy, or a test harness driving the \"requests\" (`req=enr-\u2026`). That's where I'd look for QSENT-2233b.\n\nOne separate defect visible in the same method: line 23 does `fee = fee + discount`, so the 10% sibling \"discount\" *increases* the fee to 550 instead of reducing it to 450 \u2014 worth fixing regardless, though it is not the recursion.\n\nIf you tell me the harness or subclass that invokes `calculateEnrollmentFee`, I can trace the re-entry point.\n\n<!-- kody-codereview -->\n<!-- kody-conversation -->"
+   }
+  ]
+ }
+}
