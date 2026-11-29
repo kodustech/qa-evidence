@@ -1,0 +1,22 @@
+2026-11-29T19:21:10.852Z 2026-11-29T19:21:10.846844Z qa2036-m3 before: [{"id": "qa2036-m3", "model": "MiniMax-M3", "temperature": 0.7}]
+2026-11-29T19:21:27.028Z qa2036-m3 inputs: [{"name":"","id":"baseURL","type":"url","ph":"https://your-endpoint.example.com/v1"},{"name":"model","id":"model","type":"text","ph":"Type a model name"}]
+2026-11-29T19:21:27.360Z qa2036-m3 no apiKey field on this page
+2026-11-29T19:21:27.401Z qa2036-m3 REQUEST /test-byok temperature=0.7 reasoningEffort=undefined model=MiniMax-M3 hasKey=false
+2026-11-29T19:21:27.589Z qa2036-m3 RESPONSE 201 {"data":{"ok":false,"code":"bad_request","latencyMs":0,"message":"MiniMax-M3 does not accept a temperature — the value you set won't be sent. Clear the temperature field."},"statusCode":201,"type":"Object"}
+2026-11-29T19:21:35.409Z qa2036-m3 click 1 (capabilities held: 1 request(s)): url=/byok/manual?model=qa2036-m3 visible=does not accept a temperature — the value you set won't be sent. Clear the temperature field.
+2026-11-29T19:21:39.473Z qa2036-m3 after capabilities released: temperature input count=0
+2026-11-29T19:21:39.519Z qa2036-m3 REQUEST /test-byok temperature=undefined reasoningEffort=undefined model=MiniMax-M3 hasKey=false
+2026-11-29T19:21:39.703Z qa2036-m3 RESPONSE 400 {"statusCode":400,"timestamp":"2026-11-29T19:21:39.666Z","path":"/organization-parameters/test-byok","error":"Bad Request","message":"apiKey is required"}
+2026-11-29T19:21:48.531Z qa2036-m3 click 2: url=/byok/manual?model=qa2036-m3 visible=none
+2026-11-29T19:21:50.063Z 2026-11-29T19:21:50.058534Z qa2036-m3 after: [{"id": "qa2036-m3", "model": "MiniMax-M3", "temperature": 0.7}]
+2026-11-29T19:21:51.505Z 2026-11-29T19:21:51.487376Z qa2036-m31 before: [{"id": "qa2036-m31", "model": "MiniMax-M3.1-Flash-Preview", "temperature": 0.7, "reasoningEffort": "low"}]
+2026-11-29T19:22:10.310Z qa2036-m31 inputs: [{"name":"","id":"baseURL","type":"url","ph":"https://your-endpoint.example.com/v1"},{"name":"model","id":"model","type":"text","ph":"Type a model name"}]
+2026-11-29T19:22:10.640Z qa2036-m31 no apiKey field on this page
+2026-11-29T19:22:10.696Z qa2036-m31 REQUEST /test-byok temperature=0.7 reasoningEffort="low" model=MiniMax-M3.1-Flash-Preview hasKey=false
+2026-11-29T19:22:10.874Z qa2036-m31 RESPONSE 201 {"data":{"ok":false,"code":"bad_request","latencyMs":0,"message":"MiniMax-M3.1-Flash-Preview does not accept a temperature — the value you set won't be sent. Clear the temperature field."},"statusCode":201,"type":"Object"}
+2026-11-29T19:22:18.708Z qa2036-m31 click 1 (capabilities held: 1 request(s)): url=/byok/manual?model=qa2036-m31 visible=does not accept a temperature — the value you set won't be sent. Clear the temperature field.
+2026-11-29T19:22:22.765Z qa2036-m31 after capabilities released: temperature input count=0
+2026-11-29T19:22:22.819Z qa2036-m31 REQUEST /test-byok temperature=undefined reasoningEffort="low" model=MiniMax-M3.1-Flash-Preview hasKey=false
+2026-11-29T19:22:23.015Z qa2036-m31 RESPONSE 400 {"statusCode":400,"timestamp":"2026-11-29T19:22:22.962Z","path":"/organization-parameters/test-byok","error":"Bad Request","message":"apiKey is required"}
+2026-11-29T19:22:31.830Z qa2036-m31 click 2: url=/byok/manual?model=qa2036-m31 visible=none
+2026-11-29T19:22:33.456Z 2026-11-29T19:22:33.444130Z qa2036-m31 after: [{"id": "qa2036-m31", "model": "MiniMax-M3.1-Flash-Preview", "temperature": 0.7, "reasoningEffort": "low"}]
