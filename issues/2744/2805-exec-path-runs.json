@@ -1,0 +1,327 @@
+{
+ "merge-envappend": {
+  "command": "API_TOKEN+=abc123 seq 1 3000000",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "seq"
+   }
+  ],
+  "anyLogContainsAbc123": false,
+  "toolAnswerCut": true,
+  "wallMs": 167,
+  "eventLoopDelayMaxMs": 92
+ },
+ "merge-envarray": {
+  "command": "ARR[0]=abc123 seq 1 3000000",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "seq"
+   }
+  ],
+  "anyLogContainsAbc123": false,
+  "toolAnswerCut": true,
+  "wallMs": 188,
+  "eventLoopDelayMaxMs": 114
+ },
+ "merge-envbacktick": {
+  "command": "TOKEN=`echo abc123` seq 1 3000000",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "seq"
+   }
+  ],
+  "anyLogContainsAbc123": false,
+  "toolAnswerCut": true,
+  "wallMs": 213,
+  "eventLoopDelayMaxMs": 142
+ },
+ "merge-envtoken": {
+  "command": "API_TOKEN=abc123 seq 1 3000000",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "seq"
+   }
+  ],
+  "anyLogContainsAbc123": false,
+  "toolAnswerCut": true,
+  "wallMs": 169,
+  "eventLoopDelayMaxMs": 95
+ },
+ "merge-s2ansi": {
+  "command": "TOKEN=$'x\\' abc123 ' seq 1 3000000",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "seq"
+   }
+  ],
+  "anyLogContainsAbc123": false,
+  "toolAnswerCut": true,
+  "wallMs": 165,
+  "eventLoopDelayMaxMs": 92
+ },
+ "merge-s2arrbt": {
+  "command": "ARR[0]=\"`echo \"q] abc123(\"`\" seq 1 3000000",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "seq"
+   }
+  ],
+  "anyLogContainsAbc123": false,
+  "toolAnswerCut": true,
+  "wallMs": 181,
+  "eventLoopDelayMaxMs": 107
+ },
+ "merge-s2brace": {
+  "command": "TOKEN=${X:-\"a } abc123 b\"} seq 1 3000000",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "seq"
+   }
+  ],
+  "anyLogContainsAbc123": false,
+  "toolAnswerCut": true,
+  "wallMs": 167,
+  "eventLoopDelayMaxMs": 94
+ },
+ "merge-s2bt": {
+  "command": "TOKEN=\"`echo \"a abc123 b\"`\" seq 1 3000000",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "seq"
+   }
+  ],
+  "anyLogContainsAbc123": false,
+  "toolAnswerCut": true,
+  "wallMs": 169,
+  "eventLoopDelayMaxMs": 95
+ },
+ "merge-s2dq": {
+  "command": "TOKEN=\"$(echo \"a abc123 b\")\" seq 1 3000000",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "seq"
+   }
+  ],
+  "anyLogContainsAbc123": false,
+  "toolAnswerCut": true,
+  "wallMs": 169,
+  "eventLoopDelayMaxMs": 96
+ },
+ "merge-s5big": {
+  "command": "A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 \u2026(100032 chars)",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "seq"
+   }
+  ],
+  "anyLogContainsAbc123": false,
+  "toolAnswerCut": true,
+  "wallMs": 204,
+  "eventLoopDelayMaxMs": 107
+ },
+ "merge-x1cr": {
+  "command": "TOKEN=x\rabc123 seq 1 3000000",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "abc123"
+   }
+  ],
+  "anyLogContainsAbc123": true,
+  "toolAnswerCut": true,
+  "wallMs": 164,
+  "eventLoopDelayMaxMs": 92
+ },
+ "merge-x1dqdefault": {
+  "command": "TOKEN=\"${X:-\"a abc123 b\"}\" seq 1 3000000",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "abc123"
+   }
+  ],
+  "anyLogContainsAbc123": true,
+  "toolAnswerCut": true,
+  "wallMs": 173,
+  "eventLoopDelayMaxMs": 100
+ },
+ "merge-x1dqdefaultlive": {
+  "command": "QA_VAL=\"${X:-\"a abc123 b\"}\" bash -c 'echo len=${#QA_VAL}; seq 1 3000000'",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "abc123"
+   }
+  ],
+  "anyLogContainsAbc123": true,
+  "toolAnswerCut": true,
+  "wallMs": 181,
+  "eventLoopDelayMaxMs": 107
+ },
+ "parent-envappend": {
+  "command": "API_TOKEN+=abc123 seq 1 3000000",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "API_TOKEN+=abc123"
+   }
+  ],
+  "anyLogContainsAbc123": true,
+  "toolAnswerCut": true,
+  "wallMs": 168,
+  "eventLoopDelayMaxMs": 94
+ },
+ "parent-envarray": {
+  "command": "ARR[0]=abc123 seq 1 3000000",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "ARR[0]=abc123"
+   }
+  ],
+  "anyLogContainsAbc123": true,
+  "toolAnswerCut": true,
+  "wallMs": 168,
+  "eventLoopDelayMaxMs": 95
+ },
+ "parent-envbacktick": {
+  "command": "TOKEN=`echo abc123` seq 1 3000000",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "abc123`"
+   }
+  ],
+  "anyLogContainsAbc123": true,
+  "toolAnswerCut": true,
+  "wallMs": 170,
+  "eventLoopDelayMaxMs": 96
+ },
+ "parent-s2ansi": {
+  "command": "TOKEN=$'x\\' abc123 ' seq 1 3000000",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "abc123"
+   }
+  ],
+  "anyLogContainsAbc123": true,
+  "toolAnswerCut": true,
+  "wallMs": 167,
+  "eventLoopDelayMaxMs": 92
+ },
+ "parent-s2arrbt": {
+  "command": "ARR[0]=\"`echo \"q] abc123(\"`\" seq 1 3000000",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": ""
+   }
+  ],
+  "anyLogContainsAbc123": false,
+  "toolAnswerCut": true,
+  "wallMs": 174,
+  "eventLoopDelayMaxMs": 101
+ },
+ "parent-s2brace": {
+  "command": "TOKEN=${X:-\"a } abc123 b\"} seq 1 3000000",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "seq"
+   }
+  ],
+  "anyLogContainsAbc123": false,
+  "toolAnswerCut": true,
+  "wallMs": 176,
+  "eventLoopDelayMaxMs": 103
+ },
+ "parent-s2bt": {
+  "command": "TOKEN=\"`echo \"a abc123 b\"`\" seq 1 3000000",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "abc123"
+   }
+  ],
+  "anyLogContainsAbc123": true,
+  "toolAnswerCut": true,
+  "wallMs": 174,
+  "eventLoopDelayMaxMs": 100
+ },
+ "parent-s2dq": {
+  "command": "TOKEN=\"$(echo \"a abc123 b\")\" seq 1 3000000",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "abc123"
+   }
+  ],
+  "anyLogContainsAbc123": true,
+  "toolAnswerCut": true,
+  "wallMs": 171,
+  "eventLoopDelayMaxMs": 98
+ },
+ "parent-s5big": {
+  "command": "A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 A=1 \u2026(100032 chars)",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "seq"
+   }
+  ],
+  "anyLogContainsAbc123": false,
+  "toolAnswerCut": true,
+  "wallMs": 210,
+  "eventLoopDelayMaxMs": 111
+ },
+ "parent-x1cr": {
+  "command": "TOKEN=x\rabc123 seq 1 3000000",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "abc123"
+   }
+  ],
+  "anyLogContainsAbc123": true,
+  "toolAnswerCut": true,
+  "wallMs": 186,
+  "eventLoopDelayMaxMs": 111
+ },
+ "parent-x1dqdefault": {
+  "command": "TOKEN=\"${X:-\"a abc123 b\"}\" seq 1 3000000",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "abc123"
+   }
+  ],
+  "anyLogContainsAbc123": true,
+  "toolAnswerCut": true,
+  "wallMs": 178,
+  "eventLoopDelayMaxMs": 109
+ },
+ "parent-x1dqdefaultlive": {
+  "command": "QA_VAL=\"${X:-\"a abc123 b\"}\" bash -c 'echo len=${#QA_VAL}; seq 1 3000000'",
+  "capLog": [
+   {
+    "message": "[SANDBOX-EXEC] command stopped after 2000000 output characters",
+    "program": "abc123"
+   }
+  ],
+  "anyLogContainsAbc123": true,
+  "toolAnswerCut": true,
+  "wallMs": 204,
+  "eventLoopDelayMaxMs": 131
+ }
+}
