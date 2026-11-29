@@ -1,0 +1,128 @@
+# PR #2799 retest S1/S3: provision chain -> ubuntu:24.04 VM shell -> installer docker-compose.yml (api, worker) -> hex dump. merge=82125ec3f, parent=44a7210f7, mutant=merge without $->$$
+# compose v5.1.2 (host) and v2.29.1 (docker:24-cli). All values fake.
+## s1-merge.json: 20/20
+- dollar 'ab$cd': OK api+worker
+- dollar-brace 'ab${cd}': OK api+worker
+- model-home 'model$HOME': OK api+worker
+- space-hash 'k #frag': OK api+worker
+- edge-spaces '  lead trail  ': OK api+worker
+- dq-wrapped '"x"': OK api+worker
+- sq-wrapped "'x'": OK api+worker
+- dq-open '"open': OK api+worker
+- sq-open "'open": OK api+worker
+- backtick 'a`touch /tmp/qa1161-bt`b': OK api+worker
+- cmdsubst '$(touch /tmp/qa1161-pwned)': OK api+worker
+- amp '&': OK api+worker
+- pipe '|': OK api+worker
+- backslash '\\': OK api+worker
+- hash-nospace 'k#frag': OK api+worker
+- utf8 'é': OK api+worker
+- double-dollar 'ab$$cd': OK api+worker
+- newline 'a\nb': OK api+worker
+- tab 'a\tb': OK api+worker
+- trailing-bs 'ab\\': OK api+worker
+## s1-parent.json: 9/20
+- dollar 'ab$cd': FAIL api: API_LLM_API_KEY='ab', API_LLM_PROVIDER_MODEL='ab', API_OPEN_AI_API_KEY='ab', API_LLM_BASE_URL='ab', KODUS_LICENSE_KEY='ab', RESEND_API_KEY='ab' | worker: API_LLM_API_KEY='ab', API_LLM_PROVIDER_MODEL='ab', API_OPEN_AI_API_KEY='ab', API_LLM_BASE_URL='ab', KODUS_LICENSE_KEY='ab', RESEND_API_KEY='ab'
+- dollar-brace 'ab${cd}': FAIL api: API_LLM_API_KEY='ab', API_LLM_PROVIDER_MODEL='ab', API_OPEN_AI_API_KEY='ab', API_LLM_BASE_URL='ab', KODUS_LICENSE_KEY='ab', RESEND_API_KEY='ab' | worker: API_LLM_API_KEY='ab', API_LLM_PROVIDER_MODEL='ab', API_OPEN_AI_API_KEY='ab', API_LLM_BASE_URL='ab', KODUS_LICENSE_KEY='ab', RESEND_API_KEY='ab'
+- model-home 'model$HOME': FAIL api: API_LLM_API_KEY='model<HOST_HOME>', API_LLM_PROVIDER_MODEL='model<HOST_HOME>', API_OPEN_AI_API_KEY='model<HOST_HOME>', API_LLM_BASE_URL='model<HOST_HOME>', KODUS_LICENSE_KEY='model<HOST_HOME>', RESEND_API_KEY='model<HOST_HOME>' | worker: API_LLM_API_KEY='model<HOST_HOME>', API_LLM_PROVIDER_MODEL='model<HOST_HOME>', API_OPEN_AI_API_KEY='model<HOST_HOME>', API_LLM_BASE_URL='model<HOST_HOME>', KODUS_LICENSE_KEY='model<HOST_HOME>', RESEND_API_KEY='model<HOST_HOME>'
+- space-hash 'k #frag': FAIL api: API_LLM_API_KEY='k', API_LLM_PROVIDER_MODEL='k', API_OPEN_AI_API_KEY='k', API_LLM_BASE_URL='k', KODUS_LICENSE_KEY='k', RESEND_API_KEY='k' | worker: API_LLM_API_KEY='k', API_LLM_PROVIDER_MODEL='k', API_OPEN_AI_API_KEY='k', API_LLM_BASE_URL='k', KODUS_LICENSE_KEY='k', RESEND_API_KEY='k'
+- edge-spaces '  lead trail  ': FAIL api: API_LLM_API_KEY='lead trail', API_LLM_PROVIDER_MODEL='lead trail', API_OPEN_AI_API_KEY='lead trail', API_LLM_BASE_URL='lead trail', KODUS_LICENSE_KEY='lead trail', RESEND_API_KEY='lead trail' | worker: API_LLM_API_KEY='lead trail', API_LLM_PROVIDER_MODEL='lead trail', API_OPEN_AI_API_KEY='lead trail', API_LLM_BASE_URL='lead trail', KODUS_LICENSE_KEY='lead trail', RESEND_API_KEY='lead trail'
+- dq-wrapped '"x"': FAIL api: API_LLM_API_KEY='x', API_LLM_PROVIDER_MODEL='x', API_OPEN_AI_API_KEY='x', API_LLM_BASE_URL='x', KODUS_LICENSE_KEY='x', RESEND_API_KEY='x' | worker: API_LLM_API_KEY='x', API_LLM_PROVIDER_MODEL='x', API_OPEN_AI_API_KEY='x', API_LLM_BASE_URL='x', KODUS_LICENSE_KEY='x', RESEND_API_KEY='x'
+- sq-wrapped "'x'": FAIL api: API_LLM_API_KEY='x', API_LLM_PROVIDER_MODEL='x', API_OPEN_AI_API_KEY='x', API_LLM_BASE_URL='x', KODUS_LICENSE_KEY='x', RESEND_API_KEY='x' | worker: API_LLM_API_KEY='x', API_LLM_PROVIDER_MODEL='x', API_OPEN_AI_API_KEY='x', API_LLM_BASE_URL='x', KODUS_LICENSE_KEY='x', RESEND_API_KEY='x'
+- dq-open '"open': FAIL api: compose error: failed to read <run>/tmp/ci7_b_76w/.env: line 275: unexpected character "\"" in variable name "auto\"  | worker: compose error: failed to read <run>/tmp/ci7_b_76w/.env: line 275: unexpected character "\"" in variable name "auto\" 
+- sq-open "'open": FAIL api: compose error: failed to read <run>/tmp/c6vp8r6b8/.env: line 509: key cannot contain a space | worker: compose error: failed to read <run>/tmp/c6vp8r6b8/.env: line 509: key cannot contain a space
+- backtick 'a`touch /tmp/qa1161-bt`b': OK api+worker
+- cmdsubst '$(touch /tmp/qa1161-pwned)': OK api+worker
+- amp '&': OK api+worker
+- pipe '|': OK api+worker
+- backslash '\\': OK api+worker
+- hash-nospace 'k#frag': OK api+worker
+- utf8 'é': OK api+worker
+- double-dollar 'ab$$cd': FAIL api: API_LLM_API_KEY='ab$cd', API_LLM_PROVIDER_MODEL='ab$cd', API_OPEN_AI_API_KEY='ab$cd', API_LLM_BASE_URL='ab$cd', KODUS_LICENSE_KEY='ab$cd', RESEND_API_KEY='ab$cd' | worker: API_LLM_API_KEY='ab$cd', API_LLM_PROVIDER_MODEL='ab$cd', API_OPEN_AI_API_KEY='ab$cd', API_LLM_BASE_URL='ab$cd', KODUS_LICENSE_KEY='ab$cd', RESEND_API_KEY='ab$cd'
+- newline 'a\nb': FAIL api: API_LLM_API_KEY='a', API_LLM_PROVIDER_MODEL='a', API_OPEN_AI_API_KEY='a', API_LLM_BASE_URL='a', KODUS_LICENSE_KEY='a', RESEND_API_KEY='a' | worker: API_LLM_API_KEY='a', API_LLM_PROVIDER_MODEL='a', API_OPEN_AI_API_KEY='a', API_LLM_BASE_URL='a', KODUS_LICENSE_KEY='a', RESEND_API_KEY='a'
+- tab 'a\tb': OK api+worker
+- trailing-bs 'ab\\': OK api+worker
+## s1-mutant.json: 16/20
+- dollar 'ab$cd': FAIL api: API_LLM_API_KEY='ab', API_LLM_PROVIDER_MODEL='ab', API_OPEN_AI_API_KEY='ab', API_LLM_BASE_URL='ab', KODUS_LICENSE_KEY='ab', RESEND_API_KEY='ab' | worker: API_LLM_API_KEY='ab', API_LLM_PROVIDER_MODEL='ab', API_OPEN_AI_API_KEY='ab', API_LLM_BASE_URL='ab', KODUS_LICENSE_KEY='ab', RESEND_API_KEY='ab'
+- dollar-brace 'ab${cd}': FAIL api: API_LLM_API_KEY='ab', API_LLM_PROVIDER_MODEL='ab', API_OPEN_AI_API_KEY='ab', API_LLM_BASE_URL='ab', KODUS_LICENSE_KEY='ab', RESEND_API_KEY='ab' | worker: API_LLM_API_KEY='ab', API_LLM_PROVIDER_MODEL='ab', API_OPEN_AI_API_KEY='ab', API_LLM_BASE_URL='ab', KODUS_LICENSE_KEY='ab', RESEND_API_KEY='ab'
+- model-home 'model$HOME': FAIL api: API_LLM_API_KEY='model<HOST_HOME>', API_LLM_PROVIDER_MODEL='model<HOST_HOME>', API_OPEN_AI_API_KEY='model<HOST_HOME>', API_LLM_BASE_URL='model<HOST_HOME>', KODUS_LICENSE_KEY='model<HOST_HOME>', RESEND_API_KEY='model<HOST_HOME>' | worker: API_LLM_API_KEY='model<HOST_HOME>', API_LLM_PROVIDER_MODEL='model<HOST_HOME>', API_OPEN_AI_API_KEY='model<HOST_HOME>', API_LLM_BASE_URL='model<HOST_HOME>', KODUS_LICENSE_KEY='model<HOST_HOME>', RESEND_API_KEY='model<HOST_HOME>'
+- space-hash 'k #frag': OK api+worker
+- edge-spaces '  lead trail  ': OK api+worker
+- dq-wrapped '"x"': OK api+worker
+- sq-wrapped "'x'": OK api+worker
+- dq-open '"open': OK api+worker
+- sq-open "'open": OK api+worker
+- backtick 'a`touch /tmp/qa1161-bt`b': OK api+worker
+- cmdsubst '$(touch /tmp/qa1161-pwned)': OK api+worker
+- amp '&': OK api+worker
+- pipe '|': OK api+worker
+- backslash '\\': OK api+worker
+- hash-nospace 'k#frag': OK api+worker
+- utf8 'é': OK api+worker
+- double-dollar 'ab$$cd': FAIL api: API_LLM_API_KEY='ab$cd', API_LLM_PROVIDER_MODEL='ab$cd', API_OPEN_AI_API_KEY='ab$cd', API_LLM_BASE_URL='ab$cd', KODUS_LICENSE_KEY='ab$cd', RESEND_API_KEY='ab$cd' | worker: API_LLM_API_KEY='ab$cd', API_LLM_PROVIDER_MODEL='ab$cd', API_OPEN_AI_API_KEY='ab$cd', API_LLM_BASE_URL='ab$cd', KODUS_LICENSE_KEY='ab$cd', RESEND_API_KEY='ab$cd'
+- newline 'a\nb': OK api+worker
+- tab 'a\tb': OK api+worker
+- trailing-bs 'ab\\': OK api+worker
+## s1-merge-compose2291.json: 20/20
+- dollar 'ab$cd': OK api+worker
+- dollar-brace 'ab${cd}': OK api+worker
+- model-home 'model$HOME': OK api+worker
+- space-hash 'k #frag': OK api+worker
+- edge-spaces '  lead trail  ': OK api+worker
+- dq-wrapped '"x"': OK api+worker
+- sq-wrapped "'x'": OK api+worker
+- dq-open '"open': OK api+worker
+- sq-open "'open": OK api+worker
+- backtick 'a`touch /tmp/qa1161-bt`b': OK api+worker
+- cmdsubst '$(touch /tmp/qa1161-pwned)': OK api+worker
+- amp '&': OK api+worker
+- pipe '|': OK api+worker
+- backslash '\\': OK api+worker
+- hash-nospace 'k#frag': OK api+worker
+- utf8 'é': OK api+worker
+- double-dollar 'ab$$cd': OK api+worker
+- newline 'a\nb': OK api+worker
+- tab 'a\tb': OK api+worker
+- trailing-bs 'ab\\': OK api+worker
+## s1-parent-compose2291.json: 9/20
+- dollar 'ab$cd': FAIL api: API_LLM_API_KEY='ab', API_LLM_PROVIDER_MODEL='ab', API_OPEN_AI_API_KEY='ab', API_LLM_BASE_URL='ab', KODUS_LICENSE_KEY='ab', RESEND_API_KEY='ab' | worker: API_LLM_API_KEY='ab', API_LLM_PROVIDER_MODEL='ab', API_OPEN_AI_API_KEY='ab', API_LLM_BASE_URL='ab', KODUS_LICENSE_KEY='ab', RESEND_API_KEY='ab'
+- dollar-brace 'ab${cd}': FAIL api: API_LLM_API_KEY='ab', API_LLM_PROVIDER_MODEL='ab', API_OPEN_AI_API_KEY='ab', API_LLM_BASE_URL='ab', KODUS_LICENSE_KEY='ab', RESEND_API_KEY='ab' | worker: API_LLM_API_KEY='ab', API_LLM_PROVIDER_MODEL='ab', API_OPEN_AI_API_KEY='ab', API_LLM_BASE_URL='ab', KODUS_LICENSE_KEY='ab', RESEND_API_KEY='ab'
+- model-home 'model$HOME': FAIL api: API_LLM_API_KEY='model/root', API_LLM_PROVIDER_MODEL='model/root', API_OPEN_AI_API_KEY='model/root', API_LLM_BASE_URL='model/root', KODUS_LICENSE_KEY='model/root', RESEND_API_KEY='model/root' | worker: API_LLM_API_KEY='model/root', API_LLM_PROVIDER_MODEL='model/root', API_OPEN_AI_API_KEY='model/root', API_LLM_BASE_URL='model/root', KODUS_LICENSE_KEY='model/root', RESEND_API_KEY='model/root'
+- space-hash 'k #frag': FAIL api: API_LLM_API_KEY='k', API_LLM_PROVIDER_MODEL='k', API_OPEN_AI_API_KEY='k', API_LLM_BASE_URL='k', KODUS_LICENSE_KEY='k', RESEND_API_KEY='k' | worker: API_LLM_API_KEY='k', API_LLM_PROVIDER_MODEL='k', API_OPEN_AI_API_KEY='k', API_LLM_BASE_URL='k', KODUS_LICENSE_KEY='k', RESEND_API_KEY='k'
+- edge-spaces '  lead trail  ': FAIL api: API_LLM_API_KEY='lead trail', API_LLM_PROVIDER_MODEL='lead trail', API_OPEN_AI_API_KEY='lead trail', API_LLM_BASE_URL='lead trail', KODUS_LICENSE_KEY='lead trail', RESEND_API_KEY='lead trail' | worker: API_LLM_API_KEY='lead trail', API_LLM_PROVIDER_MODEL='lead trail', API_OPEN_AI_API_KEY='lead trail', API_LLM_BASE_URL='lead trail', KODUS_LICENSE_KEY='lead trail', RESEND_API_KEY='lead trail'
+- dq-wrapped '"x"': FAIL api: API_LLM_API_KEY='x', API_LLM_PROVIDER_MODEL='x', API_OPEN_AI_API_KEY='x', API_LLM_BASE_URL='x', KODUS_LICENSE_KEY='x', RESEND_API_KEY='x' | worker: API_LLM_API_KEY='x', API_LLM_PROVIDER_MODEL='x', API_OPEN_AI_API_KEY='x', API_LLM_BASE_URL='x', KODUS_LICENSE_KEY='x', RESEND_API_KEY='x'
+- sq-wrapped "'x'": FAIL api: API_LLM_API_KEY='x', API_LLM_PROVIDER_MODEL='x', API_OPEN_AI_API_KEY='x', API_LLM_BASE_URL='x', KODUS_LICENSE_KEY='x', RESEND_API_KEY='x' | worker: API_LLM_API_KEY='x', API_LLM_PROVIDER_MODEL='x', API_OPEN_AI_API_KEY='x', API_LLM_BASE_URL='x', KODUS_LICENSE_KEY='x', RESEND_API_KEY='x'
+- dq-open '"open': FAIL api: compose error: failed to read <run>/tmp/cmyf1cdz8/.env: line 275: unexpected character "\"" in variable name "auto\"  | worker: compose error: failed to read <run>/tmp/cmyf1cdz8/.env: line 275: unexpected character "\"" in variable name "auto\" 
+- sq-open "'open": FAIL api: compose error: failed to read <run>/tmp/coqwc5kfh/.env: line 507: key cannot contain a space | worker: compose error: failed to read <run>/tmp/coqwc5kfh/.env: line 507: key cannot contain a space
+- backtick 'a`touch /tmp/qa1161-bt`b': OK api+worker
+- cmdsubst '$(touch /tmp/qa1161-pwned)': OK api+worker
+- amp '&': OK api+worker
+- pipe '|': OK api+worker
+- backslash '\\': OK api+worker
+- hash-nospace 'k#frag': OK api+worker
+- utf8 'é': OK api+worker
+- double-dollar 'ab$$cd': FAIL api: API_LLM_API_KEY='ab$cd', API_LLM_PROVIDER_MODEL='ab$cd', API_OPEN_AI_API_KEY='ab$cd', API_LLM_BASE_URL='ab$cd', KODUS_LICENSE_KEY='ab$cd', RESEND_API_KEY='ab$cd' | worker: API_LLM_API_KEY='ab$cd', API_LLM_PROVIDER_MODEL='ab$cd', API_OPEN_AI_API_KEY='ab$cd', API_LLM_BASE_URL='ab$cd', KODUS_LICENSE_KEY='ab$cd', RESEND_API_KEY='ab$cd'
+- newline 'a\nb': FAIL api: API_LLM_API_KEY='a', API_LLM_PROVIDER_MODEL='a', API_OPEN_AI_API_KEY='a', API_LLM_BASE_URL='a', KODUS_LICENSE_KEY='a', RESEND_API_KEY='a' | worker: API_LLM_API_KEY='a', API_LLM_PROVIDER_MODEL='a', API_OPEN_AI_API_KEY='a', API_LLM_BASE_URL='a', KODUS_LICENSE_KEY='a', RESEND_API_KEY='a'
+- tab 'a\tb': OK api+worker
+- trailing-bs 'ab\\': OK api+worker
+## s1-merge-loadenv.json: 20/20
+- dollar 'ab$cd': OK api+worker
+- dollar-brace 'ab${cd}': OK api+worker
+- model-home 'model$HOME': OK api+worker
+- space-hash 'k #frag': OK api+worker
+- edge-spaces '  lead trail  ': OK api+worker
+- dq-wrapped '"x"': OK api+worker
+- sq-wrapped "'x'": OK api+worker
+- dq-open '"open': OK api+worker
+- sq-open "'open": OK api+worker
+- backtick 'a`touch /tmp/qa1161-bt`b': OK api+worker
+- cmdsubst '$(touch /tmp/qa1161-pwned)': OK api+worker
+- amp '&': OK api+worker
+- pipe '|': OK api+worker
+- backslash '\\': OK api+worker
+- hash-nospace 'k#frag': OK api+worker
+- utf8 'é': OK api+worker
+- double-dollar 'ab$$cd': OK api+worker
+- newline 'a\nb': OK api+worker
+- tab 'a\tb': OK api+worker
+- trailing-bs 'ab\\': OK api+worker
