@@ -1,0 +1,70 @@
+=== [H5a ultra fallback line + summary fails] src=e401 branch=default shape=clean wall=0.0s modelRequests=call,call
+  errors=[{"sev":"partial","reason":"summary_generation_failed","msg":"Failed to generate summary"}] lastReviewError=AUTH_INVALID: The configured API key (openai_compatible) appears invalid or lacks permission. Check the key in your settings.
+  descriptionWrites=0
+  logs: log: Generating summary for PR#7 || warn: Failed to generate summary for PR#7 [summaryStep=generate] | Incorrect API key provided: qa***key.
+  POSTED:
+    | [updateIssueComment] # Kody Review Complete
+    | **Great news!** 🎉
+    | No issues were found that match your current review configurations.
+    | 
+    | Keep up the excellent work! 🚀
+    | 
+    | 
+    | 
+    | <!-- kody-codereview-completed-1795967315191-4ta062wylf5 -->
+    | <!-- kody-codereview -->
+    | &#8203;
+    | 
+    | > Ultra review: `openai:b` failed, and the fallback `openai:f` took its place.
+    | 
+    | > PR summary: not generated, so the description was left as it was. The configured API key (openai_compatible) appears invalid or lacks permission. Check the key in your settings.
+  CHECK hasSummaryLine=true unexpectedError=false lastLine="> PR summary: not generated, so the description was left as it was. The configured API key (openai_compatible) appears invalid or lacks permission. Check the key in your settings."
+=== [H5b end-only template + every comment refused + summary fails] src=e401 branch=create shape=refused wall=0.0s modelRequests=call,call
+  errors=[{"sev":"partial","reason":"summary_generation_failed","msg":"Failed to generate summary"}] lastReviewError=AUTH_INVALID: The configured API key (openai_compatible) appears invalid or lacks permission. Check the key in your settings.
+  descriptionWrites=0
+  logs: log: Generating summary for PR#7 || warn: Failed to generate summary for PR#7 [summaryStep=generate] | Incorrect API key provided: qa***key.
+  POSTED:
+    | [createIssueComment] ## Code Review Completed, but its comments could not be posted ⚠️
+    | 
+    | The review produced 1 comment(s), but none could be posted to this pull request (for example, the platform rejected them with a rate limit). This is not a clean review: comment `@kody review` on this PR to run it again.
+    | 
+    | 
+    | 
+    | 
+    | 
+    | <!-- kody-codereview-completed-1795967315192-0idy3mrxeipw -->
+    | <!-- kody-codereview -->
+    | &#8203;
+    | 
+    | > PR summary: not generated, so the description was left as it was. The configured API key (openai_compatible) appears invalid or lacks permission. Check the key in your settings.
+  CHECK hasSummaryLine=true unexpectedError=false lastLine="> PR summary: not generated, so the description was left as it was. The configured API key (openai_compatible) appears invalid or lacks permission. Check the key in your settings."
+=== [H5a2 ultra fallback line + summary fails, template] src=e401 branch=template shape=clean wall=0.0s modelRequests=call,call
+  errors=[{"sev":"partial","reason":"summary_generation_failed","msg":"Failed to generate summary"}] lastReviewError=AUTH_INVALID: The configured API key (openai_compatible) appears invalid or lacks permission. Check the key in your settings.
+  descriptionWrites=0
+  logs: log: Generating summary for PR#7 || warn: Failed to generate summary for PR#7 [summaryStep=generate] | Incorrect API key provided: qa***key.
+  POSTED:
+    | [updateIssueComment] QA-1844 end template: review finished.
+    | 
+    | > Ultra review: `openai:b` failed, and the fallback `openai:f` took its place.
+    | 
+    | > PR summary: not generated, so the description was left as it was. The configured API key (openai_compatible) appears invalid or lacks permission. Check the key in your settings.
+  CHECK hasSummaryLine=true unexpectedError=false lastLine="> PR summary: not generated, so the description was left as it was. The configured API key (openai_compatible) appears invalid or lacks permission. Check the key in your settings."
+=== [H5c start+end template + every comment refused + summary fails] src=e401 branch=template shape=refused wall=0.0s modelRequests=call,call
+  errors=[{"sev":"partial","reason":"summary_generation_failed","msg":"Failed to generate summary"}] lastReviewError=AUTH_INVALID: The configured API key (openai_compatible) appears invalid or lacks permission. Check the key in your settings.
+  descriptionWrites=0
+  logs: log: Generating summary for PR#7 || warn: Failed to generate summary for PR#7 [summaryStep=generate] | Incorrect API key provided: qa***key.
+  POSTED:
+    | [updateIssueComment] ## Code Review Completed, but its comments could not be posted ⚠️
+    | 
+    | The review produced 1 comment(s), but none could be posted to this pull request (for example, the platform rejected them with a rate limit). This is not a clean review: comment `@kody review` on this PR to run it again.
+    | 
+    | 
+    | 
+    | 
+    | 
+    | <!-- kody-codereview-completed-1795967315193-f2piju9g04i -->
+    | <!-- kody-codereview -->
+    | &#8203;
+    | 
+    | > PR summary: not generated, so the description was left as it was. The configured API key (openai_compatible) appears invalid or lacks permission. Check the key in your settings.
+  CHECK hasSummaryLine=true unexpectedError=false lastLine="> PR summary: not generated, so the description was left as it was. The configured API key (openai_compatible) appears invalid or lacks permission. Check the key in your settings."
