@@ -1,0 +1,223 @@
+{
+ "pr": "GitHub kodus-olimpo/claude-ares #19 (title \"update\"), push at 20:40:51Z adds qa2420/EnrollmentFee.cs",
+ "round1_comments": [
+  {
+   "url": "https://github.com/kodus-olimpo/claude-ares/pull/19#issuecomment-7262259079",
+   "path": null,
+   "line": null,
+   "head": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n**PR title \"update\" lacks the required [qa2420-file] scope prefix**\n\n`qa2420/AverageDues.cs` \u2014 A title that does not follow the required format breaks the repo's PR convention. Retitle it to start with `[qa2420-file]` followed by the module, for example `[qa2420-file] billing: a"
+  },
+  {
+   "url": "https://github.com/kodus-olimpo/claude-ares/pull/19#issuecomment-7262259772",
+   "path": null,
+   "line": null,
+   "head": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n**PR title lacks required [qa2420] prefix and module/operation name**\n\nA title that does not follow the required format breaks the repo's PR convention. Rename it to something like `[qa2420] AverageDues/CheckinReport/MembershipBilling: add QA2420 report and billing calculations`"
+  },
+  {
+   "url": "https://github.com/kodus-olimpo/claude-ares/pull/19#discussion_r4733073306",
+   "path": "qa2420/AverageDues.cs",
+   "line": 14,
+   "head": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**PerMember divides by zero on empty members list**\n\nAn empty `members` list makes `total / members.Count` throw DivideByZeroException, since decimal division never returns NaN or Infinity, crashing the caller. Guard with `if (members.Count == 0) return 0m;` before dividing."
+  },
+  {
+   "url": "https://github.com/kodus-olimpo/claude-ares/pull/19#discussion_r4733073451",
+   "path": "qa2420/MembershipBilling.cs",
+   "line": 36,
+   "head": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Console.WriteLine used instead of ILogger in membership billing**\n\nWriting to the console bypasses the application logger, so fee computation output never reaches the standard logging pipeline. Inject an `ILogger` and log the computation at an appropriate level instead.\n\n**Al"
+  },
+  {
+   "url": "https://github.com/kodus-olimpo/claude-ares/pull/19#discussion_r4733073598",
+   "path": "qa2420/MembershipBilling.cs",
+   "line": 31,
+   "head": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**Negative BaseFee and over-100 DiscountPercent leak into monthly fee**\n\nA `DiscountPercent` above 100 or a negative `BaseFee` yields a negative amount returned as the monthly charge. Clamp `DiscountPercent` to 0-100 and reject a negative `BaseFee` before applying the discount."
+  }
+ ],
+ "after_push_new_comments": [
+  {
+   "url": "https://github.com/kodus-olimpo/claude-ares/pull/19#issuecomment-7262275961",
+   "path": null,
+   "line": null,
+   "head": "# Kody Review Complete\n**Great news!** \ud83c\udf89\nNo issues were found that match your current review configurations.\n\nKeep up the excellent work! \ud83d\ude80"
+  }
+ ],
+ "logs": [
+  {
+   "ts": "2026-11-29T20:37:55.245Z",
+   "message": "Stage 'CreateSandboxStage' completed in 4399ms: 4c88aec8-a79c-4fa7-b991-90fb13e79a6e"
+  },
+  {
+   "ts": "2026-11-29T20:38:34.512Z",
+   "message": "Kody Rule candidate withheld without verified evidence"
+  },
+  {
+   "ts": "2026-11-29T20:38:39.314Z",
+   "message": "Kody Rule candidate withheld without verified evidence"
+  },
+  {
+   "ts": "2026-11-29T20:38:45.545Z",
+   "message": "Kody Rule candidate withheld without verified evidence"
+  },
+  {
+   "ts": "2026-11-29T20:38:58.733Z",
+   "message": "[AGENT] kodus-rules-review-agent (sharded) done for PR#19: 6 suggestions (6 confirmed across 4 shards; 0 detector candidate(s) offered; lookup 0 grep / 0 read / 0 exists) in 38933ms"
+  },
+  {
+   "ts": "2026-11-29T20:41:10.913Z",
+   "message": "Stage 'CreateSandboxStage' completed in 4786ms: 543ae588-7026-4aeb-b088-9fed4f708ccb"
+  },
+  {
+   "ts": "2026-11-29T20:41:34.180Z",
+   "message": "Kody Rule candidate withheld without verified evidence"
+  },
+  {
+   "ts": "2026-11-29T20:41:50.066Z",
+   "message": "[AGENT] kodus-rules-review-agent (sharded) done for PR#19: 2 suggestions (2 confirmed across 2 shards; 0 detector candidate(s) offered; lookup 0 grep / 0 read / 0 exists) in 30251ms"
+  },
+  {
+   "ts": "2026-11-29T20:42:12.342Z",
+   "message": "[REPEAT-CHECK] PR#19: 2 repeats (0 of answered threads), 0 reversals, 0 withheld without a verdict, 0 kept, 0 linked revisions (history 5, model ok)"
+  }
+ ],
+ "withheld": [
+  {
+   "ts": "2026-11-29T20:38:34.512Z",
+   "m": {
+    "component": "KodyRulesShardedAgent",
+    "level": "info",
+    "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+    "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+    "tenantId": "1376936a-961c-4267-862b-cbc19d309ce4"
+   },
+   "a": {
+    "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+    "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+    "organizationName": "jr-claude-github",
+    "prNumber": 19,
+    "filename": "qa2420/AverageDues.cs",
+    "line": null,
+    "ruleId": "68d383d6-1cf9-40ef-ab46-274cf4f0baa9",
+    "shardRuleId": 3,
+    "reason": "unsupported_citation",
+    "component": "KodyRulesShardedAgent",
+    "originalCorrelationId": null
+   }
+  },
+  {
+   "ts": "2026-11-29T20:38:39.314Z",
+   "m": {
+    "component": "KodyRulesShardedAgent",
+    "level": "info",
+    "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+    "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+    "tenantId": "1376936a-961c-4267-862b-cbc19d309ce4"
+   },
+   "a": {
+    "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+    "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+    "organizationName": "jr-claude-github",
+    "prNumber": 19,
+    "filename": "qa2420/MembershipBilling.cs",
+    "line": null,
+    "ruleId": "68d383d6-1cf9-40ef-ab46-274cf4f0baa9",
+    "shardRuleId": 3,
+    "reason": "unsupported_citation",
+    "component": "KodyRulesShardedAgent",
+    "originalCorrelationId": null
+   }
+  },
+  {
+   "ts": "2026-11-29T20:38:45.545Z",
+   "m": {
+    "component": "KodyRulesShardedAgent",
+    "level": "info",
+    "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+    "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+    "tenantId": "1376936a-961c-4267-862b-cbc19d309ce4"
+   },
+   "a": {
+    "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+    "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+    "organizationName": "jr-claude-github",
+    "prNumber": 19,
+    "filename": "qa2420/CheckinReport.cs",
+    "line": null,
+    "ruleId": "68d383d6-1cf9-40ef-ab46-274cf4f0baa9",
+    "shardRuleId": 3,
+    "reason": "unsupported_citation",
+    "component": "KodyRulesShardedAgent",
+    "originalCorrelationId": null
+   }
+  },
+  {
+   "ts": "2026-11-29T20:41:34.180Z",
+   "m": {
+    "component": "KodyRulesShardedAgent",
+    "level": "info",
+    "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+    "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+    "tenantId": "1376936a-961c-4267-862b-cbc19d309ce4"
+   },
+   "a": {
+    "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+    "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+    "organizationName": "jr-claude-github",
+    "prNumber": 19,
+    "filename": "qa2420/EnrollmentFee.cs",
+    "line": null,
+    "ruleId": "68d383d6-1cf9-40ef-ab46-274cf4f0baa9",
+    "shardRuleId": 3,
+    "reason": "unsupported_citation",
+    "component": "KodyRulesShardedAgent",
+    "originalCorrelationId": null
+   }
+  }
+ ],
+ "mongo": {
+  "prLevel": [
+   {
+    "id": "d8a51121-1bda-458d-a270-cd61c9476260",
+    "rules": [
+     "e3fc6de8-7652-47c9-8e1f-18c1aca3727d"
+    ],
+    "commentId": 7262259079,
+    "relevantFile": "qa2420/AverageDues.cs",
+    "repeatClaim": true,
+    "repeatClaims": [
+     "qa2420/AverageDues.cs",
+     "qa2420/CheckinReport.cs",
+     "qa2420/MembershipBilling.cs"
+    ],
+    "deliveryStatus": "sent"
+   },
+   {
+    "id": "0dec20f5-657c-478b-9a53-baefbe4e1656",
+    "rules": [
+     "d11eb33c-d2d3-4db4-8d9d-bca363cd7d63"
+    ],
+    "commentId": 7262259772,
+    "repeatClaim": true,
+    "repeatClaims": [],
+    "deliveryStatus": "sent"
+   }
+  ],
+  "inlineRules": [
+   {
+    "file": "qa2420/MembershipBilling.cs",
+    "rules": [
+     "6c1290b5-54aa-45a4-afd5-9c896b0145e8"
+    ],
+    "start": 36,
+    "commentId": 4733073451,
+    "deliveryStatus": "sent"
+   },
+   {
+    "file": "qa2420/EnrollmentFee.cs",
+    "rules": [
+     "e3fc6de8-7652-47c9-8e1f-18c1aca3727d"
+    ],
+    "start": null,
+    "deliveryStatus": "not_sent"
+   }
+  ]
+ }
+}
