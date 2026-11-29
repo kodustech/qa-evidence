@@ -78,6 +78,7 @@ e2b.Sandbox.kill = async (id: string) => {
 e2b.Sandbox.setTimeout = async (id: string, ms: number) => { note('e2b.setTimeout', { id, ms }); };
 function sbxDir(id: string) { return path.join(RUN, 'sbx', id); }
 function rewrite(cmd: string, id: string) { return cmd.split('/home/user/repo').join(sbxDir(id)); }
+let parseSeq = 0;
 export const runCtl: { parseGate?: boolean; failParseLeft: number } = { parseGate: hooks.has('parse'), failParseLeft: Number(process.env.FAIL_PARSE_TIMES || 0) };
 async function execIn(id: string, cmd: string, opts?: any) {
     if (e2bState.get(id) !== 'running') { note('sandbox.run.on-dead', { id, cmd: cmd.slice(0, 80) }); throw goneErr(id); }
@@ -88,6 +89,7 @@ async function execIn(id: string, cmd: string, opts?: any) {
         note('cli.parse.start', { id, cmd: real.replace(RUN, '$RUN').slice(0, 160) });
         if (runCtl.failParseLeft > 0) { runCtl.failParseLeft--; note('cli.parse.fail(503)', { id }); const e: any = new Error('503 Service Unavailable: sandbox unavailable'); e.status = 503; throw e; }
         if (runCtl.parseGate) await barrier('parse');
+        if (process.env.PARSE_GATES) { const n = ++parseSeq; if (n <= Number(process.env.PARSE_GATES)) await barrier(`parse-${n}`); }
         const fn = path.join(RUN, 'failnext');
         if (fs.existsSync(fn)) { fs.unlinkSync(fn); note('cli.parse.fail(503,failnext)', { id }); const e: any = new Error('503 Service Unavailable: sandbox unavailable'); e.status = 503; throw e; }
     }
