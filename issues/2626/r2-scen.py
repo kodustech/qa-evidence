@@ -378,6 +378,75 @@ def S12(rev, variant='sigterm-create'):
     return r.finish(sigterm_at=t_term, w1_exit_code=exited, leases_after_w1_exit=leases_after_exit, sandboxes_after_w1_exit=sbx_after_exit, job_row=r.job(j), completed=bool(done))
 
 
+def internals(r, w):
+    import signal as _s
+    n = len([e for e in r.log if e.get('kind') == 'internals' and e.get('actor') == w.actor])
+    w.send_signal(_s.SIGUSR2)
+    return r.wait_ev(lambda e: e.get('kind') == 'internals' and e.get('actor') == w.actor and len([x for x in r.log if x.get('kind') == 'internals' and x.get('actor') == w.actor]) > n, 20)
+
+
+def C1(rev, variant='older-last'):
+    """Two incrementals for one repo in ONE worker at prefetch 5 (SAC + prefetch 5, rabbitmq.module.ts:187-193)."""
+    r = Run('C1', rev, variant)
+    baseline(r)
+    diff = lambda a, b: subprocess.run(['git', '-C', r.fixture, 'diff', '--name-only', a, b], capture_output=True, text=True).stdout.split()
+    w = r.worker('W1', QUEUES='AST_GRAPH_INCREMENTAL', PREFETCH=5, PARSE_GATES=2, RETRY_DELAY_MS=500)
+    r.move_main('I'); ja = r.enqueue('incr', CHANGED=json.dumps(diff('F', 'I')), NEWSHA='I')
+    r.reached('W1', 'parse-1', 60)
+    r.move_main('J'); jb = r.enqueue('incr', CHANGED=json.dumps(diff('I', 'J')), NEWSHA='J')
+    r.reached('W1', 'parse-2', 60)
+    both = now()
+    first, second = ('parse-2', 'parse-1') if variant == 'older-last' else ('parse-1', 'parse-2')
+    r.go('W1', first); time.sleep(3); r.go('W1', second)
+    until(lambda: all(r.job(x).split('\t')[0] in ('COMPLETED',) for x in (ja, jb)), 90)
+    time.sleep(3)
+    snap = internals(r, w)
+    g = r.graph()
+    return r.finish(both_at_parse=both, job_I=r.job(ja), job_J=r.job(jb), graph=g, internals=snap)
+
+
+def S1s(rev, variant='single-worker'):
+    """X3 in ONE worker at prefetch 5: the timed-out retry is redelivered to the same process."""
+    r = Run('S1s', rev, variant)
+    baseline(r)
+    r.move_main('I')
+    changed = subprocess.run(['git', '-C', r.fixture, 'diff', '--name-only', 'F', 'I'], capture_output=True, text=True).stdout.split()
+    w = r.worker('W1', QUEUES='AST_GRAPH_INCREMENTAL', PREFETCH=5, FAIL_PARSE_TIMES=1, KILL_FAIL_TIMES=1, QA_INCR_TIMEOUT_MS=6000, RETRY_DELAY_MS=4000)
+    j = r.enqueue('incr', CHANGED=json.dumps(changed), NEWSHA='I')
+    r.wait_ev(lambda e: e.get('actor') == 'W1' and e.get('kind') == 'consumer.threw' and 'timeout' in e.get('err', ''), 90)
+    t_timeout = now()
+    time.sleep(1.5)
+    c = r.actor('cron', 'C', KILL='ok')
+    r.call(c, cmd='idle', timeout=60)
+    done = until(lambda: r.job(j).startswith('COMPLETED'), 90)
+    time.sleep(3)
+    r.call(c, cmd='idle', timeout=60)
+    snap = internals(r, w)
+    creates_after = [e['t'] + ' ' + e['id'] for e in r.log if e.get('kind') == 'provider.create.start' and e.get('actor') == 'W1' and e['t'] > t_timeout]
+    return r.finish(job_row=r.job(j), timeout_at=t_timeout, creates_after_timeout=creates_after, completed=bool(done), graph=r.graph(), internals=snap)
+
+
+def S2s(rev, variant='single-worker'):
+    """M16(c) in ONE worker at prefetch 5: the retry arrives in the same process while the abandoned create is still pending."""
+    r = Run('S2s', rev, variant)
+    baseline(r); r.move_main('I')
+    changed = subprocess.run(['git', '-C', r.fixture, 'diff', '--name-only', 'F', 'I'], capture_output=True, text=True).stdout.split()
+    w = r.worker('W1', QUEUES='AST_GRAPH_INCREMENTAL', PREFETCH=5, HOOKS='create', QA_INCR_TIMEOUT_MS=4000, RETRY_DELAY_MS=300)
+    j = r.enqueue('incr', CHANGED=json.dumps(changed), NEWSHA='I')
+    r.reached('W1', 'create', 60)
+    r.wait_ev(lambda e: e.get('actor') == 'W1' and e.get('kind') == 'consumer.threw', 30)
+    r.wait_ev(lambda e: e.get('actor') == 'W1' and e.get('kind') == 'amqp.delivery' and e.get('retry', 0) >= 1, 30)
+    retry_at = now()
+    time.sleep(2)
+    r.go('W1', 'create')
+    done = until(lambda: r.job(j).startswith('COMPLETED'), 90)
+    time.sleep(3)
+    snap = internals(r, w)
+    before_cron = dict(leases=r.leases(), sandboxes=r.sandboxes(), t=now())
+    c = r.actor('cron', 'C', KILL='ok'); r.call(c, cmd='idle', timeout=60); time.sleep(1)
+    return r.finish(job_row=r.job(j), retry_delivered_at=retry_at, completed=bool(done), graph=r.graph(), internals=snap, before_first_cron_tick=before_cron)
+
+
 if __name__ == '__main__':
     fn = globals()[sys.argv[1]]
     try:
