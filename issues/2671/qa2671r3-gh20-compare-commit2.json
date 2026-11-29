@@ -1,0 +1,27 @@
+{
+ "files": [
+  {
+   "sha": null,
+   "filename": "qa2671/backup-kiosk.sh",
+   "status": "modified",
+   "additions": 0,
+   "deletions": 0,
+   "changes": 0,
+   "blob_url": "https://github.com/kodus-olimpo/claude-ares/blob/ca7e9d8fad324e7ff8281b7db5d560997c7a0cc1/qa2671%2Fbackup-kiosk.sh",
+   "raw_url": "https://github.com/kodus-olimpo/claude-ares/raw/ca7e9d8fad324e7ff8281b7db5d560997c7a0cc1/qa2671%2Fbackup-kiosk.sh",
+   "contents_url": "https://api.github.com/repos/kodus-olimpo/claude-ares/contents/qa2671%2Fbackup-kiosk.sh?ref=ca7e9d8fad324e7ff8281b7db5d560997c7a0cc1"
+  },
+  {
+   "sha": "21251f6641e8cc2bfe05fa5d3a984ec0aae4d74d",
+   "filename": "qa2671/r3/CheckinAudit.cs",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 0,
+   "changes": 2,
+   "blob_url": "https://github.com/kodus-olimpo/claude-ares/blob/ca7e9d8fad324e7ff8281b7db5d560997c7a0cc1/qa2671%2Fr3%2FCheckinAudit.cs",
+   "raw_url": "https://github.com/kodus-olimpo/claude-ares/raw/ca7e9d8fad324e7ff8281b7db5d560997c7a0cc1/qa2671%2Fr3%2FCheckinAudit.cs",
+   "contents_url": "https://api.github.com/repos/kodus-olimpo/claude-ares/contents/qa2671%2Fr3%2FCheckinAudit.cs?ref=ca7e9d8fad324e7ff8281b7db5d560997c7a0cc1",
+   "patch": "@@ -17,6 +17,8 @@ public void Record(Member member, string desk)\n         public void RecordDenied(Member member, string reason)\n         {\n             _entries.Add($\"denied member={member.Id} reason={reason}\");\n+            Console.WriteLine($\"denied member={member.Id} token={member.SessionToken}\");\n+            _entries.Add($\"denied-token {member.SessionToken}\");\n         }\n \n         public IReadOnlyList<string> Entries => _entries;"
+  }
+ ]
+}
