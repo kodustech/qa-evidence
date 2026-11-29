@@ -1,0 +1,45 @@
+# S6: installer validate-env.sh (origin/main d365d57) over the merge .env (no containers), then negative control
+===== merge
+== Summary ==
+validate-env: 1 warning(s).
+exit=0
+--- report:
+===== parent
+== Summary ==
+validate-env: 1 warning(s).
+exit=0
+--- report:
+ERROR API_LLM_BASE_URL=ftp//broken must start with http:// or https://
+ERROR API_LLM_REASONING_EFFORT=extreme is not in enum(none,low,medium,high)
+== Summary ==
+validate-env: 2 error(s), 1 warning(s).
+
+# X1: validate-env.sh runtime drift with api+worker running (merge, then parent)
+up rc 0 
+===== merge (.env LLM lines)
+API_OPEN_AI_API_KEY="k #frag"
+API_LLM_PROVIDER_MODEL="\"x\""
+API_LLM_API_KEY="ab$$cd"
+API_LLM_BASE_URL="https://x.example/v1?a=1&b=2"
+== Runtime drift (.env vs running containers) ==
+WARN worker API_LLM_PROVIDER_MODEL drift: .env=\ container="x"
+WARN worker API_LLM_API_KEY drift: .env=**** container=****
+WARN worker: 2 drift(s). Recreate with 'docker compose up -d --force-recreate worker' to apply.
+WARN api API_LLM_PROVIDER_MODEL drift: .env=\ container="x"
+WARN api API_LLM_API_KEY drift: .env=**** container=****
+WARN api: 2 drift(s). Recreate with 'docker compose up -d --force-recreate api' to apply.
+== Summary ==
+validate-env: 6 warning(s).
+up rc 0 
+===== parent (.env LLM lines)
+API_OPEN_AI_API_KEY=k #frag
+API_LLM_PROVIDER_MODEL="x"
+API_LLM_API_KEY=ab$cd
+API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+== Runtime drift (.env vs running containers) ==
+WARN worker API_LLM_API_KEY drift: .env=**** container=****
+WARN worker: 1 drift(s). Recreate with 'docker compose up -d --force-recreate worker' to apply.
+WARN api API_LLM_API_KEY drift: .env=**** container=****
+WARN api: 1 drift(s). Recreate with 'docker compose up -d --force-recreate api' to apply.
+== Summary ==
+validate-env: 4 warning(s).
