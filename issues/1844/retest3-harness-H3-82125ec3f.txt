@@ -1,0 +1,93 @@
+=== [H3b collect REPLACE getChangedFilesMetadata throws] src=ok branch=default shape=clean wall=0.0s modelRequests=
+  errors=[{"sev":"partial","reason":"summary_generation_failed","msg":"Failed to read the pull request for the summary"}] lastReviewError=none
+  descriptionWrites=0
+  logs: log: Generating summary for PR#7 || error: Failed to read the pull request for the summary for PR#7 [summaryStep=collect] | Forbidden
+  POSTED:
+    | [updateIssueComment] # Kody Review Complete
+    | **Great news!** 🎉
+    | No issues were found that match your current review configurations.
+    | 
+    | Keep up the excellent work! 🚀
+    | 
+    | 
+    | 
+    | <!-- kody-codereview-completed-1795967315128-81e23l5wp74 -->
+    | <!-- kody-codereview -->
+    | &#8203;
+    | 
+    | > PR summary: not generated, since the pull request could not be read.
+  CHECK hasSummaryLine=true unexpectedError=false lastLine="> PR summary: not generated, since the pull request could not be read."
+=== [H3a collect PR read 403] src=ok branch=default shape=clean wall=0.0s modelRequests=
+  errors=[{"sev":"partial","reason":"summary_generation_failed","msg":"Failed to read the pull request for the summary"}] lastReviewError=none
+  descriptionWrites=0
+  logs: log: Generating summary for PR#7 || error: Failed to read the pull request for the summary for PR#7 [summaryStep=collect] | Forbidden
+  POSTED:
+    | [updateIssueComment] # Kody Review Complete
+    | **Great news!** 🎉
+    | No issues were found that match your current review configurations.
+    | 
+    | Keep up the excellent work! 🚀
+    | 
+    | 
+    | 
+    | <!-- kody-codereview-completed-1795967315132-oqp3dumaki -->
+    | <!-- kody-codereview -->
+    | &#8203;
+    | 
+    | > PR summary: not generated, since the pull request could not be read.
+  CHECK hasSummaryLine=true unexpectedError=false lastLine="> PR summary: not generated, since the pull request could not be read."
+=== [H3c publish host refuses 403] src=ok branch=default shape=clean wall=0.0s modelRequests=call
+  errors=[{"sev":"partial","reason":"summary_generation_failed","msg":"Failed to publish summary to the pull request"}] lastReviewError=none
+  descriptionWrites=0
+  logs: log: Generating summary for PR#7 || error: Failed to publish summary to the pull request for PR#7 [summaryStep=publish] | Forbidden
+  POSTED:
+    | [updateIssueComment] # Kody Review Complete
+    | **Great news!** 🎉
+    | No issues were found that match your current review configurations.
+    | 
+    | Keep up the excellent work! 🚀
+    | 
+    | 
+    | 
+    | <!-- kody-codereview-completed-1795967315144-5hfj0fntjwq -->
+    | <!-- kody-codereview -->
+    | &#8203;
+    | 
+    | > PR summary: generated, but it could not be written to the pull request description.
+  CHECK hasSummaryLine=true unexpectedError=false lastLine="> PR summary: generated, but it could not be written to the pull request description."
+=== [H3d publish risk PR changed] src=ok branch=default shape=clean wall=0.0s modelRequests=call
+  errors=[{"sev":"partial","reason":"summary_generation_failed","msg":"Failed to publish summary to the pull request"}] lastReviewError=none
+  descriptionWrites=0
+  logs: log: Generating summary for PR#7 || error: Failed to publish summary to the pull request for PR#7 [summaryStep=publish] | The PR changed while Kody was generating its summary.
+  POSTED:
+    | [updateIssueComment] # Kody Review Complete
+    | **Great news!** 🎉
+    | No issues were found that match your current review configurations.
+    | 
+    | Keep up the excellent work! 🚀
+    | 
+    | 
+    | 
+    | <!-- kody-codereview-completed-1795967315145-r7h1zta3ua -->
+    | <!-- kody-codereview -->
+    | &#8203;
+    | 
+    | > PR summary: generated, but it could not be written to the pull request description.
+  CHECK hasSummaryLine=true unexpectedError=false lastLine="> PR summary: generated, but it could not be written to the pull request description."
+=== [H3e confirm read-back fails] src=ok branch=default shape=clean wall=0.0s modelRequests=call
+  errors=[{"sev":"partial","reason":"summary_generation_failed","msg":"Could not confirm the published summary"}] lastReviewError=none
+  descriptionWrites=1 ("<!-- kody-pr-summary:start -->\nQA-1844 generated summary.\n<!-- kody-pr-summary:end -->")
+  logs: log: Generating summary for PR#7 || log: Updated summary for PR#7 || error: Could not confirm the published summary for PR#7 [summaryStep=confirm] | Forbidden
+  POSTED:
+    | [updateIssueComment] # Kody Review Complete
+    | **Great news!** 🎉
+    | No issues were found that match your current review configurations.
+    | 
+    | Keep up the excellent work! 🚀
+    | 
+    | 
+    | 
+    | <!-- kody-codereview-completed-1795967315146-jfug2iv067 -->
+    | <!-- kody-codereview -->
+    | &#8203;
+  CHECK hasSummaryLine=false unexpectedError=false lastLine="&#8203;"
