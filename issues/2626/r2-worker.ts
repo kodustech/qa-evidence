@@ -175,7 +175,12 @@ function graphStack(ds: DataSource, mgr: any, ch: any) {
             pending.push((async () => { if (d) await sleep(d); ch.publish('workflow.exchange', rk, c, o); await ch.waitForConfirms(); note('amqp.republish.confirmed', { delayAppliedMs: d }); })());
         },
     } as any, { get: (k: string) => (k.endsWith('RETRY_DELAY_MS') ? Number(process.env.RETRY_DELAY_MS || 500) : k.endsWith('MAX_RETRIES') ? 5 : undefined) } as any);
-    await ch.prefetch(1);
+    await ch.prefetch(Number(process.env.PREFETCH || 1));
+    // internals snapshot on demand (SIGUSR2): per-worker limiter and pending late releases
+    process.on('SIGUSR2', () => {
+        const m: any = mgr; const sz = (x: any) => (x && typeof x.size === 'number' ? x.size : null);
+        note('internals', { prKeySlots: sz(m.prKeySlots), leaseIdToSlot: sz(m.leaseIdToSlot), leaseIdToPrKey: sz(m.leaseIdToPrKey), leaseIdToInFlight: sz(m.leaseIdToInFlight), backgroundReleases: sz(m.backgroundReleases), graphSandboxPending: sz(st.graphSandbox?.pending), busy });
+    });
     let handled = 0;
     const tags: string[] = [];
     let busy = 0;
