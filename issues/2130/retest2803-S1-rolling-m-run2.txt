@@ -1,0 +1,50 @@
+commit=m started=2026-11-29T15:45:58.611Z
+One shared stub host per scenario (one key, one quota). First 20 s: every request 429 "Please retry in <remaining>s". Then at most N admitted per sliding 20 s; excess 429 names the time until a slot frees. No fallback.
+R4 door=loop callers=4 limit=2 per 20 s after a 20 s window | all 4 succeeded
+   caller 0: OK at +20074ms
+   caller 1: OK at +20075ms
+   caller 2: OK at +40078ms
+   caller 3: OK at +40073ms
+   requests n=10: +0:429, +0:429, +1:429, +1:429, +20006:200, +20010:200, +20011:429, +20012:429, +40007:200, +40013:200
+   caller 0 n=2 max-consecutive-429=1 last-req=+20006: +0:429(20.00s), +20006:200
+   caller 1 n=2 max-consecutive-429=1 last-req=+20010: +0:429(20.00s), +20010:200
+   caller 2 n=3 max-consecutive-429=2 last-req=+40013: +1:429(20.00s), +20011:429(20.00s), +40013:200
+   caller 3 n=3 max-consecutive-429=2 last-req=+40007: +1:429(20.00s), +20012:429(19.99s), +40007:200
+   re-sends after +1s sorted gaps (ms): 4, 1, 1, 19995, 6
+R3 door=oneshot callers=4 limit=3 per 20 s after a 20 s window | all 4 succeeded
+   caller 0: OK at +20406ms
+   caller 1: OK at +20965ms
+   caller 2: OK at +41062ms
+   caller 3: OK at +20126ms
+   requests n=9: +0:429, +0:429, +1:429, +2:429, +20061:200, +20342:200, +20901:200, +20921:429, +40998:200
+   caller 0 n=2 max-consecutive-429=1 last-req=+20342: +0:429(20.00s), +20342:200
+   caller 1 n=2 max-consecutive-429=1 last-req=+20901: +0:429(20.00s), +20901:200
+   caller 2 n=3 max-consecutive-429=2 last-req=+40998: +1:429(20.00s), +20921:429(19.14s), +40998:200
+   caller 3 n=2 max-consecutive-429=1 last-req=+20061: +2:429(20.00s), +20061:200
+   re-sends after +1s sorted gaps (ms): 281, 559, 20, 20077
+R1 door=oneshot callers=4 limit=2 per 20 s after a 20 s window | all 4 succeeded
+   caller 0: OK at +20615ms
+   caller 1: OK at +40862ms
+   caller 2: OK at +41101ms
+   caller 3: OK at +20556ms
+   requests n=10: +0:429, +32:429, +33:429, +34:429, +20526:200, +20584:200, +20873:429, +20998:429, +40831:200, +41070:200
+   caller 0 n=2 max-consecutive-429=1 last-req=+20584: +0:429(20.00s), +20584:200
+   caller 1 n=3 max-consecutive-429=2 last-req=+40831: +32:429(19.97s), +20873:429(19.65s), +40831:200
+   caller 2 n=3 max-consecutive-429=2 last-req=+41070: +33:429(19.97s), +20998:429(19.53s), +41070:200
+   caller 3 n=2 max-consecutive-429=1 last-req=+20526: +34:429(19.97s), +20526:200
+   re-sends after +1s sorted gaps (ms): 58, 289, 125, 19833, 239
+R2 door=oneshot callers=6 limit=2 per 20 s after a 20 s window | all 6 succeeded
+   caller 0: OK at +20510ms
+   caller 1: OK at +40682ms
+   caller 2: OK at +60710ms
+   caller 3: OK at +40420ms
+   caller 4: OK at +61377ms
+   caller 5: OK at +20317ms
+   requests n=18: +0:429, +0:429, +1:429, +1:429, +2:429, +2:429, +20256:200, +20450:200, +20518:429, +20677:429, +20834:429, +21000:429, +40359:200, +40621:200, +40661:429, +41190:429, +60649:200, +61316:200
+   caller 0 n=2 max-consecutive-429=1 last-req=+20450: +0:429(20.00s), +20450:200
+   caller 1 n=3 max-consecutive-429=2 last-req=+40621: +0:429(20.00s), +20677:429(19.58s), +40621:200
+   caller 2 n=4 max-consecutive-429=3 last-req=+60649: +1:429(20.00s), +21000:429(19.26s), +41190:429(19.17s), +60649:200
+   caller 3 n=3 max-consecutive-429=2 last-req=+40359: +1:429(20.00s), +20834:429(19.42s), +40359:200
+   caller 4 n=4 max-consecutive-429=3 last-req=+61316: +2:429(20.00s), +20518:429(19.74s), +40661:429(19.70s), +61316:200
+   caller 5 n=2 max-consecutive-429=1 last-req=+20256: +2:429(20.00s), +20256:200
+   re-sends after +1s sorted gaps (ms): 194, 68, 159, 157, 166, 19359, 262, 40, 529, 19459, 667
