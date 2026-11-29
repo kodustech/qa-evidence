@@ -1,0 +1,72 @@
+===== S7-m
+commit=m started=2026-11-29T15:54:15.748Z
+S7cd cooldownMs=20000 fallback=false
+   caller 0 loop: OK "{\"description\":\"ok\"}" at +20122
+   caller 1 oneshot: THREW RATE_LIMIT exhausted=true at +78 You exceeded your current quota, please check your
+   caller 2 oneshot: THREW RATE_LIMIT exhausted=true at +78 You exceeded your current quota, please check your
+   caller 3 oneshot: THREW RATE_LIMIT exhausted=true at +79 You exceeded your current quota, please check your
+   caller 4 oneshot: THREW RATE_LIMIT exhausted=true at +79 You exceeded your current quota, please check your
+   caller 0 requests n=2: +31:429(19.97s), +20044:200
+   caller 1 requests n=1: +0:429(20.00s)
+   caller 2 requests n=1: +1:429(20.00s)
+   caller 3 requests n=1: +1:429(20.00s)
+   caller 4 requests n=1: +2:429(20.00s)
+S7cdF cooldownMs=20000 fallback=true
+   caller 0 loop: OK "{\"description\":\"ok\"}" at +20117
+   caller 1 oneshot: OK {"description":"Served by the fallback." at +88
+   caller 2 oneshot: OK {"description":"Served by the fallback." at +90
+   caller 3 oneshot: OK {"description":"Served by the fallback." at +100
+   caller 4 oneshot: OK {"description":"Served by the fallback." at +110
+   caller 0 requests n=2: +38:429(19.96s), +20043:200
+   caller 1 requests n=1: +0:429(20.00s)
+   caller 2 requests n=1: +5:429(20.00s)
+   caller 3 requests n=1: +10:429(19.99s)
+   caller 4 requests n=1: +17:429(19.98s)
+   fallback n=4: +6(caller 1), +15(caller 2), +17(caller 3), +27(caller 4)
+S7nocd cooldownMs=unset fallback=false
+   caller 0 loop: OK "{\"description\":\"ok\"}" at +20034
+   caller 1 oneshot: OK {"description":"ok"} at +41010
+   caller 2 oneshot: OK {"description":"ok"} at +40656
+   caller 3 oneshot: OK {"description":"ok"} at +61540
+   caller 4 oneshot: OK {"description":"ok"} at +20034
+   caller 0 requests n=2: +74:429(19.93s), +20010:200
+   caller 1 requests n=3: +0:429(20.00s), +20090:429(19.92s), +40986:200
+   caller 2 requests n=3: +43:429(19.96s), +20550:429(19.46s), +40631:200
+   caller 3 requests n=4: +45:429(19.95s), +20393:429(19.61s), +41005:429(19.63s), +61515:200
+   caller 4 requests n=2: +45:429(19.95s), +20008:200
+===== S7-p
+commit=p started=2026-11-29T15:54:15.749Z
+S7cd cooldownMs=20000 fallback=false
+   caller 0 loop: OK "{\"description\":\"ok\"}" at +20121
+   caller 1 oneshot: THREW RATE_LIMIT exhausted=true at +86 You exceeded your current quota, please check your
+   caller 2 oneshot: THREW RATE_LIMIT exhausted=true at +88 You exceeded your current quota, please check your
+   caller 3 oneshot: THREW RATE_LIMIT exhausted=true at +91 You exceeded your current quota, please check your
+   caller 4 oneshot: THREW RATE_LIMIT exhausted=true at +93 You exceeded your current quota, please check your
+   caller 0 requests n=2: +36:429(19.96s), +20040:200
+   caller 1 requests n=1: +0:429(20.00s)
+   caller 2 requests n=1: +7:429(19.99s)
+   caller 3 requests n=1: +9:429(19.99s)
+   caller 4 requests n=1: +11:429(19.99s)
+S7cdF cooldownMs=20000 fallback=true
+   caller 0 loop: OK "{\"description\":\"ok\"}" at +20114
+   caller 1 oneshot: OK {"description":"Served by the fallback." at +95
+   caller 2 oneshot: OK {"description":"Served by the fallback." at +104
+   caller 3 oneshot: OK {"description":"Served by the fallback." at +107
+   caller 4 oneshot: OK {"description":"Served by the fallback." at +110
+   caller 0 requests n=2: +25:429(19.98s), +20027:200
+   caller 1 requests n=1: +0:429(20.00s)
+   caller 2 requests n=1: +5:429(20.00s)
+   caller 3 requests n=1: +7:429(19.99s)
+   caller 4 requests n=1: +11:429(19.99s)
+   fallback n=4: +5(caller 1), +9(caller 2), +18(caller 3), +21(caller 4)
+S7nocd cooldownMs=unset fallback=false
+   caller 0 loop: OK "{\"description\":\"ok\"}" at +40038
+   caller 1 oneshot: THREW RATE_LIMIT exhausted=true at +20066 You exceeded your current quota, please check your
+   caller 2 oneshot: OK {"description":"ok"} at +20032
+   caller 3 oneshot: OK {"description":"ok"} at +20033
+   caller 4 oneshot: THREW RATE_LIMIT exhausted=true at +20034 You exceeded your current quota, please check your
+   caller 0 requests n=3: +80:429(19.92s), +20010:429(20.00s), +40014:200
+   caller 1 requests n=2: +0:429(20.00s), +20042:429(19.97s)
+   caller 2 requests n=2: +40:429(19.96s), +20008:200
+   caller 3 requests n=2: +42:429(19.96s), +20009:200
+   caller 4 requests n=2: +44:429(19.96s), +20010:429(20.00s)
