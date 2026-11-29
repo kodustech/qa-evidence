@@ -1,0 +1,126 @@
+X2/X3/X1 on a provider that enforces 24k. Real code at main 82125ec3f (deployed for these files); only the model is stubbed: it throws the provider's context_length_exceeded 400 for any request over 24,000 tokens.
+===== harness/X23/X23-main.txt
+{
+ "formatter_control": {
+  "requestTokens": [
+   743
+  ],
+  "result": [
+   {
+    "i": 0,
+    "title": "Título reescrito",
+    "content": "Texto polido em português."
+   },
+   {
+    "i": 1,
+    "title": "Outro título",
+    "content": "Outro texto polido."
+   }
+  ],
+  "logs": [
+   {
+    "level": "log",
+    "component": "SuggestionFormatter",
+    "message": "[FORMATTER] Formatted 2/2 suggestions"
+   }
+  ]
+ },
+ "simplicity_control": {
+  "requestTokens": [
+   409
+  ],
+  "result": {
+   "isSimple": true,
+   "reason": "one-line change"
+  },
+  "logs": []
+ },
+ "formatter_with80kLine": {
+  "requestTokens": [
+   60743
+  ],
+  "result": [
+   {
+    "i": 0,
+    "content": "The discount is added. Students with siblings pay 550. Subtract it."
+   },
+   {
+    "i": 1,
+    "content": "SIBLING_TABLE is unused. Dead weight. Remove it."
+   }
+  ],
+  "logs": [
+   {
+    "level": "warn",
+    "component": "SuggestionFormatter",
+    "message": "[FORMATTER] Formatting failed: This model's maximum context length is 24000 tokens. However, you requested 60743 tokens."
+   },
+   {
+    "level": "warn",
+    "component": "SuggestionFormatter",
+    "message": "[FORMATTER] This model's maximum context length is 24000 tokens. However, you requested 60743 tokens. — stripped WHAT/WHY/HOW locally for 2/2 suggestion(s) so the scaffolding does not ship"
+   }
+  ]
+ },
+ "simplicity_with80kLine": {
+  "requestTokens": [
+   60409
+  ],
+  "result": {
+   "isSimple": false,
+   "reason": "Error during check"
+  },
+  "logs": [
+   {
+    "level": "warn",
+    "message": "[LLM-ERROR] SuggestionLLMValidator::checkSuggestionSimplicity: \"opencode_go/deepseek-v4.1-flash\" failed (CONTEXT_OVERFLOW) — This model's maximum context length is 24000 tokens. However, you requested 60409 tokens."
+   },
+   {
+    "level": "error",
+    "message": "Error checking suggestion simplicity"
+   }
+  ]
+ }
+}
+===== harness/X23/X1-real24k-main.txt
+{"case":"force_120k_24k","window":24000,"answered":"I wasn't able to put together an answer for that. Could you rephrase your question or add a bit more context?","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":12647,"maxOutputTokens":6000,"sumWithAnswer":18647,"withinWindow":true,"qsent":true,"traceEnd":true,"truncMark":true,"descLeftOut":true,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":false},{"step":2,"nTools":0,"toolTokens":1,"requestTokens":38822,"maxOutputTokens":6000,"sumWithAnswer":44822,"withinWindow":false,"qsent":true,"traceEnd":true,"truncMark":false,"descLeftOut":false,"kodySuggestion":false,"identifier":false,"offer":false,"yesDoIt":false,"descEnd":false}]}
+{"case":"force_30k_24k","window":24000,"answered":"The fee goes negative because the discount is subtracted per sibling without a floor.","requests":[{"step":1,"nTools":31,"toolTokens":7446,"requestTokens":12574,"maxOutputTokens":6000,"sumWithAnswer":18574,"withinWindow":true,"qsent":true,"traceEnd":true,"truncMark":true,"descLeftOut":true,"kodySuggestion":true,"identifier":true,"offer":false,"yesDoIt":false,"descEnd":false},{"step":2,"nTools":0,"toolTokens":1,"requestTokens":9563,"maxOutputTokens":6000,"sumWithAnswer":15563,"withinWindow":true,"qsent":true,"traceEnd":true,"truncMark":false,"descLeftOut":false,"kodySuggestion":false,"identifier":false,"offer":false,"yesDoIt":false,"descEnd":false}]}
+===== harness/X23/x23.ts
+// X2/X3 on a provider that really enforces 24k: the model stub throws the provider's context-length 400 for any request over 24,000 tokens.
+const logs: any[] = [];
+const lg = require('@libs/core/log/logger'); const oc = lg.createLogger;
+lg.createLogger = (c: string) => { const l = oc(c); return new Proxy(l, { get(t: any, p: any) { if (['warn', 'error', 'log'].includes(p)) return (x: any) => logs.push({ level: p, component: c, message: x?.message }); return t[p]; } }); };
+import { MockLanguageModelV3 } from 'ai/test';
+import { APICallError } from 'ai';
+import { get_encoding } from 'tiktoken';
+const enc = get_encoding('o200k_base'); const tok = (v: unknown) => enc.encode_ordinary(JSON.stringify(v)).length;
+const mi = require('@libs/llm/model-invocation');
+const calls: any[] = [];
+const model = new MockLanguageModelV3({ doGenerate: (async (o: any) => {
+  const n = tok(o.prompt); calls.push(n);
+  if (n > 24000) throw new APICallError({ message: `This model's maximum context length is 24000 tokens. However, you requested ${n} tokens.`, url: 'https://x/v1/chat/completions', requestBodyValues: {}, statusCode: 400, responseBody: JSON.stringify({ error: { code: 'context_length_exceeded' } }), isRetryable: false });
+  const text = JSON.stringify(n > 0 && JSON.stringify(o.prompt).includes('isSimple') ? { isSimple: true, reason: 'one-line change' } : [{ index: 0, title: 'Título reescrito', suggestionContent: 'Texto polido em português.' }, { index: 1, title: 'Outro título', suggestionContent: 'Outro texto polido.' }]);
+  return { content: [{ type: 'text', text }], finishReason: { unified: 'stop', raw: 'stop' }, usage: { inputTokens: { total: n, noCache: n, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 5, text: 5, reasoning: 0 } }, warnings: [] };
+}) as any });
+mi.resolveModelConfig = (slot: any) => ({ model, callOptions: {}, providerOptions: {}, modelName: 'mock', usageIdentity: {} });
+const { formatSuggestionContent } = require('@libs/code-review/infrastructure/agents/engine/format-suggestion-content');
+const { SuggestionLLMValidator } = require('@libs/code-review/infrastructure/adapters/services/suggestionLLMValidator.service');
+const slot = { provider: 'openai_compatible', apiKey: 'x', model: 'opencode_go/deepseek-v4.1-flash', maxInputTokens: 24000 } as any;
+const LONG = "export const SIBLING_TABLE = '" + 'a7Zq'.repeat(20000) + "';";
+const sugg = (big: boolean) => [
+  { title: 'WHAT: discount added instead of subtracted', suggestionContent: 'WHAT: the discount is added. WHY: students with siblings pay 550. HOW: subtract it.', relevantFile: 'src/enrollment/fee.service.ts', language: 'typescript', existingCode: 'fee = fee + discount;', improvedCode: 'fee = fee - discount;' },
+  { title: 'WHAT: unused table', suggestionContent: 'WHAT: SIBLING_TABLE is unused. WHY: dead weight. HOW: remove it.', relevantFile: 'src/enrollment/discount.ts', language: 'typescript', existingCode: big ? LONG : 'export const SIBLING_TABLE = "x";', improvedCode: '' },
+];
+(async () => {
+  const out: any = {};
+  for (const big of [false, true]) {
+    calls.length = 0; logs.length = 0;
+    const m = await formatSuggestionContent(sugg(big), { byokConfig: slot, languageResultPrompt: 'pt-BR', customWritingGuidelines: 'Write in a friendly tone.', organizationId: 'org-test' });
+    out[`formatter_${big ? 'with80kLine' : 'control'}`] = { requestTokens: [...calls], result: [...m.entries()].map(([i, v]: any) => ({ i, title: v.title, content: String(v.content ?? v.suggestionContent ?? '').slice(0, 90) })), logs: logs.filter((l) => /FORMATTER/.test(l.message || '')) };
+    calls.length = 0; logs.length = 0;
+    const v = new SuggestionLLMValidator({} as any);
+    const r = await v.checkSuggestionSimplicity({ organizationId: 'org-test', teamId: 'team-test' }, 1, { id: 's1', language: 'typescript', existingCode: sugg(big)[1].existingCode, improvedCode: '// removed' }, slot);
+    out[`simplicity_${big ? 'with80kLine' : 'control'}`] = { requestTokens: [...calls], result: r, logs: logs.filter((l) => /simplicity/i.test(l.message || '')).map((l) => ({ level: l.level, message: l.message })) };
+  }
+  console.log(JSON.stringify(out, null, 1)); process.exit(0);
+})().catch((e) => { console.error('ERR', e); process.exit(1); });
