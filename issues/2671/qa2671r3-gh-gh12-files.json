@@ -1,0 +1,37 @@
+[
+ {
+  "sha": "1e17086737ff4cee082595ad7ec7d486d312d9a0",
+  "filename": "qa2671/CheckInService.cs",
+  "status": "added",
+  "additions": 25,
+  "deletions": 0,
+  "changes": 25,
+  "blob_url": "https://github.com/kodus-olimpo/claude-ares/blob/65561e3f17acd5b9d579429869e748f377f6a30b/qa2671%2FCheckInService.cs",
+  "raw_url": "https://github.com/kodus-olimpo/claude-ares/raw/65561e3f17acd5b9d579429869e748f377f6a30b/qa2671%2FCheckInService.cs",
+  "contents_url": "https://api.github.com/repos/kodus-olimpo/claude-ares/contents/qa2671%2FCheckInService.cs?ref=65561e3f17acd5b9d579429869e748f377f6a30b",
+  "patch": "@@ -0,0 +1,25 @@\n+using System;\n+using System.Collections.Generic;\n+using System.Linq;\n+\n+namespace GymManagement.Qa2671\n+{\n+    public class CheckInService\n+    {\n+        private readonly Dictionary<Guid, List<DateTime>> _visits = new();\n+\n+        public void Record(Guid memberId, DateTime at)\n+        {\n+            if (!_visits.ContainsKey(memberId)) _visits[memberId] = new List<DateTime>();\n+            _visits[memberId].Add(at);\n+        }\n+\n+        // Average visits per week over the member's history, for the retention report.\n+        public double AverageVisitsPerWeek(Guid memberId)\n+        {\n+            var visits = _visits[memberId];\n+            var weeks = (visits.Max() - visits.Min()).Days / 7;\n+            return visits.Count / weeks;\n+        }\n+    }\n+}"
+ },
+ {
+  "sha": "5f50188d0e9096a5dc72720073ad2cb9f1084aeb",
+  "filename": "qa2671/Telemetry/SessionTelemetryClient.cs",
+  "status": "renamed",
+  "additions": 0,
+  "deletions": 0,
+  "changes": 0,
+  "blob_url": "https://github.com/kodus-olimpo/claude-ares/blob/65561e3f17acd5b9d579429869e748f377f6a30b/qa2671%2FTelemetry%2FSessionTelemetryClient.cs",
+  "raw_url": "https://github.com/kodus-olimpo/claude-ares/raw/65561e3f17acd5b9d579429869e748f377f6a30b/qa2671%2FTelemetry%2FSessionTelemetryClient.cs",
+  "contents_url": "https://api.github.com/repos/kodus-olimpo/claude-ares/contents/qa2671%2FTelemetry%2FSessionTelemetryClient.cs?ref=65561e3f17acd5b9d579429869e748f377f6a30b",
+  "previous_filename": "qa2671/SessionTelemetry.cs"
+ },
+ {
+  "sha": null,
+  "filename": "qa2671/deploy-kiosk.sh",
+  "status": "modified",
+  "additions": 0,
+  "deletions": 0,
+  "changes": 0,
+  "blob_url": "https://github.com/kodus-olimpo/claude-ares/blob/65561e3f17acd5b9d579429869e748f377f6a30b/qa2671%2Fdeploy-kiosk.sh",
+  "raw_url": "https://github.com/kodus-olimpo/claude-ares/raw/65561e3f17acd5b9d579429869e748f377f6a30b/qa2671%2Fdeploy-kiosk.sh",
+  "contents_url": "https://api.github.com/repos/kodus-olimpo/claude-ares/contents/qa2671%2Fdeploy-kiosk.sh?ref=65561e3f17acd5b9d579429869e748f377f6a30b"
+ }
+]
