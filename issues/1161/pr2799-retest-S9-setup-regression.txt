@@ -1,0 +1,102 @@
+##### S9 1-fresh-gemini (merge 82125ec3f)
+--- exit=0
+  [<run>/src/merge/../kodus-installer] → [warn]   Directory /nonexistent does not exist yet. That's fine — provision.sh will complain if you try to provision before cloning.
+--- config AFTER
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+API_LLM_PROVIDER=google_gemini
+API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+API_LLM_API_KEY=fake-ai-studio
+API_LLM_BASE_URL=
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=
+KODUS_INSTALLER_PATH=/nonexistent
+##### S9 2-legacy-gemini (merge 82125ec3f)
+--- config BEFORE
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+KODUS_INSTALLER_PATH=/nonexistent
+API_OPEN_AI_API_KEY=fake-gemini-legacy
+API_OPENAI_FORCE_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+--- exit=0
+  [google_gemini] →   Provider guessed from your old API_OPENAI_FORCE_BASE_URL / model; it is now written as API_LLM_PROVIDER.
+  [/nonexistent] → [warn]   Directory /nonexistent does not exist yet. That's fine — provision.sh will complain if you try to provision before cloning.
+--- config AFTER
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+API_LLM_PROVIDER=google_gemini
+API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+API_LLM_API_KEY=fake-gemini-legacy
+API_LLM_BASE_URL=
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=
+KODUS_INSTALLER_PATH=/nonexistent
+##### S9 3-embeddings-key (merge 82125ec3f)
+--- config BEFORE
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+KODUS_INSTALLER_PATH=/nonexistent
+API_GOOGLE_AI_API_KEY=fake-google
+API_OPEN_AI_API_KEY=sk-fake-openai
+API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+--- exit=0
+  [google_gemini] →   Provider guessed from your old API_OPENAI_FORCE_BASE_URL / model; it is now written as API_LLM_PROVIDER.
+  [/nonexistent] → [warn]   Directory /nonexistent does not exist yet. That's fine — provision.sh will complain if you try to provision before cloning.
+--- config AFTER
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+API_LLM_PROVIDER=google_gemini
+API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+API_LLM_API_KEY=fake-google
+API_LLM_BASE_URL=
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=sk-fake-openai
+KODUS_INSTALLER_PATH=/nonexistent
+##### S9 4-openai-compat-gemini-url (merge 82125ec3f)
+--- exit=0
+  [https://api.moonshot.ai/v1] → [warn]   Gemini's OpenAI endpoint drops the thought signatures Gemini 3 needs for tool calls. Use API_LLM_PROVIDER=google_gemini.
+  [<run>/src/merge/../kodus-installer] → [warn]   Directory /nonexistent does not exist yet. That's fine — provision.sh will complain if you try to provision before cloning.
+--- config AFTER
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+API_LLM_PROVIDER=openai_compatible
+API_LLM_PROVIDER_MODEL=gemini-3.5-flash
+API_LLM_API_KEY=fake-ai-studio
+API_LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=
+KODUS_INSTALLER_PATH=/nonexistent
+##### S9 5-kimi-legacy (merge 82125ec3f)
+--- config BEFORE
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+KODUS_INSTALLER_PATH=/nonexistent
+API_OPEN_AI_API_KEY=fake-moonshot-legacy
+API_OPENAI_FORCE_BASE_URL=https://api.moonshot.ai/v1
+API_LLM_PROVIDER_MODEL=kimi-k2.6
+--- exit=0
+  [openai_compatible] →   Provider guessed from your old API_OPENAI_FORCE_BASE_URL / model; it is now written as API_LLM_PROVIDER.
+  [/nonexistent] → [warn]   Directory /nonexistent does not exist yet. That's fine — provision.sh will complain if you try to provision before cloning.
+--- config AFTER
+DIGITALOCEAN_TOKEN=dop_fake
+SH_LICENSE_KEY=
+GH_DEV_TOKEN=
+API_LLM_PROVIDER=openai_compatible
+API_LLM_PROVIDER_MODEL=kimi-k2.6
+API_LLM_API_KEY=fake-moonshot-legacy
+API_LLM_BASE_URL=https://api.moonshot.ai/v1
+API_LLM_REASONING_EFFORT=
+API_OPEN_AI_API_KEY=
+KODUS_INSTALLER_PATH=/nonexistent
+## 1-fresh-gemini: VM .env LLM lines: ['API_OPEN_AI_API_KEY=', 'API_OPENAI_FORCE_BASE_URL=', 'API_LLM_PROVIDER_MODEL=gemini-3.5-flash', 'API_LLM_PROVIDER=google_gemini', 'API_LLM_API_KEY=fake-ai-studio', 'API_LLM_BASE_URL=']
+   worker container: {'API_LLM_PROVIDER': 'google_gemini', 'API_LLM_PROVIDER_MODEL': 'gemini-3.5-flash', 'API_LLM_API_KEY': 'fake-ai-studio', 'API_LLM_BASE_URL': '', 'API_OPEN_AI_API_KEY': '', 'API_OPENAI_FORCE_BASE_URL': ''} -> EXACT
+## 3-embeddings-key: VM .env LLM lines: ['API_OPEN_AI_API_KEY=sk-fake-openai', 'API_OPENAI_FORCE_BASE_URL=', 'API_LLM_PROVIDER_MODEL=gemini-3.5-flash', 'API_LLM_PROVIDER=google_gemini', 'API_LLM_API_KEY=fake-google', 'API_LLM_BASE_URL=']
+   worker container: {'API_LLM_PROVIDER': 'google_gemini', 'API_LLM_API_KEY': 'fake-google', 'API_OPEN_AI_API_KEY': 'sk-fake-openai', 'API_OPENAI_FORCE_BASE_URL': ''} -> EXACT
