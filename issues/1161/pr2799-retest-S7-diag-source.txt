@@ -1,4 +1,4 @@
-# S7: diag.sh:68-71 sourcing (set -a; . ./.env) on ubuntu:24.04, merge / parent / 2.2.18
+# S7 run 1: diag.sh:68-71 sourcing (set -a; . ./.env) on ubuntu:24.04; backtick in API_LLM_API_KEY, $(…) in API_OPEN_AI_API_KEY
 ===== merge render rc=0 
 after-provision markers: 
 source rc=0
@@ -27,5 +27,40 @@ API_LLM_API_KEY sourced as: ''
 API_OPEN_AI_API_KEY sourced as: ''
 after-source markers: 
 API_OPEN_AI_API_KEY=
+API_LLM_API_KEY=
+
+
+# S7 run 2 (after audit): backtick in API_OPEN_AI_API_KEY, a key 2.2.18 writes (2.2.18:scripts/selfhosted/provision.sh:717-718, raw inside the unquoted heredoc); VM side = bash:5.2 + openssl stand-in
+===== t2218 render rc=0 
+rendered line(s) for the key: ['    env_set API_OPEN_AI_API_KEY "a`touch /tmp/qa1161-diag-bt`b"']
+after-provision markers: /tmp/qa1161-diag-bt 
+source rc=0
+PG_ok=yes PG_len=32
+API_LLM_API_KEY sourced as: ''
+API_OPEN_AI_API_KEY sourced as: ab
+after-source markers: 
+API_OPEN_AI_API_KEY=ab
+API_LLM_API_KEY=
+
+===== parent render rc=0 
+rendered line(s) for the key: ['env_set API_OPEN_AI_API_KEY a\\`touch\\ /tmp/qa1161-diag-bt\\`b']
+after-provision markers: 
+source rc=0
+PG_ok=yes PG_len=32
+API_LLM_API_KEY sourced as: ''
+API_OPEN_AI_API_KEY sourced as: ab
+after-source markers: /tmp/qa1161-diag-bt 
+API_OPEN_AI_API_KEY=a`touch /tmp/qa1161-diag-bt`b
+API_LLM_API_KEY=
+
+===== merge render rc=0 
+rendered line(s) for the key: ['env_set API_OPEN_AI_API_KEY a\\`touch\\ /tmp/qa1161-diag-bt\\`b']
+after-provision markers: 
+source rc=0
+PG_ok=yes PG_len=32
+API_LLM_API_KEY sourced as: ''
+API_OPEN_AI_API_KEY sourced as: ab
+after-source markers: /tmp/qa1161-diag-bt 
+API_OPEN_AI_API_KEY="a`touch /tmp/qa1161-diag-bt`b"
 API_LLM_API_KEY=
 
