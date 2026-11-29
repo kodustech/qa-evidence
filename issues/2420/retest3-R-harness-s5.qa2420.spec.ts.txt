@@ -1,0 +1,78 @@
+/* QA #2420 retest 3, S5 + S9: real PrDecisionStoreService (toRecordFromPrLevel /
+ * toRecord) over an in-memory pull-requests repo -> real checkRepeats with the
+ * repeat model failing (LLM.run throws). S5 inputs = every PR-level kody_rules
+ * record on QA since 2026-11-01 (exported read-only, data/qa-prlevel-rule-records.json):
+ * 2.2.18-era (11-20), #2523-era (11-24/25), #2751-era (11-28). The finding's claim
+ * is read from the stored fullExplanation independently of the code under test
+ * (text between the "`file` — " cite and the first blank-line section). */
+import * as fs from 'fs';
+import { LLM } from '@libs/llm/llm';
+import { checkRepeats } from './repeat-check';
+import { PrDecisionStoreService } from '@libs/code-review/infrastructure/adapters/services/pr-decision-store.service';
+
+jest.mock('@libs/llm/managed-slot', () => ({ ...jest.requireActual('@libs/llm/managed-slot'), hasManagedModelKey: jest.fn(() => false) }));
+const TREE = process.env.QA_TREE || '?';
+const slot: any = { provider: 'openai', model: 'm' };
+const RECORDS: any[] = JSON.parse(fs.readFileSync(process.env.QA_DATA!, 'utf8'));
+const out: any = { S5: [], S9: [] };
+afterAll(() => fs.writeFileSync(`${process.env.QA_OUTDIR}/s5-${TREE}.json`, JSON.stringify(out, null, 2)));
+beforeEach(() => jest.spyOn(LLM, 'run').mockRejectedValue(new Error('scripted: repeat model unavailable')));
+afterEach(() => jest.restoreAllMocks());
+
+const store = (prLevel: any[], files: any[] = []) =>
+    new PrDecisionStoreService({
+        findSuggestionsOnPR: async () => files,
+        findPrLevelSuggestionsByPR: async () => prLevel,
+    } as any);
+const handClaim = (fe: string) => {
+    let body = fe;
+    for (const cut of ['\n\n**Also found in:**', '\n\nKody rule violation:']) {
+        const at = body.indexOf(cut);
+        if (at >= 0) body = body.slice(0, at);
+    }
+    const sep = body.indexOf('` — ');
+    const cited = body.startsWith('`') && sep > 0 ? body.slice(1, sep) : undefined;
+    return { claim: (cited ? body.slice(sep + 4) : body).trim(), cited: cited?.replace(/:\d+(-\d+)?$/, '') };
+};
+const otherFiles = (fe: string) => [...(fe.split('**Also found in:**')[1] ?? '').matchAll(/^- `([^`\n]+)`/gm)].map(([, p]) => p.replace(/:\d+(-\d+)?$/, ''));
+
+it('S5: every QA PR-level rule record, repeat model failing', async () => {
+    for (const r of RECORDS) {
+        const stored = { id: r.id, label: 'kody_rules', brokenKodyRulesIds: r.rules, suggestionContent: r.suggestionContent, fullExplanation: r.fullExplanation, relevantFile: r.relevantFile, repeatClaim: r.repeatClaim, repeatClaims: r.repeatClaims, comment: { id: r.commentId }, deliveryStatus: 'sent', createdAt: r.createdAt };
+        const history = await store([stored]).load({ organizationId: 'o', prNumber: r.number, repositoryFullName: 'x' } as any);
+        const { claim, cited } = handClaim(r.fullExplanation || r.suggestionContent);
+        const lineLess = (file: string | undefined, text: string) => ({ label: 'kody_rules', brokenKodyRulesIds: r.rules, suggestionContent: text, ...(file ? { relevantFile: file } : {}) });
+        const findings: any[] = [
+            { tag: 'same claim, cited/own file', f: lineLess(cited ?? r.relevantFile, claim) },
+            { tag: 'different claim, same rule', f: lineLess(cited ?? r.relevantFile, 'The change also lacks a CHANGELOG entry for this module.') },
+            ...otherFiles(r.fullExplanation || '').map((p) => ({ tag: `same claim on "Also found in" file ${p}`, f: lineLess(p, claim) })),
+        ];
+        const res = await checkRepeats(findings.map((x) => x.f), history as any, { organizationId: 'o', byokConfig: slot });
+        out.S5.push({
+            record: `${r.provider} ${r.repo} #${r.number} ${String(r.createdAt).slice(0, 10)} cid=${r.commentId}`,
+            era: r.repeatClaim || r.repeatClaims ? '#2751 (claim kept)' : r.relevantFile ? '#2751 file, no claim' : String(r.createdAt) < '2026-11-23' ? '2.2.18' : '#2523',
+            historyShape: history.map((h: any) => ({ suggestionId: h.suggestionId, relevantFile: h.relevantFile, claim: !!h.claim, claims: h.claims?.length ?? 0, textHead: h.suggestionContent?.slice(0, 60) })),
+            model: res.model,
+            results: findings.map((x) => ({ tag: x.tag, outcome: res.withheld.includes(x.f) ? 'withheld' : res.kept.includes(x.f) ? 'kept' : res.repeats.some((rp: any) => rp.finding === x.f) ? 'repeat' : '?' })),
+        });
+    }
+});
+
+const RULE = 'qa2420-B';
+const LINK = '\n\nKody rule violation: [QA2420 no Console.WriteLine](https://qa.web.kodus.io/settings/code-review/t/kody-rules/qa2420-B?teamId=t)';
+const fileRec = (over: any) => ({ id: over.id ?? 'f1', label: 'kody_rules', brokenKodyRulesIds: [RULE], relevantFile: 'qa2420/CheckinReport.cs', relevantLinesStart: 17, relevantLinesEnd: 17, suggestionContent: 'Use ILogger instead.' + LINK, deliveryStatus: 'sent', createdAt: '2026-11-28T00:00:00Z', comment: { id: 11 }, implementationStatus: 'not_implemented', ...over });
+const lined = (text: string, over: any = {}) => ({ label: 'kody_rules', brokenKodyRulesIds: [RULE], relevantFile: 'qa2420/CheckinReport.cs', relevantLinesStart: 17, relevantLinesEnd: 17, suggestionContent: text, existingCode: 'Console.WriteLine("checkin");', ...over });
+const S9: Array<{ id: string; files?: any[]; pr?: any[]; findings: any[]; expect: string[] }> = [
+    { id: 'S9a short lined finding re-emitted, stored text = claim + rule link', files: [fileRec({})], findings: [lined('Use ILogger instead.')], expect: ['withheld'] },
+    { id: 'S9b different short claim, same lines', files: [fileRec({})], findings: [lined('Remove the debug output.')], expect: ['kept'] },
+    { id: 'S9c same rule, different claim on new file (line-less)', pr: [{ id: 'p1', label: 'kody_rules', brokenKodyRulesIds: ['qa2420-E'], relevantFile: 'qa2420/CheckinReport.cs', repeatClaim: 'Title "update" lacks [qa2420-file].', fullExplanation: '`qa2420/CheckinReport.cs` — Title "update" lacks [qa2420-file].' + LINK, suggestionContent: 'x', deliveryStatus: 'sent', comment: { id: 21 } }], findings: [{ label: 'kody_rules', brokenKodyRulesIds: ['qa2420-E'], relevantFile: 'qa2420/MembershipBilling.cs', suggestionContent: 'Title names no module.' }], expect: ['kept'] },
+    { id: 'S9d non-rule line-less finding vs PR-level non-rule record', pr: [{ id: 'p2', label: 'bug', relevantFile: undefined, fullExplanation: 'The migration drops a column still read by the API.', suggestionContent: 'x', deliveryStatus: 'sent', comment: { id: 22 } }], findings: [{ label: 'bug', suggestionContent: 'The migration drops a column still read by the API.' }], expect: ['M=P'] },
+    { id: 'S9e rule A "no test file" identical claim on a new file', pr: [{ id: 'p3', label: 'kody_rules', brokenKodyRulesIds: ['qa2420-A'], relevantFile: 'qa2420/CheckinReport.cs', repeatClaim: 'No test file was added for this class.', fullExplanation: '`qa2420/CheckinReport.cs` — No test file was added for this class.' + LINK, suggestionContent: 'x', deliveryStatus: 'sent', comment: { id: 23 } }], findings: [{ label: 'kody_rules', brokenKodyRulesIds: ['qa2420-A'], relevantFile: 'qa2420/MembershipBilling.cs', suggestionContent: 'No test file was added for this class.' }], expect: ['withheld (accepted trade-off)'] },
+    { id: 'S9f 2.2.18 shape: rule finding snapped inline (file + lines 1-6) vs new line-less finding, same claim', files: [fileRec({ id: 'f218', relevantLinesStart: 1, relevantLinesEnd: 6, suggestionContent: 'The PR title "update" lacks [qa2420-file].' + LINK, brokenKodyRulesIds: ['qa2420-E'], existingCode: 'using System;' })], findings: [{ label: 'kody_rules', brokenKodyRulesIds: ['qa2420-E'], relevantFile: 'qa2420/CheckinReport.cs', suggestionContent: 'The PR title "update" lacks [qa2420-file].' }], expect: ['record'] },
+    { id: 'S9f-b 2.2.18 shape, new finding with a fresh line (lined title rule, same claim)', files: [fileRec({ id: 'f218', relevantLinesStart: 1, relevantLinesEnd: 6, suggestionContent: 'The PR title "update" lacks [qa2420-file].' + LINK, brokenKodyRulesIds: ['qa2420-E'], existingCode: 'using System;' })], findings: [lined('The PR title "update" lacks [qa2420-file].', { brokenKodyRulesIds: ['qa2420-E'], relevantLinesStart: 3, relevantLinesEnd: 3, existingCode: 'namespace Ares;' })], expect: ['record'] },
+];
+it.each(S9.map((c) => [c.id, c]))('%s', async (_n, c: any) => {
+    const history = await store(c.pr ?? [], c.files ?? []).load({ organizationId: 'o', prNumber: 1, repositoryFullName: 'x' } as any);
+    const res = await checkRepeats(c.findings, history as any, { organizationId: 'o', byokConfig: slot });
+    out.S9.push({ case: c.id, expect: c.expect, model: res.model, outcomes: c.findings.map((f: any) => (res.withheld.includes(f) ? 'withheld' : res.kept.includes(f) ? 'kept' : 'repeat/other')) });
+});
