@@ -1,0 +1,809 @@
+[
+ {
+  "label": "S5-GITHUB-run1-read502",
+  "provider": "GITHUB",
+  "lookup": "ok",
+  "read": "502",
+  "outcome": "HELD",
+  "noticePosted": 0,
+  "reaction": 0,
+  "licenseNoticePostedAt": null,
+  "status": "skipped",
+  "heldWarn": {
+   "level": "warn",
+   "message": "Provider failed to read kodus-config.yml for status feedback, the license notice is held until the next run",
+   "errName": "KodusConfigFileReadError",
+   "causeName": "HttpError",
+   "causeStatus": 502,
+   "meta": {
+    "org": "org-S5-GITHUB",
+    "team": "team-1",
+    "repositoryId": "repo-1",
+    "prNumber": 42
+   }
+  },
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses",
+   "Provider failed to read kodus-config.yml for status feedback, the license notice is held until the next run"
+  ],
+  "adapterLogs": [
+   {
+    "adapter": "github",
+    "level": "warn",
+    "message": "Error getting file content from pull request",
+    "errName": "HttpError",
+    "errStatus": 502
+   },
+   {
+    "adapter": "github",
+    "level": "error",
+    "message": "Error getting file content to branch base",
+    "errName": "HttpError",
+    "errStatus": 502
+   }
+  ],
+  "serverHits": [
+   "lookup GET /repos/claude-org/claude-athena",
+   "read GET /repos/claude-org/claude-athena/contents/kodus-config.yml?ref=main",
+   "read GET /repos/claude-org/claude-athena/contents/kodus-config.yml?ref=main",
+   "read GET /repos/claude-org/claude-athena/contents/kodus-config.yml?ref=main"
+  ],
+  "authSent": true,
+  "ms": 5077
+ },
+ {
+  "label": "S5-GITHUB-run2-file-false",
+  "provider": "GITHUB",
+  "lookup": "ok",
+  "read": "ok",
+  "outcome": "SILENT",
+  "noticePosted": 0,
+  "reaction": 0,
+  "licenseNoticePostedAt": null,
+  "status": "skipped",
+  "heldWarn": null,
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses"
+  ],
+  "adapterLogs": [],
+  "serverHits": [
+   "read GET /repos/claude-org/claude-athena/contents/kodus-config.yml?ref=main"
+  ],
+  "authSent": true,
+  "ms": 21
+ },
+ {
+  "label": "S5-GITHUB-run3-file-removed",
+  "provider": "GITHUB",
+  "lookup": "ok",
+  "read": "nofile",
+  "outcome": "NOTICE",
+  "noticePosted": 1,
+  "reaction": 1,
+  "licenseNoticePostedAt": "2026-11-29T16:19:58.607Z",
+  "status": "skipped",
+  "heldWarn": null,
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses"
+  ],
+  "adapterLogs": [
+   {
+    "adapter": "github",
+    "level": "warn",
+    "message": "Error getting file content from pull request",
+    "errName": "HttpError",
+    "errStatus": 404
+   },
+   {
+    "adapter": "github",
+    "level": "warn",
+    "message": "File not found on PR head or base branch"
+   }
+  ],
+  "serverHits": [
+   "read GET /repos/claude-org/claude-athena/contents/kodus-config.yml?ref=main",
+   "read GET /repos/claude-org/claude-athena/contents/kodus-config.yml?ref=main",
+   "read GET /repos/claude-org/claude-athena/contents/kodus-config.yml?ref=main"
+  ],
+  "authSent": true,
+  "ms": 32
+ },
+ {
+  "label": "S5-GITHUB-run4-file-removed",
+  "provider": "GITHUB",
+  "lookup": "ok",
+  "read": "nofile",
+  "outcome": "SILENT",
+  "noticePosted": 0,
+  "reaction": 1,
+  "licenseNoticePostedAt": null,
+  "status": "skipped",
+  "heldWarn": null,
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses"
+  ],
+  "adapterLogs": [
+   {
+    "adapter": "github",
+    "level": "warn",
+    "message": "Error getting file content from pull request",
+    "errName": "HttpError",
+    "errStatus": 404
+   },
+   {
+    "adapter": "github",
+    "level": "warn",
+    "message": "File not found on PR head or base branch"
+   }
+  ],
+  "serverHits": [
+   "read GET /repos/claude-org/claude-athena/contents/kodus-config.yml?ref=main",
+   "read GET /repos/claude-org/claude-athena/contents/kodus-config.yml?ref=main",
+   "read GET /repos/claude-org/claude-athena/contents/kodus-config.yml?ref=main"
+  ],
+  "authSent": true,
+  "ms": 29
+ },
+ {
+  "label": "S5-GITLAB-run1-read502",
+  "provider": "GITLAB",
+  "lookup": "ok",
+  "read": "502",
+  "outcome": "HELD",
+  "noticePosted": 0,
+  "reaction": 0,
+  "licenseNoticePostedAt": null,
+  "status": "skipped",
+  "heldWarn": {
+   "level": "warn",
+   "message": "Provider failed to read kodus-config.yml for status feedback, the license notice is held until the next run",
+   "errName": "KodusConfigFileReadError",
+   "causeName": "GitbeakerRetryError",
+   "meta": {
+    "org": "org-S5-GITLAB",
+    "team": "team-1",
+    "repositoryId": "repo-1",
+    "prNumber": 42
+   }
+  },
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses",
+   "Provider failed to read kodus-config.yml for status feedback, the license notice is held until the next run"
+  ],
+  "adapterLogs": [
+   {
+    "adapter": "gitlab",
+    "level": "error",
+    "message": "Error fetching file content from GitLab attempt",
+    "errName": "GitbeakerRetryError"
+   },
+   {
+    "adapter": "gitlab",
+    "level": "error",
+    "message": "Error fetching file content from GitLab",
+    "errName": "GitbeakerRetryError"
+   }
+  ],
+  "serverHits": [
+   "lookup GET /api/v4/projects/repo-1",
+   "read GET /api/v4/projects/repo-1/repository/files/kodus-config.yml?ref=main",
+   "read GET /api/v4/projects/repo-1/repository/files/kodus-config.yml?ref=main",
+   "read GET /api/v4/projects/repo-1/repository/files/kodus-config.yml?ref=main",
+   "read GET /api/v4/projects/repo-1/repository/files/kodus-config.yml?ref=main",
+   "read GET /api/v4/projects/repo-1/repository/files/kodus-config.yml?ref=main",
+   "read GET /api/v4/projects/repo-1/repository/files/kodus-config.yml?ref=main",
+   "read GET /api/v4/projects/repo-1/repository/files/kodus-config.yml?ref=main",
+   "read GET /api/v4/projects/repo-1/repository/files/kodus-config.yml?ref=main",
+   "read GET /api/v4/projects/repo-1/repository/files/kodus-config.yml?ref=main",
+   "read GET /api/v4/projects/repo-1/repository/files/kodus-config.yml?ref=main"
+  ],
+  "authSent": true,
+  "ms": 311
+ },
+ {
+  "label": "S5-GITLAB-run2-file-false",
+  "provider": "GITLAB",
+  "lookup": "ok",
+  "read": "ok",
+  "outcome": "SILENT",
+  "noticePosted": 0,
+  "reaction": 0,
+  "licenseNoticePostedAt": null,
+  "status": "skipped",
+  "heldWarn": null,
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses"
+  ],
+  "adapterLogs": [],
+  "serverHits": [
+   "lookup GET /api/v4/projects/repo-1",
+   "read GET /api/v4/projects/repo-1/repository/files/kodus-config.yml?ref=main"
+  ],
+  "authSent": true,
+  "ms": 10
+ },
+ {
+  "label": "S5-GITLAB-run3-file-removed",
+  "provider": "GITLAB",
+  "lookup": "ok",
+  "read": "nofile",
+  "outcome": "NOTICE",
+  "noticePosted": 1,
+  "reaction": 1,
+  "licenseNoticePostedAt": "2026-11-29T16:19:58.973Z",
+  "status": "skipped",
+  "heldWarn": null,
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses"
+  ],
+  "adapterLogs": [
+   {
+    "adapter": "gitlab",
+    "level": "warn",
+    "message": "File not found in GitLab attempt",
+    "errName": "GitbeakerRequestError",
+    "errStatus": 404
+   },
+   {
+    "adapter": "gitlab",
+    "level": "warn",
+    "message": "File not found in GitLab default branch attempt",
+    "errName": "GitbeakerRequestError",
+    "errStatus": 404
+   },
+   {
+    "adapter": "gitlab",
+    "level": "warn",
+    "message": "Exhausted all attempts to fetch file content from GitLab"
+   }
+  ],
+  "serverHits": [
+   "lookup GET /api/v4/projects/repo-1",
+   "read GET /api/v4/projects/repo-1/repository/files/kodus-config.yml?ref=main",
+   "lookup GET /api/v4/projects/repo-1",
+   "read GET /api/v4/projects/repo-1/repository/files/kodus-config.yml?ref=main"
+  ],
+  "authSent": true,
+  "ms": 14
+ },
+ {
+  "label": "S5-GITLAB-run4-file-removed",
+  "provider": "GITLAB",
+  "lookup": "ok",
+  "read": "nofile",
+  "outcome": "SILENT",
+  "noticePosted": 0,
+  "reaction": 1,
+  "licenseNoticePostedAt": null,
+  "status": "skipped",
+  "heldWarn": null,
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses"
+  ],
+  "adapterLogs": [
+   {
+    "adapter": "gitlab",
+    "level": "warn",
+    "message": "File not found in GitLab attempt",
+    "errName": "GitbeakerRequestError",
+    "errStatus": 404
+   },
+   {
+    "adapter": "gitlab",
+    "level": "warn",
+    "message": "File not found in GitLab default branch attempt",
+    "errName": "GitbeakerRequestError",
+    "errStatus": 404
+   },
+   {
+    "adapter": "gitlab",
+    "level": "warn",
+    "message": "Exhausted all attempts to fetch file content from GitLab"
+   }
+  ],
+  "serverHits": [
+   "lookup GET /api/v4/projects/repo-1",
+   "read GET /api/v4/projects/repo-1/repository/files/kodus-config.yml?ref=main",
+   "lookup GET /api/v4/projects/repo-1",
+   "read GET /api/v4/projects/repo-1/repository/files/kodus-config.yml?ref=main"
+  ],
+  "authSent": true,
+  "ms": 11
+ },
+ {
+  "label": "S5-BITBUCKET-run1-read502",
+  "provider": "BITBUCKET",
+  "lookup": "ok",
+  "read": "502",
+  "outcome": "HELD",
+  "noticePosted": 0,
+  "reaction": 0,
+  "licenseNoticePostedAt": null,
+  "status": "skipped",
+  "heldWarn": {
+   "level": "warn",
+   "message": "Provider failed to read kodus-config.yml for status feedback, the license notice is held until the next run",
+   "errName": "KodusConfigFileReadError",
+   "causeName": "HTTPError",
+   "causeStatus": 502,
+   "meta": {
+    "org": "org-S5-BITBUCKET",
+    "team": "team-1",
+    "repositoryId": "repo-1",
+    "prNumber": 42
+   }
+  },
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses",
+   "Provider failed to read kodus-config.yml for status feedback, the license notice is held until the next run"
+  ],
+  "adapterLogs": [
+   {
+    "adapter": "bitbucket-cloud",
+    "level": "error",
+    "message": "Error to get repository content file",
+    "errName": "HTTPError",
+    "errStatus": 502
+   }
+  ],
+  "serverHits": [
+   "lookup GET /2.0/repositories/%7Bws-1%7D/%7Brepo-1%7D",
+   "aux GET /2.0/repositories/%7Bws-1%7D/%7Brepo-1%7D/commits?pagelen=1&include=main",
+   "read GET /2.0/repositories/%7Bws-1%7D/%7Brepo-1%7D/src/abc123/kodus-config.yml"
+  ],
+  "authSent": true,
+  "ms": 864
+ },
+ {
+  "label": "S5-BITBUCKET-run2-file-false",
+  "provider": "BITBUCKET",
+  "lookup": "ok",
+  "read": "ok",
+  "outcome": "SILENT",
+  "noticePosted": 0,
+  "reaction": 0,
+  "licenseNoticePostedAt": null,
+  "status": "skipped",
+  "heldWarn": null,
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses"
+  ],
+  "adapterLogs": [],
+  "serverHits": [
+   "lookup GET /2.0/repositories/%7Bws-1%7D/%7Brepo-1%7D",
+   "read GET /2.0/repositories/%7Bws-1%7D/%7Brepo-1%7D/src/abc123/kodus-config.yml"
+  ],
+  "authSent": true,
+  "ms": 802
+ },
+ {
+  "label": "S5-BITBUCKET-run3-file-removed",
+  "provider": "BITBUCKET",
+  "lookup": "ok",
+  "read": "nofile",
+  "outcome": "NOTICE",
+  "noticePosted": 1,
+  "reaction": 0,
+  "licenseNoticePostedAt": "2026-11-29T16:20:01.453Z",
+  "status": "skipped",
+  "heldWarn": null,
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses"
+  ],
+  "adapterLogs": [
+   {
+    "adapter": "bitbucket-cloud",
+    "level": "warn",
+    "message": "Repository content file not found"
+   }
+  ],
+  "serverHits": [
+   "lookup GET /2.0/repositories/%7Bws-1%7D/%7Brepo-1%7D",
+   "read GET /2.0/repositories/%7Bws-1%7D/%7Brepo-1%7D/src/abc123/kodus-config.yml"
+  ],
+  "authSent": true,
+  "ms": 803
+ },
+ {
+  "label": "S5-BITBUCKET-run4-file-removed",
+  "provider": "BITBUCKET",
+  "lookup": "ok",
+  "read": "nofile",
+  "outcome": "SILENT",
+  "noticePosted": 0,
+  "reaction": 0,
+  "licenseNoticePostedAt": null,
+  "status": "skipped",
+  "heldWarn": null,
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses"
+  ],
+  "adapterLogs": [
+   {
+    "adapter": "bitbucket-cloud",
+    "level": "warn",
+    "message": "Repository content file not found"
+   }
+  ],
+  "serverHits": [
+   "lookup GET /2.0/repositories/%7Bws-1%7D/%7Brepo-1%7D",
+   "read GET /2.0/repositories/%7Bws-1%7D/%7Brepo-1%7D/src/abc123/kodus-config.yml"
+  ],
+  "authSent": true,
+  "ms": 800
+ },
+ {
+  "label": "S5-BITBUCKET_DC-run1-read502",
+  "provider": "BITBUCKET_DC",
+  "lookup": "ok",
+  "read": "502",
+  "outcome": "HELD",
+  "noticePosted": 0,
+  "reaction": 0,
+  "licenseNoticePostedAt": null,
+  "status": "skipped",
+  "heldWarn": {
+   "level": "warn",
+   "message": "Provider failed to read kodus-config.yml for status feedback, the license notice is held until the next run",
+   "errName": "KodusConfigFileReadError",
+   "causeName": "AxiosError",
+   "causeStatus": 502,
+   "causeCode": "ERR_BAD_RESPONSE",
+   "meta": {
+    "org": "org-S5-BITBUCKET_DC",
+    "team": "team-1",
+    "repositoryId": "repo-1",
+    "prNumber": 42
+   }
+  },
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses",
+   "Provider failed to read kodus-config.yml for status feedback, the license notice is held until the next run"
+  ],
+  "adapterLogs": [
+   {
+    "adapter": "bitbucket-dc",
+    "level": "error",
+    "message": "Error getting raw content for file kodus-config.yml in Data Center",
+    "errName": "AxiosError",
+    "errStatus": 502
+   }
+  ],
+  "serverHits": [
+   "lookup GET /rest/api/1.0/projects/ws-1/repos/claude-athena/branches/default",
+   "read GET /rest/api/1.0/projects/ws-1/repos/claude-athena/raw/kodus-config.yml?at=main"
+  ],
+  "authSent": true,
+  "ms": 18
+ },
+ {
+  "label": "S5-BITBUCKET_DC-run2-file-false",
+  "provider": "BITBUCKET_DC",
+  "lookup": "ok",
+  "read": "ok",
+  "outcome": "SILENT",
+  "noticePosted": 0,
+  "reaction": 0,
+  "licenseNoticePostedAt": null,
+  "status": "skipped",
+  "heldWarn": null,
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses"
+  ],
+  "adapterLogs": [],
+  "serverHits": [
+   "lookup GET /rest/api/1.0/projects/ws-1/repos/claude-athena/branches/default",
+   "read GET /rest/api/1.0/projects/ws-1/repos/claude-athena/raw/kodus-config.yml?at=main"
+  ],
+  "authSent": true,
+  "ms": 3
+ },
+ {
+  "label": "S5-BITBUCKET_DC-run3-file-removed",
+  "provider": "BITBUCKET_DC",
+  "lookup": "ok",
+  "read": "nofile",
+  "outcome": "NOTICE",
+  "noticePosted": 1,
+  "reaction": 0,
+  "licenseNoticePostedAt": "2026-11-29T16:20:02.277Z",
+  "status": "skipped",
+  "heldWarn": null,
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses"
+  ],
+  "adapterLogs": [
+   {
+    "adapter": "bitbucket-dc",
+    "level": "error",
+    "message": "Error getting raw content for file kodus-config.yml in Data Center",
+    "errName": "AxiosError",
+    "errStatus": 404
+   }
+  ],
+  "serverHits": [
+   "lookup GET /rest/api/1.0/projects/ws-1/repos/claude-athena/branches/default",
+   "read GET /rest/api/1.0/projects/ws-1/repos/claude-athena/raw/kodus-config.yml?at=main"
+  ],
+  "authSent": true,
+  "ms": 3
+ },
+ {
+  "label": "S5-BITBUCKET_DC-run4-file-removed",
+  "provider": "BITBUCKET_DC",
+  "lookup": "ok",
+  "read": "nofile",
+  "outcome": "SILENT",
+  "noticePosted": 0,
+  "reaction": 0,
+  "licenseNoticePostedAt": null,
+  "status": "skipped",
+  "heldWarn": null,
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses"
+  ],
+  "adapterLogs": [
+   {
+    "adapter": "bitbucket-dc",
+    "level": "error",
+    "message": "Error getting raw content for file kodus-config.yml in Data Center",
+    "errName": "AxiosError",
+    "errStatus": 404
+   }
+  ],
+  "serverHits": [
+   "lookup GET /rest/api/1.0/projects/ws-1/repos/claude-athena/branches/default",
+   "read GET /rest/api/1.0/projects/ws-1/repos/claude-athena/raw/kodus-config.yml?at=main"
+  ],
+  "authSent": true,
+  "ms": 1
+ },
+ {
+  "label": "S5-AZURE_REPOS-run1-read502",
+  "provider": "AZURE_REPOS",
+  "lookup": "ok",
+  "read": "502",
+  "outcome": "HELD",
+  "noticePosted": 0,
+  "reaction": 0,
+  "licenseNoticePostedAt": null,
+  "status": "skipped",
+  "heldWarn": {
+   "level": "warn",
+   "message": "Provider failed to read kodus-config.yml for status feedback, the license notice is held until the next run",
+   "errName": "KodusConfigFileReadError",
+   "causeName": "AxiosError",
+   "causeStatus": 502,
+   "causeCode": "ERR_BAD_RESPONSE",
+   "meta": {
+    "org": "org-S5-AZURE_REPOS",
+    "team": "team-1",
+    "repositoryId": "repo-1",
+    "prNumber": 42
+   }
+  },
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses",
+   "Provider failed to read kodus-config.yml for status feedback, the license notice is held until the next run"
+  ],
+  "adapterLogs": [
+   {
+    "adapter": "azure",
+    "level": "error",
+    "message": "Error to get repository content file",
+    "errName": "AxiosError",
+    "errStatus": 502
+   }
+  ],
+  "serverHits": [
+   "lookup GET /claude-org/proj-1/_apis/git/repositories/repo-1?api-version=7.1",
+   "read GET /claude-org/proj-1/_apis/git/repositories/repo-1/items?path=kodus-config.yml&versionDescriptor.version=main&versionDescriptor.versionType=branch&includeContent=true&resolveLfs=true&api-version=7.1"
+  ],
+  "authSent": true,
+  "ms": 10
+ },
+ {
+  "label": "S5-AZURE_REPOS-run2-file-false",
+  "provider": "AZURE_REPOS",
+  "lookup": "ok",
+  "read": "ok",
+  "outcome": "SILENT",
+  "noticePosted": 0,
+  "reaction": 0,
+  "licenseNoticePostedAt": null,
+  "status": "skipped",
+  "heldWarn": null,
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses"
+  ],
+  "adapterLogs": [],
+  "serverHits": [
+   "lookup GET /claude-org/proj-1/_apis/git/repositories/repo-1?api-version=7.1",
+   "read GET /claude-org/proj-1/_apis/git/repositories/repo-1/items?path=kodus-config.yml&versionDescriptor.version=main&versionDescriptor.versionType=branch&includeContent=true&resolveLfs=true&api-version=7.1"
+  ],
+  "authSent": true,
+  "ms": 1
+ },
+ {
+  "label": "S5-AZURE_REPOS-run3-file-removed",
+  "provider": "AZURE_REPOS",
+  "lookup": "ok",
+  "read": "nofile",
+  "outcome": "NOTICE",
+  "noticePosted": 1,
+  "reaction": 0,
+  "licenseNoticePostedAt": "2026-11-29T16:20:02.291Z",
+  "status": "skipped",
+  "heldWarn": null,
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses"
+  ],
+  "adapterLogs": [],
+  "serverHits": [
+   "lookup GET /claude-org/proj-1/_apis/git/repositories/repo-1?api-version=7.1",
+   "read GET /claude-org/proj-1/_apis/git/repositories/repo-1/items?path=kodus-config.yml&versionDescriptor.version=main&versionDescriptor.versionType=branch&includeContent=true&resolveLfs=true&api-version=7.1"
+  ],
+  "authSent": true,
+  "ms": 2
+ },
+ {
+  "label": "S5-AZURE_REPOS-run4-file-removed",
+  "provider": "AZURE_REPOS",
+  "lookup": "ok",
+  "read": "nofile",
+  "outcome": "SILENT",
+  "noticePosted": 0,
+  "reaction": 0,
+  "licenseNoticePostedAt": null,
+  "status": "skipped",
+  "heldWarn": null,
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses"
+  ],
+  "adapterLogs": [],
+  "serverHits": [
+   "lookup GET /claude-org/proj-1/_apis/git/repositories/repo-1?api-version=7.1",
+   "read GET /claude-org/proj-1/_apis/git/repositories/repo-1/items?path=kodus-config.yml&versionDescriptor.version=main&versionDescriptor.versionType=branch&includeContent=true&resolveLfs=true&api-version=7.1"
+  ],
+  "authSent": true,
+  "ms": 1
+ },
+ {
+  "label": "S5-FORGEJO-run1-read502",
+  "provider": "FORGEJO",
+  "lookup": "ok",
+  "read": "502",
+  "outcome": "HELD",
+  "noticePosted": 0,
+  "reaction": 0,
+  "licenseNoticePostedAt": null,
+  "status": "skipped",
+  "heldWarn": {
+   "level": "warn",
+   "message": "Provider failed to read kodus-config.yml for status feedback, the license notice is held until the next run",
+   "errName": "KodusConfigFileReadError",
+   "causeName": "AxiosError",
+   "causeStatus": 502,
+   "causeCode": "ERR_BAD_RESPONSE",
+   "meta": {
+    "org": "org-S5-FORGEJO",
+    "team": "team-1",
+    "repositoryId": "repo-1",
+    "prNumber": 42
+   }
+  },
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses",
+   "Provider failed to read kodus-config.yml for status feedback, the license notice is held until the next run"
+  ],
+  "adapterLogs": [
+   {
+    "adapter": "forgejo",
+    "level": "error",
+    "message": "Error getting file content",
+    "errName": "AxiosError",
+    "errStatus": 502
+   }
+  ],
+  "serverHits": [
+   "lookup GET /api/v1/user",
+   "lookup GET /api/v1/repos/claude-org/claude-athena",
+   "read GET /api/v1/repos/claude-org/claude-athena/contents/kodus-config.yml?ref=main"
+  ],
+  "authSent": true,
+  "ms": 7
+ },
+ {
+  "label": "S5-FORGEJO-run2-file-false",
+  "provider": "FORGEJO",
+  "lookup": "ok",
+  "read": "ok",
+  "outcome": "SILENT",
+  "noticePosted": 0,
+  "reaction": 0,
+  "licenseNoticePostedAt": null,
+  "status": "skipped",
+  "heldWarn": null,
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses"
+  ],
+  "adapterLogs": [],
+  "serverHits": [
+   "lookup GET /api/v1/user",
+   "lookup GET /api/v1/repos/claude-org/claude-athena",
+   "read GET /api/v1/repos/claude-org/claude-athena/contents/kodus-config.yml?ref=main"
+  ],
+  "authSent": true,
+  "ms": 2
+ },
+ {
+  "label": "S5-FORGEJO-run3-file-removed",
+  "provider": "FORGEJO",
+  "lookup": "ok",
+  "read": "nofile",
+  "outcome": "NOTICE",
+  "noticePosted": 1,
+  "reaction": 1,
+  "licenseNoticePostedAt": "2026-11-29T16:20:02.303Z",
+  "status": "skipped",
+  "heldWarn": null,
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses"
+  ],
+  "adapterLogs": [],
+  "serverHits": [
+   "lookup GET /api/v1/user",
+   "lookup GET /api/v1/repos/claude-org/claude-athena",
+   "read GET /api/v1/repos/claude-org/claude-athena/contents/kodus-config.yml?ref=main"
+  ],
+  "authSent": true,
+  "ms": 1
+ },
+ {
+  "label": "S5-FORGEJO-run4-file-removed",
+  "provider": "FORGEJO",
+  "lookup": "ok",
+  "read": "nofile",
+  "outcome": "SILENT",
+  "noticePosted": 0,
+  "reaction": 1,
+  "licenseNoticePostedAt": null,
+  "status": "skipped",
+  "heldWarn": null,
+  "stageWarns": [
+   "Could not resolve the effective automatedReviewActive, using repository and global settings",
+   "User not licensed but company has licenses"
+  ],
+  "adapterLogs": [],
+  "serverHits": [
+   "lookup GET /api/v1/user",
+   "lookup GET /api/v1/repos/claude-org/claude-athena",
+   "read GET /api/v1/repos/claude-org/claude-athena/contents/kodus-config.yml?ref=main"
+  ],
+  "authSent": true,
+  "ms": 2
+ }
+]
