@@ -6,14 +6,14 @@
    "inline": false,
    "file": null,
    "line": null,
-   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n**PR title \"update\" lacks the required [qa2420-file] scope prefix**\n\n`/qa2420/MembershipBilling.cs` \u2014 The title says nothing about the change, and QA2420 requires the `[qa2420-file]` prefix followed by the module. Retitle the pull request to something like `[qa2420-file] membership billing: add monthly fee calculation`.\n\n**Also found in:**\n- `/qa2420/AverageDues.cs`\n- `/qa2420/CheckinReport.cs`\n\nKody rule violation: [QA2420 clear scoped PR title \\(file scope\\)](https://qa.web.kodus.io/settings/code-review/2007810a-9897-407b-accc-6d8498dc36bb/kody-rules/a35901c1-24c6-49e8-9e2e-d22dc527e162?teamId=1da33d1a-4549-4f9b-9460-f1e6aa2538d0)"
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n**PR title \"update\" lacks the required [qa2420-file] scope prefix**\n\n`/qa2420/MembershipBilling.cs` \u2014 The title says nothing about the change, and QA2420 requires the `[qa2420-file]` prefix followed by the module. Retitle the pull request to something like `[qa2420-file] membership billing: add monthly fee calculation`.\n\n**Also found in:**\n- `/qa2420/AverageDues.cs`\n- `/qa2420/CheckinReport.cs`\n\nKody rule violation: [QA2420 clear scoped PR title \\(file scope\\)](https://qa.web.kodus.io/settings/code-review/<repo>/kody-rules/a35901c1-24c6-49e8-9e2e-d22dc527e162?teamId=<team>)"
   },
   {
    "threadId": 1485,
    "inline": false,
    "file": null,
    "line": null,
-   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n**PR title lacks the [qa2420] prefix and module/operation description**\n\nRename it to something like `[qa2420] Qa2420: add AverageDues, CheckinReport, and MembershipBilling calculations`.\n\nKody rule violation: [QA2420 PR title prefix](https://qa.web.kodus.io/settings/code-review/2007810a-9897-407b-accc-6d8498dc36bb/kody-rules/3286ad2a-bd19-4b78-ac57-a4864ce7440f?teamId=1da33d1a-4549-4f9b-9460-f1e6aa2538d0)"
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n**PR title lacks the [qa2420] prefix and module/operation description**\n\nRename it to something like `[qa2420] Qa2420: add AverageDues, CheckinReport, and MembershipBilling calculations`.\n\nKody rule violation: [QA2420 PR title prefix](https://qa.web.kodus.io/settings/code-review/<repo>/kody-rules/3286ad2a-bd19-4b78-ac57-a4864ce7440f?teamId=<team>)"
   },
   {
    "threadId": 1486,
@@ -27,7 +27,7 @@
    "inline": true,
    "file": "/qa2420/MembershipBilling.cs",
    "line": 36,
-   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Console.WriteLine used for logging instead of ILogger**\n\nConsole output bypasses logging configuration, levels, and sinks, so the fee trace is lost in production and can't be correlated. Accept an `ILogger` on `ComputeMonthlyFee` and log with structured parameters.\n\n**Also found in:**\n- `/qa2420/CheckinReport.cs:17-17`\n\nKody rule violation: [QA2420 no console logging](https://qa.web.kodus.io/settings/code-review/2007810a-9897-407b-accc-6d8498dc36bb/kody-rules/6286c5d4-ae00-4b71-aa53-16d7d151e564?teamId=1da33d1a-4549-4f9b-9460-f1e6aa2538d0)"
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Console.WriteLine used for logging instead of ILogger**\n\nConsole output bypasses logging configuration, levels, and sinks, so the fee trace is lost in production and can't be correlated. Accept an `ILogger` on `ComputeMonthlyFee` and log with structured parameters.\n\n**Also found in:**\n- `/qa2420/CheckinReport.cs:17-17`\n\nKody rule violation: [QA2420 no console logging](https://qa.web.kodus.io/settings/code-review/<repo>/kody-rules/6286c5d4-ae00-4b71-aa53-16d7d151e564?teamId=<team>)"
   },
   {
    "threadId": 1488,
