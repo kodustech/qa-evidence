@@ -1,0 +1,324 @@
+{
+ "summary": {
+  "seed": 1,
+  "generated": 3500,
+  "kept": 2537,
+  "rejectedByBash": 963,
+  "merge": {
+   "leaks": 22,
+   "emptyProgram": 95,
+   "rightProgram": 2370,
+   "other": 50
+  },
+  "parent": {
+   "leaks": 109,
+   "emptyProgram": 1594,
+   "rightProgram": 384,
+   "other": 450
+  },
+  "m1": {
+   "leaks": 22,
+   "emptyProgram": 87,
+   "rightProgram": 2370,
+   "other": 58
+  },
+  "m2": {
+   "leaks": 30,
+   "emptyProgram": 2064,
+   "rightProgram": 384,
+   "other": 59
+  }
+ },
+ "mergeLeaking": [
+  {
+   "command": "N[0]='abc123q'\"${X:-\"x1 abc123 a\"}\"${X:-$(echo abc123)\"b abc123\"$'abc123'} __p",
+   "program": "abc123"
+  },
+  {
+   "command": "N[k]=$'- b'\"${X:-$\"abc123 abc123 q\"}\" __p",
+   "program": "abc123"
+  },
+  {
+   "command": "N=`echo abc123 a b`\"${X:-$\"b abc123 abc123\"}\"'abc123' __p",
+   "program": "abc123"
+  },
+  {
+   "command": "N[k]=\"$(echo qabc123 $\"z.y -\" b z.y z.y)\"\"${X:-\"- abc123 abc123\"} $(echo b abc123 abc123 abc123)\"\"${X:-bqq}\" __p",
+   "program": "abc123"
+  },
+  {
+   "command": "N=\"${X:-\"z.y abc123 a\"}\" __p",
+   "program": "abc123"
+  },
+  {
+   "command": "N=\"${X:-\"a abc123 q\"}\" __p",
+   "program": "abc123"
+  },
+  {
+   "command": "N=abc123\"${X:-\"- abc123 abc123\"}\" __p",
+   "program": "abc123"
+  },
+  {
+   "command": "N[0]=\"${X:-${X:-\"b abc123 b x1 -\"\"a z.y\"v1}}\" __p",
+   "program": "abc123"
+  },
+  {
+   "command": "N[0]=\"${X:-$\"b abc123 abc123\"}\"$\"a\" __p",
+   "program": "abc123"
+  },
+  {
+   "command": "N=\"${X:-\"q abc123 b\"}\"$'q\\' abc123' __p",
+   "program": "abc123"
+  },
+  {
+   "command": "N[k]=$\"z.y-\"\"${X:-\"- abc123 abc123\"}\"${X:-'q' abc123} __p",
+   "program": "abc123"
+  },
+  {
+   "command": "N[k]+=`echo -aabc123`\"${X:-\"x1 abc123 b\"}\" __p",
+   "program": "abc123"
+  },
+  {
+   "command": "N+=p/q'z.y z.y'\"${X:-\"q abc123 -\"}\" __p",
+   "program": "abc123"
+  },
+  {
+   "command": "N[k]+=\"${X:-\"- abc123 z.y\"}\"`echo \"b\"`\"$(echo qabc123a b a bx1z.y)\" __p",
+   "program": "abc123"
+  },
+  {
+   "command": "N[k]=\"${X:-${X:-abc123\"b abc123 b bbabc123\"}}\" __p",
+   "program": "abc123"
+  },
+  {
+   "command": "N+=$'abc123'\"${X:-\"a abc123 x1\"} x1z.ya\" __p",
+   "program": "abc123"
+  },
+  {
+   "command": "N+=\"${X:-'qq'}\"$'x1'\"${X:-${X:-'a'\"b abc123 x1\"v1}}\" __p",
+   "program": "abc123"
+  },
+  {
+   "command": "N[k]=\"$(echo \"${X:-x}\")\"\"z.y a q ${X:-\"abc123 abc123 z.y\"}\"a __p",
+   "program": "abc123"
+  },
+  {
+   "command": "N=\"${X:-\"- abc123 abc123\"}\" __p",
+   "program": "abc123"
+  },
+  {
+   "command": "N=$'a z.y z.y'\"${X:-\"- abc123 abc123\"}\" __p",
+   "program": "abc123"
+  },
+  {
+   "command": "N[k]+=\"${X:-\"a abc123 z.y\"}\"\"$(echo bq abc123 - q)\" __p",
+   "program": "abc123"
+  },
+  {
+   "command": "N[k]+=\"${X:-\"b abc123 a\"}\"$'abc123' __p",
+   "program": "abc123"
+  }
+ ],
+ "mergeOtherValueWord": [
+  {
+   "command": "N[k]+=\"${X:-\"a\"}\"\"${X:-\"q b abc123\"}\"p/q __p",
+   "program": "b"
+  },
+  {
+   "command": "N+=\"${X:-\"abc123 x1 a\"}\"\"$(echo \"a b\" q b)\" __p",
+   "program": "x1"
+  },
+  {
+   "command": "N[0]=$'z.y\\' x1\\' abc123'\"${X:-\"x1 b -\"}\"\"x1b a - x1\" __p",
+   "program": "b"
+  },
+  {
+   "command": "N=\"${X:-\"abc123 z.y q\"}\" __p",
+   "program": "z.y"
+  },
+  {
+   "command": "N=\"${X:-\"- a abc123\"}\"abc123${X:-p/q abc123} __p",
+   "program": "a"
+  },
+  {
+   "command": "N=`echo b-``echo 'z.y abc123'`\"${X:-\"abc123 z.y a\"} abc123\" __p",
+   "program": "z.y"
+  },
+  {
+   "command": "N=\"${X:-\"q q q\"}\"$(echo \"${X:-\"b abc123\"}\") __p",
+   "program": "q"
+  },
+  {
+   "command": "N[k]+=\"${X:-abc123}\"a\\ abc123\"${X:-\"abc123 x1 a\"}\" __p",
+   "program": "x1"
+  },
+  {
+   "command": "N+=\"${X:-\"abc123 b z.y\"}\" __p",
+   "program": "b"
+  },
+  {
+   "command": "N[k]=$\"z.y\"$\"ax1abc123\"\"${X:-\"x1 b b\"} bb\" __p",
+   "program": "b"
+  },
+  {
+   "command": "N=\"${X:-\"b q abc123\"}\"\"$(echo a abc123 z.y z.y)\"$\"abc123 q z.y\" __p",
+   "program": "q"
+  },
+  {
+   "command": "N=\"${X:-\"q z.y z.y\"} ${X:-\"z.y abc123\"}\"\"$(echo \"$(echo abc123 \"abc123a b\" '- b')\")\"$\"x1 x1 b\" __p",
+   "program": "z.y"
+  },
+  {
+   "command": "N=$(echo a b abc123 abc123 abc123 -)\"${X:-\"abc123 x1 -\"}\"$\"ax1abc123\" __p",
+   "program": "x1"
+  },
+  {
+   "command": "N[0]+=$'z.yqx1'\"${X:-\"abc123 a z.y\"}\"\"$(echo z.y x1 q- 'a')\" __p",
+   "program": "a"
+  },
+  {
+   "command": "N[0]=p/q`echo \"abc123x1\"`\"${X:-\"x1 a abc123\"}\" __p",
+   "program": "a"
+  },
+  {
+   "command": "N=\"${X:-\"- a abc123\"} -\"`echo \"abc123\"`\"$(echo $(echo 'a q abc123') b b a 'abc123')\" __p",
+   "program": "a"
+  },
+  {
+   "command": "N+=$'abc123 a abc123'abc123\"${X:-\"q a x1\"} `echo z.y -`\" __p",
+   "program": "a"
+  },
+  {
+   "command": "N=\"$(echo `echo - b abc123`)\"\"${X:-\"abc123 a abc123\"}\"`echo 'abc123 x1'` __p",
+   "program": "a"
+  },
+  {
+   "command": "N+=\"${X:-\"a x1 abc123\"} ${X:-b}\"${X:-abc123\"$(echo q)\"} __p",
+   "program": "x1"
+  },
+  {
+   "command": "N[k]=\"$(echo abc123 - q -z.y)\"\"${X:-\"abc123 b z.y\"}\" __p",
+   "program": "b"
+  },
+  {
+   "command": "N=\"b ${X:-\"q a b\"}\"`echo b abc123 x1``echo \"abc123\"` __p",
+   "program": "a"
+  },
+  {
+   "command": "N=v1\"${X:-\"abc123\"}\"\"${X:-\"q q q\"}\" __p",
+   "program": "q"
+  },
+  {
+   "command": "N=\"-abc123abc123\"\"${X:-\"q q x1\"}\" __p",
+   "program": "q"
+  },
+  {
+   "command": "N[0]+=`echo 'a'`\"${X:-\"- a q\"}\"'qabc123' __p",
+   "program": "a"
+  },
+  {
+   "command": "N[0]=\"${X:-\"b a abc123\"} abc123 abc123\"\"$(echo - \"$(echo \"abc123 q z.y\")\" ${X:-a\"babc123 b x1 abc123\"p/q})\"`echo \"abc123 abc123 a\"` __p",
+   "program": "a"
+  },
+  {
+   "command": "N=\"b ${X:-\"abc123 x1 -\"}\"$'a\\' q'$'abc123q' __p",
+   "program": "x1"
+  },
+  {
+   "command": "N[0]+=\"${X:-\"a z.y abc123\"} `echo bq`\"'z.y a abc123'$\"abc123\" __p",
+   "program": "z.y"
+  },
+  {
+   "command": "N+=$(echo z.y a $\"- abc123\" abc123)\"${X:-${X:-\"abc123 q b\"'aqabc123'x}}\"\"$(echo x1 abc123 - abc123 abc123)\" __p",
+   "program": "q"
+  },
+  {
+   "command": "N='abc123 b'\"abc123 a x1 ${X:-\"b a abc123\"}\" __p",
+   "program": "a"
+  },
+  {
+   "command": "N+='x1'\"${X:-\"a a abc123\"} ${X:-\"-abc123\"}\" __p",
+   "program": "a"
+  },
+  {
+   "command": "N+=${X:-'abc123'}\"${X:-\"a\"} ${X:-\"x1 b b\"}\" __p",
+   "program": "b"
+  },
+  {
+   "command": "N[k]=\"${X:-\"a q q\"}\"`echo abc123` __p",
+   "program": "q"
+  },
+  {
+   "command": "N=$(echo a abc123bz.y bq)a\\ abc123\"${X:-\"- x1 q\"}\" __p",
+   "program": "x1"
+  },
+  {
+   "command": "N[k]=${X:-$(echo 'z.y' z.y)\"${X:-\"abc123 x1\"}\"}\"${X:-\"abc123 z.y abc123\"} $(echo \"abc123 abc123 x1 a\" abc123 q - \"-x1\")\"${X:-\"${X:-z.y-}\"xabc123 abc123} __p",
+   "program": "z.y"
+  },
+  {
+   "command": "N[k]+='a'\"${X:-\"- b abc123\"} x1abc123b\" __p",
+   "program": "b"
+  },
+  {
+   "command": "N[0]+=${X:-$(echo 'abc123 q b')v1 abc123}\"${X:-\"x1 z.y z.y\"} x1abc123a\"'abc123 -' __p",
+   "program": "z.y"
+  },
+  {
+   "command": "N=$\"abc123 x1\"\"${X:-\"z.y a x1\"}\"\"${X:-x1 q}\" __p",
+   "program": "a"
+  },
+  {
+   "command": "N=$\"z.y\"\"${X:-$\"abc123 x1 q\"}\" __p",
+   "program": "x1"
+  },
+  {
+   "command": "N[0]=\"${X:-${X:-'b'\"a z.y x1\"\"abc123 - b x1\"}}\" __p",
+   "program": "z.y"
+  },
+  {
+   "command": "N+=a\\ abc123$'-abc123b'\"abc123 ${X:-\"q x1 abc123\"}\" __p",
+   "program": "x1"
+  },
+  {
+   "command": "N+=p/q\"${X:-\"abc123 x1 -\"}\"$\"abc123 x1 x1\" __p",
+   "program": "x1"
+  },
+  {
+   "command": "N[k]+=\"$(echo x1 'q')\"\"${X:-\"abc123 a z.y\"}\" __p",
+   "program": "a"
+  },
+  {
+   "command": "N=\"${X:-\"abc123 z.y x1\"}\"$'abc123' __p",
+   "program": "z.y"
+  },
+  {
+   "command": "N[k]=`echo 'b a abc123'`\"${X:-\"abc123 q abc123\"}\"$\"q abc123\" __p",
+   "program": "q"
+  },
+  {
+   "command": "N=\"abc123 abc123\"\"${X:-\"q a abc123\"} abc123\"$'q b a' __p",
+   "program": "a"
+  },
+  {
+   "command": "N=\"${X:-\"abc123 a b\"}\"\"$(echo a\\ abc123 abc123) $(echo 'x1 a' \"abc123\")\"$'x1 z.y' __p",
+   "program": "a"
+  },
+  {
+   "command": "N[0]=\"`echo abc123z.y` ${X:-\"- a z.y\"}\" __p",
+   "program": "a"
+  },
+  {
+   "command": "N[0]=\"${X:-\"${X:-'q'}\"}\"\"${X:-${X:-'a'\"q b bq\"v1 abc123}}\" __p",
+   "program": "b"
+  },
+  {
+   "command": "N[0]=\"$(echo \"$(echo abc123 z.y)\" \"$(echo \"a q\")\")\"\"${X:-q - a} ${X:-\"abc123 q x1\"}\" __p",
+   "program": "q"
+  },
+  {
+   "command": "N=`echo 'z.y abc123'`\"${X:-\"z.y a b\"}\" __p",
+   "program": "a"
+  }
+ ]
+}
