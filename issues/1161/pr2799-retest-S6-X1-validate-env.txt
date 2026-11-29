@@ -1,17 +1,76 @@
-# S6: installer validate-env.sh (origin/main d365d57) over the merge .env (no containers), then negative control
-===== merge
+# S6 (regenerated after audit): installer validate-env.sh (origin/main d365d57) over the merge and parent .env; VM side = bash:5.2 + openssl stand-in
+===== merge .env lines checked (all values fake):
+API_OPEN_AI_API_KEY="sk-q\"uo$$te"
+API_OPENAI_FORCE_BASE_URL=
+API_LLM_PROVIDER_MODEL=kimi-k2.7-code:free
+API_LLM_PROVIDER=openai_compatible
+API_LLM_API_KEY="sk-ab$$cd\"ef #gh"
+API_LLM_BASE_URL="https://x.example/v1?a=1&b=2"
+API_LLM_REASONING_EFFORT=low
+API_LLM_TEMPERATURE_OVERRIDE=
+----- merge validate-env.sh output
+
+== Schema source ==
+OK .env.example found (.env.example).
+OK schema-vars.sh loaded (9 required, 11 autogen).
+OK .env found (.env).
+OK Schema parsed: 176 vars known.
+
+== Required variables ==
+OK All 9 required variables are set.
+
+== Type checks ==
+OK 85 typed values OK.
+
+== Variables not in self-hosted schema ==
+OK Every variable in .env is part of the self-hosted schema.
+
+== Runtime drift (.env vs running containers) ==
+WARN docker not found — skipping runtime drift check.
+
 == Summary ==
 validate-env: 1 warning(s).
 exit=0
 --- report:
-===== parent
+
+===== parent .env lines checked (all values fake):
+API_OPEN_AI_API_KEY=sk-q"uo$te
+API_OPENAI_FORCE_BASE_URL=
+API_LLM_PROVIDER_MODEL=kimi-k2.7-code:free
+API_LLM_PROVIDER=openai_compatible
+API_LLM_API_KEY=sk-ab$cd"ef #gh
+API_LLM_BASE_URL=https://x.example/v1?a=1&b=2
+API_LLM_REASONING_EFFORT=low
+API_LLM_TEMPERATURE_OVERRIDE=
+----- parent validate-env.sh output
+
+== Schema source ==
+OK .env.example found (.env.example).
+OK schema-vars.sh loaded (9 required, 11 autogen).
+OK .env found (.env).
+OK Schema parsed: 176 vars known.
+
+== Required variables ==
+OK All 9 required variables are set.
+
+== Type checks ==
+OK 85 typed values OK.
+
+== Variables not in self-hosted schema ==
+OK Every variable in .env is part of the self-hosted schema.
+
+== Runtime drift (.env vs running containers) ==
+WARN docker not found — skipping runtime drift check.
+
 == Summary ==
 validate-env: 1 warning(s).
 exit=0
 --- report:
+
+----- negative control (merge .env with API_LLM_BASE_URL="ftp//broken", API_LLM_REASONING_EFFORT="extreme")
+== Type checks ==
 ERROR API_LLM_BASE_URL=ftp//broken must start with http:// or https://
 ERROR API_LLM_REASONING_EFFORT=extreme is not in enum(none,low,medium,high)
-== Summary ==
 validate-env: 2 error(s), 1 warning(s).
 
 # X1: validate-env.sh runtime drift with api+worker running (merge, then parent)
