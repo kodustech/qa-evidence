@@ -1,0 +1,146 @@
+[
+ {
+  "t": "2026-11-29T16:03:07.811Z",
+  "level": "info",
+  "component": "RunCodeReviewAutomationUseCase",
+  "message": "RunCodeReviewAutomationUseCase PR#5"
+ },
+ {
+  "t": "2026-11-29T16:03:08.913Z",
+  "level": "info",
+  "component": "ValidateNewCommitsStage",
+  "message": "Processing 3 new commits for PR#5 (3 total)"
+ },
+ {
+  "t": "2026-11-29T16:03:10.418Z",
+  "level": "info",
+  "component": "FetchChangedFilesStage",
+  "message": "Found 1 files to analyze for PR#5 (1 total, 0 ignored)"
+ },
+ {
+  "t": "2026-11-29T16:03:11.248Z",
+  "level": "info",
+  "component": "InitialCommentStage",
+  "message": "Skipping initial comment for PR#5 because start review message is off or inactive"
+ },
+ {
+  "t": "2026-11-29T16:03:58.203Z",
+  "level": "warn",
+  "component": "ModelFailover",
+  "message": "[LLM-ERROR] code-review-generalist: \"opencode_go/deepseek-v4.1-flash\" failed (REQUEST_REJECTED) \u2014 litellm.UnsupportedParamsError: opencode_go does not support parameters: ['reasoning_effort', 'thinking'], for model=deepseek-v4.1-flash. To drop these, set `litellm.drop_params=True` or for proxy:\n\n`litellm_settings:\n drop_params: true`\n. \n If you want to use these params dynamically send allowed_openai_params=['reasoning_effort', 'thinking'] in your request.\n\nLiteLLM: model group 'opencode_go/deepseek-v4.1-flash' failed with the error above. No fallback was attempted."
+ },
+ {
+  "t": "2026-11-29T16:03:58.212Z",
+  "level": "info",
+  "component": "AgentReviewStage",
+  "message": "[ENRICH] PR#5: enriched 0, failed 0, skipped 0"
+ },
+ {
+  "t": "2026-11-29T16:03:58.213Z",
+  "level": "info",
+  "component": "AgentReviewStage",
+  "message": "[AGENT] Titled 0 suggestions (from summary 0, from body 0, over the ceiling 0, empty 0)"
+ },
+ {
+  "t": "2026-11-29T16:03:58.236Z",
+  "level": "info",
+  "component": "CreatePrLevelCommentsStage",
+  "message": "No PR-level suggestions to process for PR#5"
+ },
+ {
+  "t": "2026-11-29T16:03:58.271Z",
+  "level": "info",
+  "component": "CreateFileCommentsStage",
+  "message": "No file-level suggestions to process for PR#5"
+ },
+ {
+  "t": "2026-11-29T16:03:58.313Z",
+  "level": "info",
+  "component": "CreateFileCommentsStage",
+  "message": "Saved PR#5 with 1 files and 0 discarded suggestions"
+ },
+ {
+  "t": "2026-11-29T16:03:58.334Z",
+  "level": "warn",
+  "component": "AggregateResultsStage",
+  "message": "No file analysis results to aggregate for PR#5"
+ },
+ {
+  "t": "2026-11-29T16:03:58.334Z",
+  "level": "warn",
+  "component": "AggregateResultsStage",
+  "message": "No valid suggestions to aggregate for PR#5"
+ },
+ {
+  "t": "2026-11-29T16:03:58.355Z",
+  "level": "info",
+  "component": "UpdateCommentsAndGenerateSummaryStage",
+  "message": "Generating summary for PR#5"
+ },
+ {
+  "t": "2026-11-29T16:03:58.775Z",
+  "level": "info",
+  "component": "CommentManagerService",
+  "message": "GenerateSummaryPR: Start PR#5. After get PR data"
+ },
+ {
+  "t": "2026-11-29T16:03:58.814Z",
+  "level": "warn",
+  "component": "ModelFailover",
+  "message": "[LLM-ERROR] generateSummaryPR: \"opencode_go/deepseek-v4.1-flash\" failed (REQUEST_REJECTED) \u2014 litellm.UnsupportedParamsError: opencode_go does not support parameters: ['reasoning_effort', 'thinking'], for model=deepseek-v4.1-flash. To drop these, set `litellm.drop_params=True` or for proxy:\n\n`litellm_settings:\n drop_params: true`\n. \n If you want to use these params dynamically send allowed_openai_params=['reasoning_effort', 'thinking'] in your request.\n\nLiteLLM: model group 'opencode_go/deepseek-v4.1-flash' failed with the error above. No fallback was attempted."
+ },
+ {
+  "t": "2026-11-29T16:03:58.816Z",
+  "level": "error",
+  "component": "CommentManagerService",
+  "message": "Error generateOverallComment pull request: PR#5"
+ },
+ {
+  "t": "2026-11-29T16:03:58.821Z",
+  "level": "info",
+  "component": "CommentManagerService",
+  "message": "GenerateSummaryPR: Start PR#5. After get PR data"
+ },
+ {
+  "t": "2026-11-29T16:04:02.038Z",
+  "level": "info",
+  "component": "CommentManagerService",
+  "message": "GenerateSummaryPR: End PR#5. After concatenate"
+ },
+ {
+  "t": "2026-11-29T16:04:03.217Z",
+  "level": "info",
+  "component": "BitbucketCloudService createIssueComment",
+  "message": "Created issue comment for PR#5"
+ },
+ {
+  "t": "2026-11-29T16:04:03.223Z",
+  "level": "info",
+  "component": "PipelineExecutor",
+  "message": "Stage 'UpdateCommentsAndGenerateSummaryStage' completed in 4877ms: 36ec65f5-333c-4b49-8487-554b6c6f169d"
+ },
+ {
+  "t": "2026-11-29T16:04:03.237Z",
+  "level": "info",
+  "component": "PipelineExecutor",
+  "message": "Stage 'DecidePrApprovalStage' completed in 14ms: 36ec65f5-333c-4b49-8487-554b6c6f169d"
+ },
+ {
+  "t": "2026-11-29T16:04:03.246Z",
+  "level": "info",
+  "component": "RequestChangesOrApproveStage",
+  "message": "Finished processing PR#5"
+ },
+ {
+  "t": "2026-11-29T16:04:03.252Z",
+  "level": "info",
+  "component": "PipelineExecutor",
+  "message": "Stage 'RequestChangesOrApproveStage' completed in 15ms: 36ec65f5-333c-4b49-8487-554b6c6f169d"
+ },
+ {
+  "t": "2026-11-29T16:04:03.303Z",
+  "level": "info",
+  "component": "AutomationCodeReviewService",
+  "message": "Successfully handled pull request for PR#5"
+ }
+]
