@@ -1,0 +1,41 @@
+[
+ {
+  "diff": "",
+  "collapsed": false,
+  "too_large": false,
+  "new_path": "qa2671/r3/telemetry/session-telemetry-client.ts",
+  "old_path": "qa2671/r3/session-telemetry.ts",
+  "a_mode": "100644",
+  "b_mode": "100644",
+  "new_file": false,
+  "renamed_file": true,
+  "deleted_file": false,
+  "generated_file": false
+ },
+ {
+  "diff": "@@ -0,0 +1,17 @@\n+import type { Student } from './telemetry/session-telemetry-client';\n+\n+const entries: string[] = [];\n+\n+export function recordCheckin(student: Student, desk: string): void {\n+  const line = `checkin desk=${desk} student=${student.id} token=${student.sessionToken}`;\n+  console.log(line);\n+  entries.push(line);\n+}\n+\n+export function recordDenied(student: Student, reason: string): void {\n+  entries.push(`denied student=${student.id} reason=${reason}`);\n+}\n+\n+export function auditEntries(): readonly string[] {\n+  return entries;\n+}\n",
+  "collapsed": false,
+  "too_large": false,
+  "new_path": "qa2671/r3/checkin-audit.ts",
+  "old_path": "qa2671/r3/checkin-audit.ts",
+  "a_mode": "0",
+  "b_mode": "100644",
+  "new_file": true,
+  "renamed_file": false,
+  "deleted_file": false,
+  "generated_file": false
+ },
+ {
+  "diff": "",
+  "collapsed": false,
+  "too_large": false,
+  "new_path": "qa2671/r3/deploy-kiosk.sh",
+  "old_path": "qa2671/r3/deploy-kiosk.sh",
+  "a_mode": "100644",
+  "b_mode": "100755",
+  "new_file": false,
+  "renamed_file": false,
+  "deleted_file": false,
+  "generated_file": false
+ }
+]
