@@ -57,6 +57,11 @@ jest.mock('e2b', () => {
     };
 });
 
+
+(globalThis as any).__QA_MODEL = undefined;
+jest.mock('@libs/llm/agent-model', () => ({ ...jest.requireActual('@libs/llm/agent-model'), resolveAgentModel: () => (globalThis as any).__QA_MODEL }));
+jest.mock('@libs/llm/byok-to-vercel', () => ({ ...jest.requireActual('@libs/llm/byok-to-vercel'), buildModelFromSlot: () => (globalThis as any).__QA_MODEL, buildPlatformModel: () => (globalThis as any).__QA_MODEL, trialDefaultModel: () => undefined }));
+jest.mock('@libs/llm/managed-slot', () => ({ ...jest.requireActual('@libs/llm/managed-slot'), hasManagedModelKey: () => true }));
 const REV = process.env.H_REV || 'unknown';
 const OUT = process.env.H_OUT || path.join(os.tmpdir(), 'h-retest.jsonl');
 const ev = (test: string, event: string, data: any = {}) =>
@@ -1058,5 +1063,57 @@ describe(`retest lease harness @${REV}`, () => {
         await bg;
         await sleep(200);
         ev(T, 'result', { marks, warns: warnsFor(leaseId, t0) });
+    });
+    it('R3-A2 real agent loop: step 1 readFile held across the release, step 2 a NEW readFile after it', async () => {
+        const T = 'A2';
+        const { MockLanguageModelV3 } = require('ai/test');
+        const { runAgentLoopViaCore } = require('@libs/code-review/infrastructure/agents/core/core-agent-loop.adapter');
+        const reads: any[] = [];
+        let t0 = 0;
+        const read = jest.fn(async (p: string) => { const st = Date.now() - t0; if (p.includes('slow')) await sleep(2000); reads.push({ p, st, end: Date.now() - t0 }); return '1: export const a = 1;\n'; });
+        const inst = instance('sbx-a2-' + REV + '-' + ++seq, { remoteCommands: { read, grep: jest.fn(async () => ''), listDir: jest.fn(async () => 'a.ts'), exec: jest.fn(async () => ({ stdout: '', stderr: '', exitCode: 1 })) } });
+        const m = manager(providerOf(() => inst)) as any;
+        const n = prNum(); const k = prKeyOf(n);
+        const handle = await stageAcquire(m, n);
+        const leaseId = leaseOf(m, k);
+        const usage = { inputTokens: { total: 10, noCache: 10, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 5, text: 5, reasoning: 0 } };
+        const script: any[] = [{ tool: 'readFile', input: { path: 'slow.ts' } }, { tool: 'readFile', input: { path: 'b.ts' } }, { text: '{"suggestions":[]}' }];
+        let i = 0; const steps: any[] = [];
+        (globalThis as any).__QA_MODEL = new MockLanguageModelV3({ doGenerate: async (opts: any) => {
+            if (!(opts.tools ?? []).length) return { content: [{ type: 'text', text: '{"suggestions":[]}' }], finishReason: { unified: 'stop', raw: 'stop' }, usage, warnings: [] };
+            const st: any = script[Math.min(i++, script.length - 1)]; steps.push({ at: Date.now() - t0, step: st.tool ? st.tool + ':' + st.input.path : 'final' });
+            if (st.tool) return { content: [{ type: 'tool-call', toolCallId: 'c' + i, toolName: st.tool, input: JSON.stringify(st.input) }], finishReason: { unified: 'tool-calls', raw: 'tool_calls' }, usage, warnings: [] };
+            return { content: [{ type: 'text', text: st.text }], finishReason: { unified: 'stop', raw: 'stop' }, usage, warnings: [] };
+        } });
+        t0 = Date.now();
+        const loop = runAgentLoopViaCore({ agentName: 'generalist', systemPrompt: 'You are a reviewer.', userPrompt: 'Review a.ts', changedFiles: [{ filename: 'a.ts', patch: '@@ -0,0 +1 @@\n+export const a = 1;' }], baseBranch: 'main', repositoryFullName: 'o/r', reviewMode: 'fast', skipHeavyPasses: true, skipSynthesisRescue: true, contextWindowTokens: 128000, telemetryMetadata: {}, maxSteps: 6 } as any,
+            { remoteCommands: handle.remoteCommands, byokConfig: { main: { provider: 'openai', model: 'qa-model', apiKey: 'x' } } } as any).catch((e: any) => ({ err: String(e?.message ?? e).slice(0, 200) }));
+        await sleep(1200);
+        const relAt = Date.now() - t0;
+        await releaseOf(m, leaseId);
+        const res: any = await loop;
+        await sleep(1300);
+        ev(T, 'result', { relAt, steps, reads, err: res?.err ?? null, warns: warnsFor(leaseId, t0), waited: logs(/release waited/).filter((l) => l.metadata?.leaseId === leaseId).map((l) => l.metadata) });
+    });
+
+    it('R3-S3o outline-first readFile: release between its two reads', async () => {
+        const T = 'S3-outlineFirst';
+        let t0 = 0; const reads: any[] = [];
+        const big = Array.from({ length: 20 }, (_, i) => `export const v${i} = ${i};`).join('\n');
+        const read = jest.fn(async (p: string, a?: number, b?: number) => { const st = Date.now() - t0; await sleep(1500); reads.push({ p, a, b, st, end: Date.now() - t0 }); return big; });
+        const inst = instance('sbx-s3o-' + REV + '-' + ++seq, { remoteCommands: { read, grep: jest.fn(async () => ''), listDir: jest.fn(async () => 'a.ts'), exec: jest.fn(async () => ({ stdout: '', stderr: '', exitCode: 1 })) } });
+        const m = manager(providerOf(() => inst)) as any;
+        const n = prNum(); const k = prKeyOf(n);
+        const handle = await stageAcquire(m, n);
+        const leaseId = leaseOf(m, k);
+        const { registry } = require('@libs/code-review/infrastructure/agents/adapters/finder-tools.adapter').buildFinderToolRegistry({ remoteCommands: handle.remoteCommands, outlineFirst: true });
+        t0 = Date.now();
+        const run = registry.get('readFile').execute({ path: 'a.ts' }, { runId: 's3o' });
+        await sleep(1200);
+        const relAt = Date.now() - t0;
+        await releaseOf(m, leaseId);
+        const res = await run;
+        await sleep(1300);
+        ev(T, 'result', { relAt, reads, out: String(res.output).slice(0, 80), isError: !!res.isError, warns: warnsFor(leaseId, t0), waited: logs(/release waited/).filter((l) => l.metadata?.leaseId === leaseId).map((l) => ({ running: l.metadata?.running, waitedMs: l.metadata?.waitedMs })) });
     });
 });
