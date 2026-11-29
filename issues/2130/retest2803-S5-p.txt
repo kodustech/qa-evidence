@@ -1,0 +1,25 @@
+commit=p
+T1 Google msg-only "Please retry in 594.65ms" | google_gemini | category=QUOTA_EXCEEDED | providerRetryDelayMs=undefined
+T1 Google msg-only "Please retry in 594.65ms" | openai_compatible | category=QUOTA_EXCEEDED | providerRetryDelayMs=undefined
+T2 plain 429 "Rate limit reached. Please retry in 594.65ms" | google_gemini | category=RATE_LIMIT | providerRetryDelayMs=undefined
+T2 plain 429 "Rate limit reached. Please retry in 594.65ms" | openai_compatible | category=RATE_LIMIT | providerRetryDelayMs=undefined
+T3 plain 429 "Please retry in 30 ms" | google_gemini | category=RATE_LIMIT | providerRetryDelayMs=undefined
+T3 plain 429 "Please retry in 30 ms" | openai_compatible | category=RATE_LIMIT | providerRetryDelayMs=undefined
+T4 Google "Please retry in 0.00s" alone | google_gemini | category=RATE_LIMIT | providerRetryDelayMs=undefined
+T4 Google "Please retry in 0.00s" alone | openai_compatible | category=RATE_LIMIT | providerRetryDelayMs=undefined
+T5 Google "retry in 0s" + RetryInfo "5s" | google_gemini | category=RATE_LIMIT | providerRetryDelayMs=5000
+T5 Google "retry in 0s" + RetryInfo "5s" | openai_compatible | category=RATE_LIMIT | providerRetryDelayMs=5000
+T6 Google RetryInfo "17s" + "retry in 17.32s" | google_gemini | category=RATE_LIMIT | providerRetryDelayMs=17000
+T6 Google RetryInfo "17s" + "retry in 17.32s" | openai_compatible | category=RATE_LIMIT | providerRetryDelayMs=17000
+T7 Google "retry in 1m30s" | google_gemini | category=QUOTA_EXCEEDED | providerRetryDelayMs=undefined
+T7 Google "retry in 1m30s" | openai_compatible | category=QUOTA_EXCEEDED | providerRetryDelayMs=undefined
+T8 Google "retry in 61s" + RetryInfo "17s" | google_gemini | category=QUOTA_EXCEEDED | providerRetryDelayMs=undefined
+T8 Google "retry in 61s" + RetryInfo "17s" | openai_compatible | category=QUOTA_EXCEEDED | providerRetryDelayMs=undefined
+T9 Google "retry in 2 minutes" | google_gemini | category=QUOTA_EXCEEDED | providerRetryDelayMs=undefined
+T9 Google "retry in 2 minutes" | openai_compatible | category=QUOTA_EXCEEDED | providerRetryDelayMs=undefined
+T10 Google PerDay quotaId + "retry in 0.5s" | google_gemini | category=QUOTA_EXCEEDED | providerRetryDelayMs=undefined
+T10 Google PerDay quotaId + "retry in 0.5s" | openai_compatible | category=QUOTA_EXCEEDED | providerRetryDelayMs=undefined
+T11 Google msg-only "Please retry in 17.32s" (control) | google_gemini | category=RATE_LIMIT | providerRetryDelayMs=17320
+T11 Google msg-only "Please retry in 17.32s" (control) | openai_compatible | category=RATE_LIMIT | providerRetryDelayMs=17320
+T12 RetryInfo "17s" + "retry in 17.32s" + PerMinute, plus "retry in 61s" in a nested cause message | google_gemini | category=RATE_LIMIT | providerRetryDelayMs=17000
+T12 RetryInfo "17s" + "retry in 17.32s" + PerMinute, plus "retry in 61s" in a nested cause message | openai_compatible | category=RATE_LIMIT | providerRetryDelayMs=17000
