@@ -1,0 +1,32 @@
+commit=p started=2026-11-29T15:47:51.060Z
+S3a: always 429 "Please retry in 20s"
+S3b: always 429 "Please retry in 60s"
+S3c: always 429 "Please retry in 0.00s" alone
+S3d: always plain 429, no delay
+S3e: always 429 "Please retry in 61s"
+S3f: always billing 429 with no delay (spent key)
+S3aF: same WITH fallback
+S3bF: same WITH fallback
+S3cF: same WITH fallback
+S3dF: same WITH fallback
+S3eF: same WITH fallback
+S3fF: same WITH fallback
+S4o: Google full body: RetryInfo "17s" + "Please retry in 17.32s", window 17.32 s, openai_compatible wire
+S4g: same, native google_gemini wire
+---
+S3a openai_compatible oneshot | THREW AI_APICallError: You exceeded your current quota, please check your plan and billing de | cat=RATE_LIMIT | main n=2 [+0:429, +20059:429] gaps=[20059] | wall=20099ms
+S3b openai_compatible oneshot | THREW AI_APICallError: You exceeded your current quota, please check your plan and billing de | cat=RATE_LIMIT | main n=2 [+0:429, +60011:429] gaps=[60011] | wall=60102ms
+S3c openai_compatible oneshot | THREW AI_APICallError: You exceeded your current quota, please check your plan and billing de | cat=RATE_LIMIT | main n=2 [+0:429, +3922:429] gaps=[3922] | wall=4016ms
+S3d openai_compatible oneshot | THREW AI_APICallError: Too many requests | cat=RATE_LIMIT | main n=2 [+0:429, +2044:429] gaps=[2044] | wall=2139ms
+S3e openai_compatible oneshot | THREW AI_APICallError: You exceeded your current quota, please check your plan and billing de | cat=QUOTA_EXCEEDED | main n=1 [+0:429] gaps=[] | wall=95ms
+S3f openai_compatible oneshot | THREW AI_APICallError: You exceeded your current quota, please check your plan and billing de | cat=QUOTA_EXCEEDED | main n=1 [+0:429] gaps=[] | wall=94ms
+S3aF openai_compatible oneshot | OK {"description":"Served by the fallback."} | cat=- | main n=2 [+0:429, +20001:429] gaps=[20001] | fallback n=1 first at +20003 | wall=20098ms
+S3bF openai_compatible oneshot | OK {"description":"Served by the fallback."} | cat=- | main n=2 [+0:429, +60007:429] gaps=[60007] | fallback n=1 first at +60010 | wall=60107ms
+S3cF openai_compatible oneshot | OK {"description":"Served by the fallback."} | cat=- | main n=2 [+0:429, +3556:429] gaps=[3556] | fallback n=1 first at +3557 | wall=3652ms
+S3dF openai_compatible oneshot | OK {"description":"Served by the fallback."} | cat=- | main n=2 [+0:429, +2345:429] gaps=[2345] | fallback n=1 first at +2347 | wall=2445ms
+S3eF openai_compatible oneshot | OK {"description":"Served by the fallback."} | cat=- | main n=1 [+0:429] gaps=[] | fallback n=1 first at +4 | wall=107ms
+S3fF openai_compatible oneshot | OK {"description":"Served by the fallback."} | cat=- | main n=1 [+0:429] gaps=[] | fallback n=1 first at +6 | wall=110ms
+S4o openai_compatible oneshot | THREW AI_APICallError: You exceeded your current quota, please check your plan and billing de | cat=RATE_LIMIT | main n=2 [+0:429, +17009:429] gaps=[17009] | wall=17114ms
+S4o openai_compatible loop | OK "{\"description\":\"Answer after the window cleare | cat=- | main n=3 [+0:429, +17003:429, +34008:200] gaps=[17003, 17005] | wall=34122ms
+S4g google_gemini oneshot | THREW AI_APICallError: You exceeded your current quota, please check your plan and billing de | cat=RATE_LIMIT | main n=2 [+0:429, +17005:429] gaps=[17005] | wall=17115ms
+S4g google_gemini loop | OK "{\"description\":\"Answer after the window cleare | cat=- | main n=3 [+0:429, +17002:429, +34009:200] gaps=[17002, 17007] | wall=34127ms
