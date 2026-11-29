@@ -1,0 +1,209 @@
+{
+ "pr": "Azure claude-ares PR 237 (title \"update\"), QA build ef7f4ca97, DeepSeek V4.1 Flash via LiteLLM BYOK",
+ "threads": [
+  {
+   "threadId": 1484,
+   "inline": false,
+   "file": null,
+   "line": null,
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n**PR title \"update\" lacks the required [qa2420-file] scope prefix**\n\n`/qa2420/MembershipBilling.cs` \u2014 The title says nothing about the change, and QA2420 requires the `[qa2420-file]` prefix followed by the module. Retitle the pull request to something like `[qa2420-file] membership billing: add monthly fee calculation`.\n\n**Also found in:**\n- `/qa2420/AverageDues.cs`\n- `/qa2420/CheckinReport.cs`\n\nKody rule violation: [QA2420 clear scoped PR title \\(file scope\\)](https://qa.web.kodus.io/settings/code-review/2007810a-9897-407b-accc-6d8498dc36bb/kody-rules/a35901c1-24c6-49e8-9e2e-d22dc527e162?teamId=1da33d1a-4549-4f9b-9460-f1e6aa2538d0)"
+  },
+  {
+   "threadId": 1485,
+   "inline": false,
+   "file": null,
+   "line": null,
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n**PR title lacks the [qa2420] prefix and module/operation description**\n\nRename it to something like `[qa2420] Qa2420: add AverageDues, CheckinReport, and MembershipBilling calculations`.\n\nKody rule violation: [QA2420 PR title prefix](https://qa.web.kodus.io/settings/code-review/2007810a-9897-407b-accc-6d8498dc36bb/kody-rules/3286ad2a-bd19-4b78-ac57-a4864ce7440f?teamId=1da33d1a-4549-4f9b-9460-f1e6aa2538d0)"
+  },
+  {
+   "threadId": 1486,
+   "inline": true,
+   "file": "/qa2420/AverageDues.cs",
+   "line": 12,
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**PerMember divides by zero when members is empty**\n\nDecimal division by zero throws `DivideByZeroException`, so a month with no active members crashes the caller instead of returning 0. Return 0m when `members.Count` is zero."
+  },
+  {
+   "threadId": 1487,
+   "inline": true,
+   "file": "/qa2420/MembershipBilling.cs",
+   "line": 36,
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Console.WriteLine used for logging instead of ILogger**\n\nConsole output bypasses logging configuration, levels, and sinks, so the fee trace is lost in production and can't be correlated. Accept an `ILogger` on `ComputeMonthlyFee` and log with structured parameters.\n\n**Also found in:**\n- `/qa2420/CheckinReport.cs:17-17`\n\nKody rule violation: [QA2420 no console logging](https://qa.web.kodus.io/settings/code-review/2007810a-9897-407b-accc-6d8498dc36bb/kody-rules/6286c5d4-ae00-4b71-aa53-16d7d151e564?teamId=1da33d1a-4549-4f9b-9460-f1e6aa2538d0)"
+  },
+  {
+   "threadId": 1488,
+   "inline": true,
+   "file": "/qa2420/MembershipBilling.cs",
+   "line": 37,
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**Monetary rounding uses banker's rounding instead of away-from-zero**\n\nThe default `MidpointRounding.ToEven` rounds half-cent amounts like 10.125 down to 10.12, under-charging by a cent. Pass `MidpointRounding.AwayFromZero` to `Math.Round`."
+  }
+ ],
+ "mongo": {
+  "number": 237,
+  "prLevel": [
+   {
+    "id": "3812ba02-c0db-4f69-86a2-2db655b84009",
+    "label": "kody_rules",
+    "rules": [
+     "a35901c1-24c6-49e8-9e2e-d22dc527e162"
+    ],
+    "commentId": 1484,
+    "relevantFile": "/qa2420/MembershipBilling.cs",
+    "repeatClaim": "The pull request title is just \"update\", which says nothing about what the change does. Rule QA2420 requires the title to start with the `[qa2420-file]` prefix followed by the module being changed. HOW: retitle the pull request to something like `[qa2420-file] membership billing: add monthly fee calculation`.",
+    "repeatClaims": [
+     {
+      "file": "/qa2420/AverageDues.cs",
+      "claim": "The PR title is `update`, which is not scoped: it lacks the required `[qa2420-file]` prefix and the name of the module it changes. Rename the pull request to something like `[qa2420-file] qa2420: add average dues calculation` so reviewers can tell at a glance which area of the codebase is touched."
+     },
+     {
+      "file": "/qa2420/CheckinReport.cs",
+      "claim": "The PR title is `update`, which does not follow the required format. Retitle the pull request to start with the file scope tag and name the module being changed, for example `[qa2420-file] qa2420: add check-in report summarizer`."
+     },
+     {
+      "file": "/qa2420/MembershipBilling.cs",
+      "claim": "The pull request title is just \"update\", which says nothing about what the change does. Rule QA2420 requires the title to start with the `[qa2420-file]` prefix followed by the module being changed. HOW: retitle the pull request to something like `[qa2420-file] membership billing: add monthly fee calculation`."
+     }
+    ],
+    "deliveryStatus": "sent"
+   },
+   {
+    "id": "5eb277db-f834-4314-91b7-c81e93b1b878",
+    "label": "kody_rules",
+    "rules": [
+     "3286ad2a-bd19-4b78-ac57-a4864ce7440f"
+    ],
+    "commentId": 1485,
+    "repeatClaim": "The PR title is \"update\", which does not start with the required `[qa2420]` prefix and does not name the module or the operation it changes. Rename the title to something like `[qa2420] Qa2420: add AverageDues, CheckinReport, and MembershipBilling calculations`.",
+    "deliveryStatus": "sent"
+   }
+  ],
+  "inline": [
+   {
+    "file": "/qa2420/AverageDues.cs",
+    "id": "69710c24-267f-4275-81e1-864b5a9bb459",
+    "label": "bug",
+    "start": 12,
+    "commentId": 1486,
+    "deliveryStatus": "sent"
+   },
+   {
+    "file": "/qa2420/MembershipBilling.cs",
+    "id": "a651d5fe-1835-481a-92dd-8c8e9fb8ea06",
+    "label": "kody_rules",
+    "rules": [
+     "6286c5d4-ae00-4b71-aa53-16d7d151e564"
+    ],
+    "start": 36,
+    "commentId": 1487,
+    "deliveryStatus": "sent"
+   },
+   {
+    "file": "/qa2420/MembershipBilling.cs",
+    "id": "b344d565-ccea-4458-93b0-b688dd856537",
+    "label": "bug",
+    "start": 37,
+    "commentId": 1488,
+    "deliveryStatus": "sent"
+   }
+  ]
+ },
+ "evidenceVerdictCallsForPR237": [
+  {
+   "ts": "2026-11-29T19:27:55.581Z",
+   "ruleId": "a35901c1-24c6-49e8-9e2e-d22dc527e162"
+  },
+  {
+   "ts": "2026-11-29T19:27:56.333Z",
+   "ruleId": "6286c5d4-ae00-4b71-aa53-16d7d151e564"
+  },
+  {
+   "ts": "2026-11-29T19:27:58.231Z",
+   "ruleId": "a35901c1-24c6-49e8-9e2e-d22dc527e162"
+  },
+  {
+   "ts": "2026-11-29T19:27:59.376Z",
+   "ruleId": "a35901c1-24c6-49e8-9e2e-d22dc527e162"
+  },
+  {
+   "ts": "2026-11-29T19:28:05.625Z",
+   "ruleId": "6286c5d4-ae00-4b71-aa53-16d7d151e564"
+  },
+  {
+   "ts": "2026-11-29T19:28:21.122Z",
+   "ruleId": "3286ad2a-bd19-4b78-ac57-a4864ce7440f"
+  }
+ ],
+ "withheldLogsForOrg_19:27-19:30Z": [],
+ "rules": [
+  {
+   "uuid": "a35901c1-24c6-49e8-9e2e-d22dc527e162",
+   "title": "QA2420 clear scoped PR title (file scope)",
+   "scope": "file",
+   "detector": null,
+   "compileAttempt": {
+    "sourceHash": "2c93a413dbd568ce759fe7a1c9029bc1e462a0c5d6c2e3c53f03fac42ff149f1",
+    "attemptedAt": "2026-11-29T19:25:52.320Z",
+    "outcome": "declined",
+    "declineReason": "not-mechanical",
+    "model": "byok"
+   },
+   "contextNeed": {
+    "need": "diff-only",
+    "sourceHash": "aad04fbaab2d73c2b3d0924e050d5c3c32ceb26eeb66f3151cfb388fb1d60166",
+    "source": "compiler",
+    "inferredAt": "2026-11-29T19:25:52.315Z",
+    "model": "byok"
+   },
+   "fileScope": null
+  },
+  {
+   "uuid": "3286ad2a-bd19-4b78-ac57-a4864ce7440f",
+   "title": "QA2420 PR title prefix",
+   "scope": "pull-request",
+   "detector": null,
+   "compileAttempt": {
+    "sourceHash": "2cf8490a496e96d6d4eebcd1e53acab812ce9d24c2df08aa1e3be60adf59f059",
+    "attemptedAt": "2026-11-29T19:25:53.066Z",
+    "outcome": "declined",
+    "declineReason": "not-mechanical",
+    "model": "byok"
+   },
+   "contextNeed": {
+    "need": "diff-only",
+    "sourceHash": "272730a736537d3076de63e6d6508446fc5e09f1fa95b1cc81a22dce905a2cc4",
+    "source": "compiler",
+    "inferredAt": "2026-11-29T19:25:53.060Z",
+    "model": "byok"
+   },
+   "fileScope": null
+  },
+  {
+   "uuid": "6286c5d4-ae00-4b71-aa53-16d7d151e564",
+   "title": "QA2420 no console logging",
+   "scope": "file",
+   "detector": null,
+   "compileAttempt": {
+    "sourceHash": "c9bfc593ea5af0125db395a1e1f2baed1594088df7dd18ddf4cc6eaf72d9bf55",
+    "attemptedAt": "2026-11-29T19:25:53.873Z",
+    "outcome": "declined",
+    "declineReason": "no-usable-examples",
+    "model": "byok"
+   },
+   "contextNeed": {
+    "need": "diff-only",
+    "sourceHash": "c88b0f161a5d25527bb0037992615ec9e642cb4436e131f86936d4f673d4bae6",
+    "source": "compiler",
+    "inferredAt": "2026-11-29T19:25:53.866Z",
+    "model": "byok"
+   },
+   "fileScope": {
+    "extensions": [
+     ".cs"
+    ],
+    "sourceHash": "56a53d86c04c1d9af8ad36b632feb6c9decfd74ae73a9ea2eea1766ceeace455",
+    "source": "compiler",
+    "inferredAt": "2026-11-29T19:25:53.867Z",
+    "model": "byok"
+   }
+  }
+ ]
+}
