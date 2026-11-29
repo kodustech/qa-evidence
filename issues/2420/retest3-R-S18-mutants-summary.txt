@@ -1,0 +1,30 @@
+--- 1 cli-title (S11)
+[('src/index.ts', '<PR title="CLI Review">', True), (None, '<PR title="CLI Review">', True)]
+--- 2-metadataAllowed (S1/S2b)
+mut-2-metadataAllowed S1 lined title (line 1), judge PR title:0                  | verdictCalls 1 | sugg [] | withheld [('unsupported_citation', 1)]
+mut-2-metadataAllowed S1 lined title (line 33, issue shape), judge PR title:0    | verdictCalls 1 | sugg [] | withheld [('unsupported_citation', 33)]
+mut-2-metadataAllowed S2b code rule lined 17, judge cites PR description:0       | verdictCalls 1 | sugg [] | withheld [('unsupported_citation', 17)]
+--- 3-verdict-verified (S1/S2b)
+mut-3-verdict-verified S1 lined title (line 1), judge PR title:0                  | verdictCalls 1 | sugg [('CheckinReport.cs', 1, 1, True, None)] | withheld []
+mut-3-verdict-verified S1 lined title (line 33, issue shape), judge PR title:0    | verdictCalls 1 | sugg [('CheckinReport.cs', 33, 33, True, None)] | withheld []
+mut-3-verdict-verified S2b code rule lined 17, judge cites PR description:0       | verdictCalls 1 | sugg [('CheckinReport.cs', 17, 17, True, None)] | withheld []
+--- 4-provider-branch (S1/S2b)
+mut-4-provider-branch S1 lined title (line 1), judge PR title:0                  | verdictCalls 1 | sugg [] | withheld [('verified_pr_metadata', 1)]
+mut-4-provider-branch S1 lined title (line 33, issue shape), judge PR title:0    | verdictCalls 1 | sugg [] | withheld [('verified_pr_metadata', 33)]
+mut-4-provider-branch S2b code rule lined 17, judge cites PR description:0       | verdictCalls 1 | sugg [] | withheld [('verified_pr_metadata', 17)]
+--- 5-lineLessClaims-only-claims (S5/S9a)
+S5 records with same-claim kept: 21 of 23
+["S9a short lined finding re-emitted, stored text = claim + rule link              failed ['withheld'] exp ['withheld']"]
+--- 6-rule-link-strip (S5/S9a)
+S5 records with same-claim kept: 0 of 23
+["S9a short lined finding re-emitted, stored text = claim + rule link              failed ['kept'] exp ['withheld']"]
+--- 7 stage-relevantFile (S10)
+h2-mut-7-stage-relevantFile-legacy-azure.json [('T', False), ('D', True), ('E', True)]
+h2-mut-7-stage-relevantFile-legacy-bitbucket.json [('T', False), ('D', True), ('E', True)]
+h2-mut-7-stage-relevantFile-new-file-azure.json [('T', False), ('D', True), ('E', True)]
+h2-mut-7-stage-relevantFile-new-file-bitbucket.json [('T', False), ('D', True), ('E', True)]
+--- 8 azure-threadId (S7)
+azure S7 PR-level thread 1474 [1] [None] exp sug-E
+azure S7 inline thread 1476 [1] [None] exp sug-B
+azure S8 legacy PR-level record comment.id=1 ( [1] ['sug-E-legacy'] exp None
+azure S8 payload without thread link [] [] exp None
