@@ -113,6 +113,8 @@ async function readIn(id: string, p: string) {
     return fs.readFileSync(real, 'utf8');
 }
 e2b.Sandbox.connect = async (id: string) => {
+    // CONNECT_DELAY_MS: E2B connect latency; lets the abandoned attempt's late release land before the joiner re-reads the lease
+    if (process.env.CONNECT_DELAY_MS) await sleep(Number(process.env.CONNECT_DELAY_MS));
     note('e2b.connect', { id, state: e2bState.get(id) });
     if (e2bState.get(id) !== 'running') throw goneErr(id);
     return {
