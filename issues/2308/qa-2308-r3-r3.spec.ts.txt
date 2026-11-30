@@ -1,0 +1,169 @@
+// QA #2308 r3 (PR #2811): real save use case / compiler service / backfill on a throwaway Mongo; only LLM.run scripted.
+import { buildStack, dtoOf, newDto, proj, writeOut, VERSION } from './stack';
+import { CliKodyRulesController } from '../apps/api/src/controllers/cli/cli-kody-rules.controller';
+import { BackfillRuleDetectorsUseCase } from '@libs/kodyRules/application/use-cases/backfill-rule-detectors.use-case';
+jest.setTimeout(300000);
+const calls = (s: any) => s.ledger.llm.length;
+const lastLine = (u: string) => String(u || '').trim().split('\n').slice(-1)[0];
+const capture = (s: any) => {
+    const logs: any[] = [];
+    for (const target of [s.compiler, s.useCase]) {
+        const lg = (target as any).logger;
+        for (const lvl of ['log', 'warn', 'error', 'debug', 'verbose']) lg[lvl] = (a: any) => logs.push({ level: lvl, src: target.constructor.name, message: a?.message, metadata: a?.metadata, error: a?.error ? String(a.error?.message ?? a.error) : undefined });
+    }
+    return logs;
+};
+const cli = (s: any, org: string) => { const c = new CliKodyRulesController({ validateKey: async () => ({ team: { uuid: 'team-1' }, organization: { uuid: org } }) } as any, s.useCase as any, {} as any); (c as any).ensureKodyRulesCapability = () => undefined; return c; };
+const view = (r: any) => r && ({ detector: r.detector?.pattern ?? null, outcome: r.compileAttempt?.outcome, declineReason: r.compileAttempt?.declineReason, cosmeticSource: r.compileAttempt?.cosmeticSource, model: r.compileAttempt?.model, attemptedAt: r.compileAttempt?.attemptedAt, contextNeed: r.contextNeed?.need ?? null, current: proj(r).caCurrent });
+const TEMPLATE = (pattern: string, ext: string[] = []) => ({ mechanical: true, pattern, ...(ext.length ? { extensions: ext } : {}), contextNeed: 'diff-only', reason: 'template answer' });
+const strip = (r: any) => { const { compileAttempt, contextNeed, detector, fileScope, _id, createdAt, updatedAt, ...p } = r; return p; };
+
+const S1 = [
+    { title: 'Team style rule 1', rule: 'Do not use semicolons at the end of lines in Ruby.', examples: [{ snippet: 'puts "hello";', isCorrect: false }, { snippet: 'puts "hello"', isCorrect: true }], out: TEMPLATE(';\\s*$', ['.rb']) },
+    { title: 'Team style rule 2', rule: 'Prefer double quotes in JSX attribute values', examples: [{ snippet: "<a href='x'>", isCorrect: false }, { snippet: '<a href="x">', isCorrect: true }], out: TEMPLATE("=\\s*'", ['.tsx', '.jsx']) },
+    { title: 'Team style rule 3', rule: 'Leave exactly one blank line between methods.', examples: [{ snippet: 'def a\nend\n\n\ndef b\nend', isCorrect: false }, { snippet: 'def a\nend\n\ndef b\nend', isCorrect: true }], out: TEMPLATE('^\\s*$') },
+];
+const S2 = [
+    { title: 'Team rule A', rule: 'Keep lines under 120 characters.', pattern: '.{121,}', examples: [{ snippet: 'const s = "' + 'x'.repeat(125) + '";', isCorrect: false }, { snippet: 'const s = "x";', isCorrect: true }] },
+    { title: 'Team rule B', rule: 'Always use trailing commas in multiline object literals.', pattern: '^\\s*\\w+:\\s*[^,]+$', examples: [{ snippet: 'const o = {\n  a: 1\n};', isCorrect: false }, { snippet: 'const o = {\n  a: 1,\n};', isCorrect: true }] },
+    { title: 'Team rule C', rule: 'Opening braces go on the same line as the declaration.', pattern: '^\\s*\\{\\s*$', examples: [{ snippet: 'function f()\n{\n}', isCorrect: false }, { snippet: 'function f() {\n}', isCorrect: true }] },
+    { title: 'Team rule D', rule: 'Code must be indented with two spaces, never tabs.', pattern: '^\\t', examples: [{ snippet: '\treturn 1;', isCorrect: false }, { snippet: '  return 1;', isCorrect: true }] },
+];
+const MODES: Record<string, (p: string) => any> = {
+    a_template: (p) => TEMPLATE(p),
+    b_cosmeticTrue: (p) => ({ ...TEMPLATE(p), cosmetic: true }),
+    c_cosmeticFalse: (p) => ({ ...TEMPLATE(p), cosmetic: false }),
+};
+
+describe(`qa2308 r3 (${VERSION})`, () => {
+    it('S1 + S2 + S4 + S14 + S16', async () => {
+        const s = await buildStack('qa2308r3_main'); const ORG = 'org-qa2308r3'; const out: any = { S1: [], S2: [], S4: [], S16: [], S14: null };
+        const saved: { label: string; uuid: string; out: any }[] = [];
+        for (const c of S1) {
+            s.setScript(() => c.out); const c0 = calls(s);
+            const r: any = await s.save(ORG, newDto(c.title, c.rule, c.examples)); await s.settle();
+            const got = await s.getRule(ORG, r.uuid);
+            out.S1.push({ rule: c.rule, modelCalls: calls(s) - c0, prompts: s.ledger.llm.slice(c0).map((x: any) => lastLine(x.userPrompt)), ...view(got) });
+            saved.push({ label: 'S1 ' + c.title, uuid: r.uuid, out: c.out });
+        }
+        for (const c of S2) for (const [mode, fn] of Object.entries(MODES)) {
+            const o = fn(c.pattern); s.setScript(() => o); const c0 = calls(s);
+            const r: any = await s.save(ORG, newDto(c.title + ' ' + mode, c.rule, (c as any).examples)); await s.settle();
+            const got = await s.getRule(ORG, r.uuid);
+            out.S2.push({ rule: c.rule, mode, modelCalls: calls(s) - c0, promptLastLine: s.ledger.llm.slice(c0).map((x: any) => lastLine(x.userPrompt)), ...view(got) });
+            saved.push({ label: `S2 ${c.title} ${mode}`, uuid: r.uuid, out: o });
+        }
+        // S4: unchanged saves etc. on every outcome; script keeps answering like its compile did
+        const c = cli(s, ORG);
+        for (const sv of saved) {
+            s.setScript(() => sv.out);
+            const before = view(await s.getRule(ORG, sv.uuid)); const steps: any = {};
+            for (let i = 1; i <= 3; i++) { const c0 = calls(s); await s.save(ORG, dtoOf(strip(await s.getRule(ORG, sv.uuid)))); await s.settle(); steps['unchanged' + i] = calls(s) - c0; }
+            { const c0 = calls(s); await s.save(ORG, dtoOf(strip(await s.getRule(ORG, sv.uuid)), { severity: 'high' })); await s.settle(); steps.severity = calls(s) - c0; }
+            { const c0 = calls(s); const r = await s.getRule(ORG, sv.uuid); await c.updateKodyRule({ rule: r.rule, repositoryId: 'global' } as any, sv.uuid, 'kodus_x'); await s.settle(); steps.cliPatchNoExamples = calls(s) - c0; }
+            const after = view(await s.getRule(ORG, sv.uuid));
+            out.S4.push({ label: sv.label, steps, attemptedAtUnchanged: before.attemptedAt?.toString() === after.attemptedAt?.toString(), before, after });
+        }
+        const backfill = new BackfillRuleDetectorsUseCase(s.service as any, s.compiler as any);
+        { const c0 = calls(s); const bf = await backfill.execute({ organizationId: ORG, teamId: 'team-1' }, { onlyMissing: true }); await s.settle(); out.S4sweep = { calls: calls(s) - c0, total: bf.total, processed: bf.processed, skipped: bf.skipped, alreadyDecided: bf.alreadyDecided }; }
+        // S16 pt-BR
+        { const o = TEMPLATE(';\\s*$', ['.rb']); s.setScript(() => o); const c0 = calls(s); const r: any = await s.save(ORG, newDto('Regra de estilo', 'Não use ponto e vírgula no fim das linhas em Ruby.', [{ snippet: 'puts "oi";', isCorrect: false }, { snippet: 'puts "oi"', isCorrect: true }])); await s.settle(); out.S16.push({ modelCalls: calls(s) - c0, promptLastLine: lastLine(s.ledger.llm[c0]?.userPrompt), ...view(await s.getRule(ORG, r.uuid)) }); }
+        // S14 managed default (resolveTaskSlot -> undefined), S2(c) shape
+        { (s.compiler as any).permissionValidationService.resolveTaskSlot = async () => undefined; const o = MODES.c_cosmeticFalse('.{121,}'); s.setScript(() => o); const c0 = calls(s); const r: any = await s.save(ORG, newDto('Team rule A managed', 'Keep lines under 120 characters.', S2[0].examples)); await s.settle(); out.S14 = { modelCalls: calls(s) - c0, promptLastLine: lastLine(s.ledger.llm[c0]?.userPrompt), byokConfigPassed: s.ledger.llm[c0]?.byok ?? 'n/a', ...view(await s.getRule(ORG, r.uuid)) }; }
+        writeOut('main', out); console.log(JSON.stringify({ S1: out.S1.map((x: any) => [x.modelCalls, x.outcome, x.declineReason, x.cosmeticSource, x.detector]), S2: out.S2.map((x: any) => [x.mode, x.modelCalls, x.outcome, x.declineReason, x.cosmeticSource, x.detector]), S4: out.S4.map((x: any) => [x.label, x.steps, x.attemptedAtUnchanged]), S4sweep: out.S4sweep, S16: out.S16, S14: out.S14 }));
+        await s.close();
+    });
+
+    it('S5 legacy armed recheck via sweep', async () => {
+        const s = await buildStack('qa2308r3_s5'); const ORG = 'org-qa2308r3-s5'; const out: any = {};
+        s.setScript(() => ({ mechanical: true, pattern: 'console\\.log\\s*\\(', cosmetic: false, contextNeed: 'diff-only', reason: 'seed' }));
+        const seed = [
+            { k: 'a', title: 'Logger rule', rule: 'Do not call console.log; it breaks the indentation of the log viewer. Use the injected logger.', pattern: 'console\\.log\\s*\\(', examples: [{ snippet: 'console.log(user);', isCorrect: false }, { snippet: 'this.logger.info(user);', isCorrect: true }] },
+            { k: 'b', title: 'Width rule', rule: 'Keep lines under 120 characters.', pattern: '.{121,}', examples: S2[0].examples },
+            { k: 'c', title: 'Indentation-safe logging', rule: 'Do not call console.log; use the injected logger.', pattern: 'console\\.log\\s*\\(', examples: [{ snippet: 'console.log(user);', isCorrect: false }, { snippet: 'this.logger.info(user);', isCorrect: true }] },
+            { k: 'd', title: 'Logger rule 2', rule: 'Do not call console.debug; it breaks the indentation of the log viewer.', pattern: 'console\\.debug\\s*\\(', examples: [{ snippet: 'console.debug(user);', isCorrect: false }, { snippet: 'this.logger.debug(user);', isCorrect: true }] },
+        ];
+        const U: Record<string, string> = {};
+        for (const x of seed) { s.setScript(() => ({ mechanical: true, pattern: x.pattern, cosmetic: false, contextNeed: 'diff-only', reason: 'seed' })); const r: any = await s.save(ORG, newDto(x.title, x.rule, (x as any).examples)); await s.settle(); U[x.k] = r.uuid; }
+        // forge the pre-#2811 state: detector armed, current compiled attempt, no cosmeticSource
+        for (const x of seed) await s.model.updateOne({ organizationId: ORG, 'rules.uuid': U[x.k] }, { $set: { 'rules.$.detector': { pattern: x.pattern, reason: 'legacy', compiledAt: new Date(), compilerVersion: 1 }, 'rules.$.compileAttempt.outcome': 'compiled' }, $unset: { 'rules.$.compileAttempt.cosmeticSource': 1, 'rules.$.compileAttempt.declineReason': 1 } });
+        out.seeded = Object.fromEntries(await Promise.all(seed.map(async (x) => [x.k, view(await s.getRule(ORG, U[x.k]))])));
+        const answers: Record<string, any> = { a: { mechanical: true, pattern: 'console\\.log\\s*\\(', cosmetic: false, contextNeed: 'diff-only', reason: 'r' }, b: { mechanical: true, pattern: '.{121,}', cosmetic: true, contextNeed: 'diff-only', reason: 'r' }, c: { mechanical: true, pattern: 'console\\.log\\s*\\(', cosmetic: false, contextNeed: 'diff-only', reason: 'r' }, d: TEMPLATE('console\\.debug\\s*\\(') };
+        s.setScript((user: string) => { for (const x of seed) if (user.includes(x.rule)) return answers[x.k]; return TEMPLATE('x'); });
+        const backfill = new BackfillRuleDetectorsUseCase(s.service as any, s.compiler as any);
+        const sweep = async (name: string) => { const c0 = calls(s); const bf = await backfill.execute({ organizationId: ORG, teamId: 'team-1' }, { onlyMissing: true }); await s.settle(); out[name] = { calls: calls(s) - c0, perRule: Object.fromEntries(seed.map((x) => [x.k, s.ledger.llm.slice(c0).filter((l: any) => l.userPrompt.includes(x.rule)).length])), prompts: s.ledger.llm.slice(c0).map((l: any) => lastLine(l.userPrompt)), result: { processed: bf.processed, skipped: bf.skipped, alreadyDecided: bf.alreadyDecided, compiled: bf.compiled, declined: bf.declined, disabledCosmetic: bf.disabledCosmetic }, state: Object.fromEntries(await Promise.all(seed.map(async (x) => [x.k, view(await s.getRule(ORG, U[x.k]))]))) }; };
+        await sweep('sweep1'); await sweep('sweep2');
+        for (const k of ['a', 'c']) { const c0 = calls(s); await s.save(ORG, dtoOf(strip(await s.getRule(ORG, U[k])), { title: 'Renamed ' + k })); await s.settle(); out['rename_' + k] = calls(s) - c0; }
+        await sweep('sweep3');
+        writeOut('S5', out); console.log(JSON.stringify({ s1: [out.sweep1.calls, out.sweep1.perRule, out.sweep1.result], s2: out.sweep2.calls, ra: out.rename_a, rc: out.rename_c, s3: out.sweep3.calls, st: out.sweep1.state }));
+        await s.close();
+    });
+
+    it('S8 substantive rules that mention formatting', async () => {
+        const s = await buildStack('qa2308r3_s8'); const ORG = 'org-qa2308r3-s8'; const out: any[] = [];
+        const rows = [
+            { rule: 'Never build SQL by wrapping user input in single quotes; use bind parameters.', pattern: "'\"\\s*\\+", examples: [{ snippet: `db.query("SELECT * FROM t WHERE n = '" + name + "'")`, isCorrect: false }, { snippet: 'db.query("SELECT * FROM t WHERE n = $1", [name])', isCorrect: true }] },
+            { rule: 'Do not chain shell commands with semicolons in exec(); pass an argument array.', pattern: 'exec\\("[^"]*;', examples: [{ snippet: 'exec("cd /tmp; rm -rf x")', isCorrect: false }, { snippet: 'execFile("rm", ["-rf", "x"])', isCorrect: true }] },
+            { rule: 'Do not call console.log; it breaks the indentation of the log viewer. Use the injected logger.', pattern: 'console\\.log\\s*\\(', examples: [{ snippet: 'console.log(user);', isCorrect: false }, { snippet: 'this.logger.info(user);', isCorrect: true }] },
+        ];
+        for (const r of rows) for (const mode of ['a_template', 'c_cosmeticFalse']) {
+            const o = MODES[mode](r.pattern); s.setScript(() => o); const c0 = calls(s);
+            const x: any = await s.save(ORG, newDto('Team rule ' + mode, r.rule, (r as any).examples)); await s.settle();
+            out.push({ rule: r.rule, mode, modelCalls: calls(s) - c0, promptLastLine: lastLine(s.ledger.llm[c0]?.userPrompt), ...view(await s.getRule(ORG, x.uuid)) });
+        }
+        writeOut('S8', out); console.log(JSON.stringify(out.map((x) => [x.rule.slice(0, 30), x.mode, x.modelCalls, x.outcome, x.declineReason, x.cosmeticSource, x.detector])));
+        await s.close();
+    });
+
+    it('S10 discarded write logs a line', async () => {
+        const s = await buildStack('qa2308r3_s10'); const ORG = 'org-qa2308r3-s10'; const logs = capture(s); const out: any = {};
+        let release: () => void = () => undefined; let hold = false;
+        s.setScript(async (user: string) => { if (hold && user.includes('Variant B')) await new Promise<void>((r) => (release = r)); return { mechanical: true, pattern: user.includes('Variant C') ? 'console\\.log\\(' : '\\bconsole\\.log\\s*\\(', cosmetic: false, contextNeed: 'diff-only', reason: 'r' }; });
+        const r: any = await s.save(ORG, newDto('Logger rule', 'Do not call console.log in qa2308 files; use the injected logger. Variant A.', [{ snippet: 'console.log(user);', isCorrect: false }, { snippet: 'this.logger.info(user);', isCorrect: true }])); await s.settle();
+        hold = true; const c0 = calls(s);
+        await s.save(ORG, dtoOf(strip(await s.getRule(ORG, r.uuid)), { rule: 'Do not call console.log in qa2308 files; use the injected logger. Variant B.' }));
+        for (let i = 0; i < 100 && s.ledger.llm.length === c0; i++) await new Promise((x) => setTimeout(x, 20));
+        hold = false;
+        await s.save(ORG, dtoOf(strip(await s.getRule(ORG, r.uuid)), { rule: 'Do not call console.log in qa2308 files; use the injected logger. Variant C.' }));
+        await new Promise((x) => setTimeout(x, 300)); release(); await s.settle(); await new Promise((x) => setTimeout(x, 300));
+        const got = await s.getRule(ORG, r.uuid);
+        out.calls = calls(s) - c0; out.final = { rule: got.rule.slice(-12), ...view(got) };
+        out.compilerLogs = logs.filter((l) => l.src === 'KodyRuleDetectorCompilerService');
+        out.discarded = out.compilerLogs.filter((l: any) => /^Discarded T0 detector/.test(l.message || ''));
+        writeOut('S10', out); console.log(JSON.stringify({ calls: out.calls, final: out.final, discarded: out.discarded, compiled: out.compilerLogs.map((l: any) => l.message) }));
+        await s.close();
+    });
+
+    it('S11 error summary in logs', async () => {
+        const s = await buildStack('qa2308r3_s11'); const ORG = 'org-qa2308r3-s11'; const logs = capture(s); const out: any = {};
+        const RULE = 'Never forward the guardian phone number QA2308-SECRET-RULE-TEXT to the SMS vendor.';
+        class RuleTextError extends Error { code = RULE; }
+        class MongoServerError extends Error { code = 11000; }
+        const errs: Record<string, () => Error> = {
+            a_mongo11000: () => new MongoServerError('E11000 duplicate key ' + RULE),
+            b_errorWithText: () => new Error('failed for ' + RULE),
+            c_customCode: () => new RuleTextError('x ' + RULE),
+            d_econnreset: () => Object.assign(new Error('socket hang up ' + RULE), { code: 'ECONNRESET' }),
+        };
+        const orig = s.service.createOrUpdate.bind(s.service);
+        for (const [k, mk] of Object.entries(errs)) {
+            (s.service as any).createOrUpdate = async () => { throw mk(); };
+            const l0 = logs.length; let thrown = null; try { await s.save(ORG, newDto('Team rule', RULE)); } catch (e: any) { thrown = e.constructor.name; }
+            out[k] = { thrown, logs: logs.slice(l0).filter((l) => l.level === 'error') };
+        }
+        (s.service as any).createOrUpdate = orig;
+        // background compile rejects
+        const origCompile = (s.compiler as any).compileAndSave;
+        (s.compiler as any).compileAndSave = async () => { throw Object.assign(new Error('compile blew up ' + RULE), { code: 'ETIMEDOUT' }); };
+        { const l0 = logs.length; await s.save(ORG, newDto('Team rule bg', RULE)); await new Promise((x) => setTimeout(x, 200)); out.e_backgroundCompile = logs.slice(l0).filter((l) => l.level === 'error'); }
+        (s.compiler as any).compileAndSave = origCompile;
+        // normal save, declined compile: no ERROR
+        s.setScript(() => ({ mechanical: false, cosmetic: false, contextNeed: 'diff-only', reason: 'semantic' }));
+        { const l0 = logs.length; await s.save(ORG, newDto('Team rule ok', 'Grade export must include the campus id.')); await s.settle(); out.f_normalDeclined = { errors: logs.slice(l0).filter((l) => l.level === 'error'), all: logs.slice(l0).map((l) => l.level + ':' + l.message) }; }
+        // MCP scheduler path
+        { (s.compiler as any).compileAndSave = async () => { throw new TypeError('bad ' + RULE); }; const rr = (await s.getRules(ORG)).find((x: any) => x.title === 'Team rule ok'); const l0 = logs.length; await s.useCase.scheduleDetectorCompile(ORG, rr.uuid, 'team-1'); out.g_scheduler = logs.slice(l0).filter((l) => l.level === 'error'); (s.compiler as any).compileAndSave = origCompile; }
+        out.ruleTextLeaked = JSON.stringify([out.a_mongo11000, out.b_errorWithText, out.c_customCode, out.d_econnreset, out.e_backgroundCompile, out.g_scheduler]).includes('QA2308-SECRET');
+        writeOut('S11', out); console.log(JSON.stringify(out));
+        await s.close();
+    });
+});
