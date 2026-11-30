@@ -1,0 +1,296 @@
+{
+ "t0": "2026-11-30T13:35:52Z",
+ "before": {
+  "L1a": {
+   "uuid": "2b1c06b9-4c52-452d-8062-d154dd8ed6dc",
+   "title": "qa2308r3 style A",
+   "severity": "medium",
+   "status": "active",
+   "rule": "Keep lines under 120 characters.",
+   "examples": 2,
+   "exampleKeys": [
+    [
+     "snippet",
+     "isCorrect"
+    ],
+    [
+     "snippet",
+     "isCorrect"
+    ]
+   ],
+   "detector": null,
+   "attempt": {
+    "attemptedAt": "2026-11-30T13:33:18.753Z",
+    "outcome": "declined",
+    "declineReason": "cosmetic",
+    "cosmeticSource": "model",
+    "model": "byok"
+   },
+   "attemptCurrent": true,
+   "contextNeed": {
+    "need": "diff-only",
+    "source": "compiler",
+    "inferredAt": "2026-11-30T13:33:18.745Z"
+   },
+   "contextCurrent": true,
+   "fileScope": null,
+   "updatedAt": "2026-11-30T13:35:45.838Z"
+  },
+  "L1b": {
+   "uuid": "f85d00fc-73fc-4b0e-aabe-b0c2aff5cb6e",
+   "title": "qa2308r3 style B",
+   "severity": "medium",
+   "status": "active",
+   "rule": "Do not use semicolons at the end of lines in Ruby.",
+   "examples": 2,
+   "exampleKeys": [
+    [
+     "snippet",
+     "isCorrect"
+    ],
+    [
+     "snippet",
+     "isCorrect"
+    ]
+   ],
+   "detector": null,
+   "attempt": {
+    "attemptedAt": "2026-11-30T13:33:19.867Z",
+    "outcome": "declined",
+    "declineReason": "cosmetic",
+    "cosmeticSource": "gate",
+    "model": "byok"
+   },
+   "attemptCurrent": true,
+   "contextNeed": {
+    "need": "diff-only",
+    "source": "compiler",
+    "inferredAt": "2026-11-30T13:33:19.851Z"
+   },
+   "contextCurrent": true,
+   "fileScope": [
+    ".rb",
+    ".rake",
+    ".gemspec",
+    ".erb",
+    ".ru",
+    ".jbuilder",
+    ".rabl",
+    ".podspec"
+   ],
+   "updatedAt": "2026-11-30T13:33:19.867Z"
+  },
+  "L1c": {
+   "uuid": "f809c7d8-d241-47d3-9b36-707d4166ca68",
+   "title": "qa2308r3 logger",
+   "severity": "medium",
+   "status": "active",
+   "rule": " the indentation of the log viewer. Use the injected logger.",
+   "examples": 2,
+   "exampleKeys": [
+    [
+     "snippet",
+     "isCorrect"
+    ],
+    [
+     "snippet",
+     "isCorrect"
+    ]
+   ],
+   "detector": "\\bconsole\\s*\\.\\s*log\\s*\\(",
+   "attempt": {
+    "attemptedAt": "2026-11-30T13:33:22.420Z",
+    "outcome": "compiled",
+    "declineReason": null,
+    "cosmeticSource": "model",
+    "model": "byok"
+   },
+   "attemptCurrent": true,
+   "contextNeed": {
+    "need": "diff-only",
+    "source": "compiler",
+    "inferredAt": "2026-11-30T13:33:22.407Z"
+   },
+   "contextCurrent": true,
+   "fileScope": [
+    ".js",
+    ".jsx",
+    ".ts",
+    ".tsx",
+    ".mjs",
+    ".cjs",
+    ".mts",
+    ".cts",
+    ".vue",
+    ".svelte"
+   ],
+   "updatedAt": "2026-11-30T13:33:22.420Z"
+  }
+ },
+ "saves": [
+  {
+   "k": "L1a",
+   "ov": "{}",
+   "res": "{\"t\": \"2026-11-30T13:36:04Z\", \"status\": 201, \"sent\": {\"uuid\""
+  },
+  {
+   "k": "L1a",
+   "ov": "{\"severity\":\"high\"}",
+   "res": "{\"t\": \"2026-11-30T13:36:09Z\", \"status\": 201, \"sent\": {\"uuid\""
+  },
+  {
+   "k": "L1b",
+   "ov": "{}",
+   "res": "{\"t\": \"2026-11-30T13:36:14Z\", \"status\": 201, \"sent\": {\"uuid\""
+  },
+  {
+   "k": "L1b",
+   "ov": "{\"severity\":\"high\"}",
+   "res": "{\"t\": \"2026-11-30T13:36:19Z\", \"status\": 201, \"sent\": {\"uuid\""
+  },
+  {
+   "k": "L1c",
+   "ov": "{}",
+   "res": "{\"t\": \"2026-11-30T13:36:25Z\", \"status\": 201, \"sent\": {\"uuid\""
+  },
+  {
+   "k": "L1c",
+   "ov": "{\"severity\":\"high\"}",
+   "res": "{\"t\": \"2026-11-30T13:36:30Z\", \"status\": 201, \"sent\": {\"uuid\""
+  }
+ ],
+ "after": {
+  "L1a": {
+   "uuid": "2b1c06b9-4c52-452d-8062-d154dd8ed6dc",
+   "title": "qa2308r3 style A",
+   "severity": "high",
+   "status": "active",
+   "rule": "Keep lines under 120 characters.",
+   "examples": 2,
+   "exampleKeys": [
+    [
+     "snippet",
+     "isCorrect"
+    ],
+    [
+     "snippet",
+     "isCorrect"
+    ]
+   ],
+   "detector": null,
+   "attempt": {
+    "attemptedAt": "2026-11-30T13:33:18.753Z",
+    "outcome": "declined",
+    "declineReason": "cosmetic",
+    "cosmeticSource": "model",
+    "model": "byok"
+   },
+   "attemptCurrent": true,
+   "contextNeed": {
+    "need": "diff-only",
+    "source": "compiler",
+    "inferredAt": "2026-11-30T13:33:18.745Z"
+   },
+   "contextCurrent": true,
+   "fileScope": null,
+   "updatedAt": "2026-11-30T13:36:10.857Z"
+  },
+  "L1b": {
+   "uuid": "f85d00fc-73fc-4b0e-aabe-b0c2aff5cb6e",
+   "title": "qa2308r3 style B",
+   "severity": "high",
+   "status": "active",
+   "rule": "Do not use semicolons at the end of lines in Ruby.",
+   "examples": 2,
+   "exampleKeys": [
+    [
+     "snippet",
+     "isCorrect"
+    ],
+    [
+     "snippet",
+     "isCorrect"
+    ]
+   ],
+   "detector": null,
+   "attempt": {
+    "attemptedAt": "2026-11-30T13:33:19.867Z",
+    "outcome": "declined",
+    "declineReason": "cosmetic",
+    "cosmeticSource": "gate",
+    "model": "byok"
+   },
+   "attemptCurrent": true,
+   "contextNeed": {
+    "need": "diff-only",
+    "source": "compiler",
+    "inferredAt": "2026-11-30T13:33:19.851Z"
+   },
+   "contextCurrent": true,
+   "fileScope": [
+    ".rb",
+    ".rake",
+    ".gemspec",
+    ".erb",
+    ".ru",
+    ".jbuilder",
+    ".rabl",
+    ".podspec"
+   ],
+   "updatedAt": "2026-11-30T13:36:21.381Z"
+  },
+  "L1c": {
+   "uuid": "f809c7d8-d241-47d3-9b36-707d4166ca68",
+   "title": "qa2308r3 logger",
+   "severity": "high",
+   "status": "active",
+   "rule": " the indentation of the log viewer. Use the injected logger.",
+   "examples": 2,
+   "exampleKeys": [
+    [
+     "snippet",
+     "isCorrect"
+    ],
+    [
+     "snippet",
+     "isCorrect"
+    ]
+   ],
+   "detector": "\\bconsole\\s*\\.\\s*log\\s*\\(",
+   "attempt": {
+    "attemptedAt": "2026-11-30T13:33:22.420Z",
+    "outcome": "compiled",
+    "declineReason": null,
+    "cosmeticSource": "model",
+    "model": "byok"
+   },
+   "attemptCurrent": true,
+   "contextNeed": {
+    "need": "diff-only",
+    "source": "compiler",
+    "inferredAt": "2026-11-30T13:33:22.407Z"
+   },
+   "contextCurrent": true,
+   "fileScope": [
+    ".js",
+    ".jsx",
+    ".ts",
+    ".tsx",
+    ".mjs",
+    ".cjs",
+    ".mts",
+    ".cts",
+    ".vue",
+    ".svelte"
+   ],
+   "updatedAt": "2026-11-30T13:36:31.781Z"
+  }
+ },
+ "compilerLogs": [],
+ "t1": "2026-11-30T13:38:28Z",
+ "attemptedAtUnchanged": {
+  "L1a": true,
+  "L1b": true,
+  "L1c": true
+ }
+}
