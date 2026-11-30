@@ -434,9 +434,14 @@ def S1s(rev, variant='single-worker'):
 def S2s(rev, variant='single-worker'):
     """M16(c) in ONE worker at prefetch 5: the retry arrives in the same process while the abandoned create is still pending."""
     r = Run('S2s', rev, variant)
-    baseline(r); r.move_main('I')
-    changed = subprocess.run(['git', '-C', r.fixture, 'diff', '--name-only', 'F', 'I'], capture_output=True, text=True).stdout.split()
-    if variant.startswith('full'):
+    baseline(r)
+    tip = 'J' if variant == 'sync2' else 'I'  # sync2: main two commits past the stored graph commit
+    r.move_main(tip)
+    changed = subprocess.run(['git', '-C', r.fixture, 'diff', '--name-only', 'F', tip], capture_output=True, text=True).stdout.split()
+    if variant.startswith('sync'):
+        w = r.worker('W1', QUEUES='AST_GRAPH_INCREMENTAL', PREFETCH=5, HOOKS='create', QA_INCR_TIMEOUT_MS=4000, RETRY_DELAY_MS=300, CONNECT_DELAY_MS=500)
+        j = r.enqueue('incr', CHANGED=json.dumps(changed), NEWSHA=tip)
+    elif variant.startswith('full'):
         w = r.worker('W1', QUEUES='AST_GRAPH_BUILD', PREFETCH=5, HOOKS='create', QA_BUILD_TIMEOUT_MS=4000, RETRY_DELAY_MS=300, KILL_FAIL_TIMES=1 if variant == 'full-killfail' else 0)
         j = r.enqueue('full')
     else:
