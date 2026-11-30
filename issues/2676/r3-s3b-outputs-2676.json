@@ -1,0 +1,921 @@
+{
+ "note": "#2676 retest audit rerun S3b/S2b. cand=6d313787b; mut=cand with ANSWERED_NEARBY_SIMILARITY 0.21 (S2 cases) or 0.30 (live). Live GitHub #54 / GitLab !45 round-1 records from QA Mongo via real toRecord; real provider read via real CodeManagementService + AgentReviewStage.markAnsweredThreads (auth lookup stubbed with the QA token); LLM.run scripted new_place. s3b-cand gitlab: first direct provider read hit a local transient fetch failure (WARN logged, the stage read then succeeded); s3b-cand-2 is the clean GitLab rerun.",
+ "s3b-cand": [
+  {
+   "rev": "cand",
+   "provider": "github",
+   "pr": 54,
+   "answeredIds": [
+    "4739861007",
+    "4739862068"
+   ],
+   "records": [
+    {
+     "id": "b7307845-cd25-4ec3-b9cf-0892b60d4c4e",
+     "commentId": "4739861007",
+     "lines": [
+      39,
+      39
+     ],
+     "outcome": "not_implemented",
+     "answered": true
+    },
+    {
+     "id": "82571f1d-c63a-4cbd-a5f5-7b201c713fe1",
+     "commentId": "4739861500",
+     "lines": [
+      31,
+      42
+     ],
+     "outcome": "not_implemented",
+     "answered": false
+    },
+    {
+     "id": "9d7803a9-e9a9-4f02-82e7-4ccfb8b798c9",
+     "commentId": "4739862068",
+     "lines": [
+      47,
+      49
+     ],
+     "outcome": "implemented",
+     "answered": true
+    },
+    {
+     "id": "422b063d-fd2e-453c-8b81-ee32b779da90",
+     "commentId": "4739862648",
+     "lines": [
+      47,
+      48
+     ],
+     "outcome": "not_implemented",
+     "answered": false
+    },
+    {
+     "id": "ed6958bf-8677-4640-954c-7acda21b1eb6",
+     "commentId": "4739863223",
+     "lines": [
+      51,
+      56
+     ],
+     "outcome": "not_implemented",
+     "answered": false
+    }
+   ],
+   "A": {
+    "id": "b7307845-cd25-4ec3-b9cf-0892b60d4c4e",
+    "lines": [
+     39,
+     39
+    ],
+    "answered": true,
+    "outcome": "not_implemented",
+    "gap": 10,
+    "similarity": 0.373
+   },
+   "runs": [
+    {
+     "name": "answered (provider read)",
+     "model": "ok",
+     "repeats": [
+      [
+       "restate-A",
+       "b7307845-cd25-4ec3-b9cf-0892b60d4c4e",
+       "code",
+       true
+      ]
+     ],
+     "kept": [],
+     "answeredRepeats": 1,
+     "candidates": [
+      "b7307845-cd25-4ec3-b9cf-0892b60d4c4e",
+      "82571f1d-c63a-4cbd-a5f5-7b201c713fe1",
+      "9d7803a9-e9a9-4f02-82e7-4ccfb8b798c9",
+      "422b063d-fd2e-453c-8b81-ee32b779da90",
+      "ed6958bf-8677-4640-954c-7acda21b1eb6"
+     ],
+     "promptHasAnsweredLine": true
+    },
+    {
+     "name": "unanswered (answered flag cleared)",
+     "model": "ok",
+     "repeats": [],
+     "kept": [
+      "restate-A"
+     ],
+     "answeredRepeats": 0,
+     "candidates": [
+      "b7307845-cd25-4ec3-b9cf-0892b60d4c4e",
+      "82571f1d-c63a-4cbd-a5f5-7b201c713fe1",
+      "9d7803a9-e9a9-4f02-82e7-4ccfb8b798c9",
+      "422b063d-fd2e-453c-8b81-ee32b779da90",
+      "ed6958bf-8677-4640-954c-7acda21b1eb6"
+     ],
+     "promptHasAnsweredLine": false
+    }
+   ],
+   "warns": []
+  },
+  {
+   "rev": "cand",
+   "provider": "gitlab",
+   "pr": 45,
+   "answeredIds": null,
+   "records": [
+    {
+     "id": "05ee73ce-b953-4d0f-8561-8620df1e47cd",
+     "commentId": "4355593044",
+     "lines": [
+      39,
+      42
+     ],
+     "outcome": "not_implemented",
+     "answered": true
+    },
+    {
+     "id": "2110b570-58db-4cb6-9243-4c6158f2c620",
+     "commentId": "4355593174",
+     "lines": [
+      47,
+      48
+     ],
+     "outcome": "implemented",
+     "answered": true
+    },
+    {
+     "id": "3f0b01db-dae2-459f-b48a-69430790e81b",
+     "commentId": "4355593288",
+     "lines": [
+      32,
+      42
+     ],
+     "outcome": "not_implemented",
+     "answered": false
+    },
+    {
+     "id": "4289ef1c-1046-453e-b052-16521885558d",
+     "commentId": "4355593421",
+     "lines": [
+      47,
+      49
+     ],
+     "outcome": "not_implemented",
+     "answered": false
+    }
+   ],
+   "A": {
+    "id": "05ee73ce-b953-4d0f-8561-8620df1e47cd",
+    "lines": [
+     39,
+     42
+    ],
+    "answered": true,
+    "outcome": "not_implemented",
+    "gap": 7,
+    "similarity": 0.294
+   },
+   "runs": [
+    {
+     "name": "answered (provider read)",
+     "model": "ok",
+     "repeats": [
+      [
+       "restate-A",
+       "05ee73ce-b953-4d0f-8561-8620df1e47cd",
+       "code",
+       true
+      ]
+     ],
+     "kept": [],
+     "answeredRepeats": 1,
+     "candidates": [
+      "05ee73ce-b953-4d0f-8561-8620df1e47cd",
+      "2110b570-58db-4cb6-9243-4c6158f2c620",
+      "3f0b01db-dae2-459f-b48a-69430790e81b",
+      "4289ef1c-1046-453e-b052-16521885558d"
+     ],
+     "promptHasAnsweredLine": true
+    },
+    {
+     "name": "unanswered (answered flag cleared)",
+     "model": "ok",
+     "repeats": [],
+     "kept": [
+      "restate-A"
+     ],
+     "answeredRepeats": 0,
+     "candidates": [
+      "05ee73ce-b953-4d0f-8561-8620df1e47cd",
+      "2110b570-58db-4cb6-9243-4c6158f2c620",
+      "3f0b01db-dae2-459f-b48a-69430790e81b",
+      "4289ef1c-1046-453e-b052-16521885558d"
+     ],
+     "promptHasAnsweredLine": false
+    }
+   ],
+   "warns": [
+    [
+     "Could not read answered review threads for PR#45",
+     "fetch failed"
+    ]
+   ]
+  }
+ ],
+ "s3b-cand-2": [
+  {
+   "rev": "cand",
+   "provider": "gitlab",
+   "pr": 45,
+   "answeredIds": [
+    "4355593044",
+    "61b1cd5612168506bd1f84280d294693c24be27a",
+    "4355593174",
+    "27140a4bfec49fe8e97d3d7c0d6f99676998c566"
+   ],
+   "records": [
+    {
+     "id": "05ee73ce-b953-4d0f-8561-8620df1e47cd",
+     "commentId": "4355593044",
+     "lines": [
+      39,
+      42
+     ],
+     "outcome": "not_implemented",
+     "answered": true
+    },
+    {
+     "id": "2110b570-58db-4cb6-9243-4c6158f2c620",
+     "commentId": "4355593174",
+     "lines": [
+      47,
+      48
+     ],
+     "outcome": "implemented",
+     "answered": true
+    },
+    {
+     "id": "3f0b01db-dae2-459f-b48a-69430790e81b",
+     "commentId": "4355593288",
+     "lines": [
+      32,
+      42
+     ],
+     "outcome": "not_implemented",
+     "answered": false
+    },
+    {
+     "id": "4289ef1c-1046-453e-b052-16521885558d",
+     "commentId": "4355593421",
+     "lines": [
+      47,
+      49
+     ],
+     "outcome": "not_implemented",
+     "answered": false
+    }
+   ],
+   "A": {
+    "id": "05ee73ce-b953-4d0f-8561-8620df1e47cd",
+    "lines": [
+     39,
+     42
+    ],
+    "answered": true,
+    "outcome": "not_implemented",
+    "gap": 7,
+    "similarity": 0.294
+   },
+   "runs": [
+    {
+     "name": "answered (provider read)",
+     "model": "ok",
+     "repeats": [
+      [
+       "restate-A",
+       "05ee73ce-b953-4d0f-8561-8620df1e47cd",
+       "code",
+       true
+      ]
+     ],
+     "kept": [],
+     "answeredRepeats": 1,
+     "candidates": [
+      "05ee73ce-b953-4d0f-8561-8620df1e47cd",
+      "2110b570-58db-4cb6-9243-4c6158f2c620",
+      "3f0b01db-dae2-459f-b48a-69430790e81b",
+      "4289ef1c-1046-453e-b052-16521885558d"
+     ],
+     "promptHasAnsweredLine": true
+    },
+    {
+     "name": "unanswered (answered flag cleared)",
+     "model": "ok",
+     "repeats": [],
+     "kept": [
+      "restate-A"
+     ],
+     "answeredRepeats": 0,
+     "candidates": [
+      "05ee73ce-b953-4d0f-8561-8620df1e47cd",
+      "2110b570-58db-4cb6-9243-4c6158f2c620",
+      "3f0b01db-dae2-459f-b48a-69430790e81b",
+      "4289ef1c-1046-453e-b052-16521885558d"
+     ],
+     "promptHasAnsweredLine": false
+    }
+   ],
+   "warns": []
+  }
+ ],
+ "mut-S2b-sim-0.21": [
+  {
+   "rev": "mut",
+   "case": "S2-c1-base-gap14",
+   "wallMs": 1,
+   "model": "ok",
+   "durationMs": 0,
+   "slowestCallMs": 0,
+   "kept": [
+    "r4658108714"
+   ],
+   "repeats": [],
+   "reversals": [],
+   "withheld": [],
+   "revisions": [],
+   "calls": [
+    {
+     "no": 0,
+     "batch": 1,
+     "timeoutMs": 150000,
+     "effort": "low",
+     "ms": 0
+    }
+   ],
+   "logs": [],
+   "sim": 0.203
+  },
+  {
+   "rev": "mut",
+   "case": "S2-c8-gap20",
+   "wallMs": 0,
+   "model": "ok",
+   "durationMs": 0,
+   "slowestCallMs": 0,
+   "kept": [
+    "gap20"
+   ],
+   "repeats": [],
+   "reversals": [],
+   "withheld": [],
+   "revisions": [],
+   "calls": [
+    {
+     "no": 0,
+     "batch": 1,
+     "timeoutMs": 150000,
+     "effort": "low",
+     "ms": 0
+    }
+   ],
+   "logs": []
+  },
+  {
+   "rev": "mut",
+   "case": "S2-c2-gap21",
+   "wallMs": 0,
+   "model": "ok",
+   "durationMs": 0,
+   "slowestCallMs": 0,
+   "kept": [
+    "gap21"
+   ],
+   "repeats": [],
+   "reversals": [],
+   "withheld": [],
+   "revisions": [],
+   "calls": [
+    {
+     "no": 0,
+     "batch": 1,
+     "timeoutMs": 150000,
+     "effort": "low",
+     "ms": 0
+    }
+   ],
+   "logs": []
+  },
+  {
+   "rev": "mut",
+   "case": "S2-c3-not-answered",
+   "wallMs": 0,
+   "model": "ok",
+   "durationMs": 0,
+   "slowestCallMs": 0,
+   "kept": [
+    "r4658108714"
+   ],
+   "repeats": [],
+   "reversals": [],
+   "withheld": [],
+   "revisions": [],
+   "calls": [
+    {
+     "no": 0,
+     "batch": 1,
+     "timeoutMs": 150000,
+     "effort": "low",
+     "ms": 0
+    }
+   ],
+   "logs": []
+  },
+  {
+   "rev": "mut",
+   "case": "S10a-implemented",
+   "wallMs": 0,
+   "model": "ok",
+   "durationMs": 0,
+   "slowestCallMs": 0,
+   "kept": [
+    "r4658108714"
+   ],
+   "repeats": [],
+   "reversals": [],
+   "withheld": [],
+   "revisions": [],
+   "calls": [
+    {
+     "no": 0,
+     "batch": 1,
+     "timeoutMs": 150000,
+     "effort": "low",
+     "ms": 0
+    }
+   ],
+   "logs": []
+  },
+  {
+   "rev": "mut",
+   "case": "S10a-partially",
+   "wallMs": 1,
+   "model": "ok",
+   "durationMs": 0,
+   "slowestCallMs": 0,
+   "kept": [
+    "r4658108714"
+   ],
+   "repeats": [],
+   "reversals": [],
+   "withheld": [],
+   "revisions": [],
+   "calls": [
+    {
+     "no": 0,
+     "batch": 1,
+     "timeoutMs": 150000,
+     "effort": "low",
+     "ms": 0
+    }
+   ],
+   "logs": []
+  },
+  {
+   "rev": "mut",
+   "case": "S2-c5-S14a-linked",
+   "wallMs": 0,
+   "model": "ok",
+   "durationMs": 0,
+   "slowestCallMs": 0,
+   "kept": [
+    "r4658108714"
+   ],
+   "repeats": [],
+   "reversals": [],
+   "withheld": [],
+   "revisions": [],
+   "calls": [
+    {
+     "no": 0,
+     "batch": 1,
+     "timeoutMs": 150000,
+     "effort": "low",
+     "ms": 0
+    }
+   ],
+   "logs": []
+  },
+  {
+   "rev": "mut",
+   "case": "S2-c6-S15-other-rule",
+   "wallMs": 0,
+   "model": "not-needed",
+   "durationMs": 0,
+   "slowestCallMs": 0,
+   "kept": [
+    "r4658108714"
+   ],
+   "repeats": [],
+   "reversals": [],
+   "withheld": [],
+   "revisions": [],
+   "calls": [],
+   "logs": []
+  },
+  {
+   "rev": "mut",
+   "case": "S15-same-rule",
+   "wallMs": 0,
+   "model": "ok",
+   "durationMs": 0,
+   "slowestCallMs": 0,
+   "kept": [
+    "r4658108714"
+   ],
+   "repeats": [],
+   "reversals": [],
+   "withheld": [],
+   "revisions": [],
+   "calls": [
+    {
+     "no": 0,
+     "batch": 1,
+     "timeoutMs": 150000,
+     "effort": "low",
+     "ms": 0
+    }
+   ],
+   "logs": []
+  },
+  {
+   "rev": "mut",
+   "case": "S2-c7-low-sim",
+   "wallMs": 0,
+   "model": "ok",
+   "durationMs": 0,
+   "slowestCallMs": 0,
+   "kept": [
+    "lowsim"
+   ],
+   "repeats": [],
+   "reversals": [],
+   "withheld": [],
+   "revisions": [],
+   "calls": [
+    {
+     "no": 0,
+     "batch": 1,
+     "timeoutMs": 150000,
+     "effort": "low",
+     "ms": 0
+    }
+   ],
+   "logs": [],
+   "sim": 0.058
+  },
+  {
+   "rev": "mut",
+   "case": "S10b-answered-outcome-pending",
+   "wallMs": 0,
+   "model": "ok",
+   "durationMs": 0,
+   "slowestCallMs": 0,
+   "kept": [
+    "r4658108714"
+   ],
+   "repeats": [],
+   "reversals": [],
+   "withheld": [],
+   "revisions": [],
+   "calls": [
+    {
+     "no": 0,
+     "batch": 1,
+     "timeoutMs": 150000,
+     "effort": "low",
+     "ms": 0
+    }
+   ],
+   "logs": []
+  },
+  {
+   "rev": "mut",
+   "case": "S2-different-problem",
+   "wallMs": 0,
+   "model": "ok",
+   "durationMs": 0,
+   "slowestCallMs": 0,
+   "kept": [
+    "r4658108714"
+   ],
+   "repeats": [],
+   "reversals": [],
+   "withheld": [],
+   "revisions": [],
+   "calls": [
+    {
+     "no": 0,
+     "batch": 1,
+     "timeoutMs": 150000,
+     "effort": "low",
+     "ms": 0
+    }
+   ],
+   "logs": []
+  },
+  {
+   "rev": "mut",
+   "case": "S16-records",
+   "wallMs": 0,
+   "model": "ok",
+   "durationMs": 0,
+   "slowestCallMs": 0,
+   "kept": [
+    "s16-f",
+    "s16-lineless"
+   ],
+   "repeats": [],
+   "reversals": [],
+   "withheld": [],
+   "revisions": [],
+   "calls": [
+    {
+     "no": 0,
+     "batch": 2,
+     "timeoutMs": 150000,
+     "effort": "low",
+     "ms": 0
+    }
+   ],
+   "logs": [],
+   "recordShapes": [
+    {
+     "id": "9054b50e-f976-4100-92d5-8e3e6f4a5144",
+     "file": "qa2676/billing/tuition.service.ts",
+     "s": 33,
+     "e": 34,
+     "ts": "number",
+     "outcome": "not_implemented"
+    },
+    {
+     "id": "67431f80-04f9-4276-9be8-d808189b7b26",
+     "file": "qa2676/billing/tuition.service.ts",
+     "s": 35,
+     "e": 36,
+     "ts": "number",
+     "outcome": "not_implemented"
+    },
+    {
+     "id": "72154759-7116-44fd-8e0a-4c5612bef3d5",
+     "file": "qa2676/billing/tuition.service.ts",
+     "s": 27,
+     "e": 28,
+     "ts": "number",
+     "outcome": "implemented"
+    },
+    {
+     "id": "f94c32ad-be0a-48f9-97b3-c936e9a78e44",
+     "file": "qa2676/billing/tuition.service.ts",
+     "s": 26,
+     "e": 28,
+     "ts": "number",
+     "outcome": "not_implemented"
+    },
+    {
+     "id": "pr-legacy-fdce0df2a385324cdefa6fe8dea02789681e457a71c0e2f743c6f03f305085b4",
+     "file": null,
+     "s": null,
+     "e": null,
+     "ts": "undefined",
+     "outcome": "pending"
+    }
+   ],
+   "handGap": {
+    "finding": [
+     50,
+     51
+    ],
+    "earlier": [
+     35,
+     36
+    ],
+    "gap": 14,
+    "sim": 0.163
+   },
+   "prLevel": true
+  }
+ ],
+ "mut-S2b-sim-0.30-live": [
+  {
+   "rev": "mut",
+   "provider": "github",
+   "pr": 54,
+   "answeredIds": [
+    "4739861007",
+    "4739862068"
+   ],
+   "records": [
+    {
+     "id": "b7307845-cd25-4ec3-b9cf-0892b60d4c4e",
+     "commentId": "4739861007",
+     "lines": [
+      39,
+      39
+     ],
+     "outcome": "not_implemented",
+     "answered": true
+    },
+    {
+     "id": "82571f1d-c63a-4cbd-a5f5-7b201c713fe1",
+     "commentId": "4739861500",
+     "lines": [
+      31,
+      42
+     ],
+     "outcome": "not_implemented",
+     "answered": false
+    },
+    {
+     "id": "9d7803a9-e9a9-4f02-82e7-4ccfb8b798c9",
+     "commentId": "4739862068",
+     "lines": [
+      47,
+      49
+     ],
+     "outcome": "implemented",
+     "answered": true
+    },
+    {
+     "id": "422b063d-fd2e-453c-8b81-ee32b779da90",
+     "commentId": "4739862648",
+     "lines": [
+      47,
+      48
+     ],
+     "outcome": "not_implemented",
+     "answered": false
+    },
+    {
+     "id": "ed6958bf-8677-4640-954c-7acda21b1eb6",
+     "commentId": "4739863223",
+     "lines": [
+      51,
+      56
+     ],
+     "outcome": "not_implemented",
+     "answered": false
+    }
+   ],
+   "A": {
+    "id": "b7307845-cd25-4ec3-b9cf-0892b60d4c4e",
+    "lines": [
+     39,
+     39
+    ],
+    "answered": true,
+    "outcome": "not_implemented",
+    "gap": 10,
+    "similarity": 0.373
+   },
+   "runs": [
+    {
+     "name": "answered (provider read)",
+     "model": "ok",
+     "repeats": [
+      [
+       "restate-A",
+       "b7307845-cd25-4ec3-b9cf-0892b60d4c4e",
+       "code",
+       true
+      ]
+     ],
+     "kept": [],
+     "answeredRepeats": 1,
+     "candidates": [
+      "b7307845-cd25-4ec3-b9cf-0892b60d4c4e",
+      "82571f1d-c63a-4cbd-a5f5-7b201c713fe1",
+      "9d7803a9-e9a9-4f02-82e7-4ccfb8b798c9",
+      "422b063d-fd2e-453c-8b81-ee32b779da90",
+      "ed6958bf-8677-4640-954c-7acda21b1eb6"
+     ],
+     "promptHasAnsweredLine": true
+    },
+    {
+     "name": "unanswered (answered flag cleared)",
+     "model": "ok",
+     "repeats": [],
+     "kept": [
+      "restate-A"
+     ],
+     "answeredRepeats": 0,
+     "candidates": [
+      "b7307845-cd25-4ec3-b9cf-0892b60d4c4e",
+      "82571f1d-c63a-4cbd-a5f5-7b201c713fe1",
+      "9d7803a9-e9a9-4f02-82e7-4ccfb8b798c9",
+      "422b063d-fd2e-453c-8b81-ee32b779da90",
+      "ed6958bf-8677-4640-954c-7acda21b1eb6"
+     ],
+     "promptHasAnsweredLine": false
+    }
+   ],
+   "warns": []
+  },
+  {
+   "rev": "mut",
+   "provider": "gitlab",
+   "pr": 45,
+   "answeredIds": [
+    "4355593044",
+    "61b1cd5612168506bd1f84280d294693c24be27a",
+    "4355593174",
+    "27140a4bfec49fe8e97d3d7c0d6f99676998c566"
+   ],
+   "records": [
+    {
+     "id": "05ee73ce-b953-4d0f-8561-8620df1e47cd",
+     "commentId": "4355593044",
+     "lines": [
+      39,
+      42
+     ],
+     "outcome": "not_implemented",
+     "answered": true
+    },
+    {
+     "id": "2110b570-58db-4cb6-9243-4c6158f2c620",
+     "commentId": "4355593174",
+     "lines": [
+      47,
+      48
+     ],
+     "outcome": "implemented",
+     "answered": true
+    },
+    {
+     "id": "3f0b01db-dae2-459f-b48a-69430790e81b",
+     "commentId": "4355593288",
+     "lines": [
+      32,
+      42
+     ],
+     "outcome": "not_implemented",
+     "answered": false
+    },
+    {
+     "id": "4289ef1c-1046-453e-b052-16521885558d",
+     "commentId": "4355593421",
+     "lines": [
+      47,
+      49
+     ],
+     "outcome": "not_implemented",
+     "answered": false
+    }
+   ],
+   "A": {
+    "id": "05ee73ce-b953-4d0f-8561-8620df1e47cd",
+    "lines": [
+     39,
+     42
+    ],
+    "answered": true,
+    "outcome": "not_implemented",
+    "gap": 7,
+    "similarity": 0.294
+   },
+   "runs": [
+    {
+     "name": "answered (provider read)",
+     "model": "ok",
+     "repeats": [],
+     "kept": [
+      "restate-A"
+     ],
+     "answeredRepeats": 0,
+     "candidates": [
+      "05ee73ce-b953-4d0f-8561-8620df1e47cd",
+      "2110b570-58db-4cb6-9243-4c6158f2c620",
+      "3f0b01db-dae2-459f-b48a-69430790e81b",
+      "4289ef1c-1046-453e-b052-16521885558d"
+     ],
+     "promptHasAnsweredLine": true
+    },
+    {
+     "name": "unanswered (answered flag cleared)",
+     "model": "ok",
+     "repeats": [],
+     "kept": [
+      "restate-A"
+     ],
+     "answeredRepeats": 0,
+     "candidates": [
+      "05ee73ce-b953-4d0f-8561-8620df1e47cd",
+      "2110b570-58db-4cb6-9243-4c6158f2c620",
+      "3f0b01db-dae2-459f-b48a-69430790e81b",
+      "4289ef1c-1046-453e-b052-16521885558d"
+     ],
+     "promptHasAnsweredLine": false
+    }
+   ],
+   "warns": []
+  }
+ ]
+}
