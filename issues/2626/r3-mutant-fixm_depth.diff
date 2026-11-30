@@ -1,0 +1,11 @@
+--- fix/libs/sandbox/infrastructure/providers/e2b-sandbox.service.ts	2026-11-30 14:46:10
++++ fixm_depth/libs/sandbox/infrastructure/providers/e2b-sandbox.service.ts	2026-11-30 14:46:15
+@@ -740,7 +740,7 @@
+ 
+     // The create's depth: a depth-1 fetch marks the tip shallow and cuts off
+     // the parent a graph incremental diffs against, even one already there.
+-    const depth = params.includeParentCommit ? 2 : 1;
++    const depth = 1; /* MUTANT: sync back to depth 1 */
+     const fetchCmd = `git fetch --depth=${depth} ${safeCloneUrl} ${safeRefspec}`;
+ 
+     // `git checkout -f` only overwrites TRACKED files — a file the previous
