@@ -1,0 +1,25 @@
+// S7: isCosmeticRule + mentionsFormatting table (titled + neutral) at this checkout.
+import * as fs from 'fs';
+import { isCosmeticRule } from '@libs/common/utils/kody-rules/is-cosmetic-rule';
+import * as mod from '@libs/common/utils/kody-rules/is-cosmetic-rule';
+import { writeOut } from './stack';
+it('gate table', () => {
+    const prev = JSON.parse(fs.readFileSync(require('os').homedir() + '/.kodus-qa-runs/2026-11-28/q2/2308/evidence/up/qa-2308-r2-cosmetic-gate.json', 'utf8'));
+    const rows: { title: string; rule: string }[] = prev.gate_titled.merge.map((r: any) => ({ title: r.title, rule: r.rule }));
+    const extra = [
+        ['SQL', 'Avoid semicolons in SQL'], ['SQL quotes', 'Use single quotes in SQL strings'], ['SQL files', 'Use single quotes in .sql files'],
+        ['Shell', 'Use double quotes in .sh files'], ['JSON', 'Remove trailing commas in JSON files'], ['YAML', 'Use double quotes in YAML files'],
+        ['PHP', 'Use double quotes in PHP strings that interpolate variables'],
+        ['SQL injection', 'Never build SQL by wrapping user input in single quotes; use bind parameters.'],
+        ['Shell injection', 'Do not chain shell commands with semicolons in exec(); pass an argument array.'],
+        ['SQL params', 'Never interpolate user input into SQL; use parameters.'],
+        ['Ruby style', 'Do not use semicolons at the end of lines in Ruby. Heredocs are exempt.'],
+        ['Python style', 'Use double quotes in Python strings'], ['TS files', 'Do not use semicolons in TypeScript files'],
+        ['Logger indentation', 'Do not call console.log; it breaks the indentation of the log viewer. Use the injected logger.'],
+        ['pt-BR', 'Não use ponto e vírgula no fim das linhas em Ruby.'],
+    ].map(([title, rule]) => ({ title, rule }));
+    const all = [...rows, ...extra];
+    const mf = (mod as any).mentionsFormatting;
+    const out = all.map((r) => ({ title: r.title, rule: r.rule, gateTitled: isCosmeticRule(r), gateNeutral: isCosmeticRule({ title: 'Team rule', rule: r.rule }), mentionsFormatting: mf ? mf(r) : 'n/a', mentionsFormattingNeutral: mf ? mf({ title: 'Team rule', rule: r.rule }) : 'n/a' }));
+    writeOut('S7-gate', out); console.log(JSON.stringify(out.length));
+});
