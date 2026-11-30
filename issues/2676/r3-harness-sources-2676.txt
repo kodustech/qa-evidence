@@ -1,0 +1,300 @@
+===== hm-model.spec.ts
+// #2676 retest: real checkRepeats + real model (DeepSeek V4.1 Flash on LiteLLM; the check forces
+// effort low). Inputs: real #2663 records/findings with code (a-model-inputs.json), gold-v3 pairs,
+// the live 11-28 GitHub applied record via the real toRecord.
+import * as fs from 'fs';
+jest.mock('@libs/common/utils/crypto', () => ({ encrypt: (v: string) => v, decrypt: (v: string) => v }));
+jest.setTimeout(1_200_000);
+import { LLM } from '@libs/llm/llm';
+import * as RC from '@libs/code-review/infrastructure/agents/engine/repeat-check';
+import { contentSimilarity } from '@libs/code-review/infrastructure/agents/engine/dedup-prompt';
+import { toRecord } from '@libs/code-review/infrastructure/adapters/services/pr-decision-store.service';
+const OUT = process.env.H_OUT!; const REV = process.env.H_REV!; const D = process.env.H_DATA!;
+const write = (o: any) => fs.appendFileSync(OUT, JSON.stringify({ rev: REV, ...o }) + '\n');
+const load = (f: string) => JSON.parse(fs.readFileSync(`${D}/${f}`, 'utf8'));
+const M = load('a-model-inputs.json');
+const slot: any = { provider: 'openai_compatible', apiKey: process.env.H_LLM_KEY, baseURL: process.env.H_LLM_URL, model: 'opencode_go/deepseek-v4.1-flash', reasoningEffort: 'medium' };
+const realRun = LLM.run.bind(LLM);
+let calls: any[] = [];
+beforeAll(() => jest.spyOn(LLM, 'run').mockImplementation(async (a: any) => {
+    const n = (a.user.match(/<Finding n=/g) || []).length;
+    const t0 = Date.now();
+    try { const o = await realRun(a); calls.push({ batch: n, ms: Date.now() - t0, effort: a.byokConfig?.reasoningEffort, timeoutMs: a.timeoutMs, promptChars: (a.system?.length ?? 0) + a.user.length, out: o }); return o; }
+    catch (e: any) { calls.push({ batch: n, ms: Date.now() - t0, effort: a.byokConfig?.reasoningEffort, timeoutMs: a.timeoutMs, error: String(e?.message ?? e) }); throw e; }
+}));
+const summ = (r: any) => ({ model: r.model, durationMs: r.durationMs, slowestCallMs: r.slowestCallMs, kept: r.kept.map((f: any) => f.id), repeats: r.repeats.map((x: any) => [x.finding.id, x.earlier.suggestionId, x.by]), reversals: (r.reversals ?? []).map((x: any) => [x.finding.id, x.earlier.suggestionId]), withheld: r.withheld.map((f: any) => f.id), revisions: r.revisions.map((x: any) => [x.finding.id, x.earlier.suggestionId]) });
+const run = async (name: string, findings: any[], history: any[], extra: any = {}) => {
+    calls = [];
+    const t0 = Date.now();
+    const r = await RC.checkRepeats(findings, history, { organizationId: 'qa2676', teamId: 't', byokConfig: slot, prNumber: 1 });
+    write({ case: name, ms: Date.now() - t0, ...summ(r), calls, candidates: findings.map((f: any) => [f.id, RC.repeatCandidates(f, history).map((h: any) => h.suggestionId)]), ...extra });
+};
+const B = (id: string) => M.batch10.find((f: any) => f.id === id);
+const reraise = B('r4658108714');
+const answered = M.history.find((h: any) => h.suggestionId === 'kodus-2663-r4658005755');
+
+it('S1 pair metrics', () => {
+    const gap = Math.max(0, Math.max(+reraise.relevantLinesStart, +answered.relevantLinesStart) - Math.min(+reraise.relevantLinesEnd, +answered.relevantLinesEnd));
+    write({ case: 'S1-metrics', gap, similarity: Number(contentSimilarity(reraise, answered).toFixed(3)), answered: answered.answered, outcome: answered.outcome, candidates: RC.repeatCandidates(reraise, M.history).map((h: any) => h.suggestionId) });
+});
+for (const n of [1, 2, 3]) it(`S1 single ${n}`, async () => { await run(`S1-single-${n}`, [reraise], M.history); });
+const five = ['r4658108037', 'r4658107893', 'r4658108714', 'r4658108211', 'r4658480012'].map(B);
+for (const n of [1, 2, 3]) it(`S1 batch5 ${n}`, async () => { await run(`S1-batch5-${n}`, five, M.history); });
+
+for (const n of [1, 2, 3]) it(`S5 batch10 ${n}`, async () => { await run(`S5-batch10-${n}`, M.batch10, M.history); });
+
+const withLink = { ...M.reversal, revisesSuggestionId: 'kodus-2663-r4658004920' };
+const noLink = { ...M.reversal }; delete (noLink as any).revisesSuggestionId;
+for (const n of [1, 2]) it(`S11 reversal link ${n}`, async () => { await run(`S11-link-${n}`, [withLink], M.history); });
+for (const n of [1, 2]) it(`S11 reversal nolink ${n}`, async () => { await run(`S11-nolink-${n}`, [noLink], M.history); });
+
+// S8: different bugs near an answered, not applied comment (gold-v3 distinct TPs)
+const pairs = load('s8-selected.json');
+const s8h = pairs.map((p: any, i: number) => ({ suggestionId: `gold-e${i}`, relevantFile: `p${i}/${p.earlier.file}`, relevantLinesStart: p.earlier.start, relevantLinesEnd: p.earlier.end, suggestionContent: p.earlier.text, label: 'bug', outcome: 'not_implemented', answered: true, decidedAt: '2026-11-29T10:00:00Z' }));
+const s8f = pairs.map((p: any, i: number) => ({ id: `gold-f${i}`, label: 'bug', relevantFile: `p${i}/${p.finding.file}`, relevantLinesStart: p.finding.start, relevantLinesEnd: p.finding.end, suggestionContent: p.finding.text }));
+for (const n of [1, 2]) it(`S8 gold pairs ${n}`, async () => { await run(`S8-gold-${n}`, s8f, s8h, { pairs: pairs.map((p: any, i: number) => ({ i, pr: p.pr, gap: p.gap, sim: p.sim })) }); });
+
+// S9b: consequence of the applied guard whose fix keeps the guard (live 11-28 GitHub record 72154759)
+const gh = load('sugg-github.json').rows.filter((s: any) => s.deliveryStatus === 'sent').map((s: any) => toRecord(s));
+const consequence = { id: 'consequence-keep', label: 'bug', relevantFile: 'qa2676/billing/tuition.service.ts', relevantLinesStart: 28, relevantLinesEnd: 30,
+    existingCode: "if (!enrollment.installments || enrollment.installments <= 0) {\n    throw new Error('Invalid installments');\n}",
+    suggestionContent: 'The new installments guard throws a plain `Error`, so the enrollment endpoint now answers 500 for a client-supplied zero installment count instead of a 400. Throw `BadRequestException` with the same message so the caller gets a validation error.' };
+for (const n of [1, 2]) it(`S9b consequence keeps change ${n}`, async () => { await run(`S9b-${n}`, [consequence], gh, { applied: gh.filter((r: any) => r.outcome === 'implemented').map((r: any) => r.suggestionId) }); });
+===== hd-det.spec.ts
+// #2676 retest deterministic harness: real checkRepeats/parseVerdicts with LLM.run scripted.
+// Real #2663 inputs (a-model-inputs.json) and real 11-28 QA records through the real toRecord.
+import * as fs from 'fs';
+jest.mock('@libs/common/utils/crypto', () => ({ encrypt: (v: string) => v, decrypt: (v: string) => v }));
+const logs: any[] = [];
+jest.mock('@libs/core/log/logger', () => {
+    const actual = jest.requireActual('@libs/core/log/logger');
+    return { ...actual, createLogger: (name: string) => ({
+        log: (o: any) => logs.push({ lvl: 'log', name, message: o?.message, metadata: o?.metadata }),
+        warn: (o: any) => logs.push({ lvl: 'warn', name, message: o?.message, metadata: o?.metadata, error: String(o?.error?.message ?? '') }),
+        error: (o: any) => logs.push({ lvl: 'error', name, message: o?.message, metadata: o?.metadata }),
+        debug: () => {}, verbose: () => {},
+    }) };
+});
+const mockManaged = { on: true };
+jest.mock('@libs/llm/managed-slot', () => ({ ...jest.requireActual('@libs/llm/managed-slot'), hasManagedModelKey: () => mockManaged.on }));
+jest.setTimeout(600_000);
+import { LLM } from '@libs/llm/llm';
+import * as RC from '@libs/code-review/infrastructure/agents/engine/repeat-check';
+import { contentSimilarity } from '@libs/code-review/infrastructure/agents/engine/dedup-prompt';
+import * as PDS from '@libs/code-review/infrastructure/adapters/services/pr-decision-store.service';
+const OUT = process.env.H_OUT!; const REV = process.env.H_REV!; const D = process.env.H_DATA!;
+const write = (o: any) => fs.appendFileSync(OUT, JSON.stringify({ rev: REV, ...o }) + '\n');
+const load = (f: string) => JSON.parse(fs.readFileSync(`${D}/${f}`, 'utf8'));
+const M = load('a-model-inputs.json');
+const slot: any = { provider: 'openai_compatible', apiKey: 'x', baseURL: 'http://127.0.0.1:9', model: 'm', reasoningEffort: 'medium' };
+
+type Script = (prompt: string, blocks: string[], callNo: number, timeoutMs: number) => Promise<any>;
+let script: Script = async () => ({ verdicts: [] });
+let callNo = 0; let calls: any[] = [];
+const abort = () => { const e: any = new Error('This operation was aborted'); e.name = 'AbortError'; return e; };
+beforeAll(() => jest.spyOn(LLM, 'run').mockImplementation(async (a: any) => {
+    const blocks = a.user.split('<Finding n="').slice(1);
+    const no = callNo++; const t0 = Date.now();
+    try { const o = await script(a.user, blocks, no, a.timeoutMs); calls.push({ no, batch: blocks.length, timeoutMs: a.timeoutMs, effort: a.byokConfig?.reasoningEffort, ms: Date.now() - t0, out: o }); return o; }
+    catch (e: any) { calls.push({ no, batch: blocks.length, timeoutMs: a.timeoutMs, ms: Date.now() - t0, error: e.message }); throw e; }
+}));
+// verdict for every finding in the batch: fn(block) -> {verdict, earlierId}
+const per = (fn: (b: string) => { verdict: string; earlierId?: string | null } | Array<{ verdict: string; earlierId?: string | null }>): Script => async (_p, blocks) => ({
+    verdicts: blocks.flatMap((b, n) => { const v = fn(b); return (Array.isArray(v) ? v : [v]).map((x) => ({ finding: n, earlierId: x.earlierId ?? null, verdict: x.verdict })); }),
+});
+const summ = (r: any) => ({ model: r.model, durationMs: r.durationMs, slowestCallMs: r.slowestCallMs, kept: r.kept.map((f: any) => f.id), repeats: r.repeats.map((x: any) => [x.finding.id, x.earlier.suggestionId, x.by]), reversals: (r.reversals ?? []).map((x: any) => [x.finding.id, x.earlier.suggestionId]), withheld: r.withheld.map((f: any) => f.id), revisions: r.revisions.map((x: any) => [x.finding.id, x.earlier.suggestionId]) });
+const run = async (name: string, findings: any[], history: any[], s: Script, extra: any = {}, byok: any = slot) => {
+    script = s; callNo = 0; calls = []; logs.length = 0;
+    const t0 = Date.now();
+    const r = await RC.checkRepeats(findings, history, { organizationId: 'qa2676-org', teamId: 'qa2676-team', byokConfig: byok, prNumber: 7 });
+    const o = { case: name, wallMs: Date.now() - t0, ...summ(r), calls: calls.map(({ out, ...c }) => c), logs: logs.map((l) => ({ ...l })), ...extra };
+    write(o); return o;
+};
+const B = (id: string) => M.batch10.find((f: any) => f.id === id);
+const reraise = B('r4658108714');
+const ANS = 'kodus-2663-r4658005755';
+const H = M.history;
+const hWith = (over: any) => H.map((h: any) => (h.suggestionId === ANS ? { ...h, ...over } : h));
+const NP = per(() => ({ verdict: 'new_place', earlierId: ANS }));
+const sim = (f: any, e: any) => Number(contentSimilarity(f, e).toFixed(3));
+const ans = H.find((h: any) => h.suggestionId === ANS);
+
+// S2 / S10a / S14a / S15
+it('S2 cases', async () => {
+    await run('S2-c1-base-gap14', [reraise], H, NP, { sim: sim(reraise, ans) });
+    const at20 = { ...reraise, id: 'gap20', relevantLinesStart: 3233, relevantLinesEnd: 3235 };
+    await run('S2-c8-gap20', [at20], H, NP);
+    const at21 = { ...reraise, id: 'gap21', relevantLinesStart: 3232, relevantLinesEnd: 3234 };
+    await run('S2-c2-gap21', [at21], H, NP);
+    await run('S2-c3-not-answered', [reraise], hWith({ answered: false }), NP);
+    await run('S10a-implemented', [reraise], hWith({ outcome: 'implemented' }), NP);
+    await run('S10a-partially', [reraise], hWith({ outcome: 'partially_implemented' }), NP);
+    await run('S2-c5-S14a-linked', [{ ...reraise, revisesSuggestionId: ANS }], H, NP);
+    const ruleE = { ...ans, label: 'kody_rules', brokenKodyRulesIds: ['rule-y'] };
+    const ruleH = (e: any) => H.map((h: any) => (h.suggestionId === ANS ? e : h));
+    await run('S2-c6-S15-other-rule', [{ ...reraise, label: 'kody_rules', brokenKodyRulesIds: ['rule-x'] }], ruleH(ruleE), NP);
+    await run('S15-same-rule', [{ ...reraise, label: 'kody_rules', brokenKodyRulesIds: ['rule-y'] }], ruleH(ruleE), NP);
+    const other = { ...reraise, id: 'lowsim', suggestionContent: '**Webhook secret compared with ===**\n\nThe token check uses a plain string comparison, which leaks timing. Use crypto.timingSafeEqual.' };
+    await run('S2-c7-low-sim', [other], H, NP, { sim: sim(other, ans) });
+    await run('S10b-answered-outcome-pending', [reraise], hWith({ outcome: 'pending' }), NP);
+    await run('S2-different-problem', [reraise], H, per(() => ({ verdict: 'different_problem', earlierId: null })));
+});
+// S9a: new_place + caused_by_earlier for the same finding
+it('S9a', async () => {
+    await run('S9a-newplace+caused', [reraise], H, per(() => [{ verdict: 'new_place', earlierId: ANS }, { verdict: 'caused_by_earlier', earlierId: ANS }]));
+    await run('S9a-caused-only', [reraise], H, per(() => ({ verdict: 'caused_by_earlier', earlierId: ANS })));
+});
+// S12: every call fails transiently (retried, then model failed)
+const five = ['r4658108037', 'r4658107893', 'r4658108714', 'r4658108211', 'r4658480012'].map(B).map((f: any) => (f.id === 'r4658108037' ? { ...f, revisesSuggestionId: 'kodus-2663-r4658004920' } : f));
+it('S12 all calls abort', async () => { await run('S12-abort', five, H, async () => { throw abort(); }); });
+// S13a: batch with the re-raise answers new_place, other batch aborts
+const ten = [reraise, ...M.batch10.filter((f: any) => f.id !== reraise.id)];
+const isRer = (b: string) => b.includes('loses id-only fallback');
+it('S13a partial failure', async () => {
+    await run('S13a-partial', ten, H, async (_p, blocks) => {
+        if (!blocks.some(isRer)) throw abort();
+        return { verdicts: blocks.map((b, n) => ({ finding: n, verdict: isRer(b) ? 'new_place' : 'different_problem', earlierId: isRer(b) ? ANS : null })) };
+    });
+});
+it('S13b first pass aborts, retry answers new_place', async () => {
+    await run('S13b-retry', [reraise], H, async (_p, blocks, no) => { if (no === 0) throw abort(); return { verdicts: blocks.map((b, n) => ({ finding: n, verdict: 'new_place', earlierId: ANS })) }; });
+});
+// S14b: A8 rerun (linked finding in another file, low similarity)
+it('S14b A8', () => {
+    const glH = load('sugg-gitlab.json').rows.filter((s: any) => s.deliveryStatus === 'sent' && s.createdAt < '2026-11-28T18:51:00Z').map((s: any) => PDS.toRecord(s));
+    const rec = glH.find((r: any) => r.outcome === 'implemented');
+    const f = { id: 'linked-elsewhere', label: 'bug', relevantFile: 'qa2676/reports/attendance.ts', relevantLinesStart: 3, relevantLinesEnd: 4, existingCode: 'return rows.map((r) => r.day);', suggestionContent: 'The attendance export now emits the weekday name, so the CSV parser downstream reads a header row as data.', revisesSuggestionId: rec.suggestionId };
+    const c = RC.repeatCandidates(f as any, glH).map((h: any) => h.suggestionId);
+    write({ case: 'S14b-A8', linked: rec.suggestionId, similarity: sim(f, rec), candidates: c, included: c.includes(rec.suggestionId) });
+});
+// S16: production-shaped records via the real toRecord + a PR-level record
+it('S16 production records', async () => {
+    const rows = load('sugg-github.json');
+    const recs = rows.rows.filter((s: any) => s.deliveryStatus === 'sent').map((s: any) => ({ ...PDS.toRecord(s), answered: true }));
+    const prl = (PDS as any).toRecordFromPrLevel ? (PDS as any).toRecordFromPrLevel({ id: 'prl-1', suggestionContent: 'Saving the invoice without awaiting it loses write failures.', label: 'kody_rules', brokenKodyRulesIds: ['r1'], deliveryStatus: 'sent' }, {} as any) : null;
+    const hist = [...recs, ...(prl ? [{ ...prl, answered: true }] : [])];
+    const r67 = recs.find((r: any) => r.suggestionId.startsWith('67431f80') || String(r.suggestionId).includes('67431f80')) ?? recs[1];
+    const f = { id: 's16-f', label: 'bug', relevantFile: 'qa2676/billing/tuition.service.ts', relevantLinesStart: 50, relevantLinesEnd: 51, suggestionContent: 'Dropping the `saveInvoice` promise loses write failures; await `saveInvoice` before returning the amount.' };
+    const fLineless = { id: 's16-lineless', label: 'bug', relevantFile: 'qa2676/billing/tuition.service.ts', suggestionContent: f.suggestionContent };
+    let err: any = null;
+    try { await run('S16-records', [f, fLineless], hist, NP, { recordShapes: hist.map((h: any) => ({ id: h.suggestionId, file: h.relevantFile ?? null, s: h.relevantLinesStart ?? null, e: h.relevantLinesEnd ?? null, ts: typeof h.relevantLinesStart, outcome: h.outcome })), handGap: { finding: [50, 51], earlier: [r67.relevantLinesStart, r67.relevantLinesEnd], gap: Math.max(0, Math.max(50, +r67.relevantLinesStart) - Math.min(51, +r67.relevantLinesEnd)), sim: sim(f, r67) }, prLevel: !!prl }); }
+    catch (e: any) { err = String(e?.stack ?? e); write({ case: 'S16-records', threw: err }); }
+});
+// S7: 30 findings, 5 s per call, pLimit(4); plus not-needed and no-model
+it('S7 timing', async () => {
+    const hist = Array.from({ length: 30 }, (_, i) => ({ suggestionId: `e${i}`, relevantFile: `s7/f${i}.ts`, relevantLinesStart: 10, relevantLinesEnd: 12, suggestionContent: `Earlier point ${i} about the retry budget in worker ${i}.`, label: 'bug', outcome: 'not_implemented', decidedAt: '2026-11-29T10:00:00Z' }));
+    const fs30 = Array.from({ length: 30 }, (_, i) => ({ id: `f${i}`, label: 'bug', relevantFile: `s7/f${i}.ts`, relevantLinesStart: 40, relevantLinesEnd: 41, suggestionContent: `A different point ${i} about logging.` }));
+    await run('S7-30-findings-5s', fs30, hist, async (_p, blocks) => { await new Promise((r) => setTimeout(r, 5000)); return { verdicts: blocks.map((_, n) => ({ finding: n, verdict: 'different_problem', earlierId: null })) }; });
+    await run('S7-not-needed', [{ id: 'nn', label: 'bug', relevantFile: 'elsewhere.ts', suggestionContent: 'x' }], hist, NP);
+    mockManaged.on = false;
+    await run('S7-no-model', [fs30[0]], hist, NP, {}, null);
+    mockManaged.on = true;
+});
+===== hs6-hang.spec.ts
+// #2676 retest S6: real LLM.run (openai_compatible) against a local server that accepts and never answers.
+import * as fs from 'fs';
+import * as http from 'http';
+jest.mock('@libs/common/utils/crypto', () => ({ encrypt: (v: string) => v, decrypt: (v: string) => v }));
+const logs: any[] = [];
+jest.mock('@libs/core/log/logger', () => {
+    const actual = jest.requireActual('@libs/core/log/logger');
+    return { ...actual, createLogger: (name: string) => ({
+        log: (o: any) => logs.push({ t: Date.now(), lvl: 'log', name, message: o?.message, metadata: o?.metadata }),
+        warn: (o: any) => logs.push({ t: Date.now(), lvl: 'warn', name, message: o?.message, metadata: o?.metadata, error: String(o?.error?.name ?? '') + ':' + String(o?.error?.message ?? '').slice(0, 120) }),
+        error: (o: any) => logs.push({ t: Date.now(), lvl: 'error', name, message: o?.message, metadata: o?.metadata }),
+        debug: () => {}, verbose: () => {},
+    }) };
+});
+// Only the loopback address guard is bypassed so the real client can reach the local hanging server.
+jest.mock('@libs/llm/gateway-address-guard', () => ({ ...jest.requireActual('@libs/llm/gateway-address-guard'), gatewayGuardedFetch: (inner?: any) => inner ?? fetch }));
+jest.setTimeout(600_000);
+import * as RC from '@libs/code-review/infrastructure/agents/engine/repeat-check';
+const OUT = process.env.H_OUT!; const REV = process.env.H_REV!; const D = process.env.H_DATA!;
+const M = JSON.parse(fs.readFileSync(`${D}/a-model-inputs.json`, 'utf8'));
+let server: http.Server; let port = 0; const reqs: number[] = [];
+beforeAll(async () => {
+    server = http.createServer((req) => { reqs.push(Date.now()); req.resume(); /* never answer */ });
+    await new Promise<void>((r) => server.listen(0, '127.0.0.1', () => r()));
+    port = (server.address() as any).port;
+});
+afterAll(() => { server.closeAllConnections?.(); server.close(); });
+it('S6 hang', async () => {
+    const six = M.batch10;
+    const slot: any = { provider: 'openai_compatible', apiKey: 'fake', baseURL: `http://127.0.0.1:${port}/v1`, model: 'opencode_go/deepseek-v4.1-flash', reasoningEffort: 'medium' };
+    const t0 = Date.now();
+    const r = await RC.checkRepeats(six, M.history, { organizationId: 'qa2676-org', teamId: 'qa2676-team', byokConfig: slot, prNumber: 9 });
+    fs.appendFileSync(OUT, JSON.stringify({ rev: REV, case: 'S6', wallMs: Date.now() - t0, model: r.model, durationMs: r.durationMs, slowestCallMs: r.slowestCallMs,
+        findings: six.map((f: any) => f.id), candidates: six.map((f: any) => RC.repeatCandidates(f, M.history).length),
+        kept: r.kept.map((f: any) => f.id), withheld: r.withheld.map((f: any) => f.id),
+        requestsAtMs: reqs.map((x) => x - t0), logs: logs.map((l) => ({ ...l, t: l.t - t0 })) }) + '\n');
+});
+===== s8-pairs.spec.ts
+// #2676 retest S8 input builder: different-bug pairs from evals/dedup/gold-v3 in the same file,
+// <= 20 lines apart, contentSimilarity >= 0.15 (the answeredNearby gate). Each TP is a distinct bug.
+import * as fs from 'fs';
+import { contentSimilarity } from '@libs/code-review/infrastructure/agents/engine/dedup-prompt';
+const g = JSON.parse(fs.readFileSync('evals/dedup/gold-v3/golden.json', 'utf8'));
+const RE = /([\w./-]+\.[a-zA-Z]{1,5}):(\d+)(?:[-–](\d+))?/;
+it('pairs', () => {
+    const pairs: any[] = [];
+    let considered = 0;
+    for (const [pr, issues] of Object.entries<any[]>(g.prs)) {
+        const tps = issues
+            .filter((i) => i.class === 'TP')
+            .map((i) => {
+                const m = RE.exec(i.reason_opus || i.reason_astra || '');
+                return m && { id: i.issueId, file: m[1], start: +m[2], end: +(m[3] || m[2]), text: i.comment, cat: i.category };
+            })
+            .filter(Boolean) as any[];
+        for (let a = 0; a < tps.length; a++)
+            for (let b = 0; b < tps.length; b++) {
+                if (a === b) continue;
+                const x = tps[a], y = tps[b];
+                if (x.file !== y.file) continue;
+                const gap = Math.max(0, Math.max(x.start, y.start) - Math.min(x.end, y.end));
+                if (gap > 20) continue;
+                considered++;
+                const sim = contentSimilarity({ relevantFile: x.file, suggestionContent: x.text } as any, { relevantFile: y.file, suggestionContent: y.text } as any);
+                if (sim >= 0.15) pairs.push({ pr, earlier: x, finding: y, gap, sim: Number(sim.toFixed(3)) });
+            }
+    }
+    fs.writeFileSync(process.env.H_OUT!, JSON.stringify({ considered, qualifying: pairs.length, pairs }, null, 1));
+});
+===== mutate.py
+import subprocess, json, os
+R='~/.kodus-qa-runs/2026-11-30/2676'; W=R+'/wt/mut'
+RC='libs/code-review/infrastructure/agents/engine/repeat-check.ts'
+M={
+ 'M1-no-newPlace-loop':("for (const n of verdicts.newPlace) {","for (const n of [] as number[]) {"),
+ 'M2-no-answered':("        !earlier.answered ||\n        applied(earlier) ||","        applied(earlier) ||"),
+ 'M3-no-applied':("        !earlier.answered ||\n        applied(earlier) ||","        !earlier.answered ||"),
+ 'M4-no-linkedByFinder':("        linkedByFinder(finding, earlier) ||\n        otherRule(finding, earlier)\n    )\n        return false;\n    const file","        otherRule(finding, earlier)\n    )\n        return false;\n    const file"),
+ 'M5-no-otherRule':("        linkedByFinder(finding, earlier) ||\n        otherRule(finding, earlier)\n    )\n        return false;\n    const file","        linkedByFinder(finding, earlier)\n    )\n        return false;\n    const file"),
+ 'M6-lines-25':("const ANSWERED_NEARBY_LINES = 20;","const ANSWERED_NEARBY_LINES = 25;"),
+ 'M7-timeout-120':("const REPEAT_CHECK_TIMEOUT_MS = 150_000;","const REPEAT_CHECK_TIMEOUT_MS = 120_000;"),
+}
+for name,(old,new) in M.items():
+    p=W+'/'+RC; s=open(p).read(); assert old in s, name
+    open(p,'w').write(s.replace(old,new,1))
+    out=subprocess.run([R+'/h/run.sh','mut','hd-det.spec.ts','mut-'+name,'S2 cases'],capture_output=True,text=True).stdout
+    subprocess.run(['git','-C',W,'checkout','--',RC])
+    print(name, out.strip().splitlines()[-1])
+print(subprocess.run(['git','-C',W,'status','--short','libs'],capture_output=True,text=True).stdout or 'mut clean')
+===== run.sh
+#!/bin/bash
+# run.sh <cand|ctrl|mutX> <spec> <outtag> [name-filter]
+R=~/.kodus-qa-runs/2026-11-30/2676
+rev=$1; spec=$2; tag=$3; filt=${4:-}
+WT=$R/wt/$rev
+mkdir -p $WT/qa-h; cp $R/h/$spec $WT/qa-h/
+export H_REV=$rev H_OUT=$R/exec/$tag.jsonl H_DATA=$R/data API_NODE_ENV=test
+rm -f $H_OUT ${H_OUT%.jsonl}.prompts.jsonl
+cd $WT && NODE_OPTIONS=--max-old-space-size=4096 node_modules/.bin/jest --config jest.config.ts --runInBand --forceExit --no-coverage --rootDir . qa-h/$spec ${filt:+-t "$filt"} > $R/exec/$tag.log 2>&1
+echo "exit=$?"; command grep -E "✓|✕|Tests:" $R/exec/$tag.log | head -60
+===== withkeys.py
+import sys, os, subprocess
+sys.path.insert(0,'~/.claude/skills/qa-validator/scripts'); import qa
+env = dict(os.environ)
+env['H_LLM_KEY'] = qa.env('LITE_LLM_KEY')
+env['H_LLM_URL'] = qa.env('LITE_LLM_URL').rstrip('/') + '/v1'
+sys.exit(subprocess.call(sys.argv[1:], env=env))
