@@ -1,0 +1,189 @@
+{
+ "pr": "https://dev.azure.com/kodus/Kodus%20QA/_git/claude-athena/pullrequest/241",
+ "rules": {
+  "L1a": {
+   "uuid": "2b1c06b9-4c52-452d-8062-d154dd8ed6dc",
+   "title": "qa2308r3 style A",
+   "severity": "high",
+   "status": "active",
+   "rule": "Keep lines under 120 characters.",
+   "examples": 2,
+   "exampleKeys": [
+    [
+     "snippet",
+     "isCorrect"
+    ],
+    [
+     "snippet",
+     "isCorrect"
+    ]
+   ],
+   "detector": null,
+   "attempt": {
+    "attemptedAt": "2026-11-30T13:33:18.753Z",
+    "outcome": "declined",
+    "declineReason": "cosmetic",
+    "cosmeticSource": "model",
+    "model": "byok"
+   },
+   "attemptCurrent": true,
+   "contextNeed": {
+    "need": "diff-only",
+    "source": "compiler",
+    "inferredAt": "2026-11-30T13:33:18.745Z"
+   },
+   "contextCurrent": true,
+   "fileScope": null,
+   "updatedAt": "2026-11-30T13:36:10.857Z"
+  },
+  "L1b": {
+   "uuid": "f85d00fc-73fc-4b0e-aabe-b0c2aff5cb6e",
+   "title": "qa2308r3 style B",
+   "severity": "high",
+   "status": "active",
+   "rule": "Do not use semicolons at the end of lines in Ruby.",
+   "examples": 2,
+   "exampleKeys": [
+    [
+     "snippet",
+     "isCorrect"
+    ],
+    [
+     "snippet",
+     "isCorrect"
+    ]
+   ],
+   "detector": null,
+   "attempt": {
+    "attemptedAt": "2026-11-30T13:33:19.867Z",
+    "outcome": "declined",
+    "declineReason": "cosmetic",
+    "cosmeticSource": "gate",
+    "model": "byok"
+   },
+   "attemptCurrent": true,
+   "contextNeed": {
+    "need": "diff-only",
+    "source": "compiler",
+    "inferredAt": "2026-11-30T13:33:19.851Z"
+   },
+   "contextCurrent": true,
+   "fileScope": [
+    ".rb",
+    ".rake",
+    ".gemspec",
+    ".erb",
+    ".ru",
+    ".jbuilder",
+    ".rabl",
+    ".podspec"
+   ],
+   "updatedAt": "2026-11-30T13:36:21.381Z"
+  },
+  "L1c": {
+   "uuid": "f809c7d8-d241-47d3-9b36-707d4166ca68",
+   "title": "qa2308r3 logger",
+   "severity": "high",
+   "status": "active",
+   "rule": " the indentation of the log viewer. Use the injected logger.",
+   "examples": 2,
+   "exampleKeys": [
+    [
+     "snippet",
+     "isCorrect"
+    ],
+    [
+     "snippet",
+     "isCorrect"
+    ]
+   ],
+   "detector": "console\\.log\\s*\\(",
+   "attempt": {
+    "attemptedAt": "2026-11-30T13:38:55.392Z",
+    "outcome": "compiled",
+    "declineReason": null,
+    "cosmeticSource": "model",
+    "model": "byok"
+   },
+   "attemptCurrent": true,
+   "contextNeed": {
+    "need": "diff-only",
+    "source": "compiler",
+    "inferredAt": "2026-11-30T13:33:22.407Z"
+   },
+   "contextCurrent": true,
+   "fileScope": [
+    ".js",
+    ".jsx",
+    ".ts",
+    ".tsx",
+    ".mjs",
+    ".cjs",
+    ".mts",
+    ".cts",
+    ".vue",
+    ".svelte"
+   ],
+   "updatedAt": "2026-11-30T13:40:42.048Z"
+  }
+ },
+ "reviewLogs": [
+  {
+   "t": "2026-11-30T13:55:03.797Z",
+   "component": "ReviewOrchestratorService",
+   "message": "[AGENT] Dispatching 2 agents in parallel for PR#241: generalist, kody-rules"
+  },
+  {
+   "t": "2026-11-30T13:55:03.801Z",
+   "component": "KodyRulesShardedAgent",
+   "message": "[kody-rules-eval] 3/3 rule(s) selected for the kody-rules agent (1 changed file(s))"
+  },
+  {
+   "t": "2026-11-30T13:55:04.225Z",
+   "component": "KodyRulesShardedAgent",
+   "message": "[AGENT] kodus-rules-review-agent (sharded) using model: openai_compatible:opencode_go/deepseek-v4.1-flash for PR#241 (2 semantic, 1 mechanical rules; 1 with detector hits -> 1 candidate line(s) to confirm)"
+  },
+  {
+   "t": "2026-11-30T13:55:04.231Z",
+   "component": "KodyRulesShardedAgent",
+   "message": "[kody-rules-shard] 1 of 3 file-scope rule(s) matched no changed file and were not judged"
+  },
+  {
+   "t": "2026-11-30T13:55:30.643Z",
+   "component": "KodyRulesShardedAgent",
+   "message": "[kody-rules-shard] prompt cache: 1 file shard(s) in 1 head group(s), 0 shared; 0 of 0 sibling(s) ran after their group's first shard"
+  },
+  {
+   "t": "2026-11-30T13:55:30.647Z",
+   "component": "KodyRulesShardedAgent",
+   "message": "[AGENT] kodus-rules-review-agent (sharded) done for PR#241: 2 suggestions (2 confirmed across 1 shards; 1 detector candidate(s) offered; lookup 0 grep / 0 read / 0 exists) in 26843ms"
+  },
+  {
+   "t": "2026-11-30T13:55:53.652Z",
+   "component": "ReviewOrchestratorService",
+   "message": "[AGENT] kody-rules returned 2 suggestions in 26843ms"
+  },
+  {
+   "t": "2026-11-30T13:55:53.653Z",
+   "component": "ReviewOrchestratorService",
+   "message": "[AGENT] Orchestrator completed for PR#241: 3 suggestions, 0 failures, 0 incomplete in 49858ms"
+  }
+ ],
+ "kodyComments": [
+  {
+   "path": "/qa2308/student-directory.service.ts",
+   "line": 10,
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**console.log used instead of the injected logger**\n\nCalling `console.log` directly bypasses the injected `Logger` and breaks the log viewer's indentation. Log through `this.logger` instead, e.g. at debug level.\n\nKody rule violation: [qa2308r3 logger](https://qa.web.kodus.io/settings/code-review/global/kody-rules/f809c7d8-d241-47d3-9b36-707d4166ca68?teamId=1da33d1a-4549-4f9b-9460-f1e6aa2538d0)\n\n<details>\n<summary>Prompt for LLM</summary>\n\n````text\nFile /qa2308/student-direc"
+  },
+  {
+   "path": "/qa2308/student-directory.service.ts",
+   "line": 11,
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Line exceeds the 120-character limit**\n\nThis template literal runs well past the 120-character limit. Split the `summary` assignment into concatenated template literals so every line stays under 120 characters.\n\nKody rule violation: [qa2308r3 style A](https://qa.web.kodus.io/settings/code-review/global/kody-rules/2b1c06b9-4c52-452d-8062-d154dd8ed6dc?teamId=1da33d1a-4549-4f9b-9460-f1e6aa2538d0)\n\n<details>\n<summary>Prompt for LLM</summary>\n\n````text\nFile /qa2308/student-dir"
+  },
+  {
+   "path": "/qa2308/student-directory.service.ts",
+   "line": 9,
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Security](https://img.shields.io/badge/Security-D50000) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**console.log in describe() leaks guardian PII to stdout**\n\nRemove it and log only non-identifying fields through the already-injected `logger`.\n\n<details>\n<summary>Prompt for LLM</summary>\n\n````text\nFile /qa2308/student-directory.service.ts, lines 9-10:\n\nconsole.log in describe() leaks guardian PII to stdout\n\n`describe` writes the whole `student` object \u2014 including `guardianEmail` \u2014 to stdout via `console.log`, leaking guardian PII for minors into container/aggregator logs"
+  }
+ ]
+}
