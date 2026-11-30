@@ -1,0 +1,181 @@
+{
+ "what": "Local harness: real CreateOrUpdateKodyRulesUseCase/KodyRulesService/KodyRulesRepository/KodyRuleDetectorCompilerService/CliKodyRulesController/BackfillRuleDetectorsUseCase on a throwaway Mongo 7; only LLM.run scripted. merge=ef7f4ca97, parent=82125ec3f.",
+ "merge": {
+  "a_mongo11000": {
+   "thrown": "MongoServerError",
+   "logs": [
+    {
+     "level": "error",
+     "src": "CreateOrUpdateKodyRulesUseCase",
+     "message": "Could not create or update Kody rules",
+     "metadata": {
+      "organizationId": "org-qa2308r3-s11",
+      "errorType": "MongoServerError",
+      "errorCode": 11000
+     }
+    }
+   ]
+  },
+  "b_errorWithText": {
+   "thrown": "Error",
+   "logs": [
+    {
+     "level": "error",
+     "src": "CreateOrUpdateKodyRulesUseCase",
+     "message": "Could not create or update Kody rules",
+     "metadata": {
+      "organizationId": "org-qa2308r3-s11",
+      "errorType": "Error"
+     }
+    }
+   ]
+  },
+  "c_customCode": {
+   "thrown": "RuleTextError",
+   "logs": [
+    {
+     "level": "error",
+     "src": "CreateOrUpdateKodyRulesUseCase",
+     "message": "Could not create or update Kody rules",
+     "metadata": {
+      "organizationId": "org-qa2308r3-s11"
+     }
+    }
+   ]
+  },
+  "d_econnreset": {
+   "thrown": "Error",
+   "logs": [
+    {
+     "level": "error",
+     "src": "CreateOrUpdateKodyRulesUseCase",
+     "message": "Could not create or update Kody rules",
+     "metadata": {
+      "organizationId": "org-qa2308r3-s11",
+      "errorType": "Error",
+      "errorCode": "ECONNRESET"
+     }
+    }
+   ]
+  },
+  "e_backgroundCompile": [
+   {
+    "level": "error",
+    "src": "CreateOrUpdateKodyRulesUseCase",
+    "message": "Background detector compile failed",
+    "metadata": {
+     "organizationId": "org-qa2308r3-s11",
+     "ruleId": "c44251e8-a948-4e17-9b6d-2526ab814790",
+     "errorType": "Error",
+     "errorCode": "ETIMEDOUT"
+    }
+   }
+  ],
+  "f_normalDeclined": {
+   "errors": [],
+   "all": [
+    "log:Rule created/updated, triggering reference detection",
+    "log:KodyRule successfully processed with Context OS",
+    "log:Rule 5bc0c24d-4ec4-4cda-a6b3-b2682b8d775b stays semantic (not-mechanical)"
+   ]
+  },
+  "g_scheduler": [
+   {
+    "level": "error",
+    "src": "CreateOrUpdateKodyRulesUseCase",
+    "message": "Background detector compile failed",
+    "metadata": {
+     "organizationId": "org-qa2308r3-s11",
+     "ruleId": "5bc0c24d-4ec4-4cda-a6b3-b2682b8d775b",
+     "errorType": "TypeError"
+    }
+   }
+  ],
+  "ruleTextLeaked": false
+ },
+ "parent": {
+  "a_mongo11000": {
+   "thrown": "MongoServerError",
+   "logs": [
+    {
+     "level": "error",
+     "src": "CreateOrUpdateKodyRulesUseCase",
+     "message": "Could not create or update Kody rules",
+     "metadata": {
+      "organizationId": "org-qa2308r3-s11"
+     }
+    }
+   ]
+  },
+  "b_errorWithText": {
+   "thrown": "Error",
+   "logs": [
+    {
+     "level": "error",
+     "src": "CreateOrUpdateKodyRulesUseCase",
+     "message": "Could not create or update Kody rules",
+     "metadata": {
+      "organizationId": "org-qa2308r3-s11"
+     }
+    }
+   ]
+  },
+  "c_customCode": {
+   "thrown": "RuleTextError",
+   "logs": [
+    {
+     "level": "error",
+     "src": "CreateOrUpdateKodyRulesUseCase",
+     "message": "Could not create or update Kody rules",
+     "metadata": {
+      "organizationId": "org-qa2308r3-s11"
+     }
+    }
+   ]
+  },
+  "d_econnreset": {
+   "thrown": "Error",
+   "logs": [
+    {
+     "level": "error",
+     "src": "CreateOrUpdateKodyRulesUseCase",
+     "message": "Could not create or update Kody rules",
+     "metadata": {
+      "organizationId": "org-qa2308r3-s11"
+     }
+    }
+   ]
+  },
+  "e_backgroundCompile": [
+   {
+    "level": "error",
+    "src": "CreateOrUpdateKodyRulesUseCase",
+    "message": "Background detector compile failed",
+    "metadata": {
+     "organizationId": "org-qa2308r3-s11",
+     "ruleId": "504df91b-b358-4bf0-9c8c-2274d0c9e416"
+    }
+   }
+  ],
+  "f_normalDeclined": {
+   "errors": [],
+   "all": [
+    "log:Rule created/updated, triggering reference detection",
+    "log:KodyRule successfully processed with Context OS",
+    "log:Rule 1304ee31-87f9-4233-a978-cf8821e451be stays semantic (not-mechanical)"
+   ]
+  },
+  "g_scheduler": [
+   {
+    "level": "error",
+    "src": "CreateOrUpdateKodyRulesUseCase",
+    "message": "Background detector compile failed",
+    "metadata": {
+     "organizationId": "org-qa2308r3-s11",
+     "ruleId": "1304ee31-87f9-4233-a978-cf8821e451be"
+    }
+   }
+  ],
+  "ruleTextLeaked": false
+ }
+}
