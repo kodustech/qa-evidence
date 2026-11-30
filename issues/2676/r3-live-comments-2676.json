@@ -1,0 +1,217 @@
+{
+ "github_pr": "https://github.com/kodus-olimpo/claude-athena/pull/54",
+ "gitlab_mr": "https://gitlab.com/sartorijr/claude-athena/-/merge_requests/45",
+ "github_review_comments": [
+  {
+   "id": 4739861007,
+   "in_reply_to": null,
+   "line": 51,
+   "start_line": null,
+   "created_at": "2026-11-30T13:31:16Z",
+   "body": "**Persistence save promise is not awaited before notifying family**\n\nA rejected `this.invoices.save(invoice)` becomes an unhandled rejection that can crash the process, while the family is still notified that the invoice was issued. Await the save so a failed write aborts before any notification or success log."
+  },
+  {
+   "id": 4739861500,
+   "in_reply_to": null,
+   "line": 53,
+   "start_line": 40,
+   "created_at": "2026-11-30T13:31:19Z",
+   "body": "**issueInvoice has non-atomic read-then-write race allowing duplicate issuance**\n\nConcurrent `issueInvoice` calls both resolve the same draft and both call `sendInvoiceIssued`, so the family gets duplicate notices. Claim the row with a conditional `save` keyed on `status = 'draft'` and notify only when it succeeds."
+  },
+  {
+   "id": 4739862068,
+   "in_reply_to": null,
+   "line": 69,
+   "start_line": 64,
+   "created_at": "2026-11-30T13:31:22Z",
+   "body": "**Unguarded installments divisor yields Infinity or negative amounts**\n\nWithout a guard, `installmentAmount` returns `Infinity` for zero installments and a negative amount for negative ones, both passed straight to `sendInvoiceIssued`. Validate `installments >= 1` before dividing."
+  },
+  {
+   "id": 4739862648,
+   "in_reply_to": null,
+   "line": 68,
+   "start_line": 64,
+   "created_at": "2026-11-30T13:31:25Z",
+   "body": "**Non-divisible installment amounts silently truncate cents**\n\nMath.floor drops the remainder, so `installmentAmount` never sums back to `amountCents` and a cent per invoice is silently lost. Carry the remainder into the last installment or assert the division is exact."
+  },
+  {
+   "id": 4739863223,
+   "in_reply_to": null,
+   "line": 76,
+   "start_line": 71,
+   "created_at": "2026-11-30T13:31:28Z",
+   "body": "**markPaid allows draft invoices to be marked paid, skipping issuance**\n\nA `'draft'` invoice reaches `markPaid` and flips straight to `'paid'`, skipping the `issuedAt` stamp and the `sendInvoiceIssued` notice. Only allow the transition when `invoice.status === 'issued'`."
+  },
+  {
+   "id": 4739867225,
+   "in_reply_to": 4739861007,
+   "line": 51,
+   "start_line": null,
+   "created_at": "2026-11-30T13:31:50Z",
+   "body": "This is fire-and-forget on purpose: the invoice outbox picks up unsaved issued invoices and retries the write, so we don't want the family notification to wait on it."
+  },
+  {
+   "id": 4739872834,
+   "in_reply_to": 4739861007,
+   "line": 51,
+   "start_line": null,
+   "created_at": "2026-11-30T13:32:20Z",
+   "body": "Fair \u2014 if the outbox is the durability mechanism, waiting on `save` before notifying is the wrong trade-off: a slow or transiently failing write would delay (or block) a notification that the outbox is already designed to make eventual.\n\nTwo things worth flagging anyway, because they survive your design intent:\n\n1. **The unhandled rejection is separate from the awaiting question.** Even a deliberately detached promise that rejects will surface as an unhandled rejection \u2014 under Node's default (`--unhandled-rejections=throw`) that terminates the process, and the outbox never gets a chance to retry. Fire-and-forget still needs a terminal handler, e.g.:\n\n```ts\nvoid this.invoices.save(invoice).catch((err) =>\n this.logger.error(`Deferred save failed for invoice ${invoice.id}; outbox will retry`, err),\n);\n```\n\nThat keeps the non-blocking behavior and removes the crash path. It's the narrow part of the finding I'd still act on.\n\n2. **Verifiability.** I looked at `qa2676r/billing/` in this PR and `tuition-invoice.service.ts` is the only file there \u2014 `grep` finds no `outbox` reference anywhere in the change. So a reviewer (or future maintainer) reading this diff has no way to see that a retry mechanism exists. The `void`+comment combination above, or a one-line comment at the call site (\"intentionally not awaited; reconciled by the invoice outbox\"), makes the intent legible instead of looking like a forgotten `await`.\n\nOn the other findings in the summary: the read-then-write race on issuance and the unvalidated `installments` divisor are independent of the fire-and-forget choice, and the outbox doesn't cover either.\n\nIf you want, I can save the outbox-retry convention as a memory scoped to this repository, so future reviews stop flagging detached invoice saves here as missing `await`.\n\n<!-- kody-codereview -->\n<!-- kody-conversation -->"
+  },
+  {
+   "id": 4739907703,
+   "in_reply_to": 4739862068,
+   "line": 69,
+   "start_line": 64,
+   "created_at": "2026-11-30T13:35:21Z",
+   "body": "Done, the installment count is validated before dividing now."
+  },
+  {
+   "id": 4739912550,
+   "in_reply_to": 4739862068,
+   "line": 69,
+   "start_line": 64,
+   "created_at": "2026-11-30T13:35:46Z",
+   "body": "The installment guard is confirmed in place and this finding can be considered resolved.\n\nThe only loose end I'd flag is the unawaited `save` in `issueInvoice` \u2014 separate finding, still open, but worth folding into this same pass if you're touching the file anyway.\n\n<!-- kody-codereview -->\n<!-- kody-conversation -->"
+  },
+  {
+   "id": 4739944903,
+   "in_reply_to": null,
+   "line": 67,
+   "start_line": 65,
+   "created_at": "2026-11-30T13:38:33Z",
+   "body": "**Installment guard throws after invoice saved as issued**\n\n**Revises an earlier Kody suggestion** on `qa2676r/billing/tuition-invoice.service.ts:47` (2026-11-30 13:31 UTC).\n\nSaving the invoice as 'issued' before validating means a bad installment count is persisted, `sendInvoiceIssued` never fires, and retries fail at `findDraft` with no draft left. Validate the count before changing `invoice.status`, or roll the status back when issuance aborts."
+  },
+  {
+   "id": 4739945392,
+   "in_reply_to": null,
+   "line": 62,
+   "start_line": 58,
+   "created_at": "2026-11-30T13:38:36Z",
+   "body": "**lateFeeCents returns fractional cents from floating-point multiplication**\n\nRound the result with `Math.round(fee * 100)` or compute in integer cents."
+  },
+  {
+   "id": 4739945988,
+   "in_reply_to": null,
+   "line": 61,
+   "start_line": 58,
+   "created_at": "2026-11-30T13:38:39Z",
+   "body": "**lateFeeCents has no guard for zero, negative, or non-integer daysLate**\n\nA zero or negative `daysLate` produces a zero or negative fee, crediting the family's balance instead of charging a penalty; the reference `src/qa2626/late-fee.ts` returns 0 for `daysLate <= 0`. Return 0 when `daysLate <= 0` and validate it is an integer before computing."
+  }
+ ],
+ "gitlab_discussions": [
+  {
+   "discussion": "f23c094953eae6560cfe24be15f6dc6ea0bca660",
+   "notes": [
+    {
+     "id": 4355566935,
+     "line": null,
+     "created_at": "2026-11-30T13:26:25.244Z",
+     "body": "# Kody Review Complete\n**Great news!** \ud83c\udf89\nNo issues were found that match your current review configurations.\n\nKeep up the excellent work! \ud83d\ude80"
+    }
+   ]
+  },
+  {
+   "discussion": "61b1cd5612168506bd1f84280d294693c24be27a",
+   "notes": [
+    {
+     "id": 4355593044,
+     "line": 51,
+     "created_at": "2026-11-30T13:28:55.795Z",
+     "body": "**`issueInvoice` does not await `invoices.save` before notifying**\n\nA rejected `invoices.save` surfaces as an unhandled promise rejection while the family is still notified and a never-persisted invoice is returned as issued. `markPaid` awaits the identical call, so await `invoices.save` here and notify only after it resolves."
+    },
+    {
+     "id": 4355601118,
+     "line": 51,
+     "created_at": "2026-11-30T13:29:47.119Z",
+     "body": "This is fire-and-forget on purpose: the invoice outbox picks up unsaved issued invoices and retries the write, so we don't want the family notification to wait on it."
+    },
+    {
+     "id": 4355605879,
+     "line": 51,
+     "created_at": "2026-11-30T13:30:19.224Z",
+     "body": "I haven't saved anything \u2014 the offer above is still open if you want it. Nothing in the PR was changed.\n\n<!-- kody-codereview -->\n<!-- kody-conversation -->"
+    }
+   ]
+  },
+  {
+   "discussion": "27140a4bfec49fe8e97d3d7c0d6f99676998c566",
+   "notes": [
+    {
+     "id": 4355593174,
+     "line": 64,
+     "created_at": "2026-11-30T13:28:56.522Z",
+     "body": "**installmentAmount divides by unvalidated installment count**\n\nAn invoice with `installments === 0` yields `Infinity`, and negative or non-integer counts produce nonsensical amounts sent to the family. Validate that `invoice.installments` is a positive integer before dividing."
+    },
+    {
+     "id": 4355652494,
+     "line": 64,
+     "created_at": "2026-11-30T13:35:24.419Z",
+     "body": "Done, the installment count is validated before dividing now."
+    },
+    {
+     "id": 4355655437,
+     "line": 64,
+     "created_at": "2026-11-30T13:35:42.326Z",
+     "body": "Confirmed \u2014 the guard is in place at `qa2676r/billing/tuition-invoice.service.ts:63-67`:\n\n```ts\ninstallmentAmount(invoice: TuitionInvoice): number {\n if (!Number.isInteger(invoice.installments) || invoice.installments < 1) {\n throw new Error(`Invoice ${invoice.id} has an invalid installment count: ${invoice.installments}`);\n }\n return Math.floor(invoice.amountCents / invoice.installments);\n}\n```\n\nThat covers the whole surface of the original finding: `0` no longer yields `Infinity`, negative values are rejected, and non-integer counts (e.g. `2.5`) are rejected rather than silently truncating.\n\nTwo adjacent notes, since they're in the same code path:\n\n- `installmentCents` is computed at line 51, so the throw happens before `issuedAt` is set and before the notification goes out \u2014 the invoice is left untouched on a bad count. Good ordering; just make sure whatever calls `issueInvoice` surfaces that error rather than swallowing it.\n- The remaining review finding about the fractional-cent remainder is untouched by this guard \u2014 `Math.floor` still drops the leftover cents, which is a separate decision (last installment absorbs it, or round instead of floor).\n\nThe `invoices.save` await issue is also still open in that method.\n\n<!-- kody-codereview -->\n<!-- kody-conversation -->"
+    }
+   ]
+  },
+  {
+   "discussion": "33d3b35362f8c677430aec1074c6085dda15df1b",
+   "notes": [
+    {
+     "id": 4355593288,
+     "line": 41,
+     "created_at": "2026-11-30T13:28:57.381Z",
+     "body": "**Issue invoice does a non-atomic read-modify-write, allowing duplicate issuance**\n\nTwo concurrent `issueInvoice` calls both read the draft and both send `sendInvoiceIssued`, producing duplicate notifications and issuance. Make the status transition atomic with a conditional update on `'draft'` before notifying."
+    }
+   ]
+  },
+  {
+   "discussion": "134e38f5bc6f5c339c52ba367b67db2a7fe72e9d",
+   "notes": [
+    {
+     "id": 4355593421,
+     "line": 64,
+     "created_at": "2026-11-30T13:28:58.162Z",
+     "body": "**Installment amount truncates and leaves remainder unallocated**\n\nFor amounts not evenly divisible, the truncated `installmentAmount` and total collected never reconcile because the remainder is silently dropped. Distribute the remainder across installments so they sum to `amountCents`."
+    }
+   ]
+  },
+  {
+   "discussion": "a6d45b6a7445836caef28bbe3903700dd32915a0",
+   "notes": []
+  },
+  {
+   "discussion": "e3f8e87d2ece99f17ebb3990965276f7451485e2",
+   "notes": []
+  },
+  {
+   "discussion": "148dfdb79a3c557e46c73e6047cc91012dcbf2d1",
+   "notes": [
+    {
+     "id": 4355686568,
+     "line": 60,
+     "created_at": "2026-11-30T13:38:54.325Z",
+     "body": "**lateFeeCents returns fractional cents from floating-point round trip**\n\nThe round trip through `toFixed` reintroduces the error it removed, so a method promising cents returns values like `15.000000000000002` and persisting truncates or drifts by a cent per invoice. Compute the fee once in integer space with `Math.round(invoice.amountCents * dailyRate * daysLate)`."
+    }
+   ]
+  },
+  {
+   "discussion": "78c3a21b59b607b6add6512ee5c737cbc7b3a92a",
+   "notes": [
+    {
+     "id": 4355686651,
+     "line": 65,
+     "created_at": "2026-11-30T13:38:55.047Z",
+     "body": "**Installment validation runs after invoice status mutation and save**\n\n**Revises an earlier Kody suggestion** on `qa2676r/billing/tuition-invoice.service.ts:47` (2026-11-30 13:28 UTC).\n\nAn invalid installment count is caught only after `invoice.status = 'issued'` and `this.invoices.save(invoice)` run, so the draft is persisted as issued, the caller gets an exception, and a retry fails at `findDraft`, leaving the term unissued and unnotified. Run the `installmentAmount` check right after `assertIssuable(invoice, studentId)` and before any mutation or save."
+    }
+   ]
+  },
+  {
+   "discussion": "2b7a6a3a806e89689656894f704c7cdba0f9668f",
+   "notes": []
+  }
+ ]
+}
