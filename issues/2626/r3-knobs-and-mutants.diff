@@ -1,0 +1,73 @@
+diff --git a/libs/code-review/domain/graph-job-attempt.ts b/libs/code-review/domain/graph-job-attempt.ts
+index b1221aee8..3b1174b81 100644
+--- a/libs/code-review/domain/graph-job-attempt.ts
++++ b/libs/code-review/domain/graph-job-attempt.ts
+@@ -1,8 +1,8 @@
+ import { ClaimConflictError } from '@libs/core/workflow/domain/errors/claim-conflict.error';
+ 
+ export const MAX_GRAPH_INCREMENTAL_FILES = 500;
+-export const AST_GRAPH_BUILD_TIMEOUT_MS = 19 * 60 * 1000;
+-export const AST_GRAPH_INCREMENTAL_TIMEOUT_MS = 9 * 60 * 1000;
++export const AST_GRAPH_BUILD_TIMEOUT_MS = Number(process.env.QA_BUILD_TIMEOUT_MS || 19 * 60 * 1000);
++export const AST_GRAPH_INCREMENTAL_TIMEOUT_MS = Number(process.env.QA_INCR_TIMEOUT_MS || 9 * 60 * 1000);
+ 
+ export interface GraphJobAttempt {
+     jobId: string;
+diff --git a/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts b/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts
+index 81ea57375..064cd164e 100644
+--- a/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts
++++ b/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts
+@@ -147,7 +147,7 @@ const MAX_POLL_INTERVAL_MS = 2_000;
+  * Maximum time to wait for a CREATING sandbox to become READY.
+  * Exceeding this throws SandboxCreateTimeoutError.
+  */
+-const MAX_POLL_WAIT_MS = 30_000; // 30 seconds
++const MAX_POLL_WAIT_MS = Number(process.env.QA_MAX_POLL_WAIT_MS || 30_000); // 30 seconds
+ 
+ /**
+  * Sandbox creation retry budget: the initial attempt plus ONE retry, 10s
+diff -ru fix/libs/code-review/workflow/graph-checkout.ts fixm_exit/libs/code-review/workflow/graph-checkout.ts
+--- fix/libs/code-review/workflow/graph-checkout.ts	2026-11-30 14:21:33
++++ fixm_exit/libs/code-review/workflow/graph-checkout.ts	2026-11-30 14:28:17
+@@ -57,12 +57,12 @@
+     // turns git's answer into output.
+     const result = await raceWithAbortSignal(
+         sandbox.run(
+-            `if git -C ${shSingleQuote(sandbox.repoDir)} merge-base --is-ancestor ${ancestor} ${shSingleQuote(head)} 2>/dev/null; then echo ancestor; fi`,
++            `git -C ${shSingleQuote(sandbox.repoDir)} merge-base --is-ancestor ${ancestor} ${shSingleQuote(head)}` /* MUTANT: exit code */,
+             { timeoutMs: 10_000, signal },
+         ),
+         signal,
+     );
+-    return result.exitCode === 0 && result.stdout.trim() === 'ancestor';
++    return result.exitCode === 0; /* MUTANT */
+ }
+ 
+ /** null requests a complete snapshot when the old tree is unavailable or the diff is too large. */
+diff -ru fix/libs/code-review/workflow/graph-checkout.ts fixm_keep/libs/code-review/workflow/graph-checkout.ts
+--- fix/libs/code-review/workflow/graph-checkout.ts	2026-11-30 14:21:33
++++ fixm_keep/libs/code-review/workflow/graph-checkout.ts	2026-11-30 14:28:17
+@@ -30,11 +30,7 @@
+     // checkout holds the parent, so a retry joining its own clone keeps it.
+     if (
+         !wasCreated &&
+-        sha !== baseline &&
+-        !(
+-            baseline &&
+-            (await graphCheckoutHasAncestor(sandbox, baseline, sha, signal))
+-        )
++        sha !== baseline /* MUTANT: no ancestor keep */
+     )
+         throw new GraphBaselineChangedError();
+     return sha;
+diff -ru fix/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts fixm_kill/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts
+--- fix/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts	2026-11-30 14:21:44
++++ fixm_kill/libs/sandbox/infrastructure/services/sandbox-lease-manager.service.ts	2026-11-30 14:28:17
+@@ -1540,6 +1540,7 @@
+             busyKillAt: now,
+         });
+         // The idle-kill cron would stop it on its next tick (30 s).
++        if (Date.now() > 0) return; /* MUTANT: no immediate kill */
+         const apiKey = this.configService.get<string>('API_E2B_KEY');
+         if (isLocalSandboxPath(sandboxId) || !apiKey) return;
+         const metadata = {
