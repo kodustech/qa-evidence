@@ -1,0 +1,434 @@
+[
+ {
+  "id": "6b12f5df80fa8ffbfc96584a",
+  "createdAt": "2026-12-04T17:18:23.537Z",
+  "trigger": "auto",
+  "outcome": "skipped",
+  "headSha": "060f79ed20e7ca127f2bc590d8a54f7914bd977b",
+  "skip": "no_tracker",
+  "tasks": []
+ },
+ {
+  "id": "6b131dbdcc65a8cf6c531291",
+  "createdAt": "2026-12-04T20:08:29.494Z",
+  "trigger": "command",
+  "outcome": "validated",
+  "headSha": "060f79ed20e7ca127f2bc590d8a54f7914bd977b",
+  "passed": false,
+  "comment": {
+   "id": 7422882167
+  },
+  "tasks": [
+   {
+    "id": "Task in the command",
+    "textHash": "17869308bf927312e9d0cb2bfd960a83120b338d627af2ce55d80f08057441e0",
+    "requirements": [
+     {
+      "requirement": "US001: Exports the class grades report as CSV",
+      "source": "AC01",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "data_and_persistence",
+      "evidence": [
+       {
+        "file": "src/reports/grades/grades-report.controller.ts",
+        "line": 13
+       },
+       {
+        "file": "src/reports/grades/grades-report.service.ts",
+        "line": 45
+       }
+      ],
+      "note": "The class grades report is served as a CSV file download: the endpoint sets a text/csv content type and an attachment filename, and the service builds the CSV rows with a header line.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "UC002: Includes each student's final average with two decimals",
+      "source": "AC02",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "data_and_persistence",
+      "evidence": [
+       {
+        "file": "src/reports/grades/grades-report.service.ts",
+        "line": 48
+       }
+      ],
+      "note": "The final average is formatted with toFixed(2), so every line shows exactly two decimals.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "US003: Sorts students by last name",
+      "source": "AC03",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "data_and_persistence",
+      "evidence": [
+       {
+        "file": "src/reports/grades/grades-report.service.ts",
+        "line": 41
+       }
+      ],
+      "note": "The grades report is ordered by last name before being written to the CSV.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "UC004: Teachers can download only their own classes' reports",
+      "source": "AC04",
+      "state": "missing",
+      "kind": "behavior",
+      "topic": "permissions",
+      "evidence": [
+       {
+        "file": "src/reports/grades/grades-report.controller.ts",
+        "line": 14
+       },
+       {
+        "file": "src/reports/grades/grades-report.service.ts",
+        "line": 21
+       }
+      ],
+      "note": "The download is only protected by the login guard; any logged-in teacher can pass any class identifier and get that class's report. There is no check that the class belongs to the teacher in this PR diff.",
+      "action": "Verify that the requesting teacher teaches the class before generating the report, and refuse the download otherwise.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "HU001: O relat\u00f3rio lista as faltas de cada aluno por m\u00eas",
+      "source": "AC05",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "data_and_persistence",
+      "evidence": [
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 35
+       }
+      ],
+      "note": "The attendance report groups each student's absences by month (YYYY-MM) and returns them alongside the total.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "CT001: Aluno sem faltas aparece com zero faltas",
+      "source": "AC06",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "empty_and_error_states",
+      "evidence": [
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 32
+       }
+      ],
+      "note": "The report is built from the full student list, so a student with no absences still appears in the result with an empty month breakdown and a total of zero.",
+      "confidence": "medium"
+     },
+     {
+      "requirement": "Requisito Funcional 001: O relat\u00f3rio pode ser filtrado por turma",
+      "source": "AC07",
+      "state": "missing",
+      "kind": "behavior",
+      "topic": "validation",
+      "evidence": [
+       {
+        "file": "src/reports/attendance/attendance-report.controller.ts",
+        "line": 11
+       },
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 28
+       }
+      ],
+      "note": "The attendance report takes no class parameter and returns every student, so it cannot be narrowed to a class. The grades report is filtered by class, but the attendance report that this criterion refers to has no such filter.",
+      "action": "Accept a class identifier on the attendance report and return only the students (and absences) of that class.",
+      "confidence": "high"
+     }
+    ],
+    "outOfScope": []
+   }
+  ]
+ },
+ {
+  "id": "6b13225ecc65a8cf6c5317f1",
+  "createdAt": "2026-12-04T20:28:14.478Z",
+  "trigger": "accepted",
+  "outcome": "validated",
+  "headSha": "060f79ed20e7ca127f2bc590d8a54f7914bd977b",
+  "passed": false,
+  "comment": {
+   "id": 7422882167
+  },
+  "tasks": [
+   {
+    "id": "Task in the command",
+    "textHash": "17869308bf927312e9d0cb2bfd960a83120b338d627af2ce55d80f08057441e0",
+    "requirements": [
+     {
+      "requirement": "US001: Exports the class grades report as CSV",
+      "source": "AC01",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "data_and_persistence",
+      "evidence": [
+       {
+        "file": "src/reports/grades/grades-report.controller.ts",
+        "line": 13
+       },
+       {
+        "file": "src/reports/grades/grades-report.service.ts",
+        "line": 45
+       }
+      ],
+      "note": "The class grades report is served as a CSV file download: the endpoint sets a text/csv content type and an attachment filename, and the service builds the CSV rows with a header line.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "UC002: Includes each student's final average with two decimals",
+      "source": "AC02",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "data_and_persistence",
+      "evidence": [
+       {
+        "file": "src/reports/grades/grades-report.service.ts",
+        "line": 48
+       }
+      ],
+      "note": "The final average is formatted with toFixed(2), so every line shows exactly two decimals.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "US003: Sorts students by last name",
+      "source": "AC03",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "data_and_persistence",
+      "evidence": [
+       {
+        "file": "src/reports/grades/grades-report.service.ts",
+        "line": 41
+       }
+      ],
+      "note": "The grades report is ordered by last name before being written to the CSV.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "UC004: Teachers can download only their own classes' reports",
+      "source": "AC04",
+      "state": "missing",
+      "kind": "behavior",
+      "topic": "permissions",
+      "evidence": [
+       {
+        "file": "src/reports/grades/grades-report.controller.ts",
+        "line": 14
+       },
+       {
+        "file": "src/reports/grades/grades-report.service.ts",
+        "line": 21
+       }
+      ],
+      "note": "The download is only protected by the login guard; any logged-in teacher can pass any class identifier and get that class's report. There is no check that the class belongs to the teacher in this PR diff.",
+      "action": "Verify that the requesting teacher teaches the class before generating the report, and refuse the download otherwise.",
+      "confidence": "high",
+      "accepted": {
+       "by": "sartorijr",
+       "reason": "Ownership check is out of scope and will ship in a follow-up.",
+       "at": "2026-12-04T20:28:13.464Z"
+      }
+     },
+     {
+      "requirement": "HU001: O relat\u00f3rio lista as faltas de cada aluno por m\u00eas",
+      "source": "AC05",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "data_and_persistence",
+      "evidence": [
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 35
+       }
+      ],
+      "note": "The attendance report groups each student's absences by month (YYYY-MM) and returns them alongside the total.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "CT001: Aluno sem faltas aparece com zero faltas",
+      "source": "AC06",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "empty_and_error_states",
+      "evidence": [
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 32
+       }
+      ],
+      "note": "The report is built from the full student list, so a student with no absences still appears in the result with an empty month breakdown and a total of zero.",
+      "confidence": "medium"
+     },
+     {
+      "requirement": "Requisito Funcional 001: O relat\u00f3rio pode ser filtrado por turma",
+      "source": "AC07",
+      "state": "missing",
+      "kind": "behavior",
+      "topic": "validation",
+      "evidence": [
+       {
+        "file": "src/reports/attendance/attendance-report.controller.ts",
+        "line": 11
+       },
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 28
+       }
+      ],
+      "note": "The attendance report takes no class parameter and returns every student, so it cannot be narrowed to a class. The grades report is filtered by class, but the attendance report that this criterion refers to has no such filter.",
+      "action": "Accept a class identifier on the attendance report and return only the students (and absences) of that class.",
+      "confidence": "high"
+     }
+    ],
+    "outOfScope": []
+   }
+  ]
+ },
+ {
+  "id": "6b132296cc65a8cf6c531834",
+  "createdAt": "2026-12-04T20:29:10.020Z",
+  "trigger": "command",
+  "outcome": "validated",
+  "headSha": "060f79ed20e7ca127f2bc590d8a54f7914bd977b",
+  "passed": false,
+  "comment": {
+   "id": 7422882167
+  },
+  "tasks": [
+   {
+    "id": "Task in the command",
+    "textHash": "eaa534971237fe48b04c83f4c5aabe88bebe8d17ad18f7ab1eb6ce864dabb94a",
+    "requirements": [
+     {
+      "requirement": "AC1: Exports the class grades report as CSV",
+      "source": "AC1",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "data_and_persistence",
+      "evidence": [
+       {
+        "file": "src/reports/grades/grades-report.controller.ts",
+        "line": 12
+       },
+       {
+        "file": "src/reports/grades/grades-report.service.ts",
+        "line": 45
+       }
+      ],
+      "note": "The grades report endpoint returns CSV content with an attachment download header, built line by line with a header row.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "AC2: Includes each student's final average with two decimals",
+      "source": "AC2",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "data_and_persistence",
+      "evidence": [
+       {
+        "file": "src/reports/grades/grades-report.service.ts",
+        "line": 48
+       }
+      ],
+      "note": "The final average is computed per student and written with exactly two decimals.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "AC3: Sorts students by last name",
+      "source": "AC3",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "data_and_persistence",
+      "evidence": [
+       {
+        "file": "src/reports/grades/grades-report.service.ts",
+        "line": 41
+       }
+      ],
+      "note": "Students are sorted by last name before the CSV lines are written.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "AC4: Teachers can download only their own classes' reports",
+      "source": "AC4",
+      "state": "missing",
+      "kind": "behavior",
+      "topic": "permissions",
+      "evidence": [
+       {
+        "file": "src/reports/grades/grades-report.controller.ts",
+        "line": 13
+       }
+      ],
+      "note": "The download only requires the user to be logged in; the class id from the URL is used as is, with no check that the class belongs to the requesting teacher.",
+      "action": "Check that the requested class belongs to the logged-in teacher and refuse the download otherwise.",
+      "confidence": "high",
+      "accepted": {
+       "by": "sartorijr",
+       "reason": "Ownership check is out of scope and will ship in a follow-up.",
+       "at": "2026-12-04T20:28:13.464Z"
+      }
+     },
+     {
+      "requirement": "O relat\u00f3rio lista as faltas de cada aluno por m\u00eas",
+      "source": "AC5",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "data_and_persistence",
+      "evidence": [
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 33
+       }
+      ],
+      "note": "Each student's absences are grouped by month (YYYY-MM) with a count per month.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "Aluno sem faltas aparece com zero faltas",
+      "source": "AC6",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "empty_and_error_states",
+      "evidence": [
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 38
+       }
+      ],
+      "note": "Every student is listed, and a student with no absences gets an empty month breakdown and a total of zero.",
+      "confidence": "medium"
+     },
+     {
+      "requirement": "O relat\u00f3rio pode ser filtrado por turma",
+      "source": "AC7",
+      "state": "missing",
+      "kind": "behavior",
+      "topic": "data_and_persistence",
+      "evidence": [
+       {
+        "file": "src/reports/attendance/attendance-report.controller.ts",
+        "line": 11
+       },
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 26
+       }
+      ],
+      "note": "The attendance report always loads all students and all absences; there is no class filter, neither in the endpoint nor in the query.",
+      "action": "Accept a class id when requesting the attendance report and limit the students and absences returned to that class.",
+      "confidence": "high"
+     }
+    ],
+    "outOfScope": []
+   }
+  ]
+ }
+]
