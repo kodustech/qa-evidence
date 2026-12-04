@@ -29,14 +29,26 @@ No names, emails or git IDs. The download fired before the request (the file was
 
 (a) Seat switch of the second GitLab account turned on (settled 0.5 s): exports at 3.2 s, 10.7 s, 28.3 s all read `Assigned`; seats 3 of 3.
 
-(b) Role select, "Role updated" toast at 0.3 s:
+(b) Role select. Times are from the click on the new role option to the click on Export CSV (no wait in between; file saved from the download event). Rerun 2026-12-04 ~18:30 UTC; the first run's "2.5-2.9 s" figures were wrong (the script logged after a 2.5 s wait).
 
-| change | export time after the click | table shows | file row |
-|---|---|---|---|
-| Contributor -> Repo Admin | ~2.5 s | Repo Admin | Contributor (old) |
-| Repo Admin -> Contributor | 2.9 s | Contributor | Repo Admin (old) |
-| same | 5.9 s | Contributor | Contributor |
-| same | 18.5 s / 41 s / after reload | Contributor | Contributor |
+Run C (sub-second steps), Contributor -> Repo Admin, page refresh (RSC) response at 865 ms:
+
+| export clicked at | table row shows | file row |
+|---|---|---|
+| 151 ms | Repo Admin | Contributor (old) |
+| 399 ms | Repo Admin | Contributor (old) |
+| 652 ms | Repo Admin | Contributor (old) |
+| 900 ms | Repo Admin | Contributor (old) |
+| 1501 ms | Repo Admin | Repo Admin |
+| 3001 ms | Repo Admin | Repo Admin |
+
+Run C, back to Contributor, RSC response at 732 ms: file old (Repo Admin) at 151/400/651/901 ms, new (Contributor) at 1501/3002 ms.
+
+Run D (1 s steps), both directions, RSC at 620 / 590 ms: file already new at 1.0 s and every second up to 10 s.
+
+Stale window = until the refresh lands, 0.6-0.9 s on this 6-member org. Earlier runs: stale at ~0.3-0.5 s, fresh at 5.9 s.
+
+Pre-existing table issue seen in run C (P2): after changing the same member twice in one page (Contributor -> Repo Admin -> Contributor), the Role column shows that member as Repo Admin and another member (real role Repo Admin) as Contributor; DB and CSV hold the real roles; a reload fixes the table. See the screenshot 2595-p2-table-stale-role.png.
 
 ## S4: seats
 
