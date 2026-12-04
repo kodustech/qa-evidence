@@ -1,0 +1,347 @@
+[
+ {
+  "id": "6b1333e6108838fb0bf0a805",
+  "createdAt": "2026-12-04T21:43:02.376Z",
+  "trigger": "command",
+  "outcome": "validated",
+  "headSha": "8c4e619ab4146928b24393c8252a835c77ac9977",
+  "passed": false,
+  "comment": {
+   "id": 7425048592
+  },
+  "tasks": [
+   {
+    "id": "#79",
+    "textHash": "351674c774bcbe90f397c8ebb84076b1d52ad6d3582eebfa4129291814d35bd6",
+    "requirements": [
+     {
+      "requirement": "US-001: Exports the class grades report as CSV",
+      "source": "AC01",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "other",
+      "evidence": [
+       {
+        "file": "src/reports/grades/grades-report.controller.ts",
+        "line": 12
+       },
+       {
+        "file": "src/reports/grades/grades-report.service.ts",
+        "line": 41
+       }
+      ],
+      "note": "The class grades report is served as a CSV download, with the text/csv content type and an attachment filename, one line per student.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "UC-001: Includes each student's final average with two decimals",
+      "source": "AC02",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "other",
+      "evidence": [
+       {
+        "file": "src/reports/grades/grades-report.service.ts",
+        "line": 44
+       }
+      ],
+      "note": "Each student's average is written to the CSV with exactly two decimals.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "HU-001: O relat\u00f3rio de frequ\u00eancia lista as faltas de cada aluno por m\u00eas",
+      "source": "AC03",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "other",
+      "evidence": [
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 30
+       },
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 35
+       }
+      ],
+      "note": "The attendance report returns, for each student, the number of absences broken down by month (keyed as YYYY-MM) plus a total.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "CT001: Aluno sem faltas aparece com zero faltas",
+      "source": "AC04",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "empty_and_error_states",
+      "evidence": [
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 27
+       },
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 36
+       }
+      ],
+      "note": "Every student is listed, and a student with no absences comes out with a total of zero. Note that no per-month entry with zero is created for them, only the overall total is zero.",
+      "confidence": "medium"
+     },
+     {
+      "requirement": "Requisito Funcional 001: O relat\u00f3rio de frequ\u00eancia pode ser filtrado por turma",
+      "source": "AC05",
+      "state": "missing",
+      "kind": "behavior",
+      "topic": "other",
+      "evidence": [
+       {
+        "file": "src/reports/attendance/attendance-report.controller.ts",
+        "line": 12
+       },
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 23
+       }
+      ],
+      "note": "The attendance report endpoint takes no parameters and the report method loads all students and all absences, so there is no evidence in this PR diff of a way to filter the report by class.",
+      "action": "Accept a class (turma) identifier on the attendance report endpoint and restrict the students and absences to that class.",
+      "confidence": "high"
+     }
+    ],
+    "outOfScope": []
+   }
+  ]
+ },
+ {
+  "id": "6b133421108838fb0bf0a87c",
+  "createdAt": "2026-12-04T21:44:01.253Z",
+  "trigger": "command",
+  "outcome": "validated",
+  "headSha": "8c4e619ab4146928b24393c8252a835c77ac9977",
+  "passed": false,
+  "comment": {
+   "id": 7425048592
+  },
+  "tasks": [
+   {
+    "id": "#79",
+    "textHash": "83098338b0997ca7a3cc7c3a90dfb95a91042e01d357eb832bf9c47de8c5ef87",
+    "requirements": [
+     {
+      "requirement": "Exports the class grades report as CSV",
+      "source": "AC01",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "integrations",
+      "evidence": [
+       {
+        "file": "src/reports/grades/grades-report.controller.ts",
+        "line": 11
+       },
+       {
+        "file": "src/reports/grades/grades-report.service.ts",
+        "line": 48
+       }
+      ],
+      "note": "A GET endpoint per class returns text/csv as an attachment, with a header row and one line per student.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "Includes each student's final average with two decimals",
+      "source": "AC02",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "data_and_persistence",
+      "evidence": [
+       {
+        "file": "src/reports/grades/grades-report.service.ts",
+        "line": 45
+       },
+       {
+        "file": "src/reports/grades/grades-report.service.ts",
+        "line": 49
+       }
+      ],
+      "note": "The average per student is calculated from the grades and written in the CSV with exactly two decimals.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "O relat\u00f3rio de frequ\u00eancia lista as faltas de cada aluno por m\u00eas",
+      "source": "AC03",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "data_and_persistence",
+      "evidence": [
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 32
+       },
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 33
+       }
+      ],
+      "note": "The report returns, for every student, the number of absences grouped by month (YYYY-MM) plus the total.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "Aluno sem faltas aparece com zero faltas",
+      "source": "AC04",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "empty_and_error_states",
+      "evidence": [
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 34
+       },
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 35
+       }
+      ],
+      "note": "The report starts from all students, so a student with no absences still appears with a total of zero.",
+      "confidence": "medium"
+     },
+     {
+      "requirement": "O relat\u00f3rio de frequ\u00eancia pode ser filtrado por turma",
+      "source": "AC05",
+      "state": "missing",
+      "kind": "behavior",
+      "topic": "other",
+      "evidence": [
+       {
+        "file": "src/reports/attendance/attendance-report.controller.ts",
+        "line": 12
+       },
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 26
+       }
+      ],
+      "note": "The attendance endpoint takes no class parameter and the report loads every student without filtering by class, so the report cannot be narrowed to one class. I checked the attendance report controller the author pointed to: it only has a plain list route with no class argument.",
+      "action": "Accept a class identifier on the attendance report route and filter the students (and their absences) by that class before building the monthly counts.",
+      "confidence": "high",
+      "disputed": "upheld"
+     }
+    ],
+    "outOfScope": []
+   }
+  ]
+ },
+ {
+  "id": "6b13364d108838fb0bf0aae1",
+  "createdAt": "2026-12-04T21:53:17.146Z",
+  "trigger": "command",
+  "outcome": "validated",
+  "headSha": "a527efa2e851128c85a1ca8436410f82bbc548d1",
+  "passed": true,
+  "comment": {
+   "id": 7425048592
+  },
+  "tasks": [
+   {
+    "id": "#79",
+    "textHash": "351674c774bcbe90f397c8ebb84076b1d52ad6d3582eebfa4129291814d35bd6",
+    "requirements": [
+     {
+      "requirement": "US-001: Exports the class grades report as CSV",
+      "source": "AC01",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "other",
+      "evidence": [
+       {
+        "file": "src/reports/grades/grades-report.controller.ts",
+        "line": 13
+       },
+       {
+        "file": "src/reports/grades/grades-report.service.ts",
+        "line": 44
+       }
+      ],
+      "note": "A CSV download endpoint is added: it returns text/csv with an attachment filename and builds one line per student plus a header row.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "UC-001: Includes each student's final average with two decimals",
+      "source": "AC02",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "other",
+      "evidence": [
+       {
+        "file": "src/reports/grades/grades-report.service.ts",
+        "line": 17
+       },
+       {
+        "file": "src/reports/grades/grades-report.service.ts",
+        "line": 47
+       }
+      ],
+      "note": "The average is computed per student and written into the CSV with exactly two decimals.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "HU-001: O relat\u00f3rio de frequ\u00eancia lista as faltas de cada aluno por m\u00eas",
+      "source": "AC03",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "other",
+      "evidence": [
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 33
+       },
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 38
+       }
+      ],
+      "note": "Each student gets a per-month count of absences (keyed as YYYY-MM) along with the total.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "CT001: Aluno sem faltas aparece com zero faltas",
+      "source": "AC04",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "empty_and_error_states",
+      "evidence": [
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 33
+       },
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 40
+       }
+      ],
+      "note": "Every student of the class is listed, and a student with no absences comes out with an empty month breakdown and a total of zero.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "Requisito Funcional 001: O relat\u00f3rio de frequ\u00eancia pode ser filtrado por turma",
+      "source": "AC05",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "other",
+      "evidence": [
+       {
+        "file": "src/reports/attendance/attendance-report.controller.ts",
+        "line": 12
+       },
+       {
+        "file": "src/reports/attendance/attendance-report.service.ts",
+        "line": 30
+       }
+      ],
+      "note": "The attendance report endpoint accepts a classId query parameter and the service restricts students to that class when it is provided.",
+      "confidence": "high",
+      "previousState": "missing"
+     }
+    ],
+    "outOfScope": []
+   }
+  ]
+ }
+]
