@@ -1,0 +1,245 @@
+===== s13.json
+{
+ "before": {
+  "lic": [
+   {
+    "subscriptionStatus": "active",
+    "planType": "teams_byok",
+    "totalLicenses": "1",
+    "assignedLicenses": "0",
+    "trialEnd": "2026-12-18 20:39:41.552",
+    "trialReviewCreditsTotal": "5",
+    "trialReviewCreditsUsed": "0",
+    "trialReviewCreditsRemaining": "5",
+    "trialUnlocks": "[{\"key\": \"company_email\", \"title\": \"Use a company email\", \"status\": \"locked\", \"description\": \"A confirmed work email helps us qualify the trial automatically.\", \"rewardCredits\": 5}, {\"key\": \"team_setup\", \"title\": \"Invite 3 teammates\", \"status\": \"locked\", \"description\": \"Add teammates so the trial reflects a real review workflow.\", \"rewardCredits\": 5}, {\"key\": \"code_org_10_plus\", \"title\": \"Connect a 10+ developer code org\", \"status\": \"locked\", \"description\": \"Connect the organization, not only a personal account, so we can evaluate team fit.\", \"rewardCredits\": 20}, {\"key\": \"byok\", \"title\": \"Connect BYOK\", \"status\": \"available\", \"description\": \"Use your own AI key. Reviews no longer use Kodus-paid PRs.\"}, {\"key\": \"manual_extension\", \"title\": \"Request more trial PR reviews\", \"status\": \"available\", \"description\": \"Ask Kodus to review your trial signals and extend the evaluation manually.\"}]",
+    "primaryConnectionId": "<null>",
+    "updatedAt": "2026-12-04 20:40:41.623",
+    "id": "259d21a0-2c84-40ef-8dd3-0e7786030215"
+   }
+  ],
+  "hash_excl_primary_updated_credits": [
+   [
+    "2397bb1f3c541aaf918dacc81f3e5d1d"
+   ]
+  ],
+  "rows": [
+   [
+    "1"
+   ]
+  ]
+ },
+ "after": {
+  "lic": [
+   {
+    "subscriptionStatus": "active",
+    "planType": "teams_byok",
+    "totalLicenses": "1",
+    "assignedLicenses": "0",
+    "trialEnd": "2026-12-18 20:39:41.552",
+    "trialReviewCreditsTotal": "5",
+    "trialReviewCreditsUsed": "0",
+    "trialReviewCreditsRemaining": "5",
+    "trialUnlocks": "[{\"key\": \"company_email\", \"title\": \"Use a company email\", \"status\": \"locked\", \"description\": \"A confirmed work email helps us qualify the trial automatically.\", \"rewardCredits\": 5}, {\"key\": \"team_setup\", \"title\": \"Invite 3 teammates\", \"status\": \"locked\", \"description\": \"Add teammates so the trial reflects a real review workflow.\", \"rewardCredits\": 5}, {\"key\": \"code_org_10_plus\", \"title\": \"Connect a 10+ developer code org\", \"status\": \"locked\", \"description\": \"Connect the organization, not only a personal account, so we can evaluate team fit.\", \"rewardCredits\": 20}, {\"key\": \"byok\", \"title\": \"Connect BYOK\", \"status\": \"available\", \"description\": \"Use your own AI key. Reviews no longer use Kodus-paid PRs.\"}, {\"key\": \"manual_extension\", \"title\": \"Request more trial PR reviews\", \"status\": \"available\", \"description\": \"Ask Kodus to review your trial signals and extend the evaluation manually.\"}]",
+    "primaryConnectionId": "ede86369-caa4-4d88-b814-01b8a03be14c",
+    "updatedAt": "2026-12-04 20:41:23.619",
+    "id": "259d21a0-2c84-40ef-8dd3-0e7786030215"
+   }
+  ],
+  "hash_excl_primary_updated_credits": [
+   [
+    "2397bb1f3c541aaf918dacc81f3e5d1d"
+   ]
+  ],
+  "rows": [
+   [
+    "1"
+   ]
+  ],
+  "connection_licenses": []
+ }
+}
+
+===== s13-validate.txt
+validate-org-license?organizationId=<org>&teamId=8a482a96-2584-4391-8860-23bc8cc2eb76&connectionId=1d9c384e-d5ea-4da3-b749-7aabe4511ab0 -> 200 {"connectionId":"1d9c384e-d5ea-4da3-b749-7aabe4511ab0","creditBalanceUsd":0,"stripeCustomerId":"cus_VkYO4h6uBoppe9","valid":true,"subscriptionStatus":"active","planType":"free_byok","numberOfLicenses":0,"byok":true}
+validate-org-license?organizationId=<org>&teamId=8a482a96-2584-4391-8860-23bc8cc2eb76&connectionId=ede86369-caa4-4d88-b814-01b8a03be14c -> 200 {"valid":true,"subscriptionStatus":"active","planType":"teams_byok","numberOfLicenses":1,"stripeCustomerId":"cus_VkYO4h6uBoppe9","byok":true,"creditBalanceUsd":0}
+validate-org-license?organizationId=<org>&teamId=8a482a96-2584-4391-8860-23bc8cc2eb76 -> 200 {"valid":true,"subscriptionStatus":"active","planType":"teams_byok","numberOfLicenses":1,"stripeCustomerId":"cus_VkYO4h6uBoppe9","byok":true,"creditBalanceUsd":0}
+
+
+===== s12.json
+{
+ "sartorijr92 on PA": [
+  201,
+  "{\"data\": {\"successful\": [], \"failed\": [{\"gitId\": \"17408306\", \"gitTool\": \"github\", \"licenseStatus\": \"active\"}]}, \"statusCode\": 201, \"type\": \"Object\"}"
+ ],
+ "sartorijr92 on PB": [
+  201,
+  "{\"data\": {\"successful\": [], \"failed\": [{\"gitId\": \"17408306\", \"gitTool\": \"github\", \"licenseStatus\": \"active\"}]}, \"statusCode\": 201, \"type\": \"Object\"}"
+ ],
+ "sartorijr on PA (pool of 1 full)": [
+  201,
+  "{\"data\": {\"successful\": [], \"failed\": [{\"gitId\": \"16609107\", \"gitTool\": \"github\", \"licenseStatus\": \"active\"}]}, \"statusCode\": 201, \"type\": \"Object\"}"
+ ],
+ "user_licenses": [],
+ "org_license": {
+  "subscriptionStatus": "active",
+  "planType": "teams_byok",
+  "totalLicenses": "1",
+  "assignedLicenses": "0",
+  "trialEnd": "2026-12-18 20:39:41.552",
+  "trialReviewCreditsTotal": "5",
+  "trialReviewCreditsUsed": "0",
+  "trialReviewCreditsRemaining": "5",
+  "primaryConnectionId": "ede86369-caa4-4d88-b814-01b8a03be14c",
+  "updatedAt": "2026-12-04 20:41:23.619",
+  "id": "259d21a0-2c84-40ef-8dd3-0e7786030215"
+ },
+ "connection_licenses": [
+  [
+   "27e94cc8-9632-4f6f-8fa1-8c10b63fc037",
+   "1d9c384e-d5ea-4da3-b749-7aabe4511ab0",
+   "active",
+   "teams_byok",
+   "sub_1Uj3KRGgw6NccSJXsYJ7SdVg",
+   "1",
+   "0",
+   "2026-12-04 20:43:43"
+  ]
+ ],
+ "license/users PA": [
+  200,
+  "{\"data\": [], \"statusCode\": 200, \"type\": \"Array\"}"
+ ],
+ "license/users PB": [
+  200,
+  "{\"data\": [], \"statusCode\": 200, \"type\": \"Array\"}"
+ ]
+}
+
+===== s12-assign.txt
+sartorijr92 on PA -> 201 {"successful":[{"id":"657aed02-3816-451e-97a5-8f96ef5987b3","git_id":"17408306","licenseStatus":"active","git_tool":"github","assignedAt":"2026-12-04T20:44:43.504Z","organizationLicenseId":"259d21a0-2c84-40ef-8dd3-0e7786030215","connectionLicenseId":null,"git_host":null,"createdAt":"2026-12-04T20:44:43.505Z"}],"failed":[]}
+sartorijr92 on PB -> 201 {"successful":[{"id":"afa175f5-755e-47f3-bde5-8092abe89c0b","git_id":"17408306","licenseStatus":"active","git_tool":"github","assignedAt":"2026-12-04T20:44:43.686Z","organizationLicenseId":"259d21a0-2c84-40ef-8dd3-0e7786030215","connectionLicenseId":"27e94cc8-9632-4f6f-8fa1-8c10b63fc037","git_host":null,"createdAt":"2026-12-04T20:44:43.687Z"}],"failed":[]}
+sartorijr on PA (pool of 1 full) -> 201 {"successful":[],"failed":[{"user":{"gitId":"16609107","gitTool":"github","licenseStatus":"active"},"error":"Não há mais licenças disponíveis"}]}
+users PA -> 200 [{"git_id":"17408306"}]
+users PB -> 200 [{"git_id":"17408306"}]
+
+
+===== r7r8-license-logs.txt
+2026-12-04T20:46:13.974Z info  PipelineExecutor | Stage 'ValidatePrerequisitesStage' completed in 72ms: f7050977-9395-4ad2-abc4-b9eeda077c1f | {"component":"PipelineExecutor","level":"info","tenantId":"963db9a2-6242-4a6b-8555-8c55fc39fd17"} {"lastExecution":{"uuid":"34fe8f47-8657-451c-8194-01f9f5f27c32"},"pipelineId":"f7050977-9395-4ad2-abc4-b9eeda077c1f","parentPipelineId":null,"rootPipelineId":"f7050977-9395-4ad2-abc4-b9eeda077c1f","pipelineName":"CodeReviewPipeline","showStatusFeedback":true,"subscriptionStatus":"active","stage":"ValidatePrerequisitesStage","correlationId":"corr_yniQ58QDc2mz_mx9gefd5","organizationAndTeamData":{"t 
+2026-12-04T20:46:22.806Z info  PipelineExecutor | Stage 'ValidatePrerequisitesStage' completed in 62ms: 47f879ea-a916-4a1c-9d5b-392e6ef00e09 | {"component":"PipelineExecutor","level":"info","tenantId":"963db9a2-6242-4a6b-8555-8c55fc39fd17"} {"lastExecution":{"uuid":"a5f87abe-63ae-4d43-a411-d508cb10d1d1"},"pipelineId":"47f879ea-a916-4a1c-9d5b-392e6ef00e09","parentPipelineId":null,"rootPipelineId":"47f879ea-a916-4a1c-9d5b-392e6ef00e09","pipelineName":"CodeReviewPipeline","showStatusFeedback":true,"subscriptionStatus":"active","stage":"ValidatePrerequisitesStage","correlationId":"corr_pSIV9T90wzyT_mx9genmw","organizationAndTeamData":{"t 
+
+===== s33.json
+{
+ "before": [
+  [
+   "17408306",
+   "inactive",
+   "<workspace>"
+  ],
+  [
+   "17408306",
+   "inactive",
+   "27e94cc8-9632-4f6f-8fa1-8c10b63fc037"
+  ],
+  [
+   "583231",
+   "active",
+   "<workspace>"
+  ],
+  [
+   "583231",
+   "active",
+   "27e94cc8-9632-4f6f-8fa1-8c10b63fc037"
+  ]
+ ],
+ "removable PA": [
+  200,
+  {
+   "status": "ok",
+   "candidates": [
+    "583231"
+   ],
+   "revoked": [],
+   "failed": []
+  }
+ ],
+ "removable PB": [
+  200,
+  {
+   "status": "ok",
+   "candidates": [
+    "583231"
+   ],
+   "revoked": [],
+   "failed": []
+  }
+ ],
+ "prune PB": [
+  201,
+  {
+   "status": "ok",
+   "candidates": [
+    "583231"
+   ],
+   "revoked": [
+    "583231"
+   ],
+   "failed": []
+  }
+ ],
+ "after": [
+  [
+   "17408306",
+   "inactive",
+   "<workspace>"
+  ],
+  [
+   "17408306",
+   "inactive",
+   "27e94cc8-9632-4f6f-8fa1-8c10b63fc037"
+  ],
+  [
+   "583231",
+   "active",
+   "<workspace>"
+  ],
+  [
+   "583231",
+   "inactive",
+   "27e94cc8-9632-4f6f-8fa1-8c10b63fc037"
+  ]
+ ]
+}
+
+===== s33-assign.txt
+unassign 17408306 PA -> 201 {"successful":[{"id":"657aed02-3816-451e-97a5-8f96ef5987b3","git_id":"17408306","licenseStatus":"inactive","git_tool":"github","assignedAt":"2026-12-04T20:44:43.504Z","organizationLicenseId":"259d21a0-2c84-40ef-8dd3-0e7786030215","c
+unassign 17408306 PB -> 201 {"successful":[{"id":"afa175f5-755e-47f3-bde5-8092abe89c0b","git_id":"17408306","licenseStatus":"inactive","git_tool":"github","assignedAt":"2026-12-04T20:44:43.686Z","organizationLicenseId":"259d21a0-2c84-40ef-8dd3-0e7786030215","c
+assign 583231 PA -> 201 {"successful":[{"id":"e053b4fb-563a-4867-95ad-a96be8c67a58","git_id":"583231","licenseStatus":"active","git_tool":"github","assignedAt":"2026-12-04T20:49:59.129Z","organizationLicenseId":"259d21a0-2c84-40ef-8dd3-0e7786030215","connectio
+assign 583231 PB -> 201 {"successful":[{"id":"893a09ad-a009-47df-b6a0-9847b5e9e2f5","git_id":"583231","licenseStatus":"active","git_tool":"github","assignedAt":"2026-12-04T20:49:59.308Z","organizationLicenseId":"259d21a0-2c84-40ef-8dd3-0e7786030215","connectio
+
+
+===== s31-logs.txt
+2026-12-04T20:54:20.801Z info  DeleteIntegrationUseCase | connection_reset | {"component":"DeleteIntegrationUseCase","level":"info","tenantId":"963db9a2-6242-4a6b-8555-8c55fc39fd17"} {"integrationId":"1d9c384e-d5ea-4da3-b749-7aabe4511ab0","platform":"GITHUB","remainingConnectionsInOrganization":0,"actorUserId":"c482fec1-8b75-4c44-91a8-357b5fa3c9c9"} 
+
+===== s32-logs.txt
+2026-12-04T20:51:30.192Z info  LicenseService | license_connection_released | {"component":"LicenseService","level":"info","tenantId":"963db9a2-6242-4a6b-8555-8c55fc39fd17"} {"connectionId":"ede86369-caa4-4d88-b814-01b8a03be14c","released":true} 
+2026-12-04T20:51:30.193Z warn  ConnectionBillingService | license_primary_connection_left_released | {"component":"ConnectionBillingService","level":"warn","tenantId":"963db9a2-6242-4a6b-8555-8c55fc39fd17"} {"connectionId":"ede86369-caa4-4d88-b814-01b8a03be14c"} 
+2026-12-04T20:51:30.193Z info  DeleteIntegrationUseCase | connection_reset | {"component":"DeleteIntegrationUseCase","level":"info","tenantId":"963db9a2-6242-4a6b-8555-8c55fc39fd17"} {"integrationId":"ede86369-caa4-4d88-b814-01b8a03be14c","platform":"GITHUB","remainingConnectionsInOrganization":1,"actorUserId":"c482fec1-8b75-4c44-91a8-357b5fa3c9c9"} 
+
+===== s32-validate.txt
+validate-org-license?organizationId=<org>&teamId=8a482a96-2584-4391-8860-23bc8cc2eb76&connectionId=1d9c384e-d5ea-4da3-b749-7aabe4511ab0 -> 200 {"connectionId":"1d9c384e-d5ea-4da3-b749-7aabe4511ab0","creditBalanceUsd":0,"stripeCustomerId":"cus_VkYO4h6uBoppe9","valid":true,"subscriptionStatus":"active","planType":"teams_byok","numberOfLicenses":1,"byok":true}
+
+
+===== s34-org-status.json
+{
+ "status": 200,
+ "body": {
+  "data": {
+   "valid": false
+  },
+  "statusCode": 200,
+  "type": "Object"
+ }
+}
+
+===== s14-validate.txt
+validate-org-license?organizationId=<org>&teamId=62a68723-68ac-47c5-9adb-50ac58c67f94&connectionId=7be31305-6886-40bf-8f0f-7ce8d15b443c -> 200 {"connectionId":"7be31305-6886-40bf-8f0f-7ce8d15b443c","creditBalanceUsd":0,"stripeCustomerId":null,"valid":true,"subscriptionStatus":"trial","planType":"teams_managed","trialEnd":"2026-12-18T19:34:14.164Z","byok":false,"trialReviewCreditsTotal":10,"trialReviewCreditsUsed":0,"trialReviewCreditsRemaining":10,"trialCreditTier":"team_signal","trialUnlocks":[{"key":"company_email","title":"Use a company email","status":"completed","completedAt":"2026-12-04T19:34:59.611Z","description":"A confirmed work email helps us qualify the trial automatically.","rewardCredits":5},{"key":"team_setup","title":"Invite 3 teammates","status":"locked","description":"Add teammates so the trial reflects a real rev
