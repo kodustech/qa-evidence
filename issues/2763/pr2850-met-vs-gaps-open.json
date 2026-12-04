@@ -1,0 +1,358 @@
+{
+  "issue": 2763,
+  "pr": 2850,
+  "org": "jr-claude-github",
+  "period": "2026-11-04..2026-12-04",
+  "note": "not_met and gaps_open captured from the Cockpit's own network calls (Met their task card -> not_met sheet; Gaps fixed after Kody flagged card -> gaps_open sheet). The UI has no entry for bucket=met; it was fetched in the same logged-in page through the same proxy.",
+  "calls": [
+    {
+      "status": 200,
+      "request": "GET /api/proxy/api/business-logic/intent/pull-requests?startDate=2026-11-04&endDate=2026-12-04&teamId=8aecb3fa-b4e5-46e4-99ea-cdcf7007363d&bucket=not_met",
+      "prNumbers": [
+        64,
+        44,
+        32
+      ],
+      "response": {
+        "data": {
+          "pullRequests": [
+            {
+              "repositoryId": "1468014267",
+              "repositoryName": "claude-athena",
+              "pullRequestNumber": 64,
+              "pullRequestTitle": "Add grades CSV export and attendance report",
+              "checkedAt": "2026-12-04T20:29:10.020Z",
+              "tasks": [
+                {
+                  "tracker": "the command",
+                  "id": "Task in the command",
+                  "title": "Export class grades report and attendance report per student"
+                }
+              ],
+              "details": [
+                {
+                  "state": "missing",
+                  "text": "O relatório pode ser filtrado por turma"
+                }
+              ]
+            },
+            {
+              "repositoryId": "1468014267",
+              "repositoryName": "claude-athena",
+              "pullRequestNumber": 44,
+              "checkedAt": "2026-11-29T20:59:19.980Z",
+              "tasks": [
+                {
+                  "tracker": "Git Issues",
+                  "id": "#43",
+                  "title": "Attendance CSV export",
+                  "url": "https://github.com/kodus-olimpo/claude-athena/issues/43"
+                }
+              ],
+              "details": [
+                {
+                  "state": "partial",
+                  "text": "AC 2: Each row includes the student name, the class code and the attendance date"
+                },
+                {
+                  "state": "missing",
+                  "text": "AC 3: Only users with the teacher role can download the export"
+                }
+              ]
+            },
+            {
+              "repositoryId": "1468014267",
+              "repositoryName": "claude-athena",
+              "pullRequestNumber": 32,
+              "checkedAt": "2026-11-27T19:25:24.528Z",
+              "tasks": [
+                {
+                  "tracker": "Git Issues",
+                  "id": "#31",
+                  "title": "Attendance CSV export",
+                  "url": "https://github.com/kodus-olimpo/claude-athena/issues/31"
+                }
+              ],
+              "details": [
+                {
+                  "state": "partial",
+                  "text": "AC 1: GET /attendance/export returns a CSV file with one row per student"
+                },
+                {
+                  "state": "partial",
+                  "text": "AC 2: Each row includes the student name, the class code and the attendance date"
+                },
+                {
+                  "state": "missing",
+                  "text": "AC 3: Only users with the teacher role can download the export"
+                }
+              ]
+            }
+          ],
+          "total": 3
+        },
+        "statusCode": 200,
+        "type": "Object"
+      }
+    },
+    {
+      "status": 200,
+      "request": "GET /api/proxy/api/business-logic/intent/pull-requests?startDate=2026-11-04&endDate=2026-12-04&teamId=8aecb3fa-b4e5-46e4-99ea-cdcf7007363d&bucket=gaps_open",
+      "prNumbers": [
+        64,
+        44,
+        40,
+        39,
+        32
+      ],
+      "response": {
+        "data": {
+          "pullRequests": [
+            {
+              "repositoryId": "1468014267",
+              "repositoryName": "claude-athena",
+              "pullRequestNumber": 64,
+              "pullRequestTitle": "Add grades CSV export and attendance report",
+              "checkedAt": "2026-12-04T20:29:10.020Z",
+              "tasks": [
+                {
+                  "tracker": "the command",
+                  "id": "Task in the command",
+                  "title": "Export class grades report and attendance report per student"
+                }
+              ],
+              "details": [
+                {
+                  "state": "missing",
+                  "text": "O relatório pode ser filtrado por turma"
+                }
+              ]
+            },
+            {
+              "repositoryId": "1468014267",
+              "repositoryName": "claude-athena",
+              "pullRequestNumber": 44,
+              "checkedAt": "2026-11-29T20:59:19.980Z",
+              "tasks": [
+                {
+                  "tracker": "Git Issues",
+                  "id": "#43",
+                  "title": "Attendance CSV export",
+                  "url": "https://github.com/kodus-olimpo/claude-athena/issues/43"
+                }
+              ],
+              "details": [
+                {
+                  "state": "partial",
+                  "text": "AC 2: Each row includes the student name, the class code and the attendance date"
+                },
+                {
+                  "state": "missing",
+                  "text": "AC 3: Only users with the teacher role can download the export"
+                }
+              ]
+            },
+            {
+              "repositoryId": "1468014267",
+              "repositoryName": "claude-athena",
+              "pullRequestNumber": 40,
+              "checkedAt": "2026-11-27T22:40:22.018Z",
+              "tasks": [
+                {
+                  "tracker": "Git Issues",
+                  "id": "#36",
+                  "title": "Enrollment fee discount",
+                  "url": "https://github.com/kodus-olimpo/claude-athena/issues/36"
+                }
+              ],
+              "details": [
+                {
+                  "state": "partial",
+                  "text": "AC #2: a student with at least one sibling already enrolled gets a 10% discount on the fee (pays 450.00)."
+                }
+              ]
+            },
+            {
+              "repositoryId": "1468014267",
+              "repositoryName": "claude-athena",
+              "pullRequestNumber": 39,
+              "checkedAt": "2026-11-27T22:23:57.038Z",
+              "tasks": [
+                {
+                  "tracker": "Git Issues",
+                  "id": "#36",
+                  "title": "Enrollment fee discount",
+                  "url": "https://github.com/kodus-olimpo/claude-athena/issues/36"
+                }
+              ],
+              "details": [
+                {
+                  "state": "partial",
+                  "text": "AC #2: a student with at least one sibling already enrolled gets a 10% discount on the fee (pays 450.00)."
+                }
+              ]
+            },
+            {
+              "repositoryId": "1468014267",
+              "repositoryName": "claude-athena",
+              "pullRequestNumber": 32,
+              "checkedAt": "2026-11-27T19:25:24.528Z",
+              "tasks": [
+                {
+                  "tracker": "Git Issues",
+                  "id": "#31",
+                  "title": "Attendance CSV export",
+                  "url": "https://github.com/kodus-olimpo/claude-athena/issues/31"
+                }
+              ],
+              "details": [
+                {
+                  "state": "partial",
+                  "text": "AC 1: GET /attendance/export returns a CSV file with one row per student"
+                },
+                {
+                  "state": "partial",
+                  "text": "AC 2: Each row includes the student name, the class code and the attendance date"
+                },
+                {
+                  "state": "missing",
+                  "text": "AC 3: Only users with the teacher role can download the export"
+                }
+              ]
+            }
+          ],
+          "total": 5
+        },
+        "statusCode": 200,
+        "type": "Object"
+      }
+    },
+    {
+      "status": 200,
+      "request": "GET /api/proxy/api/business-logic/intent/pull-requests?startDate=2026-11-04&endDate=2026-12-04&teamId=8aecb3fa-b4e5-46e4-99ea-cdcf7007363d&bucket=met",
+      "via": "in-page fetch (no UI entry for this bucket)",
+      "prNumbers": [
+        71,
+        18,
+        11,
+        41,
+        37,
+        40,
+        39
+      ],
+      "response": {
+        "data": {
+          "pullRequests": [
+            {
+              "repositoryId": "1468014267",
+              "repositoryName": "claude-athena",
+              "pullRequestNumber": 71,
+              "pullRequestTitle": "Reject an empty enrollment form",
+              "checkedAt": "2026-12-04T21:14:56.912Z",
+              "tasks": [
+                {
+                  "tracker": "Git Issues",
+                  "id": "#70",
+                  "title": "qa-2724 Reject empty enrollment form",
+                  "url": "https://github.com/kodus-olimpo/claude-athena/issues/70"
+                }
+              ],
+              "details": []
+            },
+            {
+              "repositoryId": "1468014677",
+              "repositoryName": "claude-ares",
+              "pullRequestNumber": 18,
+              "checkedAt": "2026-11-29T19:17:25.760Z",
+              "tasks": [
+                {
+                  "tracker": "the command",
+                  "id": "Task in the command",
+                  "title": "Enrollment fee discount. AC1: EnrollmentFeeService.calculateEnrollmentFee returns the base fee of 500.00 for a student w"
+                }
+              ],
+              "details": []
+            },
+            {
+              "repositoryId": "1468014677",
+              "repositoryName": "claude-ares",
+              "pullRequestNumber": 11,
+              "checkedAt": "2026-11-28T20:57:25.242Z",
+              "tasks": [
+                {
+                  "tracker": "the command",
+                  "id": "Task in the command",
+                  "title": "Freeze a gym membership. AC1: a member can freeze an active membership for 7 to 30 days. AC2: while the membership is fr"
+                }
+              ],
+              "details": []
+            },
+            {
+              "repositoryId": "1468014267",
+              "repositoryName": "claude-athena",
+              "pullRequestNumber": 41,
+              "checkedAt": "2026-11-27T23:21:05.479Z",
+              "tasks": [
+                {
+                  "tracker": "Git Issues",
+                  "id": "kodus-olimpo/claude-athena#36",
+                  "title": "Enrollment fee discount",
+                  "url": "https://github.com/kodus-olimpo/claude-athena/issues/36"
+                }
+              ],
+              "details": []
+            },
+            {
+              "repositoryId": "1468014267",
+              "repositoryName": "claude-athena",
+              "pullRequestNumber": 37,
+              "checkedAt": "2026-11-27T22:50:35.502Z",
+              "tasks": [
+                {
+                  "tracker": "Git Issues",
+                  "id": "#36",
+                  "title": "Enrollment fee discount",
+                  "url": "https://github.com/kodus-olimpo/claude-athena/issues/36"
+                }
+              ],
+              "details": []
+            },
+            {
+              "repositoryId": "1468014267",
+              "repositoryName": "claude-athena",
+              "pullRequestNumber": 40,
+              "checkedAt": "2026-11-27T22:40:22.018Z",
+              "tasks": [
+                {
+                  "tracker": "Git Issues",
+                  "id": "#36",
+                  "title": "Enrollment fee discount",
+                  "url": "https://github.com/kodus-olimpo/claude-athena/issues/36"
+                }
+              ],
+              "details": []
+            },
+            {
+              "repositoryId": "1468014267",
+              "repositoryName": "claude-athena",
+              "pullRequestNumber": 39,
+              "checkedAt": "2026-11-27T22:23:57.038Z",
+              "tasks": [
+                {
+                  "tracker": "Git Issues",
+                  "id": "#36",
+                  "title": "Enrollment fee discount",
+                  "url": "https://github.com/kodus-olimpo/claude-athena/issues/36"
+                }
+              ],
+              "details": []
+            }
+          ],
+          "total": 7
+        },
+        "statusCode": 200,
+        "type": "Object"
+      }
+    }
+  ]
+}
