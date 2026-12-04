@@ -1,0 +1,74 @@
+{
+ "status": 201,
+ "response": {
+  "accepted": true,
+  "mode": "pull_request",
+  "command": "@kody -v business-logic Late fee notice for overdue invoices. First: the guardian email states the invoice due date. Second: the email subject names the student.",
+  "prNumber": 1,
+  "prUrl": "https://github.com/kodus-olimpo/claude-2747-app/pull/1",
+  "repositoryId": "1483910267",
+  "repositoryName": "claude-2747-app",
+  "taskReference": "Late fee notice for overdue invoices. First: the guardian email states the invoice due date. Second: the email subject names the student.",
+  "result": "Task in the command \u00b7 Late fee notice for overdue invoices. First: the guardian email states the invoice due date. Second: the email subject n (the command)\n  MISSING        Description the guardian email states the invoice due date src/billing/late-fee.mailer.ts:16 \u2014 The email body only mentions the late fee amount and the new invoice total; the invoice due date is never written into the message. \u2192 Add the invoice due date to the email body, for example a line reading that the invoice was due on <date>.\n  MISSING        Description the email subject names the student src/billing/late-fee.mailer.ts:14 \u2014 The subject is built as \"Late fee on invoice <id>\", so it names the invoice but not the student. \u2192 Include the student's name in the subject line, for example \"Late fee for <student name> on invoice <id>\", which needs the student name passed into the mailing function.\n  NOT IN TASK    Adds a whole late-fee calculation service (grace period, 2% rate, once-only charging) that the task does not ask for; the task only asks for what the notice email contains. src/billing/late-fee.service.ts:7\n\nstatus: issues_found (--format json for the full verdict)",
+  "verdict": {
+   "status": "issues_found",
+   "passed": false,
+   "tasks": [
+    {
+     "tracker": "the command",
+     "id": "Task in the command",
+     "title": "Late fee notice for overdue invoices. First: the guardian email states the invoice due date. Second: the email subject n",
+     "readAt": "2026-12-04T19:20:36.314Z",
+     "passed": false,
+     "requirements": [
+      {
+       "requirement": "the guardian email states the invoice due date",
+       "source": "Description",
+       "state": "missing",
+       "kind": "behavior",
+       "topic": "notifications",
+       "evidence": [
+        {
+         "file": "src/billing/late-fee.mailer.ts",
+         "line": 16
+        }
+       ],
+       "note": "The email body only mentions the late fee amount and the new invoice total; the invoice due date is never written into the message.",
+       "action": "Add the invoice due date to the email body, for example a line reading that the invoice was due on <date>.",
+       "confidence": "high"
+      },
+      {
+       "requirement": "the email subject names the student",
+       "source": "Description",
+       "state": "missing",
+       "kind": "behavior",
+       "topic": "ui_and_copy",
+       "evidence": [
+        {
+         "file": "src/billing/late-fee.mailer.ts",
+         "line": 14
+        }
+       ],
+       "note": "The subject is built as \"Late fee on invoice <id>\", so it names the invoice but not the student.",
+       "action": "Include the student's name in the subject line, for example \"Late fee for <student name> on invoice <id>\", which needs the student name passed into the mailing function.",
+       "confidence": "high"
+      }
+     ],
+     "outOfScope": [
+      {
+       "change": "Adds a whole late-fee calculation service (grace period, 2% rate, once-only charging) that the task does not ask for; the task only asks for what the notice email contains.",
+       "evidence": [
+        {
+         "file": "src/billing/late-fee.service.ts",
+         "line": 7
+        }
+       ],
+       "action": "Move it to the task that defines the late fee rules, or reference that task here."
+      }
+     ],
+     "textHash": "c095eeff964e913d74f645054e5e28a3e1890bac0ae2e0c66062deeb7a0f5a84"
+    }
+   ]
+  }
+ }
+}
