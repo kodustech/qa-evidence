@@ -1,0 +1,516 @@
+===== s1-logs.txt
+2026-12-04T19:40:40.551Z info  LicenseService | license_primary_connection_bound | {"component":"LicenseService","level":"info","tenantId":"45174470-6d30-4566-8d37-ff0555472717"} {"connectionId":"a1cc0c59-9355-4e1e-874b-559b7088598d","primaryConnectionId":"a1cc0c59-9355-4e1e-874b-559b7088598d"} 
+2026-12-04T19:40:41.252Z info  CreateIntegrationUseCase | connection_created | {"component":"CreateIntegrationUseCase","level":"info","tenantId":"45174470-6d30-4566-8d37-ff0555472717"} {"integrationId":"170881a8-07f6-416d-a190-df5a7df919f9","platform":"GITHUB","authMode":"token","actorUserId":"40a60fa5-e4a1-472b-aa6d-fc8c1f3c9667"} 
+2026-12-04T19:40:41.261Z info  PermissionValidationService | @@VALID PERMISSION@@ - Validating resource limits | {"component":"PermissionValidationService","level":"info","tenantId":"45174470-6d30-4566-8d37-ff0555472717"} {"organizationAndTeamData":{"organizationId":"45174470-6d30-4566-8d37-ff0555472717","teamId":"62a68723-68ac-47c5-9adb-50ac58c67f94"}} 
+2026-12-04T19:40:41.273Z error MCPManagerService | Error creating Kodus MCP integration | {"component":"MCPManagerService","level":"error","tenantId":"45174470-6d30-4566-8d37-ff0555472717"}  Request failed with status code 502
+2026-12-04T19:40:41.282Z info  PermissionValidationService | @@VALID PERMISSION@@ - Resource limits validated | {"component":"PermissionValidationService","level":"info","tenantId":"45174470-6d30-4566-8d37-ff0555472717"} {"organizationAndTeamData":{"organizationId":"45174470-6d30-4566-8d37-ff0555472717","teamId":"62a68723-68ac-47c5-9adb-50ac58c67f94"},"result":{"valid":true,"subscriptionStatus":"trial","planType":"teams_managed","trialStart":"2026-12-04T19:34:14.165Z","trialEnd":"2026-12-18T19:34:14.164Z","stripeCustomerId":null,"byok":false,"trialReviewCreditsTotal":10,"trialReviewCreditsUsed":0,"trialReviewCredi 
+
+===== snap-multi-pre-S1.json
+{
+ "license": [
+  {
+   "subscriptionStatus": "trial",
+   "planType": "teams_managed",
+   "totalLicenses": "0",
+   "assignedLicenses": "0",
+   "trialEnd": "2026-12-18 19:34:14.164",
+   "trialReviewCreditsTotal": "10",
+   "trialReviewCreditsUsed": "0",
+   "trialReviewCreditsRemaining": "10",
+   "trialUnlocks": "[{\"key\": \"company_email\", \"title\": \"Use a company email\", \"status\": \"completed\", \"completedAt\": \"2026-12-04T19:34:59.611Z\", \"description\": \"A confirmed work email helps us qualify the trial automatically.\", \"rewardCredits\": 5}, {\"key\": \"team_setup\", \"title\": \"Invite 3 teammates\", \"status\": \"locked\", \"description\": \"Add teammates so the trial reflects a real review workflow.\", \"rewardCredits\": 5}, {\"key\": \"code_org_10_plus\", \"title\": \"Connect a 10+ developer code org\", \"status\": \"locked\", \"description\": \"Connect the organization, not only a personal account, so we can evaluate team fit.\", \"rewardCredits\": 20}, {\"key\": \"byok\", \"title\": \"Connect BYOK\", \"status\": \"completed\", \"description\": \"Use your own AI key. Reviews no longer use Kodus-paid PRs.\"}, {\"key\": \"manual_extension\", \"title\": \"Request more trial PR reviews\", \"status\": \"available\", \"description\": \"Ask Kodus to review your trial signals and extend the evaluation manually.\"}]",
+   "primaryConnectionId": "<null>",
+   "updatedAt": "2026-12-04 19:35:25.587",
+   "id": "729a5bb9-9689-4729-b1a1-c5a6b49ac57d"
+  }
+ ],
+ "connection_licenses": [],
+ "integrations": [
+  [
+   "a1cc0c59-9355-4e1e-874b-559b7088598d",
+   "GITHUB",
+   "t",
+   "<null>",
+   "t",
+   "6e4077d7-0875-4ba3-926b-6e4d9240892b",
+   "2026-12-04 19:34:10.415"
+  ]
+ ],
+ "auth_md5": [
+  [
+   "6e4077d7-0875-4ba3-926b-6e4d9240892b",
+   "8e3a7c940ab19cd1517568bf8c085c94",
+   "2026-12-04 19:34:10"
+  ]
+ ],
+ "orgparams": [
+  [
+   "auto_license_assignment",
+   "{\"allowedUsers\": [], \"ignoredUsers\": [\"583231\"]}",
+   "2026-12-04 19:36:13.193"
+  ]
+ ]
+}
+
+
+===== snap-multi-post-S1.json
+{
+ "license": [
+  {
+   "subscriptionStatus": "trial",
+   "planType": "teams_managed",
+   "totalLicenses": "0",
+   "assignedLicenses": "0",
+   "trialEnd": "2026-12-18 19:34:14.164",
+   "trialReviewCreditsTotal": "10",
+   "trialReviewCreditsUsed": "0",
+   "trialReviewCreditsRemaining": "10",
+   "trialUnlocks": "[{\"key\": \"company_email\", \"title\": \"Use a company email\", \"status\": \"completed\", \"completedAt\": \"2026-12-04T19:34:59.611Z\", \"description\": \"A confirmed work email helps us qualify the trial automatically.\", \"rewardCredits\": 5}, {\"key\": \"team_setup\", \"title\": \"Invite 3 teammates\", \"status\": \"locked\", \"description\": \"Add teammates so the trial reflects a real review workflow.\", \"rewardCredits\": 5}, {\"key\": \"code_org_10_plus\", \"title\": \"Connect a 10+ developer code org\", \"status\": \"locked\", \"description\": \"Connect the organization, not only a personal account, so we can evaluate team fit.\", \"rewardCredits\": 20}, {\"key\": \"byok\", \"title\": \"Connect BYOK\", \"status\": \"completed\", \"description\": \"Use your own AI key. Reviews no longer use Kodus-paid PRs.\"}, {\"key\": \"manual_extension\", \"title\": \"Request more trial PR reviews\", \"status\": \"available\", \"description\": \"Ask Kodus to review your trial signals and extend the evaluation manually.\"}]",
+   "primaryConnectionId": "a1cc0c59-9355-4e1e-874b-559b7088598d",
+   "updatedAt": "2026-12-04 19:40:41.944",
+   "id": "729a5bb9-9689-4729-b1a1-c5a6b49ac57d"
+  }
+ ],
+ "connection_licenses": [],
+ "integrations": [
+  [
+   "a1cc0c59-9355-4e1e-874b-559b7088598d",
+   "GITHUB",
+   "t",
+   "<null>",
+   "t",
+   "6e4077d7-0875-4ba3-926b-6e4d9240892b",
+   "2026-12-04 19:34:10.415"
+  ],
+  [
+   "170881a8-07f6-416d-a190-df5a7df919f9",
+   "GITHUB",
+   "t",
+   "kodus-qa org",
+   "t",
+   "8c956f39-9c3b-460e-b676-e0fd5aefa5f7",
+   "2026-12-04 19:40:41.240"
+  ]
+ ],
+ "auth_md5": [
+  [
+   "6e4077d7-0875-4ba3-926b-6e4d9240892b",
+   "8e3a7c940ab19cd1517568bf8c085c94",
+   "2026-12-04 19:34:10"
+  ],
+  [
+   "8c956f39-9c3b-460e-b676-e0fd5aefa5f7",
+   "8a62baeb0cb90161a9dd1d8cc6f510f0",
+   "2026-12-04 19:40:41"
+  ]
+ ],
+ "orgparams": [
+  [
+   "auto_license_assignment",
+   "{\"connections\": {\"170881a8-07f6-416d-a190-df5a7df919f9\": {\"allowedUsers\": [], \"ignoredUsers\": [], \"seededBotIds\": []}}, \"allowedUsers\": [], \"ignoredUsers\": [\"583231\"]}",
+   "2026-12-04 19:40:41.250"
+  ]
+ ]
+}
+
+
+===== snap-multi-post-S2.json
+{
+ "license": [
+  {
+   "subscriptionStatus": "trial",
+   "planType": "teams_managed",
+   "totalLicenses": "0",
+   "assignedLicenses": "0",
+   "trialEnd": "2026-12-18 19:34:14.164",
+   "trialReviewCreditsTotal": "10",
+   "trialReviewCreditsUsed": "0",
+   "trialReviewCreditsRemaining": "10",
+   "trialUnlocks": "[{\"key\": \"company_email\", \"title\": \"Use a company email\", \"status\": \"completed\", \"completedAt\": \"2026-12-04T19:34:59.611Z\", \"description\": \"A confirmed work email helps us qualify the trial automatically.\", \"rewardCredits\": 5}, {\"key\": \"team_setup\", \"title\": \"Invite 3 teammates\", \"status\": \"locked\", \"description\": \"Add teammates so the trial reflects a real review workflow.\", \"rewardCredits\": 5}, {\"key\": \"code_org_10_plus\", \"title\": \"Connect a 10+ developer code org\", \"status\": \"locked\", \"description\": \"Connect the organization, not only a personal account, so we can evaluate team fit.\", \"rewardCredits\": 20}, {\"key\": \"byok\", \"title\": \"Connect BYOK\", \"status\": \"completed\", \"description\": \"Use your own AI key. Reviews no longer use Kodus-paid PRs.\"}, {\"key\": \"manual_extension\", \"title\": \"Request more trial PR reviews\", \"status\": \"available\", \"description\": \"Ask Kodus to review your trial signals and extend the evaluation manually.\"}]",
+   "primaryConnectionId": "a1cc0c59-9355-4e1e-874b-559b7088598d",
+   "updatedAt": "2026-12-04 19:40:41.944",
+   "id": "729a5bb9-9689-4729-b1a1-c5a6b49ac57d"
+  }
+ ],
+ "connection_licenses": [],
+ "integrations": [
+  [
+   "a1cc0c59-9355-4e1e-874b-559b7088598d",
+   "GITHUB",
+   "t",
+   "<null>",
+   "t",
+   "6e4077d7-0875-4ba3-926b-6e4d9240892b",
+   "2026-12-04 19:34:10.415"
+  ],
+  [
+   "170881a8-07f6-416d-a190-df5a7df919f9",
+   "GITHUB",
+   "t",
+   "kodus-qa org",
+   "t",
+   "8c956f39-9c3b-460e-b676-e0fd5aefa5f7",
+   "2026-12-04 19:40:41.240"
+  ],
+  [
+   "7be31305-6886-40bf-8f0f-7ce8d15b443c",
+   "GITHUB",
+   "t",
+   "olimpo again (same token)",
+   "t",
+   "4e267ddb-48d4-464d-8559-a5b37d350918",
+   "2026-12-04 19:49:17.171"
+  ],
+  [
+   "23e20942-0c77-4a5d-b315-a02938239ccf",
+   "GITLAB",
+   "t",
+   "gitlab sartorijr",
+   "t",
+   "f903efa5-8c59-4abd-84d3-1c749b4c31f8",
+   "2026-12-04 19:52:42.774"
+  ]
+ ],
+ "auth_md5": [
+  [
+   "6e4077d7-0875-4ba3-926b-6e4d9240892b",
+   "8e3a7c940ab19cd1517568bf8c085c94",
+   "2026-12-04 19:34:10"
+  ],
+  [
+   "8c956f39-9c3b-460e-b676-e0fd5aefa5f7",
+   "8a62baeb0cb90161a9dd1d8cc6f510f0",
+   "2026-12-04 19:40:41"
+  ],
+  [
+   "4e267ddb-48d4-464d-8559-a5b37d350918",
+   "baf338a4b0eed6b39c7fbc8d212f0110",
+   "2026-12-04 19:49:17"
+  ],
+  [
+   "f903efa5-8c59-4abd-84d3-1c749b4c31f8",
+   "d348649c1a43c9993e82f0f62b882c7b",
+   "2026-12-04 19:52:42"
+  ]
+ ],
+ "orgparams": [
+  [
+   "auto_license_assignment",
+   "{\"connections\": {\"170881a8-07f6-416d-a190-df5a7df919f9\": {\"allowedUsers\": [], \"ignoredUsers\": [], \"seededBotIds\": []}, \"23e20942-0c77-4a5d-b315-a02938239ccf\": {\"allowedUsers\": [], \"ignoredUsers\": [], \"seededBotIds\": []}, \"7be31305-6886-40bf-8f0f-7ce8d15b443c\": {\"allowedUsers\": [], \"ignoredUsers\": [], \"seededBotIds\": []}}, \"allowedUsers\": [], \"ignoredUsers\": [\"583231\"]}",
+   "2026-12-04 19:52:42.787"
+  ]
+ ]
+}
+
+
+===== s4-before.json
+{
+ "crc": {
+  "updatedAt": "2026-12-04 19:51:26.865",
+  "global_md5": "6c2795301e3b5cd5adc92c3d17d1c8ba",
+  "repos": [
+   [
+    "1483929704",
+    "claude-2106-a",
+    "68d1fa602c99b70abe3535fb8ee3f711"
+   ],
+   [
+    "1483929858",
+    "claude-2106-shared",
+    "c08737f70c3a03c50664cf9807e6339f"
+   ],
+   [
+    "1483929993",
+    "claude-2106-b",
+    "805118c8aa9529d9d64464a44ac63d8f"
+   ]
+  ]
+ },
+ "repos_cfg": [
+  [
+   "a1cc0c59-9355-4e1e-874b-559b7088598d",
+   "95ff273a78d183e3ce6d3a382a414e33"
+  ],
+  [
+   "170881a8-07f6-416d-a190-df5a7df919f9",
+   "143d9ca3ae7af818f9834a00cebcde0d"
+  ],
+  [
+   "7be31305-6886-40bf-8f0f-7ce8d15b443c",
+   "d751713988987e9331980363e24189ce"
+  ],
+  [
+   "23e20942-0c77-4a5d-b315-a02938239ccf",
+   "d470844946bd744141221508a8c5d1c2"
+  ]
+ ]
+}
+
+===== s4-after.json
+{
+ "crc": {
+  "updatedAt": "2026-12-04 19:55:24.204",
+  "global_md5": "6c2795301e3b5cd5adc92c3d17d1c8ba",
+  "repos": [
+   [
+    "1483929704",
+    "claude-2106-a",
+    "68d1fa602c99b70abe3535fb8ee3f711"
+   ],
+   [
+    "1483929993",
+    "claude-2106-b",
+    "805118c8aa9529d9d64464a44ac63d8f"
+   ],
+   [
+    "89884269",
+    "sartorijr/claude-2106-c",
+    "30f43a401b42292723150ec2f322917e"
+   ],
+   [
+    "1483929858",
+    "claude-2106-shared",
+    "c08737f70c3a03c50664cf9807e6339f"
+   ]
+  ]
+ },
+ "repos_cfg": [
+  [
+   "a1cc0c59-9355-4e1e-874b-559b7088598d",
+   "0f7435811d6934b1aa7f0e48eac49000"
+  ],
+  [
+   "170881a8-07f6-416d-a190-df5a7df919f9",
+   "143d9ca3ae7af818f9834a00cebcde0d"
+  ],
+  [
+   "7be31305-6886-40bf-8f0f-7ce8d15b443c",
+   "d751713988987e9331980363e24189ce"
+  ],
+  [
+   "23e20942-0c77-4a5d-b315-a02938239ccf",
+   "d470844946bd744141221508a8c5d1c2"
+  ]
+ ]
+}
+
+===== s5-after.json
+{
+ "updatedAt": "2026-12-04 19:56:27.338",
+ "global_md5": "6c2795301e3b5cd5adc92c3d17d1c8ba",
+ "repos": [
+  [
+   "1483929704",
+   "claude-2106-a",
+   "c209b9d1e233de63b0bae9d92590f168"
+  ],
+  [
+   "1483929993",
+   "claude-2106-b",
+   "805118c8aa9529d9d64464a44ac63d8f"
+  ],
+  [
+   "89884269",
+   "sartorijr/claude-2106-c",
+   "30f43a401b42292723150ec2f322917e"
+  ],
+  [
+   "1483929858",
+   "claude-2106-shared",
+   "c08737f70c3a03c50664cf9807e6339f"
+  ]
+ ]
+}
+
+===== s25-api.json
+{
+ "status": 400,
+ "body": {
+  "statusCode": 400,
+  "timestamp": "2026-12-04T20:32:43.824Z",
+  "path": "/code-management/auth-integration",
+  "error": "Bad Request",
+  "message": "Turn off reviewing all repositories in Settings > Git before adding another Git connection."
+ },
+ "before": [
+  [
+   "50c80fa9-1a24-4e11-a219-fa46b6e52332",
+   "GITHUB",
+   "t",
+   "<null>",
+   "t",
+   "00adf7f3-c64d-4aab-b95d-6182077daf14",
+   "2026-12-04 19:34:27.794"
+  ]
+ ],
+ "after": [
+  [
+   "50c80fa9-1a24-4e11-a219-fa46b6e52332",
+   "GITHUB",
+   "t",
+   "<null>",
+   "t",
+   "00adf7f3-c64d-4aab-b95d-6182077daf14",
+   "2026-12-04 19:34:27.794"
+  ]
+ ]
+}
+
+===== s27-userlogs.json
+[
+ {
+  "t": "2026-12-04T19:34:16.144Z",
+  "action": "edit",
+  "type": "global",
+  "desc": "BYOK Main Configuration Added"
+ },
+ {
+  "t": "2026-12-04T19:35:10.102Z",
+  "action": "add",
+  "type": "global",
+  "desc": "User Invited"
+ },
+ {
+  "t": "2026-12-04T19:40:41.283Z",
+  "action": "create",
+  "type": "global",
+  "desc": "Integration Created"
+ },
+ {
+  "t": "2026-12-04T19:42:47.283Z",
+  "action": "add",
+  "type": "global",
+  "desc": "Repository Added | Repository Added | Repository Added"
+ },
+ {
+  "t": "2026-12-04T19:49:17.218Z",
+  "action": "create",
+  "type": "global",
+  "desc": "Integration Created"
+ },
+ {
+  "t": "2026-12-04T19:52:42.814Z",
+  "action": "create",
+  "type": "global",
+  "desc": "Integration Created"
+ },
+ {
+  "t": "2026-12-04T19:54:38.846Z",
+  "action": "edit",
+  "type": "global",
+  "desc": "Repository Added | Repository Removed"
+ },
+ {
+  "t": "2026-12-04T19:55:24.225Z",
+  "action": "add",
+  "type": "global",
+  "desc": "Repository Added"
+ },
+ {
+  "t": "2026-12-04T19:56:27.378Z",
+  "action": "edit",
+  "type": "repository",
+  "desc": "Configuration Updated"
+ },
+ {
+  "t": "2026-12-04T19:56:45.136Z",
+  "action": "create",
+  "type": "repository",
+  "desc": "Kody Rule Created"
+ },
+ {
+  "t": "2026-12-04T19:56:57.999Z",
+  "action": "create",
+  "type": "repository",
+  "desc": "Kody Rule Created"
+ },
+ {
+  "t": "2026-12-04T19:56:58.539Z",
+  "action": "delete",
+  "type": "repository",
+  "desc": "Kody Rule Deleted"
+ },
+ {
+  "t": "2026-12-04T19:56:59.132Z",
+  "action": "create",
+  "type": "repository",
+  "desc": "Kody Rule Created"
+ },
+ {
+  "t": "2026-12-04T19:56:59.673Z",
+  "action": "delete",
+  "type": "repository",
+  "desc": "Kody Rule Deleted"
+ },
+ {
+  "t": "2026-12-04T20:02:12.257Z",
+  "action": "create",
+  "type": "global",
+  "desc": "Integration Created"
+ },
+ {
+  "t": "2026-12-04T20:07:41.157Z",
+  "action": "edit",
+  "type": "global",
+  "desc": "Repository Access Granted"
+ },
+ {
+  "t": "2026-12-04T20:11:39.586Z",
+  "action": "edit",
+  "type": "global",
+  "desc": "User Role Changed"
+ },
+ {
+  "t": "2026-12-04T20:14:37.533Z",
+  "action": "create",
+  "type": "global",
+  "desc": "CLI Key Created"
+ },
+ {
+  "t": "2026-12-04T20:17:48.301Z",
+  "action": "create",
+  "type": "global",
+  "desc": "Integration Created"
+ },
+ {
+  "t": "2026-12-04T20:17:54.727Z",
+  "action": "create",
+  "type": "global",
+  "desc": "Integration Created"
+ },
+ {
+  "t": "2026-12-04T20:17:54.842Z",
+  "action": "create",
+  "type": "global",
+  "desc": "Integration Created"
+ },
+ {
+  "t": "2026-12-04T20:19:48.100Z",
+  "action": "delete",
+  "type": "global",
+  "desc": "Integration Deleted"
+ },
+ {
+  "t": "2026-12-04T20:19:48.775Z",
+  "action": "delete",
+  "type": "global",
+  "desc": "Integration Deleted"
+ },
+ {
+  "t": "2026-12-04T20:19:49.434Z",
+  "action": "delete",
+  "type": "global",
+  "desc": "Integration Deleted"
+ },
+ {
+  "t": "2026-12-04T20:28:43.450Z",
+  "action": "delete",
+  "type": "global",
+  "desc": "Integration Deleted"
+ },
+ {
+  "t": "2026-12-04T20:29:37.933Z",
+  "action": "delete",
+  "type": "global",
+  "desc": "Integration Deleted"
+ }
+]
