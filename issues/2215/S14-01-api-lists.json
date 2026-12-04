@@ -1,0 +1,570 @@
+{
+ "global-own": [
+  [
+   "9c4543bb",
+   "QA2215-SHARED-GLOBAL-A: no console.log",
+   "active"
+  ],
+  [
+   "78075ca7",
+   "QA2215-SHARED-GLOBAL-B: no var declarations",
+   "active"
+  ]
+ ],
+ "github-app-own": [
+  [
+   "4d249a1e",
+   "QA2215-A-REPO: no generic Error in services",
+   "active"
+  ],
+  [
+   "6e7e1bec",
+   "QA2215-A-REPO2: class sizes bounded",
+   "active"
+  ],
+  [
+   "76f92a5e",
+   "QA2215-LOCAL: enrollment ids are logged without PII",
+   "active"
+  ]
+ ],
+ "github-app-inherited-raw-keys": [
+  "globalRules",
+  "repoRules",
+  "directoryRules"
+ ],
+ "github-app-inherited": {
+  "globalRules": [
+   {
+    "uuid": "9c4543bb-b9c6-4afd-9fe1-c0b75ec3467d",
+    "type": "standard",
+    "title": "QA2215-SHARED-GLOBAL-A: no console.log",
+    "rule": "Do not leave `console.log` calls in TypeScript source files; use the application logger.",
+    "path": "**/*.ts",
+    "sourcePath": null,
+    "centralizedConfig": {
+     "path": ".kody-rules/review/qa2215-shared.yml",
+     "status": "synced",
+     "sourceRepositoryId": "1483832655",
+     "sourceServerKey": "GITHUB|github.com"
+    },
+    "sourceAnchor": null,
+    "severity": "high",
+    "status": "active",
+    "lockedByPlan": false,
+    "repositoryId": "global",
+    "sourceRepositoryId": null,
+    "lastContentHash": null,
+    "directoryId": null,
+    "examples": [],
+    "contextNeed": {
+     "need": "diff-only",
+     "sourceHash": "7ede7e40953e2c88ae721ca9e43983c868fe33544d780b8996d916f251d25f69",
+     "source": "compiler",
+     "inferredAt": "2026-12-04T18:23:52.520Z",
+     "model": "byok"
+    },
+    "fileScope": {
+     "extensions": [
+      ".ts",
+      ".tsx",
+      ".mts",
+      ".cts"
+     ],
+     "sourceHash": "c8e4b8a8fd71d52b0b16c3cabb353652c649cf4fa817be30590c6884985e4bef",
+     "source": "compiler",
+     "inferredAt": "2026-12-04T18:23:52.520Z",
+     "model": "byok"
+    },
+    "compileAttempt": {
+     "sourceHash": "bb7a81fc560922605d02cf3afadf1d9c2cb5eefbb7534c189186f3b96c06dbb2",
+     "attemptedAt": "2026-12-04T18:23:52.527Z",
+     "outcome": "declined",
+     "declineReason": "no-usable-examples",
+     "model": "byok"
+    },
+    "origin": "repo_file_sync",
+    "scope": "file",
+    "inheritance": {
+     "inheritable": true,
+     "exclude": [],
+     "include": []
+    },
+    "requestType": null,
+    "targetRuleUuid": null,
+    "resolvedAt": null,
+    "resolvedBy": null,
+    "pinnedSync": null,
+    "createdAt": "2026-12-04T18:23:49.762Z",
+    "updatedAt": "2026-12-04T18:23:52.527Z",
+    "contextReferenceId": null,
+    "inherited": "global",
+    "excluded": false,
+    "referenceProcessingStatus": null,
+    "externalReferences": [],
+    "syncErrors": []
+   }
+  ],
+  "repoRules": [
+   {
+    "uuid": "4d249a1e-7652-44da-b5ca-a9c65f28aeca",
+    "type": "standard",
+    "title": "QA2215-A-REPO: no generic Error in services",
+    "rule": "In service classes, do not throw the generic `Error`; throw a domain-specific error class instead.",
+    "path": "**/*.ts",
+    "sourcePath": null,
+    "centralizedConfig": {
+     "path": "claude-2215-app/.kody-rules/review/qa2215-a-repo-no-generic-error-cb124d07.yml",
+     "status": "synced",
+     "sourceRepositoryId": "1483832655",
+     "sourceServerKey": "GITHUB|github.com"
+    },
+    "sourceAnchor": null,
+    "severity": "high",
+    "status": "active",
+    "lockedByPlan": false,
+    "repositoryId": "1483832742",
+    "sourceRepositoryId": null,
+    "lastContentHash": null,
+    "directoryId": null,
+    "examples": [],
+    "contextNeed": {
+     "need": "diff-only",
+     "sourceHash": "784a9e90994c67a018049e4f00b8c1f0e0e5b56678963ceb4cae03f8d38de373",
+     "source": "compiler",
+     "inferredAt": "2026-12-04T18:02:08.746Z",
+     "model": "byok"
+    },
+    "fileScope": {
+     "extensions": [
+      ".ts",
+      ".tsx",
+      ".js",
+      ".jsx",
+      ".mjs",
+      ".cjs",
+      ".mts",
+      ".cts"
+     ],
+     "sourceHash": "219b589038a587fb41b74e31fb41316ca8d8c139fa87a3b9e8836d65aa4dd2ff",
+     "source": "compiler",
+     "inferredAt": "2026-12-04T18:02:08.746Z",
+     "model": "byok"
+    },
+    "compileAttempt": {
+     "sourceHash": "a33ec4a9a23c38fa8513674817be75de2c66b50e68692bfb75e10cf1e80d89b2",
+     "attemptedAt": "2026-12-04T18:02:08.761Z",
+     "outcome": "declined",
+     "declineReason": "no-usable-examples",
+     "model": "byok"
+    },
+    "origin": "repo_file_sync",
+    "scope": "file",
+    "inheritance": {
+     "inheritable": true,
+     "exclude": [],
+     "include": []
+    },
+    "requestType": null,
+    "targetRuleUuid": null,
+    "resolvedAt": null,
+    "resolvedBy": null,
+    "pinnedSync": null,
+    "createdAt": "2026-12-04T18:01:59.489Z",
+    "updatedAt": "2026-12-04T18:04:39.588Z",
+    "contextReferenceId": null,
+    "inherited": "repository",
+    "excluded": false,
+    "referenceProcessingStatus": null,
+    "externalReferences": [],
+    "syncErrors": []
+   },
+   {
+    "uuid": "6e7e1bec-507d-41bc-b0d5-dcd7f99c8070",
+    "type": "standard",
+    "title": "QA2215-A-REPO2: class sizes bounded",
+    "rule": "A class must never accept more than 40 enrolled students; check the limit before enrolling.",
+    "path": "**/*.ts",
+    "sourcePath": null,
+    "centralizedConfig": {
+     "path": "claude-2215-app/.kody-rules/review/qa2215-a-repo2.yml",
+     "status": "synced",
+     "sourceRepositoryId": "1483832655",
+     "sourceServerKey": "GITHUB|github.com"
+    },
+    "sourceAnchor": null,
+    "severity": "medium",
+    "status": "active",
+    "lockedByPlan": false,
+    "repositoryId": "1483832742",
+    "sourceRepositoryId": null,
+    "lastContentHash": null,
+    "directoryId": null,
+    "examples": [],
+    "contextNeed": {
+     "need": "full-file",
+     "sourceHash": "54e3a3e4f6967e880acf2c6ae9becada26acfb403a8afee3bb00065941825ecc",
+     "source": "compiler",
+     "inferredAt": "2026-12-04T18:47:45.610Z",
+     "model": "byok"
+    },
+    "fileScope": null,
+    "compileAttempt": {
+     "sourceHash": "633f3863c34a2de662956a7c66ae57590f66d10409cdaa8c47f37b060921db78",
+     "attemptedAt": "2026-12-04T18:47:45.614Z",
+     "outcome": "declined",
+     "declineReason": "not-mechanical",
+     "model": "byok"
+    },
+    "origin": "repo_file_sync",
+    "scope": "file",
+    "inheritance": {
+     "inheritable": true,
+     "exclude": [],
+     "include": []
+    },
+    "requestType": null,
+    "targetRuleUuid": null,
+    "resolvedAt": null,
+    "resolvedBy": null,
+    "pinnedSync": null,
+    "createdAt": "2026-12-04T18:47:43.186Z",
+    "updatedAt": "2026-12-04T18:47:45.614Z",
+    "contextReferenceId": null,
+    "inherited": "repository",
+    "excluded": false,
+    "referenceProcessingStatus": null,
+    "externalReferences": [],
+    "syncErrors": []
+   },
+   {
+    "uuid": "76f92a5e-0993-426a-8bb6-86a9dbb07103",
+    "type": "standard",
+    "title": "QA2215-LOCAL: enrollment ids are logged without PII",
+    "rule": "## Instructions\nLogs in enrollment code must not print student identifiers or names.",
+    "path": "src/**/*.ts",
+    "sourcePath": ".kody/rules/qa2215-local.md",
+    "centralizedConfig": {
+     "path": "claude-2215-app/.kody-rules/review/qa2215-local-enrollment-ids-ar.yml",
+     "status": "pending_add"
+    },
+    "sourceAnchor": null,
+    "severity": "medium",
+    "status": "active",
+    "lockedByPlan": false,
+    "repositoryId": "1483832742",
+    "sourceRepositoryId": null,
+    "lastContentHash": null,
+    "directoryId": null,
+    "examples": [],
+    "contextNeed": null,
+    "fileScope": null,
+    "compileAttempt": null,
+    "origin": "repo_file_sync",
+    "scope": "file",
+    "inheritance": {
+     "inheritable": true,
+     "exclude": [],
+     "include": []
+    },
+    "requestType": null,
+    "targetRuleUuid": null,
+    "resolvedAt": null,
+    "resolvedBy": null,
+    "pinnedSync": null,
+    "createdAt": "2026-12-04T19:04:33.685Z",
+    "updatedAt": "2026-12-04T19:04:34.978Z",
+    "contextReferenceId": null,
+    "inherited": "repository",
+    "excluded": false,
+    "referenceProcessingStatus": null,
+    "externalReferences": [],
+    "syncErrors": []
+   }
+  ],
+  "directoryRules": []
+ },
+ "gitlab-app-own": [
+  [
+   "2e0d0497",
+   "QA2215-B-REPO: no any in parameters",
+   "active"
+  ],
+  [
+   "03b99ad1",
+   "QA2215-B-REPO3: dates in UTC",
+   "active"
+  ]
+ ],
+ "gitlab-app-inherited-raw-keys": [
+  "globalRules",
+  "repoRules",
+  "directoryRules"
+ ],
+ "gitlab-app-inherited": {
+  "globalRules": [
+   {
+    "uuid": "9c4543bb-b9c6-4afd-9fe1-c0b75ec3467d",
+    "type": "standard",
+    "title": "QA2215-SHARED-GLOBAL-A: no console.log",
+    "rule": "Do not leave `console.log` calls in TypeScript source files; use the application logger.",
+    "path": "**/*.ts",
+    "sourcePath": null,
+    "centralizedConfig": {
+     "path": ".kody-rules/review/qa2215-shared.yml",
+     "status": "synced",
+     "sourceRepositoryId": "1483832655",
+     "sourceServerKey": "GITHUB|github.com"
+    },
+    "sourceAnchor": null,
+    "severity": "high",
+    "status": "active",
+    "lockedByPlan": false,
+    "repositoryId": "global",
+    "sourceRepositoryId": null,
+    "lastContentHash": null,
+    "directoryId": null,
+    "examples": [],
+    "contextNeed": {
+     "need": "diff-only",
+     "sourceHash": "7ede7e40953e2c88ae721ca9e43983c868fe33544d780b8996d916f251d25f69",
+     "source": "compiler",
+     "inferredAt": "2026-12-04T18:23:52.520Z",
+     "model": "byok"
+    },
+    "fileScope": {
+     "extensions": [
+      ".ts",
+      ".tsx",
+      ".mts",
+      ".cts"
+     ],
+     "sourceHash": "c8e4b8a8fd71d52b0b16c3cabb353652c649cf4fa817be30590c6884985e4bef",
+     "source": "compiler",
+     "inferredAt": "2026-12-04T18:23:52.520Z",
+     "model": "byok"
+    },
+    "compileAttempt": {
+     "sourceHash": "bb7a81fc560922605d02cf3afadf1d9c2cb5eefbb7534c189186f3b96c06dbb2",
+     "attemptedAt": "2026-12-04T18:23:52.527Z",
+     "outcome": "declined",
+     "declineReason": "no-usable-examples",
+     "model": "byok"
+    },
+    "origin": "repo_file_sync",
+    "scope": "file",
+    "inheritance": {
+     "inheritable": true,
+     "exclude": [],
+     "include": []
+    },
+    "requestType": null,
+    "targetRuleUuid": null,
+    "resolvedAt": null,
+    "resolvedBy": null,
+    "pinnedSync": null,
+    "createdAt": "2026-12-04T18:23:49.762Z",
+    "updatedAt": "2026-12-04T18:23:52.527Z",
+    "contextReferenceId": null,
+    "inherited": "global",
+    "excluded": false,
+    "referenceProcessingStatus": null,
+    "externalReferences": [],
+    "syncErrors": []
+   },
+   {
+    "uuid": "78075ca7-34c7-477e-b82a-d7170e89f8cb",
+    "type": "standard",
+    "title": "QA2215-SHARED-GLOBAL-B: no var declarations",
+    "rule": "Do not declare variables with `var` in TypeScript files; use `const` or `let`.",
+    "path": "**/*.ts",
+    "sourcePath": null,
+    "centralizedConfig": {
+     "path": ".kody-rules/review/qa2215-shared.yml",
+     "status": "synced",
+     "sourceRepositoryId": "89881172",
+     "sourceServerKey": "GITLAB|gitlab.com",
+     "sourceConnectionId": "fe8e105e-bb4f-4bcd-a0cf-53bf62ceed3b",
+     "connectionScoped": true
+    },
+    "sourceAnchor": null,
+    "severity": "high",
+    "status": "active",
+    "lockedByPlan": false,
+    "repositoryId": "global",
+    "sourceRepositoryId": null,
+    "lastContentHash": null,
+    "directoryId": null,
+    "examples": [],
+    "contextNeed": {
+     "need": "diff-only",
+     "sourceHash": "482649f90517661d0936c8764a9255e570ecf1a6d66496b82bee1259ea2c64d9",
+     "source": "compiler",
+     "inferredAt": "2026-12-04T18:24:03.232Z",
+     "model": "byok"
+    },
+    "fileScope": {
+     "extensions": [
+      ".ts",
+      ".tsx",
+      ".mts",
+      ".cts"
+     ],
+     "sourceHash": "452aa8c02085e13275eb36c28cbb7f962c79dc2f6454222c36cbf1297b2b572a",
+     "source": "compiler",
+     "inferredAt": "2026-12-04T18:24:03.232Z",
+     "model": "byok"
+    },
+    "compileAttempt": {
+     "sourceHash": "73311f07c9fb4d3cd77f978f81f18866ebb5d5491b01093c7d8eaea1085b3147",
+     "attemptedAt": "2026-12-04T18:24:03.239Z",
+     "outcome": "declined",
+     "declineReason": "no-usable-examples",
+     "model": "byok"
+    },
+    "origin": "repo_file_sync",
+    "scope": "file",
+    "inheritance": {
+     "inheritable": true,
+     "exclude": [],
+     "include": []
+    },
+    "requestType": null,
+    "targetRuleUuid": null,
+    "resolvedAt": null,
+    "resolvedBy": null,
+    "pinnedSync": null,
+    "createdAt": "2026-12-04T18:23:55.162Z",
+    "updatedAt": "2026-12-04T18:33:54.381Z",
+    "contextReferenceId": null,
+    "autoPause": null,
+    "resumedAt": "2026-12-04T18:33:54.333Z",
+    "inherited": "global",
+    "excluded": false,
+    "referenceProcessingStatus": null,
+    "externalReferences": [],
+    "syncErrors": []
+   }
+  ],
+  "repoRules": [
+   {
+    "uuid": "2e0d0497-ecc5-4ebc-9fb6-b89ebddb175a",
+    "type": "standard",
+    "title": "QA2215-B-REPO: no any in parameters",
+    "rule": "Function parameters must not be typed as `any` (S11 web edit); use a concrete type or `unknown`.",
+    "path": "**/*.ts",
+    "sourcePath": null,
+    "centralizedConfig": {
+     "path": "sartorijr/claude-2215-app/.kody-rules/review/qa2215-b.yml",
+     "status": "synced",
+     "sourceRepositoryId": "89881172",
+     "sourceServerKey": "GITLAB|gitlab.com",
+     "sourceConnectionId": "fe8e105e-bb4f-4bcd-a0cf-53bf62ceed3b",
+     "connectionScoped": true
+    },
+    "sourceAnchor": null,
+    "severity": "high",
+    "status": "active",
+    "lockedByPlan": false,
+    "repositoryId": "89881174",
+    "sourceRepositoryId": null,
+    "lastContentHash": null,
+    "directoryId": null,
+    "examples": [],
+    "contextNeed": {
+     "need": "diff-only",
+     "sourceHash": "d4887ef988962f41476b3e996ae293948a571e6aa8bf9ed98fe3f6a3148623b2",
+     "source": "compiler",
+     "inferredAt": "2026-12-04T19:16:17.491Z",
+     "model": "byok"
+    },
+    "fileScope": {
+     "extensions": [
+      ".ts",
+      ".tsx",
+      ".mts",
+      ".cts"
+     ],
+     "sourceHash": "489bcbafd4d7c3903b160bfdafa1774c2aff82c1f22986089d0028fe64b8fb97",
+     "source": "compiler",
+     "inferredAt": "2026-12-04T19:16:17.491Z",
+     "model": "byok"
+    },
+    "compileAttempt": {
+     "sourceHash": "eac19f547b7ac8118b9fe82af3ad8833af859e00218c65c8240b42650d1cb1fb",
+     "attemptedAt": "2026-12-04T19:16:17.507Z",
+     "outcome": "declined",
+     "declineReason": "no-usable-examples",
+     "model": "byok"
+    },
+    "origin": "repo_file_sync",
+    "scope": "file",
+    "inheritance": {
+     "inheritable": true,
+     "exclude": [],
+     "include": []
+    },
+    "requestType": null,
+    "targetRuleUuid": null,
+    "resolvedAt": null,
+    "resolvedBy": null,
+    "pinnedSync": null,
+    "createdAt": "2026-12-04T18:18:25.139Z",
+    "updatedAt": "2026-12-04T19:16:17.507Z",
+    "contextReferenceId": null,
+    "autoPause": null,
+    "resumedAt": "2026-12-04T18:46:52.916Z",
+    "detector": null,
+    "inherited": "repository",
+    "excluded": false,
+    "referenceProcessingStatus": null,
+    "externalReferences": [],
+    "syncErrors": []
+   },
+   {
+    "uuid": "03b99ad1-f116-49cd-b650-7c7e8a8c6448",
+    "type": "standard",
+    "title": "QA2215-B-REPO3: dates in UTC",
+    "rule": "Dates must be stored in UTC.",
+    "path": "**/*.ts",
+    "sourcePath": null,
+    "centralizedConfig": {
+     "path": "sartorijr/claude-2215-app/.kody-rules/review/qa2215-b-repo3-dates-in-utc.yml",
+     "status": "pending_add"
+    },
+    "sourceAnchor": null,
+    "severity": "high",
+    "status": "active",
+    "lockedByPlan": false,
+    "repositoryId": "89881174",
+    "sourceRepositoryId": null,
+    "lastContentHash": null,
+    "directoryId": null,
+    "examples": [],
+    "contextNeed": null,
+    "fileScope": null,
+    "compileAttempt": null,
+    "origin": "manual",
+    "scope": "file",
+    "inheritance": {
+     "inheritable": true,
+     "exclude": [],
+     "include": []
+    },
+    "requestType": null,
+    "targetRuleUuid": null,
+    "resolvedAt": null,
+    "resolvedBy": null,
+    "pinnedSync": null,
+    "createdAt": "2026-12-04T19:18:52.657Z",
+    "updatedAt": "2026-12-04T19:18:52.657Z",
+    "inherited": "repository",
+    "excluded": false,
+    "referenceProcessingStatus": null,
+    "externalReferences": [],
+    "syncErrors": []
+   }
+  ],
+  "directoryRules": []
+ }
+}
