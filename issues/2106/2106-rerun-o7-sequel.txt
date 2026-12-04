@@ -1,0 +1,41 @@
+--- start (no connections)
+organization_licenses [{"subscriptionStatus": "active", "planType": "teams_byok", "totalLicenses": "1", "assignedLicenses": "1", "trialEnd": "2026-12-18 20:39:41.552", "trialReviewCreditsTotal": "5", "trialReviewCreditsUsed": "0", "trialReviewCreditsRemaining": "5", "primaryConnectionId": "<null>", "updatedAt": "2026-12-04 20:51:30.187", "id": "259d21a0-2c84-40ef-8dd3-0e7786030215"}]
+connection_licenses [["27e94cc8-9632-4f6f-8fa1-8c10b63fc037", "1d9c384e-d5ea-4da3-b749-7aabe4511ab0", "active", "teams_byok", "sub_1Uj3KRGgw6NccSJXsYJ7SdVg", "1", "0", "2026-12-04 20:50:06"]]
+integrations []
+connect olimpo paid 201 cb6ff48c-b4a0-48c8-a80b-484b21769b87
+select claude-2106-pa 201
+--- after A connected
+organization_licenses [{"subscriptionStatus": "active", "planType": "teams_byok", "totalLicenses": "1", "assignedLicenses": "1", "trialEnd": "2026-12-18 20:39:41.552", "trialReviewCreditsTotal": "5", "trialReviewCreditsUsed": "0", "trialReviewCreditsRemaining": "5", "primaryConnectionId": "<null>", "updatedAt": "2026-12-04 20:51:30.187", "id": "259d21a0-2c84-40ef-8dd3-0e7786030215"}]
+connection_licenses [["27e94cc8-9632-4f6f-8fa1-8c10b63fc037", "1d9c384e-d5ea-4da3-b749-7aabe4511ab0", "active", "teams_byok", "sub_1Uj3KRGgw6NccSJXsYJ7SdVg", "1", "0", "2026-12-04 20:50:06"]]
+integrations [["cb6ff48c-b4a0-48c8-a80b-484b21769b87", "GITHUB", "t", "olimpo paid", "t", "7ca28402-a636-447e-a2e4-fa6d7776506b", "2026-12-04 21:21:55.100"]]
+connect kodus-qa free 201 a47f5b4f-cefc-4efa-91a4-d17a552973a5
+select claude-2106-pb 201
+--- after B (free) connected
+organization_licenses [{"subscriptionStatus": "active", "planType": "teams_byok", "totalLicenses": "1", "assignedLicenses": "1", "trialEnd": "2026-12-18 20:39:41.552", "trialReviewCreditsTotal": "5", "trialReviewCreditsUsed": "0", "trialReviewCreditsRemaining": "5", "primaryConnectionId": "cb6ff48c-b4a0-48c8-a80b-484b21769b87", "updatedAt": "2026-12-04 21:22:03.550", "id": "259d21a0-2c84-40ef-8dd3-0e7786030215"}]
+connection_licenses [["27e94cc8-9632-4f6f-8fa1-8c10b63fc037", "1d9c384e-d5ea-4da3-b749-7aabe4511ab0", "active", "teams_byok", "sub_1Uj3KRGgw6NccSJXsYJ7SdVg", "1", "0", "2026-12-04 20:50:06"]]
+integrations [["cb6ff48c-b4a0-48c8-a80b-484b21769b87", "GITHUB", "t", "olimpo paid", "t", "7ca28402-a636-447e-a2e4-fa6d7776506b", "2026-12-04 21:21:55.100"], ["a47f5b4f-cefc-4efa-91a4-d17a552973a5", "GITHUB", "t", "kodus-qa free", "t", "937c039d-1a4a-429d-8b00-60e299d178de", "2026-12-04 21:22:04.176"]]
+validate A -> 200 {"valid":true,"subscriptionStatus":"active","planType":"teams_byok","numberOfLicenses":1,"stripeCustomerId":"cus_<redacted>","byok":true,"creditBalanceUsd":0}
+validate B -> 200 {"connectionId":"a47f5b4f-cefc-4efa-91a4-d17a552973a5","creditBalanceUsd":0,"stripeCustomerId":"cus_<redacted>","valid":true,"subscriptionStatus":"active","planType":"free_byok","numberOfLicenses":0,"byok":true}
+validate none -> 200 {"valid":true,"subscriptionStatus":"active","planType":"teams_byok","numberOfLicenses":1,"stripeCustomerId":"cus_<redacted>","byok":true,"creditBalanceUsd":0} 
+reset A 204
+--- after reset A
+organization_licenses [{"subscriptionStatus": "active", "planType": "teams_byok", "totalLicenses": "1", "assignedLicenses": "1", "trialEnd": "2026-12-18 20:39:41.552", "trialReviewCreditsTotal": "5", "trialReviewCreditsUsed": "0", "trialReviewCreditsRemaining": "5", "primaryConnectionId": "<null>", "updatedAt": "2026-12-04 21:22:25.318", "id": "259d21a0-2c84-40ef-8dd3-0e7786030215"}]
+connection_licenses [["27e94cc8-9632-4f6f-8fa1-8c10b63fc037", "1d9c384e-d5ea-4da3-b749-7aabe4511ab0", "active", "teams_byok", "sub_1Uj3KRGgw6NccSJXsYJ7SdVg", "1", "0", "2026-12-04 20:50:06"]]
+integrations [["a47f5b4f-cefc-4efa-91a4-d17a552973a5", "GITHUB", "t", "kodus-qa free", "t", "937c039d-1a4a-429d-8b00-60e299d178de", "2026-12-04 21:22:04.176"]]
+validate B -> 200 {"valid":true,"subscriptionStatus":"active","planType":"teams_byok","numberOfLicenses":1,"stripeCustomerId":"cus_<redacted>","byok":true,"creditBalanceUsd":0}
+validate none -> 200 {"valid":true,"subscriptionStatus":"active","planType":"teams_byok","numberOfLicenses":1,"stripeCustomerId":"cus_<redacted>","byok":true,"creditBalanceUsd":0} 
+connect olimpo paid again 201 f8f93d20-bdbf-40ca-a267-c0082eba0da3
+select claude-2106-pa 201
+--- after A reconnected (A')
+organization_licenses [{"subscriptionStatus": "active", "planType": "teams_byok", "totalLicenses": "1", "assignedLicenses": "1", "trialEnd": "2026-12-18 20:39:41.552", "trialReviewCreditsTotal": "5", "trialReviewCreditsUsed": "0", "trialReviewCreditsRemaining": "5", "primaryConnectionId": "a47f5b4f-cefc-4efa-91a4-d17a552973a5", "updatedAt": "2026-12-04 21:22:49.038", "id": "259d21a0-2c84-40ef-8dd3-0e7786030215"}]
+connection_licenses [["27e94cc8-9632-4f6f-8fa1-8c10b63fc037", "1d9c384e-d5ea-4da3-b749-7aabe4511ab0", "active", "teams_byok", "sub_1Uj3KRGgw6NccSJXsYJ7SdVg", "1", "0", "2026-12-04 20:50:06"]]
+integrations [["a47f5b4f-cefc-4efa-91a4-d17a552973a5", "GITHUB", "t", "kodus-qa free", "t", "937c039d-1a4a-429d-8b00-60e299d178de", "2026-12-04 21:22:04.176"], ["f8f93d20-bdbf-40ca-a267-c0082eba0da3", "GITHUB", "t", "olimpo paid again", "t", "7b28aec6-0143-4082-aa04-d8c46f7a6693", "2026-12-04 21:22:49.783"]]
+validate A' -> 200 {"connectionId":"f8f93d20-bdbf-40ca-a267-c0082eba0da3","creditBalanceUsd":0,"stripeCustomerId":"cus_<redacted>","valid":true,"subscriptionStatus":"active","planType":"free_byok","numberOfLicenses":0,"byok":true}
+validate B -> 200 {"valid":true,"subscriptionStatus":"active","planType":"teams_byok","numberOfLicenses":1,"stripeCustomerId":"cus_<redacted>","byok":true,"creditBalanceUsd":0}
+validate none -> 200 {"valid":true,"subscriptionStatus":"active","planType":"teams_byok","numberOfLicenses":1,"stripeCustomerId":"cus_<redacted>","byok":true,"creditBalanceUsd":0} 
+--- logs
+2026-12-04T21:22:25.323Z info  LicenseService | license_connection_released | {"component":"LicenseService","level":"info","tenantId":"963db9a2-6242-4a6b-8555-8c55fc39fd17"} {"connectionId":"cb6ff48c-b4a0-48c8-a80b-484b21769b87","released":true} 
+2026-12-04T21:22:25.324Z warn  ConnectionBillingService | license_primary_connection_left_released | {"component":"ConnectionBillingService","level":"warn","tenantId":"963db9a2-6242-4a6b-8555-8c55fc39fd17"} {"connectionId":"cb6ff48c-b4a0-48c8-a80b-484b21769b87"} 
+2026-12-04T21:22:25.324Z info  DeleteIntegrationUseCase | connection_reset | {"component":"DeleteIntegrationUseCase","level":"info","tenantId":"963db9a2-6242-4a6b-8555-8c55fc39fd17"} {"integrationId":"cb6ff48c-b4a0-48c8-a80b-484b21769b87","platform":"GITHUB","remainingConnectionsInOrganization":1,"actorUserId":"c482fec1-8b75-4c44-91a8-357b5fa3c9c9"} 
+2026-12-04T21:22:49.043Z info  LicenseService | license_primary_connection_bound | {"component":"LicenseService","level":"info","tenantId":"963db9a2-6242-4a6b-8555-8c55fc39fd17"} {"connectionId":"a47f5b4f-cefc-4efa-91a4-d17a552973a5","primaryConnectionId":"a47f5b4f-cefc-4efa-91a4-d17a552973a5"} 
+2026-12-04T21:22:49.794Z info  CreateIntegrationUseCase | connection_created | {"component":"CreateIntegrationUseCase","level":"info","tenantId":"963db9a2-6242-4a6b-8555-8c55fc39fd17"} {"integrationId":"f8f93d20-bdbf-40ca-a267-c0082eba0da3","platform":"GITHUB","authMode":"token","actorUserId":"c482fec1-8b75-4c44-91a8-357b5fa3c9c9"} 
