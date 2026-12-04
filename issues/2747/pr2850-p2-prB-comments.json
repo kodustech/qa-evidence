@@ -1,0 +1,44 @@
+[
+ {
+  "id": 7421768079,
+  "created": "2026-12-04T19:22:03Z",
+  "updated": "2026-12-04T19:22:03Z",
+  "body": "@kody -v business-logic Enrollment fee with sibling discount. First: a student with no sibling enrolled pays the base fee of 500.00. Second: a student with a sibling already enrolled gets 10 percent off. Third: a student with a scholarship pays no enrollment fee."
+ },
+ {
+  "id": 7421782952,
+  "created": "2026-12-04T19:22:40Z",
+  "updated": "2026-12-04T19:22:40Z",
+  "body": "@kody -v business-logic Enrollment fee with sibling discount. First: a student with no sibling enrolled pays the base fee of 500.00. Second: a student with a sibling already enrolled gets 10 percent off. Third: a student with a scholarship pays no enrollment fee."
+ },
+ {
+  "id": 7421894645,
+  "created": "2026-12-04T19:27:09Z",
+  "updated": "2026-12-04T19:27:09Z",
+  "body": "## \u23f1\ufe0f The model didn't answer in time\n\n`opencode_go/deepseek-v4.1-flash`, the model that checks business logic, didn't answer within 300 seconds, so this PR wasn't checked against its task. The same model will likely run out of time again: pick a faster model for Business Rules in the code review settings (Routing). Then run `@kody -v business-logic`."
+ },
+ {
+  "id": 7421911423,
+  "created": "2026-12-04T19:27:48Z",
+  "updated": "2026-12-04T19:27:48Z",
+  "body": "## \u23f1\ufe0f The model didn't answer in time\n\n`opencode_go/deepseek-v4.1-flash`, the model that checks business logic, didn't answer within 300 seconds, so this PR wasn't checked against its task. The same model will likely run out of time again: pick a faster model for Business Rules in the code review settings (Routing). Then run `@kody -v business-logic`."
+ },
+ {
+  "id": 7422136927,
+  "created": "2026-12-04T19:36:40Z",
+  "updated": "2026-12-04T19:36:40Z",
+  "body": "@kody -v business-logic Enrollment fee with sibling discount. First: a student with no sibling enrolled pays the base fee of 500.00. Second: a student with a sibling already enrolled gets 10 percent off. Third: a student with a scholarship pays no enrollment fee."
+ },
+ {
+  "id": 7422224002,
+  "created": "2026-12-04T19:40:22Z",
+  "updated": "2026-12-04T19:40:22Z",
+  "body": "<!-- kody-business-logic -->\n## Kody \u00b7 Business Logic\n\n**Task in the command \u00b7 Enrollment fee with sibling discount. First: a student with no sibling enrolled pays the base fee of 500.00. Second: a s**\nTo fix: 1 missing requirement\n<sub>Task read 2026-12-04 19:36 UTC \u00b7 re-checked on request at `0219813`</sub>\n\n| | Requirement | In this PR |\n|---|---|---|\n| \u2705 **MET** | First: a student with no sibling enrolled pays the base fee of 500.00 <sub>Description</sub> | `src/enrollment/fee.service.ts:8`, `src/enrollment/fee.service.ts:11` \u00b7 The base fee is set to 50000 cents (500.00) and is returned unchanged when no sibling is enrolled. |\n| \u2705 **MET** | Second: a student with a sibling already enrolled gets 10 percent off <sub>Description</sub> | `src/enrollment/fee.service.ts:12`, `src/enrollment/fee.service.ts:13` \u00b7 When at least one sibling is already enrolled, the fee is reduced by 10 percent (rounded to whole cents). |\n| \u274c **MISSING** | Third: a student with a scholarship pays no enrollment fee <sub>Description</sub> | `src/enrollment/fee.service.ts:10` \u00b7 There is no evidence in this PR diff of any scholarship handling: the enrollment input carries only the student and the number of siblings, and the fee is always the base fee or the discounted base fee. A student with a scholarship would still be charged. \u00b7 **Do:** Add a scholarship flag (or check the student's scholarship) to the enrollment input and return a fee of 0 when the student has a scholarship, before applying the sibling discount. |\n\n<sub>Disagree with a line? Reply here and mention @kody. Fixed it? Comment `@kody -v business-logic` and this comment is updated.</sub>"
+ },
+ {
+  "id": 7422225161,
+  "created": "2026-12-04T19:40:25Z",
+  "updated": "2026-12-04T19:40:25Z",
+  "body": "Business logic checked. The result is in the Kody \u00b7 Business Logic comment on this pull request."
+ }
+]
