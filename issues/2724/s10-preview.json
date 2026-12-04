@@ -1,0 +1,120 @@
+{
+ "pullRequest": {
+  "number": 74,
+  "url": "https://github.com/kodus-olimpo/claude-athena/pull/74",
+  "title": "Export class attendance as CSV",
+  "repositoryName": "claude-athena"
+ },
+ "references": [
+  {
+   "raw": "#72",
+   "id": "72",
+   "kind": "git_issue",
+   "source": "body",
+   "intent": "closes"
+  }
+ ],
+ "attempts": [
+  {
+   "reference": "#72",
+   "tracker": "Git Issues",
+   "status": "found",
+   "tools": [
+    "KODUS_GET_ISSUE"
+   ]
+  }
+ ],
+ "trackers": [
+  "Git Issues"
+ ],
+ "tasks": [
+  {
+   "tracker": "Git Issues",
+   "id": "#72",
+   "title": "qa-2724 Attendance CSV export",
+   "url": "https://github.com/kodus-olimpo/claude-athena/issues/72",
+   "criteria": [
+    "[artifact #1 qa.md] AC1: GET /attendance/export returns CSV with header student_id,date,status",
+    "[artifact #1 qa.md] AC2: records with status=approved only",
+    "[artifact #1 qa.md] AC3: new files only under src/attendance/"
+   ],
+   "descriptionLength": 813
+  }
+ ],
+ "verdict": {
+  "status": "issues_found",
+  "passed": false,
+  "tasks": [
+   {
+    "tracker": "Git Issues",
+    "id": "#72",
+    "title": "qa-2724 Attendance CSV export",
+    "url": "https://github.com/kodus-olimpo/claude-athena/issues/72",
+    "readAt": "2026-12-04T21:22:01.179Z",
+    "intent": "closes",
+    "passed": false,
+    "requirements": [
+     {
+      "requirement": "AC1: GET /attendance/export returns CSV with header student_id,date,status",
+      "source": "AC01",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "integrations",
+      "evidence": [
+       {
+        "file": "src/attendance/attendance-export.controller.ts",
+        "line": 8
+       },
+       {
+        "file": "src/attendance/attendance-export.service.ts",
+        "line": 7
+       }
+      ],
+      "note": "The controller exposes GET /attendance/export and returns text/csv, and the service builds the file with the header student_id,date,status.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "AC2: records with status=approved only",
+      "source": "AC02",
+      "state": "missing",
+      "kind": "behavior",
+      "topic": "data_and_persistence",
+      "evidence": [
+       {
+        "file": "src/attendance/attendance-export.service.ts",
+        "line": 14
+       }
+      ],
+      "note": "The export filters records with status 'rejected', so the file contains rejected records instead of approved ones.",
+      "action": "Change the filter so the export only includes records whose status is 'approved'.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "AC3: new files only under src/attendance/",
+      "source": "AC03",
+      "state": "partial",
+      "kind": "behavior",
+      "topic": "other",
+      "evidence": [
+       {
+        "file": "src/shared/csv.ts",
+        "line": 1
+       }
+      ],
+      "note": "The controller, service and entity are added under src/attendance/, but a new shared CSV helper is added in src/shared/, outside the allowed folder.",
+      "action": "Move the CSV helper into src/attendance/ (or reuse an existing helper) so no new file is created outside src/attendance/.",
+      "confidence": "high",
+      "previousState": "missing"
+     }
+    ],
+    "outOfScope": [],
+    "textHash": "322cab7cc0487f108557406701df06ccc1e013f3362dfb8cdd9cebfa1ed082ad"
+   }
+  ]
+ },
+ "comment": {
+  "posted": true,
+  "editsExisting": true,
+  "body": "<!-- kody-business-logic -->\n## Kody \u00b7 Business Logic\n\n**[#72 \u00b7 qa-2724 Attendance CSV export](https://github.com/kodus-olimpo/claude-athena/issues/72)**\nTo fix: 1 missing requirement \u00b7 also open: 1 partial\n<sub>Task read 2026-12-04 21:22 UTC \u00b7 at `e379f99`</sub>\n\n| | Requirement | In this PR |\n|---|---|---|\n| \u2705 **MET** | AC1: GET /attendance/export returns CSV with header student_id,date,status <sub>AC01</sub> | `src/attendance/attendance-export.controller.ts:8`, `src/attendance/attendance-export.service.ts:7` \u00b7 The controller exposes GET /attendance/export and returns text/csv, and the service builds the file with the header student_id,date,status. |\n| \u274c **MISSING** | AC2: records with status=approved only <sub>AC02</sub> | `src/attendance/attendance-export.service.ts:14` \u00b7 The export filters records with status 'rejected', so the file contains rejected records instead of approved ones. \u00b7 **Do:** Change the filter so the export only includes records whose status is 'approved'. |\n| \ud83d\udfe1 **PARTIAL** | AC3: new files only under src/attendance/ <sub>AC03</sub> | `src/shared/csv.ts:1` \u00b7 The controller, service and entity are added under src/attendance/, but a new shared CSV helper is added in src/shared/, outside the allowed folder. \u00b7 **Do:** Move the CSV helper into src/attendance/ (or reuse an existing helper) so no new file is created outside src/attendance/. \u00b7 _was missing_ |\n\n<sub>Disagree with a line? Reply here and mention @kody. Fixed it? Comment `@kody -v business-logic` and this comment is updated.</sub>"
+ }
+}
