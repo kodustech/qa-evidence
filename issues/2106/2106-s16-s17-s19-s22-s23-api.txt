@@ -1,0 +1,601 @@
+===== s16-api.json
+{
+ "status": 409,
+ "body": {
+  "statusCode": 409,
+  "timestamp": "2026-12-04T19:47:45.604Z",
+  "path": "/code-management/repositories",
+  "error": "Conflict",
+  "message": "Some repositories are already selected on the Git connection \"GITHUB\"."
+ },
+ "md5_before": [
+  [
+   "a1cc0c59-9355-4e1e-874b-559b7088598d",
+   "95ff273a78d183e3ce6d3a382a414e33"
+  ],
+  [
+   "170881a8-07f6-416d-a190-df5a7df919f9",
+   "143d9ca3ae7af818f9834a00cebcde0d"
+  ]
+ ],
+ "md5_after": [
+  [
+   "a1cc0c59-9355-4e1e-874b-559b7088598d",
+   "95ff273a78d183e3ce6d3a382a414e33"
+  ],
+  [
+   "170881a8-07f6-416d-a190-df5a7df919f9",
+   "143d9ca3ae7af818f9834a00cebcde0d"
+  ]
+ ]
+}
+
+===== s16-logs.txt
+2026-12-04T19:47:45.599Z warn  CreateRepositoriesUseCase | Rejected repositories listed by another connection | {"component":"CreateRepositoriesUseCase","level":"warn","tenantId":"45174470-6d30-4566-8d37-ff0555472717"} {"integrationId":"170881a8-07f6-416d-a190-df5a7df919f9","otherIntegrationId":"a1cc0c59-9355-4e1e-874b-559b7088598d","sameWorkspace":true,"repositoryIds":["1483929858"]} 
+
+===== s17.json
+[
+ [
+  "md5 start",
+  [
+   [
+    "a1cc0c59",
+    "95ff273a78d183e3ce6d3a382a414e33"
+   ],
+   [
+    "170881a8",
+    "143d9ca3ae7af818f9834a00cebcde0d"
+   ]
+  ]
+ ],
+ [
+  "hooks start",
+  [
+   [
+    720713646,
+    "https://qa.api.kodus.io/github/webhook",
+    true
+   ]
+  ]
+ ],
+ [
+  "(a) resave B unchanged",
+  [
+   201,
+   "ok"
+  ]
+ ],
+ [
+  "md5 after a",
+  [
+   [
+    "a1cc0c59",
+    "95ff273a78d183e3ce6d3a382a414e33"
+   ],
+   [
+    "170881a8",
+    "143d9ca3ae7af818f9834a00cebcde0d"
+   ]
+  ]
+ ],
+ [
+  "(b1) remove shared from A",
+  [
+   201,
+   "ok"
+  ]
+ ],
+ [
+  "hooks after remove from A",
+  []
+ ],
+ [
+  "(b2) add shared to D",
+  [
+   201,
+   "ok"
+  ]
+ ],
+ [
+  "hooks after add to D",
+  [
+   [
+    720720024,
+    "https://qa.api.kodus.io/github/webhook",
+    true
+   ]
+  ]
+ ],
+ [
+  "(c) add shared back on A",
+  [
+   409,
+   "Some repositories are already selected on the Git connection \"olimpo again (same token)\"."
+  ]
+ ],
+ [
+  "md5 after c",
+  [
+   [
+    "a1cc0c59",
+    "143ab2fc3e5945acba50ad5652e89b96"
+   ],
+   [
+    "170881a8",
+    "143d9ca3ae7af818f9834a00cebcde0d"
+   ],
+   [
+    "7be31305",
+    "a334873804cabc28e807f2018899f22b"
+   ]
+  ]
+ ],
+ [
+  "restore: remove from D",
+  [
+   201,
+   "ok"
+  ]
+ ],
+ [
+  "restore: add back to A",
+  [
+   201,
+   "ok"
+  ]
+ ],
+ [
+  "hooks end",
+  [
+   [
+    720720104,
+    "https://qa.api.kodus.io/github/webhook",
+    true
+   ]
+  ]
+ ],
+ [
+  "md5 end",
+  [
+   [
+    "a1cc0c59",
+    "95ff273a78d183e3ce6d3a382a414e33"
+   ],
+   [
+    "170881a8",
+    "143d9ca3ae7af818f9834a00cebcde0d"
+   ],
+   [
+    "7be31305",
+    "d751713988987e9331980363e24189ce"
+   ]
+  ]
+ ]
+]
+
+===== s19.json
+{
+ "a": [
+  201,
+  "{\"data\": {\"success\": true, \"status\": \"SUCCESS\", \"integrationId\": \"170881a8-07f6-416d-a190-df5a7df919f9\"}, \"statusCode\": 201, \"type\": \"Object\"}"
+ ],
+ "b": [
+  400,
+  "{\"statusCode\": 400, \"timestamp\": \"2026-12-04T20:02:17.385Z\", \"path\": \"/code-management/auth-integration\", \"error\": \"Bad Request\", \"message\": \"This workspace has several GitHub connections: reconnect one from its card in Settings > Git.\"}"
+ ],
+ "before": {
+  "int": [
+   [
+    "a1cc0c59-9355-4e1e-874b-559b7088598d",
+    "GITHUB",
+    "t",
+    "<null>",
+    "t",
+    "6e4077d7-0875-4ba3-926b-6e4d9240892b",
+    "2026-12-04 19:34:10.415"
+   ],
+   [
+    "170881a8-07f6-416d-a190-df5a7df919f9",
+    "GITHUB",
+    "t",
+    "kodus-qa org",
+    "t",
+    "8c956f39-9c3b-460e-b676-e0fd5aefa5f7",
+    "2026-12-04 19:40:41.240"
+   ],
+   [
+    "7be31305-6886-40bf-8f0f-7ce8d15b443c",
+    "GITHUB",
+    "t",
+    "olimpo again (same token)",
+    "t",
+    "4e267ddb-48d4-464d-8559-a5b37d350918",
+    "2026-12-04 19:49:17.171"
+   ],
+   [
+    "23e20942-0c77-4a5d-b315-a02938239ccf",
+    "GITLAB",
+    "t",
+    "gitlab sartorijr",
+    "t",
+    "f903efa5-8c59-4abd-84d3-1c749b4c31f8",
+    "2026-12-04 19:52:42.774"
+   ]
+  ],
+  "auth": [
+   [
+    "6e4077d7-0875-4ba3-926b-6e4d9240892b",
+    "8e3a7c940ab19cd1517568bf8c085c94",
+    "2026-12-04 19:34:10"
+   ],
+   [
+    "8c956f39-9c3b-460e-b676-e0fd5aefa5f7",
+    "8a62baeb0cb90161a9dd1d8cc6f510f0",
+    "2026-12-04 19:40:41"
+   ],
+   [
+    "4e267ddb-48d4-464d-8559-a5b37d350918",
+    "baf338a4b0eed6b39c7fbc8d212f0110",
+    "2026-12-04 19:49:17"
+   ],
+   [
+    "f903efa5-8c59-4abd-84d3-1c749b4c31f8",
+    "d348649c1a43c9993e82f0f62b882c7b",
+    "2026-12-04 19:52:42"
+   ]
+  ]
+ },
+ "mid": {
+  "int": [
+   [
+    "a1cc0c59-9355-4e1e-874b-559b7088598d",
+    "GITHUB",
+    "t",
+    "<null>",
+    "t",
+    "6e4077d7-0875-4ba3-926b-6e4d9240892b",
+    "2026-12-04 19:34:10.415"
+   ],
+   [
+    "170881a8-07f6-416d-a190-df5a7df919f9",
+    "GITHUB",
+    "t",
+    "kodus-qa org",
+    "t",
+    "8c956f39-9c3b-460e-b676-e0fd5aefa5f7",
+    "2026-12-04 19:40:41.240"
+   ],
+   [
+    "7be31305-6886-40bf-8f0f-7ce8d15b443c",
+    "GITHUB",
+    "t",
+    "olimpo again (same token)",
+    "t",
+    "4e267ddb-48d4-464d-8559-a5b37d350918",
+    "2026-12-04 19:49:17.171"
+   ],
+   [
+    "23e20942-0c77-4a5d-b315-a02938239ccf",
+    "GITLAB",
+    "t",
+    "gitlab sartorijr",
+    "t",
+    "f903efa5-8c59-4abd-84d3-1c749b4c31f8",
+    "2026-12-04 19:52:42.774"
+   ]
+  ],
+  "auth": [
+   [
+    "6e4077d7-0875-4ba3-926b-6e4d9240892b",
+    "8e3a7c940ab19cd1517568bf8c085c94",
+    "2026-12-04 19:34:10"
+   ],
+   [
+    "8c956f39-9c3b-460e-b676-e0fd5aefa5f7",
+    "aedccc307a3b10a70ae10d7e3ed71de4",
+    "2026-12-04 20:02:12"
+   ],
+   [
+    "4e267ddb-48d4-464d-8559-a5b37d350918",
+    "baf338a4b0eed6b39c7fbc8d212f0110",
+    "2026-12-04 19:49:17"
+   ],
+   [
+    "f903efa5-8c59-4abd-84d3-1c749b4c31f8",
+    "d348649c1a43c9993e82f0f62b882c7b",
+    "2026-12-04 19:52:42"
+   ]
+  ]
+ },
+ "after": {
+  "int": [
+   [
+    "a1cc0c59-9355-4e1e-874b-559b7088598d",
+    "GITHUB",
+    "t",
+    "<null>",
+    "t",
+    "6e4077d7-0875-4ba3-926b-6e4d9240892b",
+    "2026-12-04 19:34:10.415"
+   ],
+   [
+    "170881a8-07f6-416d-a190-df5a7df919f9",
+    "GITHUB",
+    "t",
+    "kodus-qa org",
+    "t",
+    "8c956f39-9c3b-460e-b676-e0fd5aefa5f7",
+    "2026-12-04 19:40:41.240"
+   ],
+   [
+    "7be31305-6886-40bf-8f0f-7ce8d15b443c",
+    "GITHUB",
+    "t",
+    "olimpo again (same token)",
+    "t",
+    "4e267ddb-48d4-464d-8559-a5b37d350918",
+    "2026-12-04 19:49:17.171"
+   ],
+   [
+    "23e20942-0c77-4a5d-b315-a02938239ccf",
+    "GITLAB",
+    "t",
+    "gitlab sartorijr",
+    "t",
+    "f903efa5-8c59-4abd-84d3-1c749b4c31f8",
+    "2026-12-04 19:52:42.774"
+   ]
+  ],
+  "auth": [
+   [
+    "6e4077d7-0875-4ba3-926b-6e4d9240892b",
+    "8e3a7c940ab19cd1517568bf8c085c94",
+    "2026-12-04 19:34:10"
+   ],
+   [
+    "8c956f39-9c3b-460e-b676-e0fd5aefa5f7",
+    "aedccc307a3b10a70ae10d7e3ed71de4",
+    "2026-12-04 20:02:12"
+   ],
+   [
+    "4e267ddb-48d4-464d-8559-a5b37d350918",
+    "baf338a4b0eed6b39c7fbc8d212f0110",
+    "2026-12-04 19:49:17"
+   ],
+   [
+    "f903efa5-8c59-4abd-84d3-1c749b4c31f8",
+    "d348649c1a43c9993e82f0f62b882c7b",
+    "2026-12-04 19:52:42"
+   ]
+  ]
+ },
+ "logs": "2026-12-04T20:02:12.216Z info  CreateIntegrationUseCase | connection_updated | {\"component\":\"CreateIntegrationUseCase\",\"level\":\"info\",\"tenantId\":\"45174470-6d30-4566-8d37-ff0555472717\"} {\"integrationId\":\"170881a8-07f6-416d-a190-df5a7df919f9\",\"platform\":\"GITHUB\",\"authMode\":\"token\",\"actorUserId\":\"40a60fa5-e4a1-472b-aa6d-fc8c1f3c9667\"} "
+}
+
+===== s22.json
+{
+ "results": {
+  "DELETE delete-integration (no connectionId)": [
+   400,
+   "This workspace has several Git connections: choose the one to reset."
+  ],
+  "DELETE delete-integration-and-repositories (no connectionId)": [
+   400,
+   "This workspace has several Git connections: choose the one to reset."
+  ],
+  "POST repositories (no connectionId)": [
+   400,
+   "This workspace has several Git connections: choose the one the repositories belong to."
+  ],
+  "GET organization-members (no connectionId)": [
+   200,
+   "{\"status\": \"ok\", \"complete\": true, \"members\": [{\"id\": 1249745, \"name\": \"<name>\", \"type\": \"user\"}, {\"id\": 16609107, \"name\": \"sartorijr\", \"type\": \"user\"}, {\"id\": 17408306, \"name\": \"sartorijr92\", \"type\": \"user\"}]}"
+  ]
+ },
+ "integrations_before": [
+  [
+   "a1cc0c59-9355-4e1e-874b-559b7088598d",
+   "GITHUB",
+   "t",
+   "<null>",
+   "t",
+   "6e4077d7-0875-4ba3-926b-6e4d9240892b",
+   "2026-12-04 19:34:10.415"
+  ],
+  [
+   "170881a8-07f6-416d-a190-df5a7df919f9",
+   "GITHUB",
+   "t",
+   "kodus-qa org",
+   "t",
+   "8c956f39-9c3b-460e-b676-e0fd5aefa5f7",
+   "2026-12-04 19:40:41.240"
+  ],
+  [
+   "7be31305-6886-40bf-8f0f-7ce8d15b443c",
+   "GITHUB",
+   "t",
+   "olimpo again (same token)",
+   "t",
+   "4e267ddb-48d4-464d-8559-a5b37d350918",
+   "2026-12-04 19:49:17.171"
+  ],
+  [
+   "23e20942-0c77-4a5d-b315-a02938239ccf",
+   "GITLAB",
+   "t",
+   "gitlab sartorijr",
+   "t",
+   "f903efa5-8c59-4abd-84d3-1c749b4c31f8",
+   "2026-12-04 19:52:42.774"
+  ]
+ ],
+ "integrations_after": [
+  [
+   "a1cc0c59-9355-4e1e-874b-559b7088598d",
+   "GITHUB",
+   "t",
+   "<null>",
+   "t",
+   "6e4077d7-0875-4ba3-926b-6e4d9240892b",
+   "2026-12-04 19:34:10.415"
+  ],
+  [
+   "170881a8-07f6-416d-a190-df5a7df919f9",
+   "GITHUB",
+   "t",
+   "kodus-qa org",
+   "t",
+   "8c956f39-9c3b-460e-b676-e0fd5aefa5f7",
+   "2026-12-04 19:40:41.240"
+  ],
+  [
+   "7be31305-6886-40bf-8f0f-7ce8d15b443c",
+   "GITHUB",
+   "t",
+   "olimpo again (same token)",
+   "t",
+   "4e267ddb-48d4-464d-8559-a5b37d350918",
+   "2026-12-04 19:49:17.171"
+  ],
+  [
+   "23e20942-0c77-4a5d-b315-a02938239ccf",
+   "GITLAB",
+   "t",
+   "gitlab sartorijr",
+   "t",
+   "f903efa5-8c59-4abd-84d3-1c749b4c31f8",
+   "2026-12-04 19:52:42.774"
+  ]
+ ],
+ "cfg_before": [
+  [
+   "a1cc0c59-9355-4e1e-874b-559b7088598d",
+   "0f7435811d6934b1aa7f0e48eac49000"
+  ],
+  [
+   "170881a8-07f6-416d-a190-df5a7df919f9",
+   "143d9ca3ae7af818f9834a00cebcde0d"
+  ],
+  [
+   "7be31305-6886-40bf-8f0f-7ce8d15b443c",
+   "d751713988987e9331980363e24189ce"
+  ],
+  [
+   "23e20942-0c77-4a5d-b315-a02938239ccf",
+   "d470844946bd744141221508a8c5d1c2"
+  ]
+ ],
+ "cfg_after": [
+  [
+   "a1cc0c59-9355-4e1e-874b-559b7088598d",
+   "0f7435811d6934b1aa7f0e48eac49000"
+  ],
+  [
+   "170881a8-07f6-416d-a190-df5a7df919f9",
+   "143d9ca3ae7af818f9834a00cebcde0d"
+  ],
+  [
+   "7be31305-6886-40bf-8f0f-7ce8d15b443c",
+   "d751713988987e9331980363e24189ce"
+  ],
+  [
+   "23e20942-0c77-4a5d-b315-a02938239ccf",
+   "d470844946bd744141221508a8c5d1c2"
+  ]
+ ]
+}
+
+===== s23.json
+{
+ "results": {
+  "PATCH rename": [
+   404,
+   "Git connection not found."
+  ],
+  "PATCH reviewEnabled": [
+   404,
+   "Git connection not found."
+  ],
+  "GET access": [
+   404,
+   "Git connection not found."
+  ],
+  "PUT access": [
+   404,
+   "Git connection not found."
+  ],
+  "GET repositories/org": [
+   200,
+   "{\"data\": {\"data\": [], \"pagination\": {\"page\": 1, \"perPage\": 5, \"total\": 0}}, \"statusCode\": 200, \"type\": \"Object\"}"
+  ],
+  "GET license/users": [
+   404,
+   "Git connection not found."
+  ],
+  "POST repositories": [
+   400,
+   "This Git connection is not in the workspace."
+  ],
+  "POST auth-integration connectionId": [
+   400,
+   "This Git connection is not in the workspace."
+  ],
+  "DELETE delete-integration": [
+   204,
+   null
+  ],
+  "DELETE delete-integration-and-repositories": [
+   400,
+   "This Git connection is not in the workspace."
+  ],
+  "GET connections teamId=single": [
+   200,
+   "{\"data\": [], \"statusCode\": 200, \"type\": \"Array\"}"
+  ],
+  "PATCH rename teamId=single": [
+   404,
+   "Git connection not found."
+  ]
+ },
+ "before": [
+  [
+   "50c80fa9-1a24-4e11-a219-fa46b6e52332",
+   "t",
+   "<null>",
+   "t",
+   "00adf7f3-c64d-4aab-b95d-6182077daf14",
+   "2026-12-04 19:34:27.794"
+  ],
+  [
+   "grants",
+   "5dd055de-1d3a-47c5-a329-97d2b7f41d08"
+  ],
+  [
+   "auth_md5",
+   "00adf7f3-c64d-4aab-b95d-6182077daf14",
+   "e1d488a1ad8e6e6d1ba2de2abba8d9bf",
+   "2026-12-04 19:34:27"
+  ]
+ ],
+ "after": [
+  [
+   "50c80fa9-1a24-4e11-a219-fa46b6e52332",
+   "t",
+   "<null>",
+   "t",
+   "00adf7f3-c64d-4aab-b95d-6182077daf14",
+   "2026-12-04 19:34:27.794"
+  ],
+  [
+   "grants",
+   "5dd055de-1d3a-47c5-a329-97d2b7f41d08"
+  ],
+  [
+   "auth_md5",
+   "00adf7f3-c64d-4aab-b95d-6182077daf14",
+   "e1d488a1ad8e6e6d1ba2de2abba8d9bf",
+   "2026-12-04 19:34:27"
+  ]
+ ]
+}
