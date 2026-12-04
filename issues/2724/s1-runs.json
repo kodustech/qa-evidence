@@ -1,0 +1,88 @@
+[
+ {
+  "_id": "6b132d50108838fb0bf0a3e9",
+  "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+  "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+  "repositoryId": "1468014267",
+  "repositoryName": "claude-athena",
+  "pullRequestNumber": 71,
+  "pullRequestTitle": "Reject an empty enrollment form",
+  "platformType": "GITHUB",
+  "door": "auto",
+  "trigger": "auto",
+  "headSha": "b80a7fd8cb9ab16a9cad12ee04cd72a577582528",
+  "outcome": "validated",
+  "passed": true,
+  "references": [
+   {
+    "kind": "git_issue",
+    "id": "70",
+    "raw": "#70",
+    "source": "body",
+    "intent": "closes"
+   }
+  ],
+  "attempts": [
+   {
+    "reference": "#70",
+    "tracker": "Git Issues",
+    "status": "found",
+    "tools": [
+     "KODUS_GET_ISSUE"
+    ]
+   }
+  ],
+  "trackers": [
+   "Git Issues"
+  ],
+  "tasks": [
+   {
+    "tracker": "Git Issues",
+    "id": "#70",
+    "title": "qa-2724 Reject empty enrollment form",
+    "url": "https://github.com/kodus-olimpo/claude-athena/issues/70",
+    "readAt": "2026-12-04T21:14:49.795Z",
+    "intent": "closes",
+    "passed": true,
+    "requirements": [
+     {
+      "requirement": "When the enrollment form is submitted empty, the API returns 422.",
+      "source": "Document: artifact #1 qa.md",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "empty_and_error_states",
+      "evidence": [
+       {
+        "file": "src/enrollment/enrollment.controller.ts",
+        "line": 14
+       },
+       {
+        "file": "src/enrollment/create-enrollment.dto.ts",
+        "line": 9
+       },
+       {
+        "file": "src/enrollment/enrollment.controller.spec.ts",
+        "line": 8
+       }
+      ],
+      "note": "The create endpoint checks the submitted body, and when the form is empty (no body at all, or every required field missing or blank) it raises an Unprocessable Entity error, which the API answers with a 422. A test covers both an empty object and a missing body and confirms nothing is saved in that case. Note that the check also rejects forms where only some fields are blank, which the task does not require but does not contradict.",
+      "confidence": "high"
+     }
+    ],
+    "outOfScope": [],
+    "textHash": "0bebe7ba20a272a0cd0c2c2b4643bcba31258cedb9b911c3047f56ecaaa5e4ca"
+   }
+  ],
+  "unseenFiles": [],
+  "author": {
+   "kind": "person",
+   "login": "sartorijr92"
+  },
+  "comment": {
+   "id": 7424433901
+  },
+  "__v": 0,
+  "createdAt": "2026-12-04T21:14:56.912Z",
+  "updatedAt": "2026-12-04T21:14:56.912Z"
+ }
+]
