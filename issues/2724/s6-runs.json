@@ -1,0 +1,274 @@
+[
+ {
+  "_id": "6b132d50108838fb0bf0a3e9",
+  "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+  "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+  "repositoryId": "1468014267",
+  "repositoryName": "claude-athena",
+  "pullRequestNumber": 71,
+  "pullRequestTitle": "Reject an empty enrollment form",
+  "platformType": "GITHUB",
+  "door": "auto",
+  "trigger": "auto",
+  "headSha": "b80a7fd8cb9ab16a9cad12ee04cd72a577582528",
+  "outcome": "validated",
+  "passed": true,
+  "references": [
+   {
+    "kind": "git_issue",
+    "id": "70",
+    "raw": "#70",
+    "source": "body",
+    "intent": "closes"
+   }
+  ],
+  "attempts": [
+   {
+    "reference": "#70",
+    "tracker": "Git Issues",
+    "status": "found",
+    "tools": [
+     "KODUS_GET_ISSUE"
+    ]
+   }
+  ],
+  "trackers": [
+   "Git Issues"
+  ],
+  "tasks": [
+   {
+    "tracker": "Git Issues",
+    "id": "#70",
+    "title": "qa-2724 Reject empty enrollment form",
+    "url": "https://github.com/kodus-olimpo/claude-athena/issues/70",
+    "readAt": "2026-12-04T21:14:49.795Z",
+    "intent": "closes",
+    "passed": true,
+    "requirements": [
+     {
+      "requirement": "When the enrollment form is submitted empty, the API returns 422.",
+      "source": "Document: artifact #1 qa.md",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "empty_and_error_states",
+      "evidence": [
+       {
+        "file": "src/enrollment/enrollment.controller.ts",
+        "line": 14
+       },
+       {
+        "file": "src/enrollment/create-enrollment.dto.ts",
+        "line": 9
+       },
+       {
+        "file": "src/enrollment/enrollment.controller.spec.ts",
+        "line": 8
+       }
+      ],
+      "note": "The create endpoint checks the submitted body, and when the form is empty (no body at all, or every required field missing or blank) it raises an Unprocessable Entity error, which the API answers with a 422. A test covers both an empty object and a missing body and confirms nothing is saved in that case. Note that the check also rejects forms where only some fields are blank, which the task does not require but does not contradict.",
+      "confidence": "high"
+     }
+    ],
+    "outOfScope": [],
+    "textHash": "0bebe7ba20a272a0cd0c2c2b4643bcba31258cedb9b911c3047f56ecaaa5e4ca"
+   }
+  ],
+  "unseenFiles": [],
+  "author": {
+   "kind": "person",
+   "login": "sartorijr92"
+  },
+  "comment": {
+   "id": 7424433901
+  },
+  "__v": 0,
+  "createdAt": "2026-12-04T21:14:56.912Z",
+  "updatedAt": "2026-12-04T21:14:56.912Z"
+ },
+ {
+  "_id": "6b132e92108838fb0bf0a626",
+  "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+  "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+  "repositoryId": "1468014267",
+  "repositoryName": "claude-athena",
+  "pullRequestNumber": 71,
+  "pullRequestTitle": "Reject an empty enrollment form",
+  "platformType": "GITHUB",
+  "door": "command",
+  "trigger": "command",
+  "headSha": "b80a7fd8cb9ab16a9cad12ee04cd72a577582528",
+  "outcome": "validated",
+  "passed": true,
+  "references": [
+   {
+    "kind": "git_issue",
+    "id": "70",
+    "raw": "#70",
+    "source": "body",
+    "intent": "closes"
+   }
+  ],
+  "attempts": [
+   {
+    "reference": "#70",
+    "tracker": "Git Issues",
+    "status": "found",
+    "tools": [
+     "KODUS_GET_ISSUE"
+    ]
+   }
+  ],
+  "trackers": [
+   "Git Issues"
+  ],
+  "tasks": [
+   {
+    "tracker": "Git Issues",
+    "id": "#70",
+    "title": "qa-2724 Reject empty enrollment form",
+    "url": "https://github.com/kodus-olimpo/claude-athena/issues/70",
+    "readAt": "2026-12-04T21:20:12.247Z",
+    "intent": "closes",
+    "passed": true,
+    "requirements": [
+     {
+      "requirement": "When the enrollment form is submitted empty, the API returns 422.",
+      "source": "Description (qa.md, artifact #1)",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "validation",
+      "evidence": [
+       {
+        "file": "src/enrollment/create-enrollment.dto.ts",
+        "line": 10
+       },
+       {
+        "file": "src/enrollment/enrollment.controller.ts",
+        "line": 12
+       },
+       {
+        "file": "src/enrollment/enrollment.controller.spec.ts",
+        "line": 8
+       }
+      ],
+      "note": "An empty body (no body at all, or an object with no required fields) is detected as missing studentId, classId and schoolYear, and the create endpoint answers with an unprocessable-entity error (422) before anything is saved. A test covers the empty and absent body cases.",
+      "confidence": "medium"
+     }
+    ],
+    "outOfScope": [],
+    "textHash": "0bebe7ba20a272a0cd0c2c2b4643bcba31258cedb9b911c3047f56ecaaa5e4ca"
+   }
+  ],
+  "unseenFiles": [],
+  "author": {
+   "kind": "unknown"
+  },
+  "comment": {
+   "id": 7424433901
+  },
+  "__v": 0,
+  "createdAt": "2026-12-04T21:20:18.350Z",
+  "updatedAt": "2026-12-04T21:20:18.350Z"
+ },
+ {
+  "_id": "6b132f03108838fb0bf0a66c",
+  "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+  "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+  "repositoryId": "1468014267",
+  "repositoryName": "claude-athena",
+  "pullRequestNumber": 71,
+  "pullRequestTitle": "Reject an empty enrollment form",
+  "platformType": "GITHUB",
+  "door": "command",
+  "trigger": "command",
+  "headSha": "b80a7fd8cb9ab16a9cad12ee04cd72a577582528",
+  "outcome": "validated",
+  "passed": true,
+  "references": [
+   {
+    "kind": "git_issue",
+    "id": "70",
+    "raw": "#70",
+    "source": "body",
+    "intent": "closes"
+   }
+  ],
+  "attempts": [
+   {
+    "reference": "#70",
+    "tracker": "Git Issues",
+    "status": "found",
+    "tools": [
+     "KODUS_GET_ISSUE"
+    ]
+   }
+  ],
+  "trackers": [
+   "Git Issues"
+  ],
+  "tasks": [
+   {
+    "tracker": "Git Issues",
+    "id": "#70",
+    "title": "qa-2724 Reject empty enrollment form",
+    "url": "https://github.com/kodus-olimpo/claude-athena/issues/70",
+    "readAt": "2026-12-04T21:21:58.504Z",
+    "intent": "closes",
+    "passed": true,
+    "requirements": [
+     {
+      "requirement": "When the enrollment form is submitted empty, the API returns 422.",
+      "source": "AC01",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "validation",
+      "evidence": [
+       {
+        "file": "src/enrollment/enrollment.controller.ts",
+        "line": 12
+       },
+       {
+        "file": "src/enrollment/enrollment.controller.spec.ts",
+        "line": 9
+       }
+      ],
+      "note": "An empty or undefined body fails validation and the controller throws UnprocessableEntityException (422); the service is not called.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "AC2: the 422 body lists the missing fields under \"errors\" as objects with a \"field\" and a \"message\".",
+      "source": "AC02",
+      "state": "partial",
+      "kind": "behavior",
+      "topic": "empty_and_error_states",
+      "evidence": [
+       {
+        "file": "src/enrollment/enrollment.controller.ts",
+        "line": 13
+       },
+       {
+        "file": "src/enrollment/create-enrollment.dto.ts",
+        "line": 9
+       }
+      ],
+      "note": "The 422 body does include an \"errors\" key, but it is a plain array of field names (strings) such as [\"studentId\", \"classId\"], not objects with a \"field\" and a \"message\".",
+      "action": "Return each entry under \"errors\" as an object with a \"field\" (e.g. \"studentId\") and a \"message\" (e.g. \"studentId is required\") instead of just the field name.",
+      "confidence": "high"
+     }
+    ],
+    "outOfScope": [],
+    "textHash": "2205bff3eaeeb7787e1e4a2cd5eb91d0bd2d6757b8c38b724b9742218718aabf"
+   }
+  ],
+  "unseenFiles": [],
+  "author": {
+   "kind": "unknown"
+  },
+  "comment": {
+   "id": 7424433901
+  },
+  "__v": 0,
+  "createdAt": "2026-12-04T21:22:11.940Z",
+  "updatedAt": "2026-12-04T21:22:11.940Z"
+ }
+]
