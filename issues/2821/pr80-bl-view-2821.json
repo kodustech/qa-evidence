@@ -1,0 +1,62 @@
+{
+ "data": {
+  "result": {
+   "checkedAt": "2026-12-04T21:53:17.146Z",
+   "headSha": "a527efa2e851128c85a1ca8436410f82bbc548d1",
+   "checks": 3,
+   "status": "met",
+   "tasks": [
+    {
+     "tracker": "Git Issues",
+     "id": "#79",
+     "title": "qa-2821 Grades export and attendance report",
+     "url": "https://github.com/kodus-olimpo/claude-athena/issues/79",
+     "requirements": [
+      {
+       "requirement": "US-001: Exports the class grades report as CSV",
+       "source": "AC01",
+       "state": "met",
+       "note": "A CSV download endpoint is added: it returns text/csv with an attachment filename and builds one line per student plus a header row.",
+       "where": "src/reports/grades/grades-report.controller.ts:13"
+      },
+      {
+       "requirement": "UC-001: Includes each student's final average with two decimals",
+       "source": "AC02",
+       "state": "met",
+       "note": "The average is computed per student and written into the CSV with exactly two decimals.",
+       "where": "src/reports/grades/grades-report.service.ts:17"
+      },
+      {
+       "requirement": "HU-001: O relatório de frequência lista as faltas de cada aluno por mês",
+       "source": "AC03",
+       "state": "met",
+       "note": "Each student gets a per-month count of absences (keyed as YYYY-MM) along with the total.",
+       "where": "src/reports/attendance/attendance-report.service.ts:33"
+      },
+      {
+       "requirement": "CT001: Aluno sem faltas aparece com zero faltas",
+       "source": "AC04",
+       "state": "met",
+       "note": "Every student of the class is listed, and a student with no absences comes out with an empty month breakdown and a total of zero.",
+       "where": "src/reports/attendance/attendance-report.service.ts:33"
+      },
+      {
+       "requirement": "Requisito Funcional 001: O relatório de frequência pode ser filtrado por turma",
+       "source": "AC05",
+       "state": "met",
+       "note": "The attendance report endpoint accepts a classId query parameter and the service restricts students to that class when it is provided.",
+       "where": "src/reports/attendance/attendance-report.controller.ts:12"
+      }
+     ],
+     "outOfScope": []
+    }
+   ],
+   "previous": {
+    "met": 4,
+    "total": 5
+   }
+  }
+ },
+ "statusCode": 200,
+ "type": "Object"
+}
