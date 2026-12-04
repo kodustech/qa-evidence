@@ -1,0 +1,65 @@
+{
+ "1-status": [
+  200,
+  {
+   "data": {
+    "enabled": true,
+    "repository": {
+     "id": "1483832655",
+     "name": "claude-2215-config"
+    },
+    "connections": [
+     {
+      "connectionId": "4b59b034-ace2-4042-96bb-d27b9917aeab",
+      "enabled": true,
+      "repository": {
+       "id": "1483832655",
+       "name": "claude-2215-config"
+      }
+     },
+     {
+      "connectionId": "fe8e105e-bb4f-4bcd-a0cf-53bf62ceed3b",
+      "enabled": true,
+      "repository": {
+       "id": "89881172",
+       "name": "sartorijr/claude-2215-config"
+      }
+     }
+    ]
+   },
+   "statusCode": 200,
+   "type": "Object"
+  }
+ ],
+ "2-sync-no-connectionId": [
+  400,
+  {
+   "statusCode": 400,
+   "timestamp": "2026-12-04T18:40:19.159Z",
+   "path": "/cli/config/centralized/sync",
+   "error": "Bad Request",
+   "message": "This workspace has several Git connections. Pass connectionId, one of: 4b59b034-ace2-4042-96bb-d27b9917aeab, fe8e105e-bb4f-4bcd-a0cf-53bf62ceed3b."
+  }
+ ],
+ "3-sync-foreign-connectionId": [
+  400,
+  {
+   "statusCode": 400,
+   "timestamp": "2026-12-04T18:40:19.814Z",
+   "path": "/cli/config/centralized/sync?connectionId=<jr-claude-github connection id>",
+   "error": "Bad Request",
+   "message": "This Git connection is not in the workspace."
+  }
+ ],
+ "own-rules-updatedAt-unchanged": true,
+ "jr-claude-github-rules-before-after": [
+  {
+   "n": 41,
+   "max": "2026-11-24T21:00:52.859Z"
+  },
+  {
+   "n": 41,
+   "max": "2026-11-24T21:00:52.859Z"
+  }
+ ]
+}
