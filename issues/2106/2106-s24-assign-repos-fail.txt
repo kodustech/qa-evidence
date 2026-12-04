@@ -1,0 +1,65 @@
+===== s24.json
+{
+ "before": [],
+ "[A,B]": {
+  "status": 201,
+  "body": "{\"data\": [\"1483929993\"], \"statusCode\": 201, \"type\": \"Array\"}",
+  "permissions_after": [
+   [
+    "{\"assignedRepositoryIds\": [\"1483929993\"]}"
+   ]
+  ]
+ },
+ "[B]": {
+  "status": 201,
+  "body": "{\"data\": [\"1483929993\"], \"statusCode\": 201, \"type\": \"Array\"}",
+  "permissions_after": [
+   [
+    "{\"assignedRepositoryIds\": [\"1483929993\"]}"
+   ]
+  ]
+ },
+ "[C]": {
+  "status": 500,
+  "body": "{\"statusCode\": 500, \"timestamp\": \"2026-12-04T20:07:46.644Z\", \"path\": \"/permissions/assign-repos\", \"error\": \"Internal Server Error\", \"message\": \"An unexpected error occurred\"}",
+  "permissions_after": [
+   [
+    "{\"assignedRepositoryIds\": [\"1483929993\"]}"
+   ]
+  ]
+ },
+ "[A]": {
+  "status": 500,
+  "body": "{\"statusCode\": 500, \"timestamp\": \"2026-12-04T20:07:49.390Z\", \"path\": \"/permissions/assign-repos\", \"error\": \"Internal Server Error\", \"message\": \"An unexpected error occurred\"}",
+  "permissions_after": [
+   [
+    "{\"assignedRepositoryIds\": [\"1483929993\"]}"
+   ]
+  ]
+ },
+ "repositories_rows": [
+  [
+   "a1cc0c59-9355-4e1e-874b-559b7088598d",
+   [
+    "claude-2106-a",
+    "claude-2106-shared"
+   ]
+  ],
+  [
+   "170881a8-07f6-416d-a190-df5a7df919f9",
+   [
+    "claude-2106-b"
+   ]
+  ],
+  [
+   "7be31305-6886-40bf-8f0f-7ce8d15b443c",
+   []
+  ],
+  [
+   "23e20942-0c77-4a5d-b315-a02938239ccf",
+   [
+    "sartorijr/claude-2106-c"
+   ]
+  ]
+ ]
+}
