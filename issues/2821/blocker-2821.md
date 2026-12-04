@@ -4,9 +4,9 @@
 ```json
 {
  "_id": "6b12f5df80fa8ffbfc96584a",
- "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
- "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
- "repositoryId": "1468014267",
+ "organizationId": "<org-id>",
+ "teamId": "<team-id>",
+ "repositoryId": "<repo-id>",
  "repositoryName": "claude-athena",
  "pullRequestNumber": 64,
  "pullRequestTitle": "qa-2821 Add grades CSV export and attendance report",
