@@ -1,0 +1,104 @@
+{
+ "pullRequest": {
+  "number": 75,
+  "url": "https://github.com/kodus-olimpo/claude-athena/pull/75",
+  "title": "Add the teacher class report",
+  "repositoryName": "claude-athena"
+ },
+ "references": [
+  {
+   "raw": "#73",
+   "id": "73",
+   "kind": "git_issue",
+   "source": "body",
+   "intent": "closes"
+  }
+ ],
+ "attempts": [
+  {
+   "reference": "#73",
+   "tracker": "Git Issues",
+   "status": "found",
+   "tools": [
+    "KODUS_GET_ISSUE"
+   ]
+  }
+ ],
+ "trackers": [
+  "Git Issues"
+ ],
+ "tasks": [
+  {
+   "tracker": "Git Issues",
+   "id": "#73",
+   "title": "qa-2724 Teacher class report",
+   "url": "https://github.com/kodus-olimpo/claude-athena/issues/73",
+   "criteria": [
+    "[artifact #5 big.md] AC2: the report lists only the teacher's own classes"
+   ],
+   "descriptionLength": 6492
+  }
+ ],
+ "verdict": {
+  "status": "compliant",
+  "passed": true,
+  "tasks": [
+   {
+    "tracker": "Git Issues",
+    "id": "#73",
+    "title": "qa-2724 Teacher class report",
+    "url": "https://github.com/kodus-olimpo/claude-athena/issues/73",
+    "readAt": "2026-12-04T21:23:01.856Z",
+    "intent": "closes",
+    "passed": true,
+    "requirements": [
+     {
+      "requirement": "AC1: the class report endpoint requires the teacher role",
+      "source": "AC01",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "permissions",
+      "evidence": [
+       {
+        "file": "src/reports/class-report.controller.ts",
+        "line": 16
+       },
+       {
+        "file": "src/reports/class-report.controller.ts",
+        "line": 17
+       }
+      ],
+      "note": "The report endpoint is behind the auth guard and rejects any user whose role is not teacher with a forbidden error before returning data.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "AC2: the report lists only the teacher's own classes",
+      "source": "AC02",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "data_and_persistence",
+      "evidence": [
+       {
+        "file": "src/reports/class-report.controller.ts",
+        "line": 19
+       },
+       {
+        "file": "src/reports/class-report.service.ts",
+        "line": 17
+       }
+      ],
+      "note": "The controller passes the logged-in teacher's id to the report service, which fetches only classes whose teacher is that id and builds one row per class with the class name and student count.",
+      "confidence": "high"
+     }
+    ],
+    "outOfScope": [],
+    "textHash": "3a9fb08e19fb352ea564930b268cf0a92a9d721a1538a591c3e68d1ca2e1bd48"
+   }
+  ]
+ },
+ "comment": {
+  "posted": true,
+  "editsExisting": true,
+  "body": "<!-- kody-business-logic -->\n## Kody \u00b7 Business Logic\n\n**[#73 \u00b7 qa-2724 Teacher class report](https://github.com/kodus-olimpo/claude-athena/issues/73)**\nAll requirements met\n<sub>Task read 2026-12-04 21:23 UTC \u00b7 at `f8d7883`</sub>\n\n\u2705 2 of 2 met: AC01, AC02\n\n<sub>Disagree with a line? Reply here and mention @kody. Fixed it? Comment `@kody -v business-logic` and this comment is updated.</sub>"
+ }
+}
