@@ -1,0 +1,91 @@
+[
+ {
+  "_id": "6b132e43108838fb0bf0a5ae",
+  "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+  "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+  "repositoryId": "1468014267",
+  "repositoryName": "claude-athena",
+  "pullRequestNumber": 78,
+  "pullRequestTitle": "Add the class grades report as CSV",
+  "platformType": "GITHUB",
+  "door": "command",
+  "trigger": "command",
+  "headSha": "f7b786a889d6062a89354e07704320e232505cd2",
+  "outcome": "validated",
+  "passed": true,
+  "references": [
+   {
+    "kind": "git_issue",
+    "id": "77",
+    "raw": "#77",
+    "source": "body",
+    "intent": "closes"
+   }
+  ],
+  "attempts": [
+   {
+    "reference": "#77",
+    "tracker": "Git Issues",
+    "status": "found",
+    "tools": [
+     "KODUS_GET_ISSUE"
+    ]
+   }
+  ],
+  "trackers": [
+   "Git Issues"
+  ],
+  "tasks": [
+   {
+    "tracker": "Git Issues",
+    "id": "#77",
+    "title": "qa-2724 Grades report as CSV",
+    "url": "https://github.com/kodus-olimpo/claude-athena/issues/77",
+    "readAt": "2026-12-04T21:18:50.622Z",
+    "intent": "closes",
+    "passed": true,
+    "requirements": [
+     {
+      "requirement": "AC1: GET /grades/report.csv returns the class grades as CSV",
+      "source": "AC01",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "integrations",
+      "evidence": [
+       {
+        "file": "src/grades/grades-report.controller.ts",
+        "line": 9
+       },
+       {
+        "file": "src/grades/grades-report.controller.ts",
+        "line": 10
+       },
+       {
+        "file": "src/grades/grades-report.service.ts",
+        "line": 11
+       },
+       {
+        "file": "src/grades/grades-report.service.ts",
+        "line": 14
+       }
+      ],
+      "note": "The endpoint GET /grades/report.csv is added on the grades controller, taking the class as a query parameter, and it responds as a CSV file (text/csv with an attachment filename). It builds a header row plus one line per grade of that class with student, subject and grade value, ordered by student and subject.",
+      "confidence": "high"
+     }
+    ],
+    "outOfScope": [],
+    "textHash": "1b453276adc81a1c3fbf030c920de524afde7a91c7eb17eba25d6eca259026a9"
+   }
+  ],
+  "unseenFiles": [],
+  "author": {
+   "kind": "unknown"
+  },
+  "comment": {
+   "id": 7424523580
+  },
+  "__v": 0,
+  "createdAt": "2026-12-04T21:18:59.352Z",
+  "updatedAt": "2026-12-04T21:18:59.352Z"
+ }
+]
