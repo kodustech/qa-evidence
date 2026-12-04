@@ -1,0 +1,115 @@
+[
+ {
+  "_id": "6b132e49108838fb0bf0a5cb",
+  "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+  "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+  "repositoryId": "1468014267",
+  "repositoryName": "claude-athena",
+  "pullRequestNumber": 74,
+  "pullRequestTitle": "Export class attendance as CSV",
+  "platformType": "GITHUB",
+  "door": "command",
+  "trigger": "command",
+  "headSha": "e379f9997f1f5b8c45a40ae5d01357704b6ae39f",
+  "outcome": "validated",
+  "passed": false,
+  "references": [
+   {
+    "kind": "git_issue",
+    "id": "72",
+    "raw": "#72",
+    "source": "body",
+    "intent": "closes"
+   }
+  ],
+  "attempts": [
+   {
+    "reference": "#72",
+    "tracker": "Git Issues",
+    "status": "found",
+    "tools": [
+     "KODUS_GET_ISSUE"
+    ]
+   }
+  ],
+  "trackers": [
+   "Git Issues"
+  ],
+  "tasks": [
+   {
+    "tracker": "Git Issues",
+    "id": "#72",
+    "title": "qa-2724 Attendance CSV export",
+    "url": "https://github.com/kodus-olimpo/claude-athena/issues/72",
+    "readAt": "2026-12-04T21:18:49.217Z",
+    "intent": "closes",
+    "passed": false,
+    "requirements": [
+     {
+      "requirement": "AC1: GET /attendance/export returns CSV with header student_id,date,status",
+      "source": "AC01",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "data_and_persistence",
+      "evidence": [
+       {
+        "file": "src/attendance/attendance-export.controller.ts",
+        "line": 9
+       },
+       {
+        "file": "src/attendance/attendance-export.service.ts",
+        "line": 8
+       }
+      ],
+      "note": "The endpoint GET /attendance/export is added and returns text/csv; the exported header is exactly student_id,date,status.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "AC2: records with status=approved only",
+      "source": "AC02",
+      "state": "missing",
+      "kind": "behavior",
+      "topic": "data_and_persistence",
+      "evidence": [
+       {
+        "file": "src/attendance/attendance-export.service.ts",
+        "line": 15
+       }
+      ],
+      "note": "The query filters on status 'rejected', so the file exports rejected records instead of approved ones.",
+      "action": "Change the filter to status: 'approved' so only approved attendance records are exported.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "AC3: new files only under src/attendance/",
+      "source": "AC03",
+      "state": "missing",
+      "kind": "behavior",
+      "topic": "other",
+      "evidence": [
+       {
+        "file": "src/shared/csv.ts",
+        "line": 1
+       }
+      ],
+      "note": "A new file src/shared/csv.ts is added outside src/attendance/, which breaks the requirement that new files live only under src/attendance/.",
+      "action": "Move the CSV helper into src/attendance/ (or otherwise keep new code under src/attendance/).",
+      "confidence": "high"
+     }
+    ],
+    "outOfScope": [],
+    "textHash": "322cab7cc0487f108557406701df06ccc1e013f3362dfb8cdd9cebfa1ed082ad"
+   }
+  ],
+  "unseenFiles": [],
+  "author": {
+   "kind": "unknown"
+  },
+  "comment": {
+   "id": 7424525695
+  },
+  "__v": 0,
+  "createdAt": "2026-12-04T21:19:05.163Z",
+  "updatedAt": "2026-12-04T21:19:05.163Z"
+ }
+]
