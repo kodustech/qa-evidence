@@ -1,0 +1,38 @@
+[
+ {
+  "user": "sartorijr92",
+  "path": null,
+  "line": null,
+  "body": "## Code Review Completed! \ud83d\udd25\n\nThe code review was successfully completed based on your current configurations.\n\n\n\n<details>\n<summary>Kody Guide: Usage and Configuration</summary>\n\n<details>\n<summary>Interacting with Kody</summary>\n\n- **Request a Review:** Ask Kody to review your PR manually by adding a comment with the `@kody start-review` command at the root of your PR.\n\n- **Validate Business Logi"
+ },
+ {
+  "user": "sartorijr92",
+  "path": "src/enrollments/enrollment.service.ts",
+  "line": 10,
+  "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Enrollment service throws generic Error for duplicate enrollment**\n\nCallers cannot tell this failure apart from unrelated errors. Throw a dedicated `StudentAlreadyEnrolledError"
+ },
+ {
+  "user": "sartorijr92",
+  "path": "src/enrollments/enrollment.service.ts",
+  "line": 18,
+  "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**console.log left in listStudents method**\n\n`console.log` bypasses log levels and formatting. Route this through the application logger instead.\n\n**Also found in:**\n- `src/enrol"
+ },
+ {
+  "user": "sartorijr92",
+  "path": "src/enrollments/enrollment.service.ts",
+  "line": 13,
+  "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**Enroll does not enforce the 40-student class limit**\n\nWithout a size check, classes beyond the 40-student cap can be enrolled. Reject enrollment against `current.length` on"
+ },
+ {
+  "user": "sartorijr92",
+  "path": "src/enrollments/enrollment.service.ts",
+  "line": 8,
+  "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Security](https://img.shields.io/badge/Security-D50000) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**console.log leaks student PII to log sink**\n\nEvery enroll attempt ships the raw student identifier to a log sink that the rule file added in this PR, .kody/rules/qa2215-local.m"
+ },
+ {
+  "user": "sartorijr92",
+  "path": "src/enrollments/enrollment.service.ts",
+  "line": 12,
+  "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**Validate student id before pushing into enrollment roster**\n\nA partial object makes `student.id` land as `undefined` in the roster, corrupting it and letting `includes` match unrelated l"
+ }
+]
