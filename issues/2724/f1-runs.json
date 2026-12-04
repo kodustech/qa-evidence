@@ -1,0 +1,98 @@
+[
+ {
+  "_id": "6b13376d108838fb0bf0ab8b",
+  "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+  "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+  "repositoryId": "1468014267",
+  "repositoryName": "claude-athena",
+  "pullRequestNumber": 82,
+  "pullRequestTitle": "Add the teacher class report",
+  "platformType": "GITHUB",
+  "door": "command",
+  "trigger": "command",
+  "headSha": "b68f138a263be043c4a82686ae8f2dff9e77797c",
+  "outcome": "validated",
+  "passed": true,
+  "references": [
+   {
+    "kind": "git_issue",
+    "id": "81",
+    "raw": "#81",
+    "source": "body",
+    "intent": "closes"
+   }
+  ],
+  "attempts": [
+   {
+    "reference": "#81",
+    "tracker": "Git Issues",
+    "status": "found",
+    "tools": [
+     "KODUS_GET_ISSUE"
+    ]
+   }
+  ],
+  "trackers": [
+   "Git Issues"
+  ],
+  "tasks": [
+   {
+    "tracker": "Git Issues",
+    "id": "#81",
+    "title": "qa-2724 Teacher class report v2",
+    "url": "https://github.com/kodus-olimpo/claude-athena/issues/81",
+    "readAt": "2026-12-04T21:57:58.227Z",
+    "intent": "closes",
+    "passed": true,
+    "requirements": [
+     {
+      "requirement": "AC2: the report lists only the teacher's own classes",
+      "source": "AC01",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "data_and_persistence",
+      "evidence": [
+       {
+        "file": "src/reports/class-report.service.ts",
+        "line": 19
+       },
+       {
+        "file": "src/reports/class-report.controller.ts",
+        "line": 17
+       }
+      ],
+      "note": "The report queries classes filtered by the logged-in teacher's id and returns only those classes, so a teacher sees just their own classes.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "AC1: the class report endpoint requires the teacher role",
+      "source": "artifact #2 rules.html",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "permissions",
+      "evidence": [
+       {
+        "file": "src/reports/class-report.controller.ts",
+        "line": 15
+       }
+      ],
+      "note": "The report endpoint rejects any user whose role is not teacher, so only teachers can read the report.",
+      "confidence": "high"
+     }
+    ],
+    "outOfScope": [],
+    "textHash": "ecc100d1d6df18898cff70c3ffdf62838d5d38792c83c8bf6798db8e134d5bf1"
+   }
+  ],
+  "unseenFiles": [],
+  "author": {
+   "kind": "unknown"
+  },
+  "comment": {
+   "id": 7425361431
+  },
+  "__v": 0,
+  "createdAt": "2026-12-04T21:58:05.517Z",
+  "updatedAt": "2026-12-04T21:58:05.517Z"
+ }
+]
