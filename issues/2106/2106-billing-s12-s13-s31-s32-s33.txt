@@ -60,12 +60,13 @@
 }
 
 ===== s13-validate.txt
-validate-org-license?organizationId=<org>&teamId=8a482a96-2584-4391-8860-23bc8cc2eb76&connectionId=1d9c384e-d5ea-4da3-b749-7aabe4511ab0 -> 200 {"connectionId":"1d9c384e-d5ea-4da3-b749-7aabe4511ab0","creditBalanceUsd":0,"stripeCustomerId":"cus_VkYO4h6uBoppe9","valid":true,"subscriptionStatus":"active","planType":"free_byok","numberOfLicenses":0,"byok":true}
-validate-org-license?organizationId=<org>&teamId=8a482a96-2584-4391-8860-23bc8cc2eb76&connectionId=ede86369-caa4-4d88-b814-01b8a03be14c -> 200 {"valid":true,"subscriptionStatus":"active","planType":"teams_byok","numberOfLicenses":1,"stripeCustomerId":"cus_VkYO4h6uBoppe9","byok":true,"creditBalanceUsd":0}
-validate-org-license?organizationId=<org>&teamId=8a482a96-2584-4391-8860-23bc8cc2eb76 -> 200 {"valid":true,"subscriptionStatus":"active","planType":"teams_byok","numberOfLicenses":1,"stripeCustomerId":"cus_VkYO4h6uBoppe9","byok":true,"creditBalanceUsd":0}
+validate-org-license?organizationId=<org>&teamId=8a482a96-2584-4391-8860-23bc8cc2eb76&connectionId=1d9c384e-d5ea-4da3-b749-7aabe4511ab0 -> 200 {"connectionId":"1d9c384e-d5ea-4da3-b749-7aabe4511ab0","creditBalanceUsd":0,"stripeCustomerId":"cus_<redacted>","valid":true,"subscriptionStatus":"active","planType":"free_byok","numberOfLicenses":0,"byok":true}
+validate-org-license?organizationId=<org>&teamId=8a482a96-2584-4391-8860-23bc8cc2eb76&connectionId=ede86369-caa4-4d88-b814-01b8a03be14c -> 200 {"valid":true,"subscriptionStatus":"active","planType":"teams_byok","numberOfLicenses":1,"stripeCustomerId":"cus_<redacted>","byok":true,"creditBalanceUsd":0}
+validate-org-license?organizationId=<org>&teamId=8a482a96-2584-4391-8860-23bc8cc2eb76 -> 200 {"valid":true,"subscriptionStatus":"active","planType":"teams_byok","numberOfLicenses":1,"stripeCustomerId":"cus_<redacted>","byok":true,"creditBalanceUsd":0}
 
 
 ===== s12.json
+NOTE: the API /license/assign calls below are the self-hosted path (license.controller.ts) and answer "failed" on cloud. The seats were assigned through the web billing proxy /api/proxy/billing/assign-license: see s12-assign.txt further down.
 {
  "sartorijr92 on PA": [
   201,
@@ -226,7 +227,7 @@ assign 583231 PB -> 201 {"successful":[{"id":"893a09ad-a009-47df-b6a0-9847b5e9e2
 2026-12-04T20:51:30.193Z info  DeleteIntegrationUseCase | connection_reset | {"component":"DeleteIntegrationUseCase","level":"info","tenantId":"963db9a2-6242-4a6b-8555-8c55fc39fd17"} {"integrationId":"ede86369-caa4-4d88-b814-01b8a03be14c","platform":"GITHUB","remainingConnectionsInOrganization":1,"actorUserId":"c482fec1-8b75-4c44-91a8-357b5fa3c9c9"} 
 
 ===== s32-validate.txt
-validate-org-license?organizationId=<org>&teamId=8a482a96-2584-4391-8860-23bc8cc2eb76&connectionId=1d9c384e-d5ea-4da3-b749-7aabe4511ab0 -> 200 {"connectionId":"1d9c384e-d5ea-4da3-b749-7aabe4511ab0","creditBalanceUsd":0,"stripeCustomerId":"cus_VkYO4h6uBoppe9","valid":true,"subscriptionStatus":"active","planType":"teams_byok","numberOfLicenses":1,"byok":true}
+validate-org-license?organizationId=<org>&teamId=8a482a96-2584-4391-8860-23bc8cc2eb76&connectionId=1d9c384e-d5ea-4da3-b749-7aabe4511ab0 -> 200 {"connectionId":"1d9c384e-d5ea-4da3-b749-7aabe4511ab0","creditBalanceUsd":0,"stripeCustomerId":"cus_<redacted>","valid":true,"subscriptionStatus":"active","planType":"teams_byok","numberOfLicenses":1,"byok":true}
 
 
 ===== s34-org-status.json
