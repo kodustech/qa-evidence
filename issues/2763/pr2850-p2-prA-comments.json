@@ -1,0 +1,32 @@
+[
+ {
+  "id": 7421578981,
+  "created": "2026-12-04T19:14:14Z",
+  "updated": "2026-12-04T19:14:14Z",
+  "body": "@kody -v business-logic Late fee for overdue tuition. First: an invoice still unpaid 10 days after its due date gets a late fee of 2 percent of its amount. Second: the late fee is added only once per invoice. Third: the guardian gets an email that names the late fee and the new invoice total."
+ },
+ {
+  "id": 7421589062,
+  "created": "2026-12-04T19:14:39Z",
+  "updated": "2026-12-04T19:19:16Z",
+  "body": "<!-- kody-business-logic -->\n## Kody \u00b7 Business Logic\n\n**Task in the command \u00b7 Late fee for overdue tuition. First: an invoice still unpaid 10 days after its due date gets a late fee of 2 percent of **\n1 partial\n<sub>Task read 2026-12-04 19:18 UTC \u00b7 re-checked on request at `842b684`</sub>\n\n| | Requirement | In this PR |\n|---|---|---|\n| \u2705 **MET** | an invoice still unpaid 10 days after its due date gets a late fee of 2 percent of its amount <sub>Description</sub> | `src/billing/late-fee.service.ts:4`, `src/billing/late-fee.service.ts:17`, `src/billing/late-fee.service.ts:19` \u00b7 The grace period is set to 10 days, paid invoices are skipped, and the fee is 2 percent of the invoice amount, rounded to cents. \u00b7 _was partial_ |\n| \u2705 **MET** | the late fee is added only once per invoice <sub>Description</sub> | `src/billing/late-fee.service.ts:12` \u00b7 An invoice that already carries a late fee is returned unchanged, so the fee cannot be charged a second time. |\n| \ud83d\udfe1 **PARTIAL** | the guardian gets an email that names the late fee and the new invoice total <sub>Description</sub> | `src/billing/late-fee.mailer.ts:10`, `src/billing/late-fee.mailer.ts:15` \u00b7 The email text naming the late fee and the new total is written, but nothing in this PR diff calls the email sender when a late fee is applied, so there is no evidence the guardian is actually emailed. \u00b7 **Do:** Trigger the late-fee email from the place where the fee is applied, so the guardian is notified as soon as the fee is charged. \u00b7 _was missing_ |\n\n<sub>Earlier checks: `5a3532a` 1/3 met \u2717</sub>\n\n<sub>Disagree with a line? Reply here and mention @kody. Fixed it? Comment `@kody -v business-logic` and this comment is updated.</sub>"
+ },
+ {
+  "id": 7421590346,
+  "created": "2026-12-04T19:14:42Z",
+  "updated": "2026-12-04T19:14:42Z",
+  "body": "Business logic checked. The result is in the Kody \u00b7 Business Logic comment on this pull request."
+ },
+ {
+  "id": 7421680247,
+  "created": "2026-12-04T19:18:26Z",
+  "updated": "2026-12-04T19:18:26Z",
+  "body": "@kody -v business-logic Late fee for overdue tuition. First: an invoice still unpaid 10 days after its due date gets a late fee of 2 percent of its amount. Second: the late fee is added only once per invoice. Third: the guardian gets an email that names the late fee and the new invoice total."
+ },
+ {
+  "id": 7421700751,
+  "created": "2026-12-04T19:19:18Z",
+  "updated": "2026-12-04T19:19:18Z",
+  "body": "Business logic re-checked: the result changed, Task in the command has 1 partial requirement and none missing. The Kody \u00b7 Business Logic comment on this pull request is updated."
+ }
+]
