@@ -1,0 +1,164 @@
+===== s10.json
+{
+ "user_connection_access": [
+  [
+   "40a60fa5-e4a1-472b-aa6d-fc8c1f3c9667",
+   "a1cc0c59-9355-4e1e-874b-559b7088598d"
+  ],
+  [
+   "d85e5f82-5a4c-4542-a368-43b6a5608eab",
+   "a1cc0c59-9355-4e1e-874b-559b7088598d"
+  ]
+ ],
+ "member connections": [
+  200,
+  [
+   [
+    "a1cc0c59-9355-4e1e-874b-559b7088598d",
+    null,
+    4
+   ]
+  ]
+ ],
+ "member repositories/org A": [
+  200,
+  "ok"
+ ],
+ "member repositories/selected A": [
+  200,
+  "{'data': [{'id': '1483929704', 'fork': False, 'name': 'claude-2106-a', 'mirror': False, 'archived': False, 'http_url': 'https://github.com/kodus-olimp"
+ ],
+ "member repositories/org B": [
+  403,
+  "You are not granted this Git connection of the workspace."
+ ],
+ "member repositories/selected B": [
+  200,
+  "{'data': [{'id': '1483929704', 'fork': False, 'name': 'claude-2106-a', 'mirror': False, 'archived': False, 'http_url': 'https://github.com/kodus-olimp"
+ ],
+ "member repositories/org C": [
+  403,
+  "You are not granted this Git connection of the workspace."
+ ],
+ "member repositories/selected C": [
+  200,
+  "{'data': [{'id': '1483929704', 'fork': False, 'name': 'claude-2106-a', 'mirror': False, 'archived': False, 'http_url': 'https://github.com/kodus-olimp"
+ ],
+ "member get-prs-repo A": [
+  200,
+  "ok"
+ ],
+ "member get-prs-repo B": [
+  403,
+  "You are not granted the Git connection of this repository."
+ ],
+ "member get-prs-repo C": [
+  403,
+  "You are not granted the Git connection of this repository."
+ ],
+ "owner connections": [
+  200,
+  [
+   [
+    "a1cc0c59-9355-4e1e-874b-559b7088598d",
+    null,
+    4
+   ],
+   [
+    "170881a8-07f6-416d-a190-df5a7df919f9",
+    "kodus-qa org",
+    4
+   ],
+   [
+    "7be31305-6886-40bf-8f0f-7ce8d15b443c",
+    "olimpo again (same token)",
+    4
+   ],
+   [
+    "23e20942-0c77-4a5d-b315-a02938239ccf",
+    "gitlab sartorijr",
+    4
+   ]
+  ]
+ ]
+}
+
+===== s11.json
+{
+ "before": {
+  "connections": [
+   "a1cc0c59"
+  ],
+  "repositories/org A": 200,
+  "repositories/org B": 403,
+  "get-prs-repo B": 403,
+  "get-prs-repo A": 200,
+  "grants": [
+   "a1cc0c59"
+  ]
+ },
+ "GET access B before": [
+  200,
+  "{\"data\": {\"userIds\": []}, \"statusCode\": 200, \"type\": \"Object\"}"
+ ],
+ "PUT grant": [
+  200,
+  "{\"data\": {\"userIds\": [\"d85e5f82-5a4c-4542-a368-43b6a5608eab\"]}, \"statusCode\": 200, \"type\": \"Object\"}"
+ ],
+ "immediately after grant": {
+  "connections": [
+   "a1cc0c59",
+   "kodus-qa org"
+  ],
+  "repositories/org A": 200,
+  "repositories/org B": 200,
+  "get-prs-repo B": 200,
+  "get-prs-repo A": 200,
+  "grants": [
+   "a1cc0c59",
+   "170881a8"
+  ]
+ },
+ "after grant +20s": {
+  "connections": [
+   "a1cc0c59",
+   "kodus-qa org"
+  ],
+  "repositories/org A": 200,
+  "repositories/org B": 200,
+  "get-prs-repo B": 200,
+  "get-prs-repo A": 200,
+  "grants": [
+   "a1cc0c59",
+   "170881a8"
+  ]
+ },
+ "PUT revoke": [
+  200,
+  "{\"data\": {\"userIds\": []}, \"statusCode\": 200, \"type\": \"Object\"}"
+ ],
+ "immediately after revoke": {
+  "connections": [
+   "a1cc0c59"
+  ],
+  "repositories/org A": 200,
+  "repositories/org B": 403,
+  "get-prs-repo B": 403,
+  "get-prs-repo A": 200,
+  "grants": [
+   "a1cc0c59"
+  ]
+ },
+ "after revoke +20s": {
+  "connections": [
+   "a1cc0c59"
+  ],
+  "repositories/org A": 200,
+  "repositories/org B": 403,
+  "get-prs-repo B": 403,
+  "get-prs-repo A": 200,
+  "grants": [
+   "a1cc0c59"
+  ]
+ }
+}
