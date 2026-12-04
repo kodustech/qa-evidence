@@ -1,0 +1,72 @@
+===== s29.json
+{
+ "res": [
+  [
+   201,
+   {
+    "data": {
+     "success": true,
+     "status": "SUCCESS",
+     "integrationId": "227cae49-a0d6-4605-949a-95750414ff5e"
+    },
+    "statusCode": 201,
+    "type": "Object"
+   }
+  ],
+  [
+   201,
+   {
+    "data": {
+     "success": true,
+     "status": "SUCCESS",
+     "integrationId": "e5f77c90-00df-4ea6-9ce1-28301f246cbe"
+    },
+    "statusCode": 201,
+    "type": "Object"
+   }
+  ]
+ ],
+ "ids": [
+  "227cae49-a0d6-4605-949a-95750414ff5e",
+  "e5f77c90-00df-4ea6-9ce1-28301f246cbe"
+ ]
+}
+
+===== s29-logs.txt
+2026-12-04T20:17:54.685Z info  CreateIntegrationUseCase | connection_created | {"component":"CreateIntegrationUseCase","level":"info","tenantId":"45174470-6d30-4566-8d37-ff0555472717"} {"integrationId":"e5f77c90-00df-4ea6-9ce1-28301f246cbe","platform":"GITLAB","authMode":"token","actorUserId":"40a60fa5-e4a1-472b-aa6d-fc8c1f3c9667"} 
+2026-12-04T20:17:54.803Z info  CreateIntegrationUseCase | connection_created | {"component":"CreateIntegrationUseCase","level":"info","tenantId":"45174470-6d30-4566-8d37-ff0555472717"} {"integrationId":"227cae49-a0d6-4605-949a-95750414ff5e","platform":"GITLAB","authMode":"token","actorUserId":"40a60fa5-e4a1-472b-aa6d-fc8c1f3c9667"} 
+
+===== s20-pre.json
+{
+ "orgparams_before": [
+  [
+   "first_review_at",
+   "\"2026-12-04T19:58:51.532Z\"",
+   "2026-12-04 19:58:51.536"
+  ],
+  [
+   "auto_license_assignment",
+   "{\"connections\": {\"170881a8-07f6-416d-a190-df5a7df919f9\": {\"allowedUsers\": [], \"ignoredUsers\": [], \"seededBotIds\": []}, \"23e20942-0c77-4a5d-b315-a02938239ccf\": {\"allowedUsers\": [], \"ignoredUsers\": [], \"seededBotIds\": []}, \"7be31305-6886-40bf-8f0f-7ce8d15b443c\": {\"allowedUsers\": [], \"ignoredUsers\": [], \"seededBotIds\": []}}, \"allowedUsers\": [], \"ignoredUsers\": [\"583231\"]}",
+   "2026-12-04 19:52:42.787"
+  ]
+ ],
+ "author-filters B": 204,
+ "orgparams_after_B_edit": [
+  [
+   "first_review_at",
+   "\"2026-12-04T19:58:51.532Z\"",
+   "2026-12-04 19:58:51.536"
+  ],
+  [
+   "auto_license_assignment",
+   "{\"connections\": {\"170881a8-07f6-416d-a190-df5a7df919f9\": {\"allowedUsers\": [], \"ignoredUsers\": [\"17408306\"], \"seededBotIds\": []}, \"23e20942-0c77-4a5d-b315-a02938239ccf\": {\"allowedUsers\": [], \"ignoredUsers\": [], \"seededBotIds\": []}, \"7be31305-6886-40bf-8f0f-7ce8d15b443c\": {\"allowedUsers\": [], \"ignoredUsers\": [], \"seededBotIds\": []}}, \"allowedUsers\": [], \"ignoredUsers\": [\"583231\"]}",
+   "2026-12-04 20:17:19.156"
+  ]
+ ],
+ "PATCH C reviewEnabled false": [
+  204,
+  "null"
+ ],
+ "t0": "2026-12-04T20:17:20.000Z",
+ "push to R3 MR": "00da211f6eb05ab5276678ff4d0d52063e8f0d04"
+}
