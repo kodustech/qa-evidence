@@ -1,0 +1,94 @@
+[
+ {
+  "_id": "6b132e3d108838fb0bf0a58d",
+  "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+  "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+  "repositoryId": "1468014267",
+  "repositoryName": "claude-athena",
+  "pullRequestNumber": 75,
+  "pullRequestTitle": "Add the teacher class report",
+  "platformType": "GITHUB",
+  "door": "command",
+  "trigger": "command",
+  "headSha": "f8d78838dad85626ae16a2967ac0b38e7d29631a",
+  "outcome": "validated",
+  "passed": true,
+  "references": [
+   {
+    "kind": "git_issue",
+    "id": "73",
+    "raw": "#73",
+    "source": "body",
+    "intent": "closes"
+   }
+  ],
+  "attempts": [
+   {
+    "reference": "#73",
+    "tracker": "Git Issues",
+    "status": "found",
+    "tools": [
+     "KODUS_GET_ISSUE"
+    ]
+   }
+  ],
+  "trackers": [
+   "Git Issues"
+  ],
+  "tasks": [
+   {
+    "tracker": "Git Issues",
+    "id": "#73",
+    "title": "qa-2724 Teacher class report",
+    "url": "https://github.com/kodus-olimpo/claude-athena/issues/73",
+    "readAt": "2026-12-04T21:18:48.131Z",
+    "intent": "closes",
+    "passed": true,
+    "requirements": [
+     {
+      "requirement": "[artifact #5 big.md] AC2: the report lists only the teacher's own classes",
+      "source": "AC2",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "permissions",
+      "evidence": [
+       {
+        "file": "src/reports/class-report.service.ts",
+        "line": 17
+       }
+      ],
+      "note": "The report is built from classes filtered by the logged-in teacher's id, so only that teacher's own classes are returned.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "AC1: the class report endpoint requires the teacher role",
+      "source": "Document: artifact #4 rules.html",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "permissions",
+      "evidence": [
+       {
+        "file": "src/reports/class-report.controller.ts",
+        "line": 16
+       }
+      ],
+      "note": "The endpoint rejects any user whose role is not teacher with a forbidden error before returning the report.",
+      "confidence": "high"
+     }
+    ],
+    "outOfScope": [],
+    "textHash": "3a9fb08e19fb352ea564930b268cf0a92a9d721a1538a591c3e68d1ca2e1bd48"
+   }
+  ],
+  "unseenFiles": [],
+  "author": {
+   "kind": "unknown"
+  },
+  "comment": {
+   "id": 7424521191
+  },
+  "__v": 0,
+  "createdAt": "2026-12-04T21:18:53.156Z",
+  "updatedAt": "2026-12-04T21:18:53.156Z"
+ }
+]
