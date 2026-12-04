@@ -1,0 +1,38 @@
+[
+ {
+  "user": "sartorijr",
+  "path": "src/enrollments/enrollment.service.ts",
+  "line": 6,
+  "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**enroll accepts any student and dereferences it unvalidated**\n\nDereferencing an unchecked `student.id` throws an unrecoverable `TypeError` on `null`/`undefined` and lets non-string ids co"
+ },
+ {
+  "user": "sartorijr",
+  "path": "src/enrollments/enrollment.service.ts",
+  "line": 8,
+  "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Enroll does not validate student via StudentService before enrolling**\n\nArbitrary or nonexistent student ids are accepted because nothing checks them. Look up the student through `StudentSer"
+ },
+ {
+  "user": "sartorijr",
+  "path": "src/enrollments/enrollment.service.ts",
+  "line": 17,
+  "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Use of `var` for `all` declaration**\n\n`all` is never reassigned, so `var` needlessly skips block scoping and breaks the project's declaration rule. Declare it with `const`.\n\n**"
+ },
+ {
+  "user": "sartorijr",
+  "path": "src/enrollments/enrollment.service.ts",
+  "line": 8,
+  "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Leftover console.log when enrolling a student**\n\nDiagnostics written straight to the console leave production output uncontrolled. Remove the `console.log` or route it through "
+ },
+ {
+  "user": "sartorijr",
+  "path": "src/enrollments/enrollment.service.ts",
+  "line": 6,
+  "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Enroll parameter `student` is typed as `any`**\n\nTyping `student` as `any` defeats type checking and breaks the no-`any`-in-parameters rule. Type it as the imported `Student` ty"
+ },
+ {
+  "user": "sartorijr",
+  "path": null,
+  "line": null,
+  "body": "## Code Review Completed! \ud83d\udd25\n\nThe code review was successfully completed based on your current configurations.\n\n\n\n<details>\n<summary>Kody Guide: Usage and Configuration</summary>\n\n<details>\n<summary>Interacting with Kody</summary>\n\n- **Request a Review:** Ask Kody to review your PR manually by adding a comment with the `@kody start-review` command at the root of your PR.\n\n- **Validate Business Logi"
+ }
+]
