@@ -1,0 +1,20 @@
+origin/main:libs/agents/business-validation/carry-over.ts:23:export function carryOver(
+origin/main:libs/agents/business-validation/carry-over.ts:50:    const priors = matchPrevious(
+origin/main:libs/agents/business-validation/carry-over.ts:72:            .map((c) => [requirementKey(c.change), c.accepted!]),
+origin/main:libs/agents/business-validation/carry-over.ts:80:            acceptedChanges.get(requirementKey(c.change)) ??
+origin/main:libs/agents/business-validation/carry-over.ts:110:export function matchPrevious(
+origin/main:libs/agents/business-validation/carry-over.ts:119:        const key = requirementKey(text);
+origin/main:libs/agents/business-validation/carry-over.ts:123:        const exact = byKey.get(requirementKey(text))?.shift();
+origin/main:libs/agents/business-validation/carry-over.ts:181:        const key = requirementKey(c.change);
+origin/main:libs/agents/business-validation/carry-over.ts:185:        const exact = byKey.get(requirementKey(c.change))?.shift();
+origin/main:libs/agents/business-validation/carry-over.ts:404:        requirementKey(text)
+origin/main:libs/agents/business-validation/carry-over.ts:412:    return (withoutLabel(text).match(/\d+(?:[.,]\d+)?|[<>=≤≥≠]+/g) ?? [])
+origin/main:libs/agents/business-validation/carry-over.ts:461:export function withoutLabel(text: string): string {
+origin/main:libs/agents/business-validation/carry-over.ts:494:export function requirementKey(text: string): string {
+origin/main:libs/agents/business-validation/carry-over.ts:495:    return trimToWords(withoutLabel(text).toLowerCase().replace(/\s+/g, ' '));
+origin/main:libs/agents/business-validation/runs/run-mapping.ts:8:import { matchChanges, matchPrevious, taskTextHash } from '../carry-over';
+origin/main:libs/agents/business-validation/runs/run-mapping.ts:141: * one by the match the comment's "was missing" uses (`matchPrevious`), so a
+origin/main:libs/agents/business-validation/runs/run-mapping.ts:218:    const matched = matchPrevious(
+origin/main:libs/platform/application/services/business-logic-publisher.service.ts:330:        const outcome = carryOver(
+origin/main:libs/platform/application/services/business-logic-replies.service.ts:5:import { requirementKey } from '@libs/agents/business-validation/carry-over';
+origin/main:libs/platform/application/services/business-logic-replies.service.ts:517:    return requirementKey(a) === requirementKey(b);
