@@ -1,0 +1,49 @@
+{
+ "newest": {
+  "nReturned": 1,
+  "docsExamined": 1,
+  "keysExamined": 1,
+  "ms": 2,
+  "ixscan": "idx_pull_request",
+  "stages": "\"stage\":\"LIMIT\",\"stage\":\"FETCH\",\"stage\":\"IXSCAN\""
+ },
+ "onPr": {
+  "nReturned": 1,
+  "docsExamined": 1,
+  "keysExamined": 1,
+  "ms": 0,
+  "ixscan": "idx_pull_request",
+  "stages": "\"stage\":\"LIMIT\",\"stage\":\"FETCH\",\"stage\":\"IXSCAN\""
+ },
+ "skippedSince": {
+  "nReturned": 1,
+  "docsExamined": 3,
+  "keysExamined": 3,
+  "ms": 0,
+  "ixscan": "idx_pull_request",
+  "stages": "\"stage\":\"LIMIT\",\"stage\":\"FETCH\",\"stage\":\"IXSCAN\""
+ },
+ "previousValidated": {
+  "nReturned": 1,
+  "docsExamined": 4,
+  "keysExamined": 4,
+  "ms": 0,
+  "ixscan": "idx_pull_request",
+  "stages": "\"stage\":\"LIMIT\",\"stage\":\"FETCH\",\"stage\":\"IXSCAN\""
+ },
+ "count": 5,
+ "indexes": [
+  "_id_:{\"_id\":1}",
+  "idx_pending_recheck:{\"pendingRecheck\":1,\"createdAt\":-1}",
+  "uniq_preview_id:{\"previewId\":1}",
+  "idx_pull_request:{\"organizationId\":1,\"repositoryId\":1,\"pullRequestNumber\":1,\"createdAt\":-1}",
+  "idx_org_time:{\"organizationId\":1,\"createdAt\":-1}",
+  "ttl_created_at:{\"createdAt\":1}"
+ ],
+ "standingAggregate_jr-claude-github_2026-11-20..12-05_with_90d_lookback": {
+  "index": "idx_org_time",
+  "docsExamined": 148,
+  "keysExamined": 148,
+  "orgRunsInWindow": 148
+ }
+}
