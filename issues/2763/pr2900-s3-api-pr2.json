@@ -1,0 +1,48 @@
+{
+ "data": {
+  "result": {
+   "checkedAt": "2026-12-04T19:40:22.340Z",
+   "headSha": "02198139f318e3fa2842f20ad95f17855af3fe46",
+   "checks": 4,
+   "skippedSince": {
+    "checkedAt": "2026-12-04T19:52:24.599Z",
+    "notChecked": "no_task",
+    "notCheckedReason": "no_reference"
+   },
+   "status": "gaps",
+   "tasks": [
+    {
+     "tracker": "the command",
+     "id": "Task in the command",
+     "title": "Enrollment fee with sibling discount. First: a student with no sibling enrolled pays the base fee of 500.00. Second: a s",
+     "requirements": [
+      {
+       "requirement": "First: a student with no sibling enrolled pays the base fee of 500.00",
+       "source": "Description",
+       "state": "met",
+       "note": "The base fee is set to 50000 cents (500.00) and is returned unchanged when no sibling is enrolled.",
+       "where": "src/enrollment/fee.service.ts:8"
+      },
+      {
+       "requirement": "Second: a student with a sibling already enrolled gets 10 percent off",
+       "source": "Description",
+       "state": "met",
+       "note": "When at least one sibling is already enrolled, the fee is reduced by 10 percent (rounded to whole cents).",
+       "where": "src/enrollment/fee.service.ts:12"
+      },
+      {
+       "requirement": "Third: a student with a scholarship pays no enrollment fee",
+       "source": "Description",
+       "state": "missing",
+       "note": "There is no evidence in this PR diff of any scholarship handling: the enrollment input carries only the student and the number of siblings, and the fee is always the base fee or the discounted base fee. A student with a scholarship would still be charged.",
+       "where": "src/enrollment/fee.service.ts:10"
+      }
+     ],
+     "outOfScope": []
+    }
+   ]
+  }
+ },
+ "statusCode": 200,
+ "type": "Object"
+}
