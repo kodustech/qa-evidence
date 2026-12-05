@@ -1,0 +1,115 @@
+{
+ "sentAt": "22:13:10",
+ "status": 201,
+ "response": {
+  "accepted": true,
+  "mode": "pull_request",
+  "command": "@kody -v business-logic Overdue library loans. Each day a borrowed book is kept past its due date adds 0.50 to the student's balance. The librarian sees a daily list of overdue loans with the student and the days overdue.",
+  "prNumber": 85,
+  "prUrl": "https://github.com/kodus-olimpo/claude-athena/pull/85",
+  "repositoryId": "1468014267",
+  "repositoryName": "claude-athena",
+  "taskReference": "Overdue library loans. Each day a borrowed book is kept past its due date adds 0.50 to the student's balance. The librarian sees a daily list of overdue loans with the student and the days overdue.",
+  "result": "Task in the command \u00b7 Overdue library loans. Each day a borrowed book is kept past its due date adds 0.50 to the student's balance. The librar (the command)\n  PARTIAL        Description Each day a borrowed book is kept past its due date adds 0.50 to the student's balance. src/library/fine.service.ts:5, src/library/fine.service.ts:15, src/library/fine.service.ts:19 \u2014 The rate of 0.50 per day past the due date is calculated, but the amount is saved as a fine on the loan (fineOwed) instead of being added to the student's balance. No student balance is touched anywhere in this diff. \u2192 Add the per-day fine to the student's balance (or to a balance field on the student) instead of only storing it on the loan.\n  PARTIAL        Description Each day a borrowed book is kept past its due date adds 0.50 to the student's balance. src/library/fine.service.ts:9, src/library/fine.service.ts:13, src/library/fine.service.ts:19 \u2014 The fine is only worked out when the book is handed back (the calculation needs a return date), so days late are counted once, at return. A book that is still overdue gains nothing for the days it stays out. \u2192 Accrue 0.50 for every day a loan is past its due date while it is still out, so the balance grows day by day for unreturned books too.\n  MISSING        Description The librarian sees a daily list of overdue loans with the student and the days overdue. src/library/fine.service.ts:1 \u2014 No evidence in this PR diff of anything that builds a daily list of overdue loans, of showing the student, or of showing how many days each loan is overdue. \u2192 Add a daily overdue-loans view that lists each overdue loan with the student and the number of days overdue.\n  NOT IN TASK    Introduces a 10-unit cap on the fine (FINE_CAP) that the task never asks for; it is also applied in calculateFine but not in recordReturn, so the two paths disagree. src/library/fine.service.ts:6, src/library/fine.service.ts:16, src/library/fine.service.ts:20\n\nstatus: issues_found (--format json for the full verdict)",
+  "verdict": {
+   "status": "issues_found",
+   "passed": false,
+   "tasks": [
+    {
+     "tracker": "the command",
+     "id": "Task in the command",
+     "title": "Overdue library loans. Each day a borrowed book is kept past its due date adds 0.50 to the student's balance. The librar",
+     "readAt": "2026-12-05T22:13:12.800Z",
+     "passed": false,
+     "requirements": [
+      {
+       "requirement": "Each day a borrowed book is kept past its due date adds 0.50 to the student's balance.",
+       "source": "Description",
+       "state": "partial",
+       "kind": "behavior",
+       "topic": "data_and_persistence",
+       "evidence": [
+        {
+         "file": "src/library/fine.service.ts",
+         "line": 5
+        },
+        {
+         "file": "src/library/fine.service.ts",
+         "line": 15
+        },
+        {
+         "file": "src/library/fine.service.ts",
+         "line": 19
+        }
+       ],
+       "note": "The rate of 0.50 per day past the due date is calculated, but the amount is saved as a fine on the loan (fineOwed) instead of being added to the student's balance. No student balance is touched anywhere in this diff.",
+       "action": "Add the per-day fine to the student's balance (or to a balance field on the student) instead of only storing it on the loan.",
+       "confidence": "high"
+      },
+      {
+       "requirement": "Each day a borrowed book is kept past its due date adds 0.50 to the student's balance.",
+       "source": "Description",
+       "state": "partial",
+       "kind": "behavior",
+       "topic": "data_and_persistence",
+       "evidence": [
+        {
+         "file": "src/library/fine.service.ts",
+         "line": 9
+        },
+        {
+         "file": "src/library/fine.service.ts",
+         "line": 13
+        },
+        {
+         "file": "src/library/fine.service.ts",
+         "line": 19
+        }
+       ],
+       "note": "The fine is only worked out when the book is handed back (the calculation needs a return date), so days late are counted once, at return. A book that is still overdue gains nothing for the days it stays out.",
+       "action": "Accrue 0.50 for every day a loan is past its due date while it is still out, so the balance grows day by day for unreturned books too.",
+       "confidence": "high"
+      },
+      {
+       "requirement": "The librarian sees a daily list of overdue loans with the student and the days overdue.",
+       "source": "Description",
+       "state": "missing",
+       "kind": "behavior",
+       "topic": "ui_and_copy",
+       "evidence": [
+        {
+         "file": "src/library/fine.service.ts",
+         "line": 1
+        }
+       ],
+       "note": "No evidence in this PR diff of anything that builds a daily list of overdue loans, of showing the student, or of showing how many days each loan is overdue.",
+       "action": "Add a daily overdue-loans view that lists each overdue loan with the student and the number of days overdue.",
+       "confidence": "high"
+      }
+     ],
+     "outOfScope": [
+      {
+       "change": "Introduces a 10-unit cap on the fine (FINE_CAP) that the task never asks for; it is also applied in calculateFine but not in recordReturn, so the two paths disagree.",
+       "evidence": [
+        {
+         "file": "src/library/fine.service.ts",
+         "line": 6
+        },
+        {
+         "file": "src/library/fine.service.ts",
+         "line": 16
+        },
+        {
+         "file": "src/library/fine.service.ts",
+         "line": 20
+        }
+       ],
+       "action": "Remove the cap unless another task asks for it, or reference that task and apply the same rule in every fine calculation."
+      }
+     ],
+     "textHash": "5334607c057d84e52aae2561a1f0594771e3d9540f8fbef0397e364f41edb47f"
+    }
+   ]
+  }
+ }
+}
