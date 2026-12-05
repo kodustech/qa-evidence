@@ -1,0 +1,45 @@
+{
+ "data": {
+  "result": {
+   "checkedAt": "2026-12-05T22:39:30.585Z",
+   "headSha": "b292c24747a47ac4b2ee73c30238b4aa428957f6",
+   "checks": 5,
+   "skippedSince": {
+    "checkedAt": "2026-12-05T22:40:38.172Z",
+    "notChecked": "no_task",
+    "notCheckedReason": "no_reference"
+   },
+   "status": "met",
+   "tasks": [
+    {
+     "tracker": "the command",
+     "id": "Task in the command",
+     "title": "Report card pass mark. First: the report card shows the term average with one decimal. Second: a student whose term aver",
+     "requirements": [
+      {
+       "requirement": "The report card shows the term average with one decimal.",
+       "source": "Description",
+       "state": "partial",
+       "note": "The average is calculated and rounded to one decimal, but nothing in this diff formats or shows it on the report card as one decimal: a whole average such as 6 comes out as 6, not 6.0, and there is no report card output in the diff.",
+       "where": "src/grades/report-card.service.ts:18"
+      },
+      {
+       "requirement": "A student whose term average is below 6.0 is marked as failing that term.",
+       "source": "Description",
+       "state": "partial",
+       "note": "Only a pass check exists (average of 6.0 or more passes); nothing in this diff marks the student's report card as failing for that term.",
+       "where": "src/grades/report-card.service.ts:20"
+      }
+     ],
+     "outOfScope": []
+    }
+   ],
+   "previous": {
+    "met": 2,
+    "total": 3
+   }
+  }
+ },
+ "statusCode": 200,
+ "type": "Object"
+}
