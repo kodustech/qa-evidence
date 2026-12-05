@@ -1,0 +1,53 @@
+{
+ "data": {
+  "result": {
+   "checkedAt": "2026-11-29T20:20:07.031Z",
+   "headSha": "d2fee701bc8caf7c5728a2da2346e2e2917ae7dc",
+   "checks": 6,
+   "skippedSince": {
+    "checkedAt": "2026-11-29T20:21:10.158Z",
+    "notChecked": "couldnt_judge",
+    "notCheckedReason": "too_large_for_model"
+   },
+   "status": "met",
+   "tasks": [
+    {
+     "tracker": "the command",
+     "id": "Task in the command",
+     "title": "Enrollment fee discount. Students pay an enrollment fee when they join; families with more than one child pay less.",
+     "requirements": [
+      {
+       "requirement": "First: EnrollmentFeeService.calculateEnrollmentFee returns the base fee of 500.00 for a student with no sibling enrolled.",
+       "source": "AC01",
+       "state": "met",
+       "note": "The base fee constant is set to 500 and the sibling branch is skipped when the student has no siblings enrolled, so the returned fee stays at 500.00.",
+       "where": "src/enrollment/fee.service.ts:10"
+      },
+      {
+       "requirement": "Second: a student with at least one sibling already enrolled gets a 10% discount on the fee (pays 450.00); applySiblingDiscount implements this rule.",
+       "source": "AC02",
+       "state": "partial",
+       "note": "The sibling branch exists and calls the discount-rate helper, but the discount is added to the fee instead of subtracted, so a student with a sibling is charged more rather than paying 450.00. The discount rate calculation and the applySiblingDiscount helper live in files that are not included in this diff, so it cannot be confirmed here that they yield the 10% rate.",
+       "where": "src/enrollment/fee.service.ts:19"
+      },
+      {
+       "requirement": "Third: the fee is never negative and is rounded to 2 decimals.",
+       "source": "AC03",
+       "state": "met",
+       "note": "The returned amount is clamped at zero and rounded to two decimals before being returned.",
+       "where": "src/enrollment/fee.service.ts:22"
+      }
+     ],
+     "outOfScope": [
+      {
+       "change": "Adds a large sample student dataset with fields (siblings, scholarship, grade) that the task does not ask for.",
+       "where": "fixtures/students.min.json:1"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "statusCode": 200,
+ "type": "Object"
+}
