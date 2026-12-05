@@ -1,0 +1,141 @@
+{
+ "runs": [
+  {
+   "id": "6b149123938bf58e4c137fed",
+   "createdAt": "2026-12-05T22:33:07.657Z",
+   "door": "command",
+   "repo": "89319162",
+   "trigger": "command",
+   "previewId": null,
+   "outcome": "skipped",
+   "skipReason": "task_not_found",
+   "headSha": "b292c24",
+   "tasks": []
+  },
+  {
+   "id": "6b1491a0938bf58e4c13803b",
+   "createdAt": "2026-12-05T22:35:12.172Z",
+   "door": "command",
+   "repo": "89319162",
+   "trigger": "command",
+   "previewId": null,
+   "outcome": "validated",
+   "skipReason": null,
+   "passed": false,
+   "headSha": "b292c24",
+   "tasks": [
+    {
+     "id": "Task in the command",
+     "states": [
+      "met",
+      "met",
+      "missing"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6b1491fe938bf58e4c13805f",
+   "createdAt": "2026-12-05T22:36:46.795Z",
+   "door": "command",
+   "repo": "89319162",
+   "trigger": "command",
+   "previewId": null,
+   "outcome": "skipped",
+   "skipReason": "no_reference",
+   "headSha": "b292c24",
+   "tasks": []
+  }
+ ],
+ "notes": [
+  {
+   "id": 4405448259,
+   "created_at": "2026-12-05T22:33:03.477Z",
+   "updated_at": "2026-12-05T22:33:08.205Z",
+   "body": "@kody -v business-logic #21"
+  },
+  {
+   "id": 4405448412,
+   "created_at": "2026-12-05T22:33:07.826Z",
+   "updated_at": "2026-12-05T22:33:07.826Z",
+   "body": "## \ud83e\udd14 Task not found\n\nI looked for #21 in Git Issues, and it doesn't exist there. Check the reference in the title, description or branch, then comment `@kody -v business-logic`."
+  },
+  {
+   "id": 4405453021,
+   "created_at": "2026-12-05T22:34:46.745Z",
+   "updated_at": "2026-12-05T22:35:12.727Z",
+   "body": "@kody -v business-logic Term average on the report card. First: the term average is the mean of the student's scores in that term, rounded to one decimal. Second: a student passes the term with an average of 6.0 or more. Third: the report card lists each subject's score next to the term average."
+  },
+  {
+   "id": 4405454045,
+   "created_at": "2026-12-05T22:35:12.033Z",
+   "updated_at": "2026-12-05T22:35:12.033Z",
+   "body": "<!-- kody-business-logic -->\n## Kody \u00b7 Business Logic\n\n**Task in the command \u00b7 Term average on the report card. First: the term average is the mean of the student's scores in that term, rounded to on**\nTo fix: 1 missing requirement\n<sub>Task read 2026-12-05 22:34 UTC \u00b7 re-checked on request at `b292c24`</sub>\n\n| | Requirement | In this PR |\n|---|---|---|\n| \u2705 **MET** | the term average is the mean of the student's scores in that term, rounded to one decimal <sub>Description</sub> | `src/grades/report-card.service.ts:4`, `src/grades/report-card.service.ts:10` \u00b7 The term average is calculated as the sum of scores in the term divided by the number of scores, and rounded to one decimal. |\n| \u2705 **MET** | a student passes the term with an average of 6.0 or more <sub>Description</sub> | `src/grades/report-card.service.ts:15` \u00b7 The pass rule returns true when the term average is 6.0 or higher, so exactly 6.0 counts as a pass. |\n| \u274c **MISSING** | the report card lists each subject's score next to the term average <sub>Description</sub> | There is no evidence in this PR diff of any report card that shows the term average together with each subject's score; the diff only adds the grade model and the average/pass calculations. \u00b7 **Do:** Add the report card output that shows the term average with each subject's score listed alongside it. |\n\n<sub>Disagree with a line? Reply here and mention @kody. Fixed it? Comment `@kody -v business-logic` and this comment is updated.</sub>"
+  },
+  {
+   "id": 4405454052,
+   "created_at": "2026-12-05T22:35:12.337Z",
+   "updated_at": "2026-12-05T22:35:12.337Z",
+   "body": "Business logic checked. The result is in the Kody \u00b7 Business Logic comment on this pull request."
+  },
+  {
+   "id": 4405457838,
+   "created_at": "2026-12-05T22:36:43.820Z",
+   "updated_at": "2026-12-05T22:36:47.311Z",
+   "body": "@kody -v business-logic"
+  },
+  {
+   "id": 4405457930,
+   "created_at": "2026-12-05T22:36:46.928Z",
+   "updated_at": "2026-12-05T22:36:46.928Z",
+   "body": "## \ud83e\udd14 No task found\n\nThis pull request doesn't reference a task. Reference it in the title, description or branch (`PROJ-123`, `#123` or a link), or run `@kody -v business-logic` followed by the task id or link. A `#123` the description only mentions isn't read as the task: write `Closes #123`."
+  }
+ ],
+ "api": {
+  "data": {
+   "result": {
+    "checkedAt": "2026-12-05T22:35:12.172Z",
+    "headSha": "b292c24747a47ac4b2ee73c30238b4aa428957f6",
+    "checks": 3,
+    "skippedSince": {
+     "checkedAt": "2026-12-05T22:36:46.795Z",
+     "notChecked": "no_task",
+     "notCheckedReason": "no_reference"
+    },
+    "status": "gaps",
+    "tasks": [
+     {
+      "tracker": "the command",
+      "id": "Task in the command",
+      "title": "Term average on the report card. First: the term average is the mean of the student's scores in that term, rounded to on",
+      "requirements": [
+       {
+        "requirement": "the term average is the mean of the student's scores in that term, rounded to one decimal",
+        "source": "Description",
+        "state": "met",
+        "note": "The term average is calculated as the sum of scores in the term divided by the number of scores, and rounded to one decimal.",
+        "where": "src/grades/report-card.service.ts:4"
+       },
+       {
+        "requirement": "a student passes the term with an average of 6.0 or more",
+        "source": "Description",
+        "state": "met",
+        "note": "The pass rule returns true when the term average is 6.0 or higher, so exactly 6.0 counts as a pass.",
+        "where": "src/grades/report-card.service.ts:15"
+       },
+       {
+        "requirement": "the report card lists each subject's score next to the term average",
+        "source": "Description",
+        "state": "missing",
+        "note": "There is no evidence in this PR diff of any report card that shows the term average together with each subject's score; the diff only adds the grade model and the average/pass calculations."
+       }
+      ],
+      "outOfScope": []
+     }
+    ]
+   }
+  },
+  "statusCode": 200,
+  "type": "Object"
+ }
+}
