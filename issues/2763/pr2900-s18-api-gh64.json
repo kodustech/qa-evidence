@@ -1,0 +1,76 @@
+{
+ "data": {
+  "result": {
+   "checkedAt": "2026-12-04T20:29:10.020Z",
+   "headSha": "060f79ed20e7ca127f2bc590d8a54f7914bd977b",
+   "checks": 4,
+   "status": "gaps",
+   "tasks": [
+    {
+     "tracker": "the command",
+     "id": "Task in the command",
+     "title": "Export class grades report and attendance report per student",
+     "requirements": [
+      {
+       "requirement": "AC1: Exports the class grades report as CSV",
+       "source": "AC1",
+       "state": "met",
+       "note": "The grades report endpoint returns CSV content with an attachment download header, built line by line with a header row.",
+       "where": "src/reports/grades/grades-report.controller.ts:12"
+      },
+      {
+       "requirement": "AC2: Includes each student's final average with two decimals",
+       "source": "AC2",
+       "state": "met",
+       "note": "The final average is computed per student and written with exactly two decimals.",
+       "where": "src/reports/grades/grades-report.service.ts:48"
+      },
+      {
+       "requirement": "AC3: Sorts students by last name",
+       "source": "AC3",
+       "state": "met",
+       "note": "Students are sorted by last name before the CSV lines are written.",
+       "where": "src/reports/grades/grades-report.service.ts:41"
+      },
+      {
+       "requirement": "AC4: Teachers can download only their own classes' reports",
+       "source": "AC4",
+       "state": "missing",
+       "note": "The download only requires the user to be logged in; the class id from the URL is used as is, with no check that the class belongs to the requesting teacher.",
+       "where": "src/reports/grades/grades-report.controller.ts:13",
+       "acceptedBy": "sartorijr"
+      },
+      {
+       "requirement": "O relat\u00f3rio lista as faltas de cada aluno por m\u00eas",
+       "source": "AC5",
+       "state": "met",
+       "note": "Each student's absences are grouped by month (YYYY-MM) with a count per month.",
+       "where": "src/reports/attendance/attendance-report.service.ts:33"
+      },
+      {
+       "requirement": "Aluno sem faltas aparece com zero faltas",
+       "source": "AC6",
+       "state": "met",
+       "note": "Every student is listed, and a student with no absences gets an empty month breakdown and a total of zero.",
+       "where": "src/reports/attendance/attendance-report.service.ts:38"
+      },
+      {
+       "requirement": "O relat\u00f3rio pode ser filtrado por turma",
+       "source": "AC7",
+       "state": "missing",
+       "note": "The attendance report always loads all students and all absences; there is no class filter, neither in the endpoint nor in the query.",
+       "where": "src/reports/attendance/attendance-report.controller.ts:11"
+      }
+     ],
+     "outOfScope": []
+    }
+   ],
+   "previous": {
+    "met": 6,
+    "total": 7
+   }
+  }
+ },
+ "statusCode": 200,
+ "type": "Object"
+}
