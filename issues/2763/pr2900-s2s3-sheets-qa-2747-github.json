@@ -1,0 +1,334 @@
+{
+ "intent": {
+  "ranOn": 7,
+  "notChecked": {
+   "no_task": 0,
+   "couldnt_read": 0,
+   "too_thin": 0,
+   "couldnt_judge": 2
+  },
+  "notCheckedByReason": {
+   "no_task": {},
+   "couldnt_read": {},
+   "too_thin": {},
+   "couldnt_judge": {
+    "judge_timeout": 1,
+    "judge_failed": 1
+   }
+  },
+  "gaps": {
+   "flagged": 8,
+   "fixed": 1,
+   "open": 7,
+   "waived": 0
+  },
+  "notInTask": {
+   "pullRequests": 2,
+   "accepted": 0
+  },
+  "pullRequests": 5,
+  "met": 3,
+  "metRate": 0.6,
+  "notInTaskRate": 0.4,
+  "withoutTaskRate": 0,
+  "byAuthor": [
+   {
+    "author": "People",
+    "pullRequests": 3,
+    "metRate": 0.6666666666666666
+   },
+   {
+    "author": "Not identified",
+    "pullRequests": 2,
+    "metRate": 0.5
+   }
+  ],
+  "unidentifiedRate": 0.4,
+  "mostMissed": [
+   {
+    "topic": "validation",
+    "pullRequests": 2
+   },
+   {
+    "topic": "data_and_persistence",
+    "pullRequests": 1
+   },
+   {
+    "topic": "empty_and_error_states",
+    "pullRequests": 1
+   },
+   {
+    "topic": "notifications",
+    "pullRequests": 1
+   }
+  ],
+  "byTeam": [
+   {
+    "teamId": "4bf13b0d-2f8e-4a66-974a-65be380cb89a",
+    "pullRequests": 5,
+    "metRate": 0.6,
+    "notInTaskRate": 0.4,
+    "withoutTaskRate": 0
+   }
+  ]
+ },
+ "sheets": {
+  "met": {
+   "status": 200,
+   "total": 3,
+   "prs": [
+    {
+     "repo": "claude-2747-app",
+     "pr": 10,
+     "checkedAt": "2026-12-04T20:59:02.194Z",
+     "tasks": [
+      "#6"
+     ],
+     "details": []
+    },
+    {
+     "repo": "claude-2747-app",
+     "pr": 9,
+     "checkedAt": "2026-12-04T20:53:44.765Z",
+     "tasks": [
+      "#5"
+     ],
+     "details": []
+    },
+    {
+     "repo": "claude-2747-app",
+     "pr": 1,
+     "checkedAt": "2026-12-04T19:19:17.218Z",
+     "tasks": [
+      "Task in the command"
+     ],
+     "details": []
+    }
+   ]
+  },
+  "not_met": {
+   "status": 200,
+   "total": 2,
+   "prs": [
+    {
+     "repo": "claude-2747-app",
+     "pr": 11,
+     "checkedAt": "2026-12-04T21:04:26.420Z",
+     "tasks": [
+      "#7"
+     ],
+     "details": [
+      [
+       "missing",
+       "The statement total is the sum of the amounts plus any late fees."
+      ],
+      [
+       "missing",
+       "The statement shows the outstanding balance: the total of the unpaid invoices only."
+      ],
+      [
+       "partial",
+       "A student with no invoices in the month gets an empty statement with total 0, not an error"
+      ]
+     ]
+    },
+    {
+     "repo": "claude-2747-app",
+     "pr": 2,
+     "checkedAt": "2026-12-04T19:40:22.340Z",
+     "tasks": [
+      "Task in the command"
+     ],
+     "details": [
+      [
+       "missing",
+       "Third: a student with a scholarship pays no enrollment fee"
+      ]
+     ]
+    }
+   ]
+  },
+  "not_in_task": {
+   "status": 200,
+   "total": 2,
+   "prs": [
+    {
+     "repo": "claude-2747-app",
+     "pr": 10,
+     "checkedAt": "2026-12-04T20:59:02.194Z",
+     "tasks": [
+      "#6"
+     ],
+     "details": [
+      [
+       "not_in_task",
+       "Adds a class-code parser that extracts grade, section and year from a class code, which ha"
+      ]
+     ]
+    },
+    {
+     "repo": "claude-2747-app",
+     "pr": 9,
+     "checkedAt": "2026-12-04T20:53:44.765Z",
+     "tasks": [
+      "#5"
+     ],
+     "details": [
+      [
+       "not_in_task",
+       "Adds a late-fee notification email to the guardian (new mailer module and message text); t"
+      ],
+      [
+       "not_in_task",
+       "Introduces a 10-day grace period before any fee is charged (GRACE_DAYS), a rule the task d"
+      ]
+     ]
+    }
+   ]
+  },
+  "gaps_fixed": {
+   "status": 200,
+   "total": 1,
+   "prs": [
+    {
+     "repo": "claude-2747-app",
+     "pr": 1,
+     "checkedAt": "2026-12-04T19:19:17.218Z",
+     "tasks": [
+      "Task in the command"
+     ],
+     "details": [
+      [
+       "met",
+       "an invoice still unpaid 10 days after its due date gets a late fee of 2 percent of its amo"
+      ]
+     ]
+    }
+   ]
+  },
+  "gaps_open": {
+   "status": 200,
+   "total": 4,
+   "prs": [
+    {
+     "repo": "claude-2747-app",
+     "pr": 11,
+     "checkedAt": "2026-12-04T21:04:26.420Z",
+     "tasks": [
+      "#7"
+     ],
+     "details": [
+      [
+       "missing",
+       "The statement total is the sum of the amounts plus any late fees."
+      ],
+      [
+       "missing",
+       "The statement shows the outstanding balance: the total of the unpaid invoices only."
+      ],
+      [
+       "partial",
+       "A student with no invoices in the month gets an empty statement with total 0, not an error"
+      ]
+     ]
+    },
+    {
+     "repo": "claude-2747-app",
+     "pr": 9,
+     "checkedAt": "2026-12-04T20:53:44.765Z",
+     "tasks": [
+      "#5"
+     ],
+     "details": [
+      [
+       "partial",
+       "An unpaid invoice whose due date is before today gets a late fee of 2% of its amount (roun"
+      ],
+      [
+       "partial",
+       "The late fee is capped at 50.00 (5000 cents)."
+      ]
+     ]
+    },
+    {
+     "repo": "claude-2747-app",
+     "pr": 2,
+     "checkedAt": "2026-12-04T19:40:22.340Z",
+     "tasks": [
+      "Task in the command"
+     ],
+     "details": [
+      [
+       "missing",
+       "Third: a student with a scholarship pays no enrollment fee"
+      ]
+     ]
+    },
+    {
+     "repo": "claude-2747-app",
+     "pr": 1,
+     "checkedAt": "2026-12-04T19:19:17.218Z",
+     "tasks": [
+      "Task in the command"
+     ],
+     "details": [
+      [
+       "partial",
+       "the guardian gets an email that names the late fee and the new invoice total"
+      ]
+     ]
+    }
+   ]
+  },
+  "gaps_waived": {
+   "status": 200,
+   "total": 0,
+   "prs": []
+  },
+  "no_task": {
+   "status": 200,
+   "total": 0,
+   "prs": []
+  },
+  "couldnt_read": {
+   "status": 200,
+   "total": 0,
+   "prs": []
+  },
+  "too_thin": {
+   "status": 200,
+   "total": 0,
+   "prs": []
+  },
+  "couldnt_judge": {
+   "status": 200,
+   "total": 2,
+   "prs": [
+    {
+     "repo": "claude-2747-app",
+     "pr": 12,
+     "checkedAt": "2026-12-04T21:11:41.085Z",
+     "tasks": [],
+     "details": [
+      [
+       null,
+       "judge_timeout"
+      ]
+     ]
+    },
+    {
+     "repo": "claude-2747-app",
+     "pr": 3,
+     "checkedAt": "2026-12-04T19:50:13.628Z",
+     "tasks": [],
+     "details": [
+      [
+       null,
+       "judge_failed"
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}
