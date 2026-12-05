@@ -1,0 +1,47 @@
+{
+ "data": {
+  "result": {
+   "checkedAt": "2026-12-04T19:19:17.218Z",
+   "headSha": "842b684e988dbc8df47a31bdd6527957d2bf7fa5",
+   "checks": 3,
+   "status": "met",
+   "tasks": [
+    {
+     "tracker": "the command",
+     "id": "Task in the command",
+     "title": "Late fee for overdue tuition. First: an invoice still unpaid 10 days after its due date gets a late fee of 2 percent of ",
+     "requirements": [
+      {
+       "requirement": "an invoice still unpaid 10 days after its due date gets a late fee of 2 percent of its amount",
+       "source": "Description",
+       "state": "met",
+       "note": "The grace period is set to 10 days, paid invoices are skipped, and the fee is 2 percent of the invoice amount, rounded to cents.",
+       "where": "src/billing/late-fee.service.ts:4"
+      },
+      {
+       "requirement": "the late fee is added only once per invoice",
+       "source": "Description",
+       "state": "met",
+       "note": "An invoice that already carries a late fee is returned unchanged, so the fee cannot be charged a second time.",
+       "where": "src/billing/late-fee.service.ts:12"
+      },
+      {
+       "requirement": "the guardian gets an email that names the late fee and the new invoice total",
+       "source": "Description",
+       "state": "partial",
+       "note": "The email text naming the late fee and the new total is written, but nothing in this PR diff calls the email sender when a late fee is applied, so there is no evidence the guardian is actually emailed.",
+       "where": "src/billing/late-fee.mailer.ts:10"
+      }
+     ],
+     "outOfScope": []
+    }
+   ],
+   "previous": {
+    "met": 1,
+    "total": 3
+   }
+  }
+ },
+ "statusCode": 200,
+ "type": "Object"
+}
