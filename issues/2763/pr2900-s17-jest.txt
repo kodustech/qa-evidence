@@ -1,0 +1,131 @@
+numTotal 116 passed 106 failed 0 pending 10 (commit 5a9b0f132, contains ed4591883)
+
+SKIPPED libs/agents/business-validation/runs/validation-run.repository.standing.integration.spec.ts
+  [pending] Business Logic standing result (real MongoDB) > keeps the verdict after a skipped re-check and returns the skip beside it
+  [pending] Business Logic standing result (real MongoDB) > reads the PR's own verdict over a newer CLI run, with progress from the PR's history
+  [pending] Business Logic standing result (real MongoDB) > shows the newest skip when the PR was never judged
+  [pending] Business Logic standing result (real MongoDB) > falls back to a CLI verdict when nothing was judged on the PR
+  [pending] Business Logic standing result (real MongoDB) > still returns the skipped re-check when a CLI run came after it
+  [pending] Business Logic standing result (real MongoDB) > reads a preview posted from the settings page as the verdict on the PR
+  [pending] Business Logic standing result (real MongoDB) > returns nothing for a PR with no runs
+  [pending] Business Logic standing result (real MongoDB) > groups the Cockpit by the same standing run, keeping the earliest author
+  [pending] Business Logic standing result (real MongoDB) > leaves out a PR whose verdict came before the range and only had a skip in it
+  [pending] Business Logic standing result (real MongoDB) > still reads the newest run for the settings health card
+
+PASSED libs/code-review/pipeline/stages/business-logic-validation.stage.spec.ts
+  [passed] BusinessLogicValidationStage > judges the whole PR after a push, not only the files of that push
+  [passed] BusinessLogicValidationStage > leaves out of the whole PR what the team ignores and deleted files
+  [passed] BusinessLogicValidationStage > judges the whole PR after a rebase, not only what the rebase changed (#2037)
+  [passed] BusinessLogicValidationStage > uses the files it already has on the first review
+  [passed] BusinessLogicValidationStage > sends the PR, its diff, the model override and the settings to the service
+  [passed] BusinessLogicValidationStage > publishes the outcome with the head commit, the trigger and the commits
+  [passed] BusinessLogicValidationStage > skips without calling the service: option_off
+  [passed] BusinessLogicValidationStage > skips without calling the service: no_reviewed_files
+  [passed] BusinessLogicValidationStage > re-checks a PR already validated only on request by default (#1812)
+  [passed] BusinessLogicValidationStage > re-checks a PR already validated on a push while its last check failed, when the team chose that
+  [passed] BusinessLogicValidationStage > fails the review outcome when no task is referenced and the repository requires one
+  [passed] BusinessLogicValidationStage > fails the review outcome on a typo when the repository requires a task
+  [passed] BusinessLogicValidationStage > leaves a typo as skipped when the repository does not require a task
+  [passed] BusinessLogicValidationStage > re-checks a PR already validated when the team turned on re-check on every push (UC-35)
+  [passed] BusinessLogicValidationStage > revalidates on @kody review --force, with door "force"
+  [passed] BusinessLogicValidationStage > records a skip without marking the PR validated (no task, tracker down, ...)
+  [passed] BusinessLogicValidationStage > marks the PR validated when the task is too thin to judge
+  [passed] BusinessLogicValidationStage > maps a verdict that passed=true to success
+  [passed] BusinessLogicValidationStage > maps a verdict that passed=false to gap_found
+  [passed] BusinessLogicValidationStage > records an error without aborting the pipeline when the service throws
+  [passed] BusinessLogicValidationStage > stops the validation it gave up on, so a timeout also ends the spend
+  [passed] BusinessLogicValidationStage > lets the review go on when publishing the result never answers
+  [passed] BusinessLogicValidationStage > leaves no timeout pending once the service has answered
+  [passed] BusinessLogicValidationStage > lets the review go on while the judge hasn't answered yet (#2747)
+  [passed] BusinessLogicValidationStage > hands the review the outcome the validation published, once the review reaches the end (#2747)
+  [passed] BusinessLogicValidationStage > leaves a review that started no validation as it was
+  [passed] BusinessLogicValidationStage > gives the check as long as the judge's limit allows, plus the gap checks (#2747)
+
+PASSED libs/agents/business-validation/runs/insights.service.spec.ts
+  [passed] BusinessLogicInsightsService > summarizes the card from the newest run per PR and a few others, as from every run
+  [passed] BusinessLogicInsightsService > summarizes the Cockpit per PR, crediting each PR to its first run's author
+
+PASSED libs/agents/business-validation/runs/validation-run.repository.spec.ts
+  [passed] ValidationRunRepository.latestPerPullRequest > bounds the aggregation so a slow scan is cut off, not left running
+  [passed] ValidationRunRepository.latestPerPullRequest > keeps the reader's repository scope
+  [passed] ValidationRunRepository.latestPerPullRequest > reads only runs of a PR when no scope narrows it
+
+PASSED libs/agents/business-validation/runs/insights.spec.ts
+  [passed] summarizeStatus > counts checked PRs, how many met their task and what couldn't be read
+  [passed] summarizeStatus > counts a PR too large for the model among those it could not read
+  [passed] summarizeStatus > counts a PR the model could not judge, so a slow model shows on the card (#2747)
+  [passed] summarizeStatus > says paused when the tracker stopped answering and hasn't answered since (UC-06)
+  [passed] summarizeStatus > counts PRs that referenced git issues no connected tracker reads (UC-07)
+  [passed] summarizeStatus > stops counting issues no tracker read once one is read
+  [passed] summarizeStatus > keeps counting when the run read another task, not the issue
+  [passed] summarizeStatus > measures agreement as the flagged findings nobody waived or overturned
+  [passed] summarizeIntent (UC-42) > splits met rate by who wrote the code and lists what is most often missed
+  [passed] summarizeIntent · why PRs weren't checked > sorts them into no task, a task Kody could not read, a task too thin and a PR Kody could not judge
+  [passed] summarizeIntent · what became of the gaps Kody flagged > tells the gaps the team fixed after the flag from those still open and those waived
+  [passed] pullRequestsIn · the PRs behind a number > lists the PRs with a gap still open and names what each still misses
+  [passed] pullRequestsIn · the PRs behind a number > lists the PRs whose gaps were fixed after the flag
+  [passed] pullRequestsIn · the PRs behind a number > lists the PRs Kody could not judge, with why
+  [passed] pullRequestsIn · the PRs behind a number > shows at most the list limit, and says how many there are
+  [passed] pullRequestsIn · the PRs behind a number > lists the PRs that missed a topic, newest first
+  [passed] pullRequestView · what the PR page shows (#2763) > shows the PR's latest check, with how many requirements the previous check had met
+  [passed] pullRequestView · what the PR page shows (#2763) > says why a PR was not checked, by the same four reasons the Cockpit uses
+  [passed] pullRequestView · what the PR page shows (#2763) > keeps the exact reason, so a PR naming too many tasks is not told it names none
+  [passed] pullRequestView · what the PR page shows (#2763) > shows nothing for a PR Business Logic never ran on
+  [passed] parseIntentBucket · a bucket from the query string > refuses names an object would inherit, so none reaches a call
+  [passed] the standing result of a PR (QA of #2763) > keeps a verdict when a later re-check was skipped, and says the re-check did not run
+  [passed] the standing result of a PR (QA of #2763) > counts the PR as met in the Cockpit and its list after a skipped re-check
+  [passed] the standing result of a PR (QA of #2763) > prefers the verdict written on the PR over a newer CLI check, which never writes there
+  [passed] the standing result of a PR (QA of #2763) > still counts a PR only the CLI checked, and a PR never checked as not checked
+  [passed] the standing result of a PR (QA of #2763) > counts a waived requirement of the previous check as met, as the card counts the current one
+  [passed] a preview posted from the settings page (review of #2900) > stands as the verdict on the PR over an earlier review, though its door is the CLI
+
+PASSED libs/agents/business-validation/runs/run-mapping.spec.ts
+  [passed] detectAuthor > names the coding agent from a Co-Authored-By trailer
+  [passed] detectAuthor > names the agent that authored the commit
+  [passed] detectAuthor > is a person when no commit names an agent, and unknown without commits
+  [passed] buildRun: a PR waiting on its tracker (UC-22) > waits for a re-check from its first skip on, carried by each one that finds the tracker still down
+  [passed] buildRun: a PR waiting on its tracker (UC-22) > never queues a CLI check, which never comments on the PR
+  [passed] sameResult (#2423) > reads a new push with the same verdict, in other words, as the same result
+  [passed] sameResult (#2423) > reads a change of scope or of the files the judge could not see as a change
+  [passed] sameResult (#2423) > reads AC01 fixed while AC02 broke as a change, though the states add up the same
+  [passed] sameResult (#2423) > reads a different out-of-scope change as a change
+  [passed] sameResult (#2423) > reads the same out-of-scope changes in other words, on the same files and commit, as the same result
+  [passed] sameResult (#2423) > reads a run stored without an out-of-scope list as having none
+  [passed] sameResult (#2423) > reads an out-of-scope change dropped, or accepted since, as a change
+  [passed] sameResult (#2423) > reads a different out-of-scope change on the same file as a change
+  [passed] sameResult (#2423) > reads a different change in the same file after a push as a change
+  [passed] sameResult (#2423) > reads an out-of-scope change on another file as a change, in any words
+  [passed] sameResult (#2423) > reads the same criteria with or without labels as the same result
+  [passed] sameResult (#2423) > reads the same criteria with or without RF001: labels as the same result
+  [passed] sameResult (#2423) > reads the same criteria with or without REQ-001: labels as the same result
+  [passed] sameResult (#2423) > reads the same criteria with or without AC-001: labels as the same result
+  [passed] sameResult (#2423) > reads the same criteria with or without RNF003 - labels as the same result
+  [passed] sameResult (#2423) > an out-of-scope change split or merged by file > is the same result on the same commit, either way
+  [passed] sameResult (#2423) > an out-of-scope change split or merged by file > is a change after a push
+  [passed] sameResult (#2423) > an out-of-scope change split or merged by file > when a part keeps the exact text of the whole > is the same result on the same commit, either way
+  [passed] sameResult (#2423) > an out-of-scope change split or merged by file > when a part keeps the exact text of the whole > is a change after a push
+  [passed] sameResult (#2423) > an out-of-scope change split or merged by file > when a part keeps the exact text of the whole > is still the same when the judge cites one more file of the same change
+  [passed] sameResult (#2423) > an out-of-scope change split or merged by file > when a part keeps the exact text of the whole > is a change when another change also needs the whole
+  [passed] sameResult (#2423) > an out-of-scope change split or merged by file > is a change when a part lost or gained an acceptance
+  [passed] sameResult (#2423) > an out-of-scope change split or merged by file > is a change when merged parts had different acceptances
+  [passed] sameResult (#2423) > an out-of-scope change split or merged by file > is the same result when the judge only moves a file between two changes
+  [passed] sameResult (#2423) > an out-of-scope change split or merged by file > is a change when a change is dropped on a file another one cites
+  [passed] sameResult (#2423) > an out-of-scope change split or merged by file > is a change when a split comes with a change on the whole and more
+  [passed] sameResult (#2423) > reads a skip about another task as a change
+  [passed] sameResult (#2423) > reads an acceptance given by someone else, or moved elsewhere, as a change
+  [passed] sameResult (#2423) > reads a mention the run never looked up as no change
+  [passed] sameResult (#2423) > reads two tasks no tracker could read as different, though nothing was looked up
+  [passed] sameResult (#2423) > reads a task too thin as the same when only an unrelated mention was added
+  [passed] detectAuthor · an agent that leaves no trailer > names Claude Code from the line it adds to the PR description
+  [passed] detectAuthor · an agent that leaves no trailer > names the agent from its branch prefix, as Codex's and Cursor's are
+  [passed] detectAuthor · an agent that leaves no trailer > keeps a person who only mentions an agent in the description
+
+PASSED libs/code-review/pipeline/stages/business-logic-pending-validations.spec.ts
+  [passed] PendingBusinessLogicValidations (#2747) > hands a review the validation it started, once
+  [passed] PendingBusinessLogicValidations (#2747) > keeps a finished validation for a review that is still running after two hours
+  [passed] PendingBusinessLogicValidations (#2747) > drops a validation no review came back for, once no review could still be running
+  [passed] PendingBusinessLogicValidations (#2747) > settles a validation that never ends as failed once the review waited long enough
+  [passed] PendingBusinessLogicValidations (#2747) > tells the work the review gave up, so a late result is not published
+  [passed] PendingBusinessLogicValidations (#2747) > does not tell work that ended in time that the review gave up
+  [passed] PendingBusinessLogicValidations (#2747) > returns what a validation published when it ends within the wait
+  [passed] PendingBusinessLogicValidations (#2747) > forgets a validation that hung for longer than any review runs
