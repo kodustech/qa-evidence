@@ -1,0 +1,103 @@
+{
+ "sentAt": "22:21:12",
+ "status": 201,
+ "response": {
+  "accepted": true,
+  "mode": "pull_request",
+  "command": "@kody -v business-logic Overdue library loans. Each day a borrowed book is kept past its due date adds 0.50 to the student's balance. The librarian sees a daily list of overdue loans with the student and the days overdue.",
+  "prNumber": 85,
+  "prUrl": "https://github.com/kodus-olimpo/claude-athena/pull/85",
+  "repositoryId": "1468014267",
+  "repositoryName": "claude-athena",
+  "taskReference": "Overdue library loans. Each day a borrowed book is kept past its due date adds 0.50 to the student's balance. The librarian sees a daily list of overdue loans with the student and the days overdue.",
+  "result": "Task in the command \u00b7 Overdue library loans. Each day a borrowed book is kept past its due date adds 0.50 to the student's balance. The librar (the command)\n  PARTIAL        Description Each day a borrowed book is kept past its due date adds 0.50 to the student's balance. src/library/fine.service.ts:4, src/library/fine.service.ts:8, src/library/fine.service.ts:19 \u2014 The 0.50-per-day rate exists and is applied when a loan is returned: the number of full days late is multiplied by 0.50 and stored as a per-loan fine amount. But nothing in this PR diff adds 0.50 to the student's balance for each day a book is still kept past its due date while the loan remains open, and there is no student balance that accumulates day by day: the amount is only produced once, at the moment of return. \u2192 Add the daily charging of 0.50 per day overdue to the student's balance for loans that are still out, and store that balance on the student rather than only a one-off amount per returned loan.\n  CHECK MANUALLY Description The librarian sees a daily list of overdue loans with the student and the days overdue. src/library/fine.service.ts:1 \u2014 No evidence in this PR diff of any overdue-loan list for the librarian: there is no query or report of loans past their due date and no view showing the student and the number of days overdue. The diff only adds fine calculation and a borrowing check.\n  NOT IN TASK    Introduces a maximum fine cap of 10 per loan, which stops the 0.50-per-day charge after 20 days and is not asked for by the task. src/library/fine.service.ts:5, src/library/fine.service.ts:15\n  NOT IN TASK    Adds a rule blocking a student from borrowing when unpaid fines on returned loans exceed a threshold of 5. src/library/borrow-guard.ts:3, src/library/borrow-guard.ts:13\n\nstatus: compliant (--format json for the full verdict)",
+  "verdict": {
+   "status": "compliant",
+   "passed": true,
+   "tasks": [
+    {
+     "tracker": "the command",
+     "id": "Task in the command",
+     "title": "Overdue library loans. Each day a borrowed book is kept past its due date adds 0.50 to the student's balance. The librar",
+     "readAt": "2026-12-05T22:21:13.918Z",
+     "passed": true,
+     "requirements": [
+      {
+       "requirement": "Each day a borrowed book is kept past its due date adds 0.50 to the student's balance.",
+       "source": "Description",
+       "state": "partial",
+       "kind": "behavior",
+       "topic": "data_and_persistence",
+       "evidence": [
+        {
+         "file": "src/library/fine.service.ts",
+         "line": 4
+        },
+        {
+         "file": "src/library/fine.service.ts",
+         "line": 8
+        },
+        {
+         "file": "src/library/fine.service.ts",
+         "line": 19
+        }
+       ],
+       "note": "The 0.50-per-day rate exists and is applied when a loan is returned: the number of full days late is multiplied by 0.50 and stored as a per-loan fine amount. But nothing in this PR diff adds 0.50 to the student's balance for each day a book is still kept past its due date while the loan remains open, and there is no student balance that accumulates day by day: the amount is only produced once, at the moment of return.",
+       "action": "Add the daily charging of 0.50 per day overdue to the student's balance for loans that are still out, and store that balance on the student rather than only a one-off amount per returned loan.",
+       "confidence": "medium"
+      },
+      {
+       "requirement": "The librarian sees a daily list of overdue loans with the student and the days overdue.",
+       "source": "Description",
+       "state": "check_manually",
+       "kind": "visual",
+       "topic": "ui_and_copy",
+       "evidence": [
+        {
+         "file": "src/library/fine.service.ts",
+         "line": 1
+        }
+       ],
+       "note": "No evidence in this PR diff of any overdue-loan list for the librarian: there is no query or report of loans past their due date and no view showing the student and the number of days overdue. The diff only adds fine calculation and a borrowing check.",
+       "action": "Add the daily overdue-loans list for the librarian, showing for each overdue loan the student and how many days it is overdue.",
+       "confidence": "high",
+       "judgedState": "missing",
+       "downgraded": "visual"
+      }
+     ],
+     "outOfScope": [
+      {
+       "change": "Introduces a maximum fine cap of 10 per loan, which stops the 0.50-per-day charge after 20 days and is not asked for by the task.",
+       "evidence": [
+        {
+         "file": "src/library/fine.service.ts",
+         "line": 5
+        },
+        {
+         "file": "src/library/fine.service.ts",
+         "line": 15
+        }
+       ],
+       "action": "Remove the cap, or reference the task that asks for a maximum fine."
+      },
+      {
+       "change": "Adds a rule blocking a student from borrowing when unpaid fines on returned loans exceed a threshold of 5.",
+       "evidence": [
+        {
+         "file": "src/library/borrow-guard.ts",
+         "line": 3
+        },
+        {
+         "file": "src/library/borrow-guard.ts",
+         "line": 13
+        }
+       ],
+       "action": "Move it to (or reference) the task that asks for a borrowing block, so this PR only covers overdue loan fines and the overdue list."
+      }
+     ],
+     "textHash": "5334607c057d84e52aae2561a1f0594771e3d9540f8fbef0397e364f41edb47f"
+    }
+   ]
+  }
+ }
+}
