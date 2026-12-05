@@ -1,0 +1,192 @@
+{
+ "comments": [
+  {
+   "id": 7446399731,
+   "created_at": "2026-12-05T22:09:41Z",
+   "updated_at": "2026-12-05T22:09:41Z",
+   "body": "@kody -v business-logic Library late-return fines. First: a book returned after its due date is fined 0.50 for each day late. Second: the fine is capped at 10.00 per loan, and the capped amount is what the student owes. Third: a student who owes more than 5.00 in unpaid fines cannot borrow a new book until they pay."
+  },
+  {
+   "id": 7446405785,
+   "created_at": "2026-12-05T22:10:01Z",
+   "updated_at": "2026-12-05T22:25:58Z",
+   "body": "<!-- kody-business-logic -->\n## Kody \u00b7 Business Logic\n\n**Task in the command \u00b7 Library late-return fines. First: a book returned after its due date is fined 0.50 for each day late. Second: the fine i**\n1 partial\n<sub>Task read 2026-12-05 22:25 UTC \u00b7 re-checked on request at `0d935d7`</sub>\n\n| | Requirement | In this PR |\n|---|---|---|\n| \u2705 **MET** | a book returned after its due date is fined 0.50 for each day late <sub>Description</sub> | `src/library/fine.service.ts:7`, `src/library/fine.service.ts:15` \u00b7 Days late are counted from the due date (never negative) and charged at 0.50 per day in both the fine calculation and the return recording. |\n| \ud83d\udfe1 **PARTIAL** | the fine is capped at 10.00 per loan, and the capped amount is what the student owes <sub>Description</sub> | `src/library/fine.service.ts:16`, `src/library/fine.service.ts:20` \u00b7 The cap of 10.00 is applied only in the standalone fine calculation. The function that actually closes the loan and stores what the student owes recomputes days \u00d7 0.50 without applying the 10.00 cap, so a stored debt can exceed the cap. \u00b7 **Do:** Make the return recording reuse the capped fine calculation so the amount stored as owed is never above 10.00 per loan. |\n| \u2705 **MET** | a student who owes more than 5.00 in unpaid fines cannot borrow a new book until they pay <sub>Description</sub> | `src/library/borrow-guard.ts:6`, `src/library/borrow-guard.ts:14` \u00b7 Unpaid fines are totalled over returned loans whose fine has not been paid, and borrowing is allowed only while that total is 5.00 or less, so anything above 5.00 blocks a new loan. |\n\n<sub>Earlier checks: `252b2d7` 1/3 met \u2717</sub>\n\n<sub>Disagree with a line? Reply here and mention @kody. Fixed it? Comment `@kody -v business-logic` and this comment is updated.</sub>"
+  },
+  {
+   "id": 7446406668,
+   "created_at": "2026-12-05T22:10:04Z",
+   "updated_at": "2026-12-05T22:10:04Z",
+   "body": "Business logic checked. The result is in the Kody \u00b7 Business Logic comment on this pull request."
+  },
+  {
+   "id": 7446516637,
+   "created_at": "2026-12-05T22:15:46Z",
+   "updated_at": "2026-12-05T22:15:46Z",
+   "body": "@kody start-review"
+  },
+  {
+   "id": 7446518745,
+   "created_at": "2026-12-05T22:15:54Z",
+   "updated_at": "2026-12-05T22:17:37Z",
+   "body": "## Code Review Completed! \ud83d\udd25\n\nThe code review was successfully completed based on your current configurations.\n\n\n\n<details>\n<summary>Kody Guide: Usage and Configuration</summary>\n\n<details>\n<summary>Interacting with Kody</summary>\n\n- **Request a Review:** Ask Kody to review your PR manually by adding a comment with the `@kody start-review` command at the root of your PR.\n\n- **Validate Business Logic:** Ask Kody to validate your code against business rules by adding a comment with the `@kody -v business-logic` command.\n\n- **Provide Feedback:** Help Kody learn and improve by reacting to its comments with a \ud83d\udc4d for helpful suggestions or a \ud83d\udc4e if improvements are needed.\n\n</details>\n\n<details>\n<summary>Current Kody Configuration</summary>\n\n<details>\n<summary>Review Options</summary>\n\nThe following review options are enabled or disabled:\n\n| Options                        | Enabled |\n|-------------------------------|---------|\n| **Bug** | \u2705 |\n| **Performance** | \u2705 |\n| **Security** | \u2705 |\n| **Business Logic** | \u2705 |\n\n</details>\n\n**[Access your configuration settings here.](https://qa.web.kodus.io/settings/code-review/global/general)**\n\n</details>\n</details>\n\n<!-- kody-codereview-completed-1796509056590-9wg0w01k5a7 -->\n<!-- kody-codereview -->\n&#8203;"
+  },
+  {
+   "id": 7446687944,
+   "created_at": "2026-12-05T22:25:40Z",
+   "updated_at": "2026-12-05T22:25:40Z",
+   "body": "@kody -v business-logic Library late-return fines. First: a book returned after its due date is fined 0.50 for each day late. Second: the fine is capped at 10.00 per loan, and the capped amount is what the student owes. Third: a student who owes more than 5.00 in unpaid fines cannot borrow a new book until they pay."
+  },
+  {
+   "id": 7446694139,
+   "created_at": "2026-12-05T22:25:59Z",
+   "updated_at": "2026-12-05T22:25:59Z",
+   "body": "Business logic re-checked: the result changed, Task in the command has 1 partial requirement and none missing. The Kody \u00b7 Business Logic comment on this pull request is updated."
+  }
+ ],
+ "runs": [
+  {
+   "id": "6b148bb9938bf58e4c137e09",
+   "createdAt": "2026-12-05T22:10:01.714Z",
+   "door": "command",
+   "repo": "1468014267",
+   "trigger": "command",
+   "previewId": null,
+   "outcome": "validated",
+   "skipReason": null,
+   "passed": false,
+   "headSha": "252b2d7",
+   "tasks": [
+    {
+     "id": "Task in the command",
+     "states": [
+      "met",
+      "partial",
+      "missing"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6b148c8eb879e0260a0583eb",
+   "createdAt": "2026-12-05T22:13:34.528Z",
+   "door": "cli",
+   "repo": "1468014267",
+   "previewId": null,
+   "outcome": "validated",
+   "skipReason": null,
+   "passed": false,
+   "headSha": "",
+   "tasks": [
+    {
+     "id": "Task in the command",
+     "states": [
+      "partial",
+      "partial",
+      "missing"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6b148d1a938bf58e4c137e8f",
+   "createdAt": "2026-12-05T22:15:54.628Z",
+   "door": "auto",
+   "repo": "1468014267",
+   "trigger": "auto",
+   "previewId": null,
+   "outcome": "skipped",
+   "skipReason": "no_reference",
+   "headSha": "0d935d7",
+   "tasks": []
+  },
+  {
+   "id": "6b148e73b879e0260a058610",
+   "createdAt": "2026-12-05T22:21:39.155Z",
+   "door": "cli",
+   "repo": "1468014267",
+   "previewId": null,
+   "outcome": "validated",
+   "skipReason": null,
+   "passed": true,
+   "headSha": "",
+   "tasks": [
+    {
+     "id": "Task in the command",
+     "states": [
+      "partial",
+      "check_manually"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6b148f76938bf58e4c137f86",
+   "createdAt": "2026-12-05T22:25:58.476Z",
+   "door": "command",
+   "repo": "1468014267",
+   "trigger": "command",
+   "previewId": null,
+   "outcome": "validated",
+   "skipReason": null,
+   "passed": true,
+   "headSha": "0d935d7",
+   "tasks": [
+    {
+     "id": "Task in the command",
+     "states": [
+      "met",
+      "partial",
+      "met"
+     ]
+    }
+   ]
+  }
+ ],
+ "api": {
+  "data": {
+   "result": {
+    "checkedAt": "2026-12-05T22:25:58.476Z",
+    "headSha": "0d935d7805ed985965a515d9cef649989b018e3f",
+    "checks": 5,
+    "status": "met",
+    "tasks": [
+     {
+      "tracker": "the command",
+      "id": "Task in the command",
+      "title": "Library late-return fines. First: a book returned after its due date is fined 0.50 for each day late. Second: the fine i",
+      "requirements": [
+       {
+        "requirement": "a book returned after its due date is fined 0.50 for each day late",
+        "source": "Description",
+        "state": "met",
+        "note": "Days late are counted from the due date (never negative) and charged at 0.50 per day in both the fine calculation and the return recording.",
+        "where": "src/library/fine.service.ts:7"
+       },
+       {
+        "requirement": "the fine is capped at 10.00 per loan, and the capped amount is what the student owes",
+        "source": "Description",
+        "state": "partial",
+        "note": "The cap of 10.00 is applied only in the standalone fine calculation. The function that actually closes the loan and stores what the student owes recomputes days \u00d7 0.50 without applying the 10.00 cap, so a stored debt can exceed the cap.",
+        "where": "src/library/fine.service.ts:16"
+       },
+       {
+        "requirement": "a student who owes more than 5.00 in unpaid fines cannot borrow a new book until they pay",
+        "source": "Description",
+        "state": "met",
+        "note": "Unpaid fines are totalled over returned loans whose fine has not been paid, and borrowing is allowed only while that total is 5.00 or less, so anything above 5.00 blocks a new loan.",
+        "where": "src/library/borrow-guard.ts:6"
+       }
+      ],
+      "outOfScope": []
+     }
+    ],
+    "previous": {
+     "met": 1,
+     "total": 3
+    }
+   }
+  },
+  "statusCode": 200,
+  "type": "Object"
+ }
+}
