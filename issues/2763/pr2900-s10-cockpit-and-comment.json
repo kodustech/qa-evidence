@@ -1,0 +1,140 @@
+{
+ "blComment": {
+  "created_at": "2026-12-05T22:10:01Z",
+  "updated_at": "2026-12-05T22:25:58Z",
+  "body": "<!-- kody-business-logic -->\n## Kody \u00b7 Business Logic\n\n**Task in the command \u00b7 Library late-return fines. First: a book returned after its due date is fined 0.50 for each day late. Second: the fine i**\n1 partial\n<sub>Task read 2026-12-05 22:25 UTC \u00b7 re-checked on request at `0d935d7`</sub>\n\n| | Requirement | In this PR |\n|---|---|---|\n| \u2705 **MET** | a book returned after its due date is fined 0.50 for each day late <sub>Description</sub> | `src/library/fine.service.ts:7`, `src/library/fine.service.ts:15` \u00b7 Days late are counted from the due date (never negative) and charged at 0.50 per day in both the fine calculation and the return recording. |\n| \ud83d\udfe1 **PARTIAL** | the fine is capped at 10.00 per loan, and the capped amount is what the student owes <sub>Description</sub> | `src/library/fine.service.ts:16`, `src/library/fine.service.ts:20` \u00b7 The cap of 10.00 is applied only in the standalone fine calculation. The function that actually closes the loan and stores what the student owes recomputes days \u00d7 0.50 without applying the 10.00 cap, so a stored debt can exceed the cap. \u00b7 **Do:** Make the return recording reuse the capped fine calculation so the amount stored as owed is never above 10.00 per loan. |\n| \u2705 **MET** | a student who owes more than 5.00 in unpaid fines cannot borrow a new book until they pay <sub>Description</sub> | `src/library/borrow-guard.ts:6`, `src/library/borrow-guard.ts:14` \u00b7 Unpaid fines are totalled over returned loans whose fine has not been paid, and borrowing is allowed only while that total is 5.00 or less, so anything above 5.00 blocks a new loan. |\n\n<sub>Earlier checks: `252b2d7` 1/3 met \u2717</sub>\n\n<sub>Disagree with a line? Reply here and mention @kody. Fixed it? Comment `@kody -v business-logic` and this comment is updated.</sub>"
+ },
+ "intent": {
+  "ranOn": 3,
+  "notChecked": {
+   "no_task": 2,
+   "couldnt_read": 0,
+   "too_thin": 0,
+   "couldnt_judge": 0
+  },
+  "notCheckedByReason": {
+   "no_task": {
+    "no_reference": 2
+   },
+   "couldnt_read": {},
+   "too_thin": {},
+   "couldnt_judge": {}
+  },
+  "gaps": {
+   "flagged": 1,
+   "fixed": 0,
+   "open": 1,
+   "waived": 0
+  },
+  "notInTask": {
+   "pullRequests": 0,
+   "accepted": 0
+  },
+  "pullRequests": 1,
+  "met": 1,
+  "metRate": 1,
+  "notInTaskRate": 0,
+  "withoutTaskRate": 0.6666666666666666,
+  "byAuthor": [
+   {
+    "author": "Not identified",
+    "pullRequests": 1,
+    "metRate": 1
+   }
+  ],
+  "unidentifiedRate": 1,
+  "mostMissed": [
+   {
+    "topic": "data_and_persistence",
+    "pullRequests": 1
+   }
+  ],
+  "byTeam": [
+   {
+    "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+    "pullRequests": 1,
+    "metRate": 1,
+    "notInTaskRate": 0,
+    "withoutTaskRate": 0.6666666666666666
+   }
+  ],
+  "previousMetRate": 0.7142857142857143
+ },
+ "sheets": {
+  "met": {
+   "status": 200,
+   "total": 1,
+   "prs": [
+    {
+     "repo": "claude-athena",
+     "pr": 85,
+     "checkedAt": "2026-12-05T22:25:58.476Z",
+     "tasks": [
+      "Task in the command"
+     ],
+     "details": []
+    }
+   ]
+  },
+  "not_met": {
+   "status": 200,
+   "total": 0,
+   "prs": []
+  },
+  "gaps_fixed": {
+   "status": 200,
+   "total": 0,
+   "prs": []
+  },
+  "gaps_open": {
+   "status": 200,
+   "total": 1,
+   "prs": [
+    {
+     "repo": "claude-athena",
+     "pr": 85,
+     "checkedAt": "2026-12-05T22:25:58.476Z",
+     "tasks": [
+      "Task in the command"
+     ],
+     "details": [
+      [
+       "partial",
+       "the fine is capped at 10.00 per loan, and the capped amount is what the student owes"
+      ]
+     ]
+    }
+   ]
+  },
+  "no_task": {
+   "status": 200,
+   "total": 2,
+   "prs": [
+    {
+     "repo": "claude-athena",
+     "pr": 84,
+     "checkedAt": "2026-12-05T18:11:11.466Z",
+     "tasks": [],
+     "details": [
+      [
+       null,
+       "no_reference"
+      ]
+     ]
+    },
+    {
+     "repo": "claude-athena",
+     "pr": 83,
+     "checkedAt": "2026-12-05T17:22:20.113Z",
+     "tasks": [],
+     "details": [
+      [
+       null,
+       "no_reference"
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}
