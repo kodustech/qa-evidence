@@ -1,0 +1,104 @@
+{
+ "runs": [
+  {
+   "at": "2026-12-05T22:33:07.657Z",
+   "door": "command",
+   "trigger": "command",
+   "previewId": null,
+   "outcome": "skipped",
+   "skipReason": "task_not_found",
+   "head": "b292c24",
+   "states": []
+  },
+  {
+   "at": "2026-12-05T22:35:12.172Z",
+   "door": "command",
+   "trigger": "command",
+   "previewId": null,
+   "outcome": "validated",
+   "skipReason": null,
+   "head": "b292c24",
+   "states": [
+    [
+     "met",
+     "met",
+     "missing"
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-05T22:36:46.795Z",
+   "door": "command",
+   "trigger": "command",
+   "previewId": null,
+   "outcome": "skipped",
+   "skipReason": "no_reference",
+   "head": "b292c24",
+   "states": []
+  },
+  {
+   "at": "2026-12-05T22:39:30.585Z",
+   "door": "cli",
+   "trigger": "command",
+   "previewId": "12d5535e-61e3-409a-b84f-80ad43c22ae0",
+   "outcome": "validated",
+   "skipReason": null,
+   "head": "b292c24",
+   "states": [
+    [
+     "partial",
+     "partial"
+    ]
+   ]
+  }
+ ],
+ "api": {
+  "data": {
+   "result": {
+    "checkedAt": "2026-12-05T22:39:30.585Z",
+    "headSha": "b292c24747a47ac4b2ee73c30238b4aa428957f6",
+    "checks": 4,
+    "status": "met",
+    "tasks": [
+     {
+      "tracker": "the command",
+      "id": "Task in the command",
+      "title": "Report card pass mark. First: the report card shows the term average with one decimal. Second: a student whose term aver",
+      "requirements": [
+       {
+        "requirement": "The report card shows the term average with one decimal.",
+        "source": "Description",
+        "state": "partial",
+        "note": "The average is calculated and rounded to one decimal, but nothing in this diff formats or shows it on the report card as one decimal: a whole average such as 6 comes out as 6, not 6.0, and there is no report card output in the diff.",
+        "where": "src/grades/report-card.service.ts:18"
+       },
+       {
+        "requirement": "A student whose term average is below 6.0 is marked as failing that term.",
+        "source": "Description",
+        "state": "partial",
+        "note": "Only a pass check exists (average of 6.0 or more passes); nothing in this diff marks the student's report card as failing for that term.",
+        "where": "src/grades/report-card.service.ts:20"
+       }
+      ],
+      "outOfScope": []
+     }
+    ],
+    "previous": {
+     "met": 2,
+     "total": 3
+    }
+   }
+  },
+  "statusCode": 200,
+  "type": "Object"
+ },
+ "blNotes": [
+  {
+   "id": 4405454045,
+   "created_at": "2026-12-05T22:35:12.033Z",
+   "updated_at": "2026-12-05T22:39:30.385Z",
+   "body": "<!-- kody-business-logic -->\n## Kody \u00b7 Business Logic\n\n**Task in the command \u00b7 Report card pass mark. First: the report card shows the term average with one decimal. Second: a student whose term aver**\n2 partial\n<sub>Task read 2026-12-05 22:38 UTC \u00b7 re-checked on request at `b292c24`</sub>\n\n| | Requirement | In this PR |\n|---|---|---|\n| \ud83d\udfe1 **PARTIAL** | The report card shows the term average with one decimal. <sub>Description</sub> | `src/grades/report-card.service.ts:18` \u00b7 The average is calculated and rounded to one decimal, but nothing in this diff formats or shows it on the report card as one decimal: a whole average such as 6 comes out as 6, not 6.0, and there is no report card output in the diff. \u00b7 **Do:** Keep the rounding and add the display of the term average on the report card formatted to exactly one decimal (for example 6.0, 5.7). |\n| \ud83d\udfe1 **PARTIAL** | A student whose term average is below 6.0 is marked as failing that term. <sub>Description</sub> | `src/grades/report-card.service.ts:20` \u00b7 Only a pass check exists (average of 6.0 or more passes); nothing in this diff marks the student's report card as failing for that term. \u00b7 **Do:** Add the failing mark for the term (an explicit failing status/label produced for the report card when the average is below 6.0), not only a pass boolean. |\n\n<sub>Disagree with a line? Reply here and mention @kody. Fixed it? Comment `@kody -v business-logic` and this comment is updated.</sub>"
+  }
+ ],
+ "notesCount": 7
+}
