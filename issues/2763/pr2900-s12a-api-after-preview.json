@@ -1,0 +1,47 @@
+{
+ "data": {
+  "result": {
+   "checkedAt": "2026-12-05T22:35:12.172Z",
+   "headSha": "b292c24747a47ac4b2ee73c30238b4aa428957f6",
+   "checks": 3,
+   "skippedSince": {
+    "checkedAt": "2026-12-05T22:36:46.795Z",
+    "notChecked": "no_task",
+    "notCheckedReason": "no_reference"
+   },
+   "status": "gaps",
+   "tasks": [
+    {
+     "tracker": "the command",
+     "id": "Task in the command",
+     "title": "Term average on the report card. First: the term average is the mean of the student's scores in that term, rounded to on",
+     "requirements": [
+      {
+       "requirement": "the term average is the mean of the student's scores in that term, rounded to one decimal",
+       "source": "Description",
+       "state": "met",
+       "note": "The term average is calculated as the sum of scores in the term divided by the number of scores, and rounded to one decimal.",
+       "where": "src/grades/report-card.service.ts:4"
+      },
+      {
+       "requirement": "a student passes the term with an average of 6.0 or more",
+       "source": "Description",
+       "state": "met",
+       "note": "The pass rule returns true when the term average is 6.0 or higher, so exactly 6.0 counts as a pass.",
+       "where": "src/grades/report-card.service.ts:15"
+      },
+      {
+       "requirement": "the report card lists each subject's score next to the term average",
+       "source": "Description",
+       "state": "missing",
+       "note": "There is no evidence in this PR diff of any report card that shows the term average together with each subject's score; the diff only adds the grade model and the average/pass calculations."
+      }
+     ],
+     "outOfScope": []
+    }
+   ]
+  }
+ },
+ "statusCode": 200,
+ "type": "Object"
+}
