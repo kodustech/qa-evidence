@@ -1,0 +1,78 @@
+{
+ "sentAt": "22:38:47",
+ "status": 201,
+ "response": {
+  "pullRequest": {
+   "number": 58,
+   "url": "https://gitlab.com/sartorijr/claude-athena/-/merge_requests/58",
+   "title": "feat(grades): term average on the report card",
+   "repositoryName": "sartorijr/claude-athena"
+  },
+  "references": [],
+  "attempts": [],
+  "trackers": [],
+  "tasks": [
+   {
+    "tracker": "the command",
+    "id": "Task in the command",
+    "title": "Report card pass mark. First: the report card shows the term average with one decimal. Second: a student whose term aver",
+    "criteria": [],
+    "descriptionLength": 168
+   }
+  ],
+  "verdict": {
+   "status": "compliant",
+   "passed": true,
+   "tasks": [
+    {
+     "tracker": "the command",
+     "id": "Task in the command",
+     "title": "Report card pass mark. First: the report card shows the term average with one decimal. Second: a student whose term aver",
+     "readAt": "2026-12-05T22:38:50.168Z",
+     "passed": true,
+     "requirements": [
+      {
+       "requirement": "The report card shows the term average with one decimal.",
+       "source": "Description",
+       "state": "partial",
+       "kind": "behavior",
+       "topic": "ui_and_copy",
+       "evidence": [
+        {
+         "file": "src/grades/report-card.service.ts",
+         "line": 18
+        }
+       ],
+       "note": "The average is calculated and rounded to one decimal, but nothing in this diff formats or shows it on the report card as one decimal: a whole average such as 6 comes out as 6, not 6.0, and there is no report card output in the diff.",
+       "action": "Keep the rounding and add the display of the term average on the report card formatted to exactly one decimal (for example 6.0, 5.7).",
+       "confidence": "medium"
+      },
+      {
+       "requirement": "A student whose term average is below 6.0 is marked as failing that term.",
+       "source": "Description",
+       "state": "partial",
+       "kind": "behavior",
+       "topic": "validation",
+       "evidence": [
+        {
+         "file": "src/grades/report-card.service.ts",
+         "line": 20
+        }
+       ],
+       "note": "Only a pass check exists (average of 6.0 or more passes); nothing in this diff marks the student's report card as failing for that term.",
+       "action": "Add the failing mark for the term (an explicit failing status/label produced for the report card when the average is below 6.0), not only a pass boolean.",
+       "confidence": "medium"
+      }
+     ],
+     "outOfScope": [],
+     "textHash": "389530b6bac60f8ee5634f38a39edff3142c413ecfacfaea38158df9534dbdf6"
+    }
+   ]
+  },
+  "comment": {
+   "posted": true,
+   "editsExisting": true,
+   "body": "<!-- kody-business-logic -->\n## Kody \u00b7 Business Logic\n\n**Task in the command \u00b7 Report card pass mark. First: the report card shows the term average with one decimal. Second: a student whose term aver**\n2 partial\n<sub>Task read 2026-12-05 22:38 UTC \u00b7 at `b292c24`</sub>\n\n| | Requirement | In this PR |\n|---|---|---|\n| \ud83d\udfe1 **PARTIAL** | The report card shows the term average with one decimal. <sub>Description</sub> | `src/grades/report-card.service.ts:18` \u00b7 The average is calculated and rounded to one decimal, but nothing in this diff formats or shows it on the report card as one decimal: a whole average such as 6 comes out as 6, not 6.0, and there is no report card output in the diff. \u00b7 **Do:** Keep the rounding and add the display of the term average on the report card formatted to exactly one decimal (for example 6.0, 5.7). |\n| \ud83d\udfe1 **PARTIAL** | A student whose term average is below 6.0 is marked as failing that term. <sub>Description</sub> | `src/grades/report-card.service.ts:20` \u00b7 Only a pass check exists (average of 6.0 or more passes); nothing in this diff marks the student's report card as failing for that term. \u00b7 **Do:** Add the failing mark for the term (an explicit failing status/label produced for the report card when the average is below 6.0), not only a pass boolean. |\n\n<sub>Disagree with a line? Reply here and mention @kody. Fixed it? Comment `@kody -v business-logic` and this comment is updated.</sub>"
+  }
+ }
+}
