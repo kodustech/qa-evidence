@@ -1,0 +1,286 @@
+{
+ "runs": [
+  {
+   "_id": "6b15d3501bfb8a70567da25c",
+   "organizationId": "563ae3b6-607e-426c-8a93-6f1ef9d0c2e7",
+   "teamId": "4bf13b0d-2f8e-4a66-974a-65be380cb89a",
+   "repositoryId": "1483910267",
+   "repositoryName": "claude-2747-app",
+   "pullRequestNumber": 21,
+   "pullRequestTitle": "feat(billing): guardian reminder three days before the due date",
+   "platformType": "GITHUB",
+   "door": "auto",
+   "trigger": "auto",
+   "headSha": "027751ed2365ad56e5f747b547c5d17333f1ca9a",
+   "outcome": "validated",
+   "passed": true,
+   "references": [
+    {
+     "kind": "git_issue",
+     "id": "14",
+     "raw": "#14",
+     "source": "body",
+     "intent": "closes"
+    }
+   ],
+   "attempts": [
+    {
+     "reference": "#14",
+     "tracker": "Git Issues",
+     "status": "found",
+     "tools": [
+      "KODUS_GET_ISSUE"
+     ]
+    }
+   ],
+   "trackers": [
+    "Git Issues"
+   ],
+   "tasks": [
+    {
+     "tracker": "Git Issues",
+     "id": "#14",
+     "title": "qa-2907 Guardian reminder three days before the due date",
+     "url": "https://github.com/kodus-olimpo/claude-2747-app/issues/14",
+     "readAt": "2026-12-06T21:27:36.822Z",
+     "intent": "closes",
+     "passed": true,
+     "requirements": [
+      {
+       "requirement": "An unpaid invoice due exactly three days from today produces one reminder addressed to the student's guardian email.",
+       "source": "AC01",
+       "state": "met",
+       "kind": "behavior",
+       "topic": "notifications",
+       "evidence": [
+        {
+         "file": "src/billing/reminder.ts",
+         "line": 22
+        },
+        {
+         "file": "src/billing/reminder.ts",
+         "line": 27
+        },
+        {
+         "file": "src/billing/reminder.ts",
+         "line": 31
+        }
+       ],
+       "note": "Builds one reminder per unpaid invoice whose due date is exactly three days from today, addressed to the student's guardian email.",
+       "confidence": "high"
+      },
+      {
+       "requirement": "Paid invoices produce no reminder.",
+       "source": "AC02",
+       "state": "met",
+       "kind": "behavior",
+       "topic": "notifications",
+       "evidence": [
+        {
+         "file": "src/billing/reminder.ts",
+         "line": 25
+        }
+       ],
+       "note": "Paid invoices are skipped, so they generate no reminder.",
+       "confidence": "high"
+      },
+      {
+       "requirement": "The reminder text includes the amount formatted as currency with two decimals (for example \"R$ 500.00\").",
+       "source": "AC03",
+       "state": "met",
+       "kind": "behavior",
+       "topic": "ui_and_copy",
+       "evidence": [
+        {
+         "file": "src/billing/reminder.ts",
+         "line": 18
+        },
+        {
+         "file": "src/billing/reminder.ts",
+         "line": 32
+        }
+       ],
+       "note": "The amount is formatted as \"R$ \" plus two decimals and the reminder text includes it.",
+       "confidence": "high"
+      }
+     ],
+     "outOfScope": [
+      {
+       "change": "Adds a class-code parser (grade, section, year) unrelated to the guardian reminder.",
+       "evidence": [
+        {
+         "file": "src/students/class-code.ts",
+         "line": 1
+        }
+       ],
+       "action": "Revert it, or reference the task that asks for class-code parsing."
+      }
+     ],
+     "textHash": "539619a49ccead489dc1ee61c4eea344073bb5b0e5771a728669b0513f6105e3"
+    }
+   ],
+   "unseenFiles": [],
+   "notJudged": [],
+   "thinTasks": [],
+   "author": {
+    "kind": "person",
+    "login": "sartorijr92"
+   },
+   "comment": {
+    "id": 7465265317
+   },
+   "__v": 0,
+   "createdAt": "2026-12-06T21:27:44.093Z",
+   "updatedAt": "2026-12-06T21:27:44.093Z"
+  },
+  {
+   "_id": "6b15d6f51bfb8a70567daccd",
+   "organizationId": "563ae3b6-607e-426c-8a93-6f1ef9d0c2e7",
+   "teamId": "4bf13b0d-2f8e-4a66-974a-65be380cb89a",
+   "repositoryId": "1483910267",
+   "repositoryName": "claude-2747-app",
+   "pullRequestNumber": 21,
+   "pullRequestTitle": "feat(billing): guardian reminder three days before the due date",
+   "platformType": "GITHUB",
+   "door": "command",
+   "trigger": "command",
+   "headSha": "4d39001d7b18e4c5c64b2f32a1f36947964ad31d",
+   "outcome": "skipped",
+   "skipReason": "judge_timeout",
+   "timeout": {
+    "model": "opencode_go/deepseek-v4.1-flash",
+    "seconds": 300,
+    "overridden": false
+   },
+   "references": [
+    {
+     "kind": "git_issue",
+     "id": "14",
+     "raw": "#14",
+     "source": "body",
+     "intent": "closes"
+    }
+   ],
+   "attempts": [
+    {
+     "reference": "#14",
+     "tracker": "Git Issues",
+     "status": "found",
+     "tools": [
+      "KODUS_GET_ISSUE"
+     ]
+    }
+   ],
+   "trackers": [
+    "Git Issues"
+   ],
+   "tasks": [],
+   "unseenFiles": [],
+   "notJudged": [],
+   "thinTasks": [],
+   "author": {
+    "kind": "unknown"
+   },
+   "__v": 0,
+   "createdAt": "2026-12-06T21:43:17.984Z",
+   "updatedAt": "2026-12-06T21:43:17.984Z"
+  }
+ ],
+ "apiStatus": 200,
+ "apiView": {
+  "data": {
+   "result": {
+    "checkedAt": "2026-12-06T21:27:44.093Z",
+    "headSha": "027751ed2365ad56e5f747b547c5d17333f1ca9a",
+    "checks": 2,
+    "skippedSince": {
+     "checkedAt": "2026-12-06T21:43:17.984Z",
+     "notChecked": "couldnt_judge",
+     "notCheckedReason": "judge_timeout",
+     "timeout": {
+      "model": "opencode_go/deepseek-v4.1-flash",
+      "seconds": 300,
+      "overridden": false
+     }
+    },
+    "status": "met",
+    "tasks": [
+     {
+      "tracker": "Git Issues",
+      "id": "#14",
+      "title": "qa-2907 Guardian reminder three days before the due date",
+      "url": "https://github.com/kodus-olimpo/claude-2747-app/issues/14",
+      "requirements": [
+       {
+        "requirement": "An unpaid invoice due exactly three days from today produces one reminder addressed to the student's guardian email.",
+        "source": "AC01",
+        "state": "met",
+        "note": "Builds one reminder per unpaid invoice whose due date is exactly three days from today, addressed to the student's guardian email.",
+        "where": "src/billing/reminder.ts:22"
+       },
+       {
+        "requirement": "Paid invoices produce no reminder.",
+        "source": "AC02",
+        "state": "met",
+        "note": "Paid invoices are skipped, so they generate no reminder.",
+        "where": "src/billing/reminder.ts:25"
+       },
+       {
+        "requirement": "The reminder text includes the amount formatted as currency with two decimals (for example \"R$ 500.00\").",
+        "source": "AC03",
+        "state": "met",
+        "note": "The amount is formatted as \"R$ \" plus two decimals and the reminder text includes it.",
+        "where": "src/billing/reminder.ts:18"
+       }
+      ],
+      "outOfScope": [
+       {
+        "change": "Adds a class-code parser (grade, section, year) unrelated to the guardian reminder.",
+        "where": "src/students/class-code.ts:1"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "statusCode": 200,
+  "type": "Object"
+ },
+ "comments": [
+  {
+   "id": 7465263473,
+   "created_at": "2026-12-06T21:27:35Z",
+   "updated_at": "2026-12-06T21:34:03Z",
+   "body": "## Code Review Completed! \ud83d\udd25\n\nThe code review was successfully completed based on your current configurations.\n\n\n\n<details>\n<summary>Kody Guide: Usage and Configuration</summary>\n\n<details>\n<summary>Interacting with Kody</summary>\n\n- **Request a Review:** Ask Kody to review your PR manually by adding a comment with the `@kody start-review` command at the root of your PR.\n\n- **Validate Business Logic:** Ask Kody to validate your code against business rules by adding a comment with the `@kody -v business-logic` command.\n\n- **Provide Feedback:** Help Kody learn and improve by reacting to its comments with a \ud83d\udc4d for helpful suggestions or a \ud83d\udc4e if improvements are needed.\n\n</details>\n\n<details>\n<summary>Current Kody Configuration</summary>\n\n<details>\n<summary>Review Options</summary>\n\nThe following review options are enabled or disabled:\n\n| Options                        | Enabled |\n|-------------------------------|---------|\n| **Bug** | \u2705 |\n| **Performance** | \u2705 |\n| **Security** | \u2705 |\n| **Business Logic** | \u2705 |\n\n</details>\n\n**[Access your configuration settings here.](https://qa.web.kodus.io/settings/code-review/global/general)**\n\n</details>\n</details>\n\n<!-- kody-codereview-completed-1796592530514-dn0gipjj1q -->\n<!-- kody-codereview -->\n&#8203;",
+   "user": "sartorijr92"
+  },
+  {
+   "id": 7465265317,
+   "created_at": "2026-12-06T21:27:43Z",
+   "updated_at": "2026-12-06T21:27:43Z",
+   "body": "<!-- kody-business-logic -->\n## Kody \u00b7 Business Logic\n\n**[#14 \u00b7 qa-2907 Guardian reminder three days before the due date](https://github.com/kodus-olimpo/claude-2747-app/issues/14)**\n1 change not in the task\n<sub>Task read 2026-12-06 21:27 UTC \u00b7 at `027751e`</sub>\n\n| | Requirement | In this PR |\n|---|---|---|\n| \u2705 **MET** | An unpaid invoice due exactly three days from today produces one reminder addressed to the student's guardian email. <sub>AC01</sub> | `src/billing/reminder.ts:22`, `src/billing/reminder.ts:27`, `src/billing/reminder.ts:31` \u00b7 Builds one reminder per unpaid invoice whose due date is exactly three days from today, addressed to the student's guardian email. |\n| \u2705 **MET** | Paid invoices produce no reminder. <sub>AC02</sub> | `src/billing/reminder.ts:25` \u00b7 Paid invoices are skipped, so they generate no reminder. |\n| \u2705 **MET** | The reminder text includes the amount formatted as currency with two decimals (for example \"R$ 500.00\"). <sub>AC03</sub> | `src/billing/reminder.ts:18`, `src/billing/reminder.ts:32` \u00b7 The amount is formatted as \"R$ \" plus two decimals and the reminder text includes it. |\n| \u2795 **NOT IN TASK** | Adds a class-code parser (grade, section, year) unrelated to the guardian reminder. | `src/students/class-code.ts:1` \u00b7 #14 doesn't ask for it. \u00b7 Revert it, or reference the task that asks for class-code parsing. |\n\n<sub>Disagree with a line? Reply here and mention @kody. Fixed it? Comment `@kody -v business-logic` and this comment is updated.</sub>",
+   "user": "sartorijr92"
+  },
+  {
+   "id": 7465358168,
+   "created_at": "2026-12-06T21:34:04Z",
+   "updated_at": "2026-12-06T21:34:49Z",
+   "body": "# Kody Review Complete\n**Great news!** \ud83c\udf89\nNo issues were found that match your current review configurations.\n\nKeep up the excellent work! \ud83d\ude80\n\n<details>\n<summary>Kody Guide: Usage and Configuration</summary>\n\n<details>\n<summary>Interacting with Kody</summary>\n\n- **Request a Review:** Ask Kody to review your PR manually by adding a comment with the `@kody start-review` command at the root of your PR.\n\n- **Validate Business Logic:** Ask Kody to validate your code against business rules by adding a comment with the `@kody -v business-logic` command.\n\n- **Provide Feedback:** Help Kody learn and improve by reacting to its comments with a \ud83d\udc4d for helpful suggestions or a \ud83d\udc4e if improvements are needed.\n\n</details>\n\n<details>\n<summary>Current Kody Configuration</summary>\n\n<details>\n<summary>Review Options</summary>\n\nThe following review options are enabled or disabled:\n\n| Options                        | Enabled |\n|-------------------------------|---------|\n| **Bug** | \u2705 |\n| **Performance** | \u2705 |\n| **Security** | \u2705 |\n| **Business Logic** | \u2705 |\n\n</details>\n\n**[Access your configuration settings here.](https://qa.web.kodus.io/settings/code-review/global/general)**\n\n</details>\n</details>\n\n<!-- kody-codereview-completed-1796592889206-i65p0t0vndg -->\n<!-- kody-codereview -->\n&#8203;",
+   "user": "sartorijr92"
+  },
+  {
+   "id": 7465420755,
+   "created_at": "2026-12-06T21:38:11Z",
+   "updated_at": "2026-12-06T21:38:11Z",
+   "body": "@kody -v business-logic",
+   "user": "sartorijr92"
+  },
+  {
+   "id": 7465497558,
+   "created_at": "2026-12-06T21:43:18Z",
+   "updated_at": "2026-12-06T21:43:18Z",
+   "body": "## \u23f1\ufe0f The model didn't answer in time\n\n`opencode_go/deepseek-v4.1-flash`, the model that checks business logic, didn't answer within 300 seconds, so this PR wasn't checked against its task. The same model will likely run out of time again: pick a faster model for Business Rules in the code review settings (Routing). Then run `@kody -v business-logic`.",
+   "user": "sartorijr92"
+  }
+ ]
+}
