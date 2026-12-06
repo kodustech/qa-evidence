@@ -1,0 +1,54 @@
+{
+ "data": {
+  "result": {
+   "checkedAt": "2026-12-06T22:27:52.134Z",
+   "headSha": "180ffdae30132e913ee63fb069cdadbb195cf897",
+   "checks": 1,
+   "status": "met",
+   "tasks": [
+    {
+     "tracker": "Git Issues",
+     "id": "#26",
+     "title": "qa-2724 Guardian contact update",
+     "url": "https://github.com/kodus-olimpo/claude-2747-app/issues/26",
+     "unreadDocuments": [
+      "artifact #4 qa.md (over the 3-document limit)"
+     ],
+     "requirements": [
+      {
+       "requirement": "Guardian contact update. Details in the artifacts.",
+       "source": "Description",
+       "state": "met",
+       "note": "The PR adds an updateGuardianContact function that takes a student and a contact and returns the student with the new guardian contact values.",
+       "where": "src/students/guardian-contact.ts:9"
+      },
+      {
+       "requirement": "guardians move house and change phone numbers during the year.",
+       "source": "Document: artifact #1 context1.md",
+       "state": "met",
+       "note": "The contact carries both an email and a phone number, and both are written onto the student, so a change of phone number as well as of email is handled.",
+       "where": "src/students/guardian-contact.ts:4"
+      },
+      {
+       "requirement": "the student record already has a guardianEmail field.",
+       "source": "Document: artifact #3 context3.md",
+       "state": "met",
+       "note": "The update reuses the existing guardianEmail field instead of introducing a new email field; it only adds guardianPhone alongside it.",
+       "where": "src/students/guardian-contact.ts:9"
+      },
+      {
+       "requirement": "the secretary currently edits the guardian contact directly in the spreadsheet.",
+       "source": "Document: artifact #2 context2.md",
+       "state": "check_manually",
+       "note": "Only the data-level updater is delivered; there is no evidence in this PR diff of a screen, route or form through which the secretary can edit the guardian contact instead of the spreadsheet.",
+       "where": "src/students/guardian-contact.ts:9"
+      }
+     ],
+     "outOfScope": []
+    }
+   ]
+  }
+ },
+ "statusCode": 200,
+ "type": "Object"
+}
