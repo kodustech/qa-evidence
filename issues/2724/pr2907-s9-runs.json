@@ -1,0 +1,108 @@
+[
+ {
+  "_id": "6b15e19f1bfb8a70567db3fe",
+  "organizationId": "563ae3b6-607e-426c-8a93-6f1ef9d0c2e7",
+  "teamId": "4bf13b0d-2f8e-4a66-974a-65be380cb89a",
+  "repositoryId": "1483910267",
+  "repositoryName": "claude-2747-app",
+  "pullRequestNumber": 30,
+  "pullRequestTitle": "feat(billing): overdue tuition report (v2)",
+  "platformType": "GITHUB",
+  "door": "auto",
+  "trigger": "auto",
+  "headSha": "0e558cb1eb97cae6e70c807b7dbb1d1e7f5f9c33",
+  "outcome": "validated",
+  "passed": true,
+  "references": [
+   {
+    "kind": "git_issue",
+    "id": "24",
+    "raw": "#24",
+    "source": "body",
+    "intent": "closes"
+   }
+  ],
+  "attempts": [
+   {
+    "reference": "#24",
+    "tracker": "Git Issues",
+    "status": "found",
+    "tools": [
+     "KODUS_GET_ISSUE"
+    ]
+   }
+  ],
+  "trackers": [
+   "Git Issues"
+  ],
+  "tasks": [
+   {
+    "tracker": "Git Issues",
+    "id": "#24",
+    "title": "qa-2724 Overdue tuition report",
+    "url": "https://github.com/kodus-olimpo/claude-2747-app/issues/24",
+    "readAt": "2026-12-06T22:28:43.419Z",
+    "intent": "closes",
+    "passed": true,
+    "requirements": [
+     {
+      "requirement": "`overdueReport(invoices, today)` lists only unpaid invoices whose due date is before today.",
+      "source": "AC1",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "data_and_persistence",
+      "evidence": [
+       {
+        "file": "src/billing/overdue-report.ts",
+        "line": 15
+       }
+      ],
+      "note": "The report keeps only invoices without a payment date whose due date is earlier than today, with a strict comparison so invoices due today are left out.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "The report rows are sorted by due date, oldest first.",
+      "source": "AC2",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "other",
+      "evidence": [
+       {
+        "file": "src/billing/overdue-report.ts",
+        "line": 16
+       }
+      ],
+      "note": "Rows are ordered by due date ascending, so the oldest overdue invoice comes first.",
+      "confidence": "high"
+     },
+     {
+      "requirement": "Each report row includes the number of whole days the invoice is overdue (`daysOverdue`).",
+      "source": "AC9",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "data_and_persistence",
+      "evidence": [
+       {
+        "file": "src/billing/overdue-report.ts",
+        "line": 22
+       }
+      ],
+      "note": "Every row carries `daysOverdue`, computed as the whole number of elapsed days between the due date and today.",
+      "confidence": "high"
+     }
+    ],
+    "outOfScope": [],
+    "textHash": "06cba8fee8cbe6bc49c9ede1163770f976e6773071191f424c81e5526e9ec09d",
+    "unreadDocuments": [
+     "artifact #4 qa.md (over the 3-document limit)"
+    ]
+   }
+  ],
+  "unseenFiles": [],
+  "notJudged": [],
+  "thinTasks": [],
+  "__v": 0,
+  "createdAt": "2026-12-06T22:28:47.989Z",
+  "updatedAt": "2026-12-06T22:28:47.989Z"
+ }
+]
