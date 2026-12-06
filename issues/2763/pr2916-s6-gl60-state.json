@@ -1,0 +1,137 @@
+{
+ "comments": [
+  {
+   "id": 4409754643,
+   "user": "sartorijr",
+   "created_at": "2026-12-06T20:55:26.408Z",
+   "updated_at": "2026-12-06T20:55:36.004Z",
+   "system": false,
+   "body": "@kody -v business-logic Term average on the report card. First: the term average is the mean of the student's scores in that term, rounded to one decimal. Second: a student passes the term with an average of 6.0 or more. Third: the report card lists each subject's score next to the term average."
+  },
+  {
+   "id": 4409754986,
+   "user": "sartorijr",
+   "created_at": "2026-12-06T20:55:35.313Z",
+   "updated_at": "2026-12-06T20:58:12.074Z",
+   "system": false,
+   "body": "<!-- kody-business-logic -->\n## Kody \u00b7 Business Logic\n\n**Task in the command \u00b7 Term average on the report card. First: the term average is the mean of the student's scores in that term, rounded to on**\n1 partial\n<sub>Task read 2026-12-06 20:58 UTC \u00b7 re-checked on request at `bce6a4a`</sub>\n\n| | Requirement | In this PR |\n|---|---|---|\n| \ud83d\udfe1 **PARTIAL** | the term average is the mean of the student's scores in that term, rounded to one decimal <sub>Description</sub> | `src/grades/report-card.service.ts:9` \u00b7 The average is computed as the sum divided by the number of grades, but the result is never rounded to one decimal; a value such as 6.333333 is returned as-is. \u00b7 **Do:** Round the computed term average to one decimal (for example 6.4) before returning it, so the report card shows the rounded value. \u00b7 _was met_ |\n| \u2705 **MET** | a student passes the term with an average of 6.0 or more <sub>Description</sub> | `src/grades/report-card.service.ts:14` \u00b7 The pass check compares the term average against 6.0 and returns true when it is equal or higher; the report card exposes the result as \"passed\". |\n| \u2705 **MET** | the report card lists each subject's score next to the term average <sub>Description</sub> | `src/grades/report-card.service.ts:34` \u00b7 The report card is built with one line per subject holding the subject and its score, together with the term average in the same object, so both are available side by side. \u00b7 _was check manually_ |\n\n<sub>Earlier checks: `b292c24` 2/3 met \u2713</sub>\n\n<sub>Disagree with a line? Reply here and mention @kody. Fixed it? Comment `@kody -v business-logic` and this comment is updated.</sub>"
+  },
+  {
+   "id": 4409755006,
+   "user": "sartorijr",
+   "created_at": "2026-12-06T20:55:35.629Z",
+   "updated_at": "2026-12-06T20:55:35.629Z",
+   "system": false,
+   "body": "Business logic checked. The result is in the Kody \u00b7 Business Logic comment on this pull request."
+  },
+  {
+   "id": 4409760085,
+   "user": "sartorijr",
+   "created_at": "2026-12-06T20:57:59.197Z",
+   "updated_at": "2026-12-06T20:58:12.962Z",
+   "system": false,
+   "body": "@kody -v business-logic Term average on the report card. First: the term average is the mean of the student's scores in that term, rounded to one decimal. Second: a student passes the term with an average of 6.0 or more. Third: the report card lists each subject's score next to the term average."
+  },
+  {
+   "id": 4409760674,
+   "user": "sartorijr",
+   "created_at": "2026-12-06T20:58:12.524Z",
+   "updated_at": "2026-12-06T20:58:12.524Z",
+   "system": false,
+   "body": "Business logic re-checked: the result changed, Task in the command has 1 partial requirement and none missing. The Kody \u00b7 Business Logic comment on this pull request is updated."
+  }
+ ],
+ "runs": [
+  {
+   "id": "6b15cbc71bfb8a70567d918a",
+   "createdAt": "2026-12-06T20:55:35.465Z",
+   "door": "command",
+   "repo": "89319162",
+   "trigger": "command",
+   "previewId": null,
+   "outcome": "validated",
+   "skipReason": null,
+   "passed": true,
+   "headSha": "b292c24",
+   "tasks": [
+    {
+     "id": "Task in the command",
+     "states": [
+      "met",
+      "met",
+      "check_manually"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6b15cc641bfb8a70567d9200",
+   "createdAt": "2026-12-06T20:58:12.347Z",
+   "door": "command",
+   "repo": "89319162",
+   "trigger": "command",
+   "previewId": null,
+   "outcome": "validated",
+   "skipReason": null,
+   "passed": true,
+   "headSha": "bce6a4a",
+   "tasks": [
+    {
+     "id": "Task in the command",
+     "states": [
+      "partial",
+      "met",
+      "met"
+     ]
+    }
+   ]
+  }
+ ],
+ "api": {
+  "data": {
+   "result": {
+    "checkedAt": "2026-12-06T20:58:12.347Z",
+    "headSha": "bce6a4a28d80809cf0043c6c59839caebd14fc2b",
+    "checks": 2,
+    "status": "gaps",
+    "tasks": [
+     {
+      "tracker": "the command",
+      "id": "Task in the command",
+      "title": "Term average on the report card. First: the term average is the mean of the student's scores in that term, rounded to on",
+      "requirements": [
+       {
+        "requirement": "the term average is the mean of the student's scores in that term, rounded to one decimal",
+        "source": "Description",
+        "state": "partial",
+        "note": "The average is computed as the sum divided by the number of grades, but the result is never rounded to one decimal; a value such as 6.333333 is returned as-is.",
+        "where": "src/grades/report-card.service.ts:9"
+       },
+       {
+        "requirement": "a student passes the term with an average of 6.0 or more",
+        "source": "Description",
+        "state": "met",
+        "note": "The pass check compares the term average against 6.0 and returns true when it is equal or higher; the report card exposes the result as \"passed\".",
+        "where": "src/grades/report-card.service.ts:14"
+       },
+       {
+        "requirement": "the report card lists each subject's score next to the term average",
+        "source": "Description",
+        "state": "met",
+        "note": "The report card is built with one line per subject holding the subject and its score, together with the term average in the same object, so both are available side by side.",
+        "where": "src/grades/report-card.service.ts:34"
+       }
+      ],
+      "outOfScope": []
+     }
+    ],
+    "previous": {
+     "met": 2,
+     "total": 3
+    }
+   }
+  },
+  "statusCode": 200,
+  "type": "Object"
+ }
+}
