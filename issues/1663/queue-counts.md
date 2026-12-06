@@ -24,3 +24,5 @@ Log timeline for the same window (Mongo observability_logs_ts):
 - 20:42:40 gate remaining=109 → retry (1/5) PR #2, delayMs 3332433, bucketMs 3600000
 - 21:39:57 PR #1 job restarted (60 min later), review posted, job COMPLETED 21:41:20
 - 21:42:40 PR #2 back (payload emptied on purpose) → (2/5) 5000 → (3/5) 10000 at 21:42:45 → (4/5) 20000 at 21:42:55 → (5/5) 60000 at 21:43:16 → DLQ 21:44:16 (workflow.exchange.dlx)
+
+Consumers 20:15-21:53 UTC (minimum per minute): workflow.jobs.webhook / code_review / cli_code_review / check_implementation / ast_graph_build / ast_graph_incremental / security_scan queues, workflow.events.ast and workflow.events.stage.completed: min 1, last 1, ready max 0. codeReviewFeedback.syncCodeReviewReactions.queue: consumers 3. DLQs have no consumers by design. orchestrator.dlq holds 10 messages unchanged since at least 08:00 UTC (nothing added during the test).
