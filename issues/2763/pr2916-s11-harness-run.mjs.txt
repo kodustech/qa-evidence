@@ -1,0 +1,38 @@
+// S11: same fixtures through the real read-side modules at fef2545 (after) and 5a9b0f1 (before).
+const which = process.argv[2];
+const base = `./${which}/runs/`;
+const pv = await import(base + 'pull-request-view.ts');
+const ip = await import(base + 'intent-pull-requests.ts');
+const ins = await import(base + 'insights.ts');
+const req = (state, extra = {}) => ({ requirement: `req ${state}`, state, evidence: [{ file: 'src/a.ts', line: 3 }], confidence: 'high', ...extra });
+const task = (reqs, extra = {}) => ({ tracker: 'inline', id: 'task', readAt: '2026-12-01', passed: true, requirements: reqs, outOfScope: [], ...extra });
+let n = 0;
+const run = (letter, tasks, extra = {}) => ({ letter, id: letter, organizationId: 'o', repositoryId: 'r', repositoryName: 'repo', pullRequestNumber: ++n,
+  door: 'command', trigger: 'command', outcome: 'validated', passed: true, references: [], attempts: [], trackers: [], unseenFiles: [],
+  author: letter === 'a' || letter === 'b' || letter === 'j' ? { kind: 'agent', agent: 'Claude' } : { kind: 'person', login: 'bob' }, tasks, createdAt: new Date(Date.UTC(2026, 11, 1, 0, n)), ...extra });
+const F = [
+  run('a', [task([req('met'), req('met'), req('partial')])]),
+  run('b', [task([req('met'), req('partial', { accepted: { by: 'rev', at: '2026-12-01', reason: 'x' } })])]),
+  run('c', [task([req('met'), req('met', { previousState: 'partial', disputed: 'overturned' })])]),
+  run('d', [task([req('met'), req('partial', { disputed: 'upheld' })])]),
+  run('e', [task([req('met'), req('missing')], { intent: 'part_of' })]),
+  run('f', [task([req('met'), req('check_manually')])]),
+  run('g', [task([req('met'), req('met', { previousState: 'partial' })])]),
+  run('h', [task([req('met')], { passed: false, scopeMismatch: true })], { passed: false }),
+  run('i', [task([])]),
+  run('j', [task([req('met')]), task([req('met'), req('partial')], { id: 'task2' })]),
+  run('k', [task([req('met')], { outOfScope: [{ change: 'extra', evidence: [] }] })]),
+];
+const buckets = ['met', 'not_met', 'gaps_open', 'gaps_waived', 'gaps_fixed'];
+const inB = Object.fromEntries(buckets.map((b) => [b, new Set(ip.pullRequestsIn(F, b).pullRequests.map((p) => p.pullRequestNumber))]));
+const rows = F.map((r) => {
+  const card = pv.pullRequestView({ latest: r, checks: 1 }).status;
+  return { fx: r.letter, card, ...Object.fromEntries(buckets.map((b) => [b, inB[b].has(r.pullRequestNumber) ? 'Y' : '.'])),
+    both_met_and_gaps_open: inB.met.has(r.pullRequestNumber) && inB.gaps_open.has(r.pullRequestNumber) ? 'BOTH' : '' };
+});
+console.log(`== ${which}`);
+console.table(rows);
+const si = ins.summarizeIntent(F);
+const ss = ins.summarizeStatus(F);
+console.log(JSON.stringify({ intent: { pullRequests: si.pullRequests, met: si.met, metRate: si.metRate, byAuthor: si.byAuthor },
+  status_metRate: ss.stats?.metRate ?? ss.metRate, met_bucket_size: inB.met.size, not_met_bucket_size: inB.not_met.size }));
