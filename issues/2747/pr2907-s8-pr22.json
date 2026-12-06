@@ -1,0 +1,219 @@
+{
+ "runs": [
+  {
+   "_id": "6b15d4811bfb8a70567da601",
+   "organizationId": "563ae3b6-607e-426c-8a93-6f1ef9d0c2e7",
+   "teamId": "4bf13b0d-2f8e-4a66-974a-65be380cb89a",
+   "repositoryId": "1483910267",
+   "repositoryName": "claude-2747-app",
+   "pullRequestNumber": 22,
+   "pullRequestTitle": "feat(billing): refund a duplicated payment",
+   "platformType": "GITHUB",
+   "door": "auto",
+   "trigger": "auto",
+   "headSha": "7709ba747bcad34a7814080b23e55ca9794743a0",
+   "outcome": "validated",
+   "passed": true,
+   "references": [
+    {
+     "kind": "git_issue",
+     "id": "15",
+     "raw": "#15",
+     "source": "body",
+     "intent": "closes"
+    },
+    {
+     "kind": "git_issue",
+     "id": "16",
+     "raw": "#16",
+     "source": "body",
+     "intent": "closes"
+    }
+   ],
+   "attempts": [
+    {
+     "reference": "#15",
+     "tracker": "Git Issues",
+     "status": "found",
+     "tools": [
+      "KODUS_GET_ISSUE"
+     ]
+    },
+    {
+     "reference": "#16",
+     "tracker": "Git Issues",
+     "status": "found",
+     "tools": [
+      "KODUS_GET_ISSUE"
+     ]
+    }
+   ],
+   "trackers": [
+    "Git Issues"
+   ],
+   "tasks": [
+    {
+     "tracker": "Git Issues",
+     "id": "#16",
+     "title": "qa-2907 Refund of a duplicated invoice payment",
+     "url": "https://github.com/kodus-olimpo/claude-2747-app/issues/16",
+     "readAt": "2026-12-06T21:27:48.297Z",
+     "intent": "closes",
+     "passed": true,
+     "requirements": [
+      {
+       "requirement": "A second payment on an already paid invoice creates a refund of the same amount.",
+       "source": "AC01",
+       "state": "met",
+       "kind": "behavior",
+       "topic": "data_and_persistence",
+       "evidence": [
+        {
+         "file": "src/billing/refund.ts",
+         "line": 13
+        }
+       ],
+       "note": "When the invoice already has a payment date, a refund entry is created for the invoice amount instead of registering another payment.",
+       "confidence": "high"
+      },
+      {
+       "requirement": "The invoice keeps the date of the first payment.",
+       "source": "AC02",
+       "state": "met",
+       "kind": "behavior",
+       "topic": "data_and_persistence",
+       "evidence": [
+        {
+         "file": "src/billing/refund.ts",
+         "line": 12
+        },
+        {
+         "file": "src/billing/refund.ts",
+         "line": 16
+        }
+       ],
+       "note": "The first payment date is only set when the invoice is still unpaid; a duplicate payment returns early without touching it.",
+       "confidence": "high"
+      },
+      {
+       "requirement": "The refund is recorded with the invoice id and the student id.",
+       "source": "AC03",
+       "state": "met",
+       "kind": "behavior",
+       "topic": "data_and_persistence",
+       "evidence": [
+        {
+         "file": "src/billing/refund.ts",
+         "line": 13
+        }
+       ],
+       "note": "The refund entry stores both the invoice id and the student id from the invoice, plus the amount and the payment date.",
+       "confidence": "high"
+      }
+     ],
+     "outOfScope": [],
+     "textHash": "9fe428f5112f57e5412a4ad421e6555c561113e13887fccd8927822db8a709bd"
+    }
+   ],
+   "unseenFiles": [],
+   "notJudged": [
+    {
+     "tracker": "Git Issues",
+     "id": "#15",
+     "title": "qa-2907 Monthly tuition statement per student",
+     "url": "https://github.com/kodus-olimpo/claude-2747-app/issues/15",
+     "timeout": {
+      "model": "opencode_go/deepseek-v4.1-flash",
+      "seconds": 300,
+      "overridden": false
+     }
+    }
+   ],
+   "thinTasks": [],
+   "author": {
+    "kind": "person",
+    "login": "sartorijr92"
+   },
+   "comment": {
+    "id": 7465339647
+   },
+   "__v": 0,
+   "createdAt": "2026-12-06T21:32:49.277Z",
+   "updatedAt": "2026-12-06T21:32:49.277Z"
+  }
+ ],
+ "apiStatus": 200,
+ "apiView": {
+  "data": {
+   "result": {
+    "checkedAt": "2026-12-06T21:32:49.277Z",
+    "headSha": "7709ba747bcad34a7814080b23e55ca9794743a0",
+    "checks": 1,
+    "notJudged": [
+     {
+      "tracker": "Git Issues",
+      "id": "#15",
+      "title": "qa-2907 Monthly tuition statement per student",
+      "url": "https://github.com/kodus-olimpo/claude-2747-app/issues/15",
+      "timeout": {
+       "model": "opencode_go/deepseek-v4.1-flash",
+       "seconds": 300,
+       "overridden": false
+      }
+     }
+    ],
+    "status": "met",
+    "tasks": [
+     {
+      "tracker": "Git Issues",
+      "id": "#16",
+      "title": "qa-2907 Refund of a duplicated invoice payment",
+      "url": "https://github.com/kodus-olimpo/claude-2747-app/issues/16",
+      "requirements": [
+       {
+        "requirement": "A second payment on an already paid invoice creates a refund of the same amount.",
+        "source": "AC01",
+        "state": "met",
+        "note": "When the invoice already has a payment date, a refund entry is created for the invoice amount instead of registering another payment.",
+        "where": "src/billing/refund.ts:13"
+       },
+       {
+        "requirement": "The invoice keeps the date of the first payment.",
+        "source": "AC02",
+        "state": "met",
+        "note": "The first payment date is only set when the invoice is still unpaid; a duplicate payment returns early without touching it.",
+        "where": "src/billing/refund.ts:12"
+       },
+       {
+        "requirement": "The refund is recorded with the invoice id and the student id.",
+        "source": "AC03",
+        "state": "met",
+        "note": "The refund entry stores both the invoice id and the student id from the invoice, plus the amount and the payment date.",
+        "where": "src/billing/refund.ts:13"
+       }
+      ],
+      "outOfScope": []
+     }
+    ]
+   }
+  },
+  "statusCode": 200,
+  "type": "Object"
+ },
+ "comments": [
+  {
+   "id": 7465266072,
+   "created_at": "2026-12-06T21:27:46Z",
+   "updated_at": "2026-12-06T21:33:02Z",
+   "body": "## Code Review Completed! \ud83d\udd25\n\nThe code review was successfully completed based on your current configurations.\n\n\n\n<details>\n<summary>Kody Guide: Usage and Configuration</summary>\n\n<details>\n<summary>Interacting with Kody</summary>\n\n- **Request a Review:** Ask Kody to review your PR manually by adding a comment with the `@kody start-review` command at the root of your PR.\n\n- **Validate Business Logic:** Ask Kody to validate your code against business rules by adding a comment with the `@kody -v business-logic` command.\n\n- **Provide Feedback:** Help Kody learn and improve by reacting to its comments with a \ud83d\udc4d for helpful suggestions or a \ud83d\udc4e if improvements are needed.\n\n</details>\n\n<details>\n<summary>Current Kody Configuration</summary>\n\n<details>\n<summary>Review Options</summary>\n\nThe following review options are enabled or disabled:\n\n| Options                        | Enabled |\n|-------------------------------|---------|\n| **Bug** | \u2705 |\n| **Performance** | \u2705 |\n| **Security** | \u2705 |\n| **Business Logic** | \u2705 |\n\n</details>\n\n**[Access your configuration settings here.](https://qa.web.kodus.io/settings/code-review/global/general)**\n\n</details>\n</details>\n\n<!-- kody-codereview-completed-1796592781844-kd269xbc9c -->\n<!-- kody-codereview -->\n&#8203;",
+   "user": "sartorijr92"
+  },
+  {
+   "id": 7465339647,
+   "created_at": "2026-12-06T21:32:48Z",
+   "updated_at": "2026-12-06T21:32:48Z",
+   "body": "<!-- kody-business-logic -->\n## Kody \u00b7 Business Logic\n\n**[#16 \u00b7 qa-2907 Refund of a duplicated invoice payment](https://github.com/kodus-olimpo/claude-2747-app/issues/16)**\nAll requirements met\n<sub>Task read 2026-12-06 21:27 UTC \u00b7 at `7709ba7`</sub>\n\n\u2705 3 of 3 met: AC01, AC02, AC03\n\n---\n\n**[#15 \u00b7 qa-2907 Monthly tuition statement per student](https://github.com/kodus-olimpo/claude-2747-app/issues/15)**: `opencode_go/deepseek-v4.1-flash`, the model that checks business logic, didn't answer within 300 seconds, so this task wasn't checked against the PR. The same model will likely run out of time again: pick a faster model for Business Rules in the code review settings (Routing). Then run `@kody -v business-logic`.\n\n<sub>Disagree with a line? Reply here and mention @kody. Fixed it? Comment `@kody -v business-logic` and this comment is updated.</sub>",
+   "user": "sartorijr92"
+  }
+ ]
+}
