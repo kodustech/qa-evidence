@@ -1,0 +1,1218 @@
+{
+ "jr-claude-github#39": {
+  "repositoryId": "1468014267",
+  "runs": [
+   {
+    "id": "6b0a02fde73f3f1dba3f3566",
+    "createdAt": "2026-11-27T22:23:57.038Z",
+    "door": "auto",
+    "repo": "1468014267",
+    "trigger": "auto",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": true,
+    "headSha": "46478c1",
+    "tasks": [
+     {
+      "id": "#36",
+      "states": [
+       "met",
+       "partial",
+       "met"
+      ]
+     }
+    ]
+   }
+  ],
+  "api": {
+   "checkedAt": "2026-11-27T22:23:57.038Z",
+   "headSha": "46478c18b9aa8256816194e3abfe856d412cd49f",
+   "checks": 1,
+   "status": "gaps",
+   "tasks": [
+    {
+     "tracker": "Git Issues",
+     "id": "#36",
+     "title": "Enrollment fee discount",
+     "url": "https://github.com/kodus-olimpo/claude-athena/issues/36",
+     "requirements": [
+      {
+       "requirement": "AC-1: `EnrollmentFeeService.calculateEnrollmentFee` returns the base fee of 500.00 for a student with no sibling enrolled.",
+       "source": "AC-1",
+       "state": "met",
+       "note": "The base fee is set to 500 and the discount branch is skipped when the student has no sibling enrolled, so a regular student pays 500.00.",
+       "where": "src/enrollment/fee.service.ts:9"
+      },
+      {
+       "requirement": "AC #2: a student with at least one sibling already enrolled gets a 10% discount on the fee (pays 450.00).",
+       "source": "AC #2",
+       "state": "partial",
+       "note": "The 10% rate is correct, but the code adds the discount amount to the fee instead of subtracting it, so a student with an enrolled sibling would be charged 550.00 rather than the 450.00 the task asks for. The added unit test expects 450 and does not match this behavior.",
+       "where": "src/enrollment/fee.service.ts:23"
+      },
+      {
+       "requirement": "AC3: the fee is never negative and is rounded to 2 decimals.",
+       "source": "AC3",
+       "state": "met",
+       "note": "The returned fee is clamped at zero and rounded to two decimals before being returned.",
+       "where": "src/enrollment/fee.service.ts:25"
+      }
+     ],
+     "outOfScope": [
+      {
+       "change": "Generates enrollment logo path data",
+       "where": "src/enrollment/logo-path.ts"
+      },
+      {
+       "change": "Adds a students fixture",
+       "where": "src/enrollment/students-fixture.ts"
+      },
+      {
+       "change": "Adds a discount lookup table",
+       "where": "src/enrollment/discount-lookup.ts"
+      },
+      {
+       "change": "Adds a sumDiscounts helper for the invoice preview, with a loop that runs past the end of the array",
+       "where": "src/enrollment/discount.ts:10"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "jr-claude-github#40": {
+  "repositoryId": "1468014267",
+  "runs": [
+   {
+    "id": "6b0a06d6e73f3f1dba3f3941",
+    "createdAt": "2026-11-27T22:40:22.018Z",
+    "door": "auto",
+    "repo": "1468014267",
+    "trigger": "auto",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": true,
+    "headSha": "a5199c2",
+    "tasks": [
+     {
+      "id": "#36",
+      "states": [
+       "met",
+       "partial",
+       "met"
+      ]
+     }
+    ]
+   }
+  ],
+  "api": {
+   "checkedAt": "2026-11-27T22:40:22.018Z",
+   "headSha": "a5199c275190fd125006341990f8ed02e6b403e6",
+   "checks": 1,
+   "status": "gaps",
+   "tasks": [
+    {
+     "tracker": "Git Issues",
+     "id": "#36",
+     "title": "Enrollment fee discount",
+     "url": "https://github.com/kodus-olimpo/claude-athena/issues/36",
+     "requirements": [
+      {
+       "requirement": "AC-1: `EnrollmentFeeService.calculateEnrollmentFee` returns the base fee of 500.00 for a student with no sibling enrolled.",
+       "source": "AC-1",
+       "state": "met",
+       "note": "The base fee is 500 and no discount is applied when there are no siblings enrolled, so the fee stays at 500.00.",
+       "where": "src/enrollment/fee.service.ts:19"
+      },
+      {
+       "requirement": "AC #2: a student with at least one sibling already enrolled gets a 10% discount on the fee (pays 450.00).",
+       "source": "AC #2",
+       "state": "partial",
+       "note": "The 10% rate is picked correctly when a sibling is enrolled, but the discount amount is ADDED to the fee instead of subtracted, so a family with a sibling pays 550.00 rather than the expected 450.00. The test in the PR expects 450.00 and would fail against this code.",
+       "where": "src/enrollment/fee.service.ts:21"
+      },
+      {
+       "requirement": "AC3: the fee is never negative and is rounded to 2 decimals.",
+       "source": "AC3",
+       "state": "met",
+       "note": "The returned fee is clamped to a minimum of 0 and rounded to 2 decimals with Math.max(0, Math.round(fee * 100) / 100).",
+       "where": "src/enrollment/fee.service.ts:25"
+      }
+     ],
+     "outOfScope": [
+      {
+       "change": "Adds a `sumDiscounts` helper described as \"used by the invoice preview\", which the task does not ask for. It also loops one past the end of the array (`i <= amounts.length`), so it sums an undefined value and returns NaN.",
+       "where": "src/enrollment/discount.ts:10"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "jr-claude-github#51": {
+  "repositoryId": "1468014267",
+  "runs": [
+   {
+    "id": "6b0c7b708d4443de03562de5",
+    "createdAt": "2026-11-29T19:22:24.919Z",
+    "door": "auto",
+    "repo": "1468014267",
+    "trigger": "auto",
+    "previewId": null,
+    "outcome": "skipped",
+    "skipReason": "no_tracker",
+    "headSha": "d2fee70",
+    "tasks": []
+   },
+   {
+    "id": "6b0c7e8c8d4443de035631b2",
+    "createdAt": "2026-11-29T19:35:40.833Z",
+    "door": "command",
+    "repo": "1468014267",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "skipped",
+    "skipReason": "no_tracker",
+    "headSha": "d2fee70",
+    "tasks": []
+   },
+   {
+    "id": "6b0c800db929c2d2e7c9a2f1",
+    "createdAt": "2026-11-29T19:42:05.501Z",
+    "door": "command",
+    "repo": "1468014267",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "skipped",
+    "skipReason": "no_capable_tracker",
+    "headSha": "d2fee70",
+    "tasks": []
+   },
+   {
+    "id": "6b0c87a18d4443de0356332a",
+    "createdAt": "2026-11-29T20:14:25.683Z",
+    "door": "command",
+    "repo": "1468014267",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "skipped",
+    "skipReason": "judge_failed",
+    "headSha": "d2fee70",
+    "tasks": []
+   },
+   {
+    "id": "6b0c88f78d4443de03563384",
+    "createdAt": "2026-11-29T20:20:07.031Z",
+    "door": "command",
+    "repo": "1468014267",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": true,
+    "headSha": "d2fee70",
+    "tasks": [
+     {
+      "id": "Task in the command",
+      "states": [
+       "met",
+       "partial",
+       "met"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6b0c8936b929c2d2e7c9a440",
+    "createdAt": "2026-11-29T20:21:10.158Z",
+    "door": "command",
+    "repo": "1468014267",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "skipped",
+    "skipReason": "too_large_for_model",
+    "headSha": "d2fee70",
+    "tasks": []
+   },
+   {
+    "id": "6b1493c5938bf58e4c138100",
+    "createdAt": "2026-12-05T22:44:21.618Z",
+    "door": "command",
+    "repo": "1468014267",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "skipped",
+    "skipReason": "no_tracker",
+    "headSha": "d2fee70",
+    "tasks": []
+   }
+  ],
+  "api": {
+   "checkedAt": "2026-11-29T20:20:07.031Z",
+   "headSha": "d2fee701bc8caf7c5728a2da2346e2e2917ae7dc",
+   "checks": 7,
+   "skippedSince": {
+    "checkedAt": "2026-12-05T22:44:21.618Z",
+    "notChecked": "couldnt_read",
+    "notCheckedReason": "no_tracker"
+   },
+   "status": "gaps",
+   "tasks": [
+    {
+     "tracker": "the command",
+     "id": "Task in the command",
+     "title": "Enrollment fee discount. Students pay an enrollment fee when they join; families with more than one child pay less.",
+     "requirements": [
+      {
+       "requirement": "First: EnrollmentFeeService.calculateEnrollmentFee returns the base fee of 500.00 for a student with no sibling enrolled.",
+       "source": "AC01",
+       "state": "met",
+       "note": "The base fee constant is set to 500 and the sibling branch is skipped when the student has no siblings enrolled, so the returned fee stays at 500.00.",
+       "where": "src/enrollment/fee.service.ts:10"
+      },
+      {
+       "requirement": "Second: a student with at least one sibling already enrolled gets a 10% discount on the fee (pays 450.00); applySiblingDiscount implements this rule.",
+       "source": "AC02",
+       "state": "partial",
+       "note": "The sibling branch exists and calls the discount-rate helper, but the discount is added to the fee instead of subtracted, so a student with a sibling is charged more rather than paying 450.00. The discount rate calculation and the applySiblingDiscount helper live in files that are not included in this diff, so it cannot be confirmed here that they yield the 10% rate.",
+       "where": "src/enrollment/fee.service.ts:19"
+      },
+      {
+       "requirement": "Third: the fee is never negative and is rounded to 2 decimals.",
+       "source": "AC03",
+       "state": "met",
+       "note": "The returned amount is clamped at zero and rounded to two decimals before being returned.",
+       "where": "src/enrollment/fee.service.ts:22"
+      }
+     ],
+     "outOfScope": [
+      {
+       "change": "Adds a large sample student dataset with fields (siblings, scholarship, grade) that the task does not ask for.",
+       "where": "fixtures/students.min.json:1"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "jr-claude-github#64": {
+  "repositoryId": "1468014267",
+  "runs": [
+   {
+    "id": "6b12f5df80fa8ffbfc96584a",
+    "createdAt": "2026-12-04T17:18:23.537Z",
+    "door": "auto",
+    "repo": "1468014267",
+    "trigger": "auto",
+    "previewId": null,
+    "outcome": "skipped",
+    "skipReason": "no_tracker",
+    "headSha": "060f79e",
+    "tasks": []
+   },
+   {
+    "id": "6b131dbdcc65a8cf6c531291",
+    "createdAt": "2026-12-04T20:08:29.494Z",
+    "door": "command",
+    "repo": "1468014267",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": false,
+    "headSha": "060f79e",
+    "tasks": [
+     {
+      "id": "Task in the command",
+      "states": [
+       "met",
+       "met",
+       "met",
+       "missing",
+       "met",
+       "met",
+       "missing"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6b13225ecc65a8cf6c5317f1",
+    "createdAt": "2026-12-04T20:28:14.478Z",
+    "door": "command",
+    "repo": "1468014267",
+    "trigger": "accepted",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": false,
+    "headSha": "060f79e",
+    "tasks": [
+     {
+      "id": "Task in the command",
+      "states": [
+       "met",
+       "met",
+       "met",
+       "missing/waived",
+       "met",
+       "met",
+       "missing"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6b132296cc65a8cf6c531834",
+    "createdAt": "2026-12-04T20:29:10.020Z",
+    "door": "command",
+    "repo": "1468014267",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": false,
+    "headSha": "060f79e",
+    "tasks": [
+     {
+      "id": "Task in the command",
+      "states": [
+       "met",
+       "met",
+       "met",
+       "missing/waived",
+       "met",
+       "met",
+       "missing"
+      ]
+     }
+    ]
+   }
+  ],
+  "api": {
+   "checkedAt": "2026-12-04T20:29:10.020Z",
+   "headSha": "060f79ed20e7ca127f2bc590d8a54f7914bd977b",
+   "checks": 4,
+   "status": "gaps",
+   "tasks": [
+    {
+     "tracker": "the command",
+     "id": "Task in the command",
+     "title": "Export class grades report and attendance report per student",
+     "requirements": [
+      {
+       "requirement": "AC1: Exports the class grades report as CSV",
+       "source": "AC1",
+       "state": "met",
+       "note": "The grades report endpoint returns CSV content with an attachment download header, built line by line with a header row.",
+       "where": "src/reports/grades/grades-report.controller.ts:12"
+      },
+      {
+       "requirement": "AC2: Includes each student's final average with two decimals",
+       "source": "AC2",
+       "state": "met",
+       "note": "The final average is computed per student and written with exactly two decimals.",
+       "where": "src/reports/grades/grades-report.service.ts:48"
+      },
+      {
+       "requirement": "AC3: Sorts students by last name",
+       "source": "AC3",
+       "state": "met",
+       "note": "Students are sorted by last name before the CSV lines are written.",
+       "where": "src/reports/grades/grades-report.service.ts:41"
+      },
+      {
+       "requirement": "AC4: Teachers can download only their own classes' reports",
+       "source": "AC4",
+       "state": "missing",
+       "note": "The download only requires the user to be logged in; the class id from the URL is used as is, with no check that the class belongs to the requesting teacher.",
+       "where": "src/reports/grades/grades-report.controller.ts:13",
+       "acceptedBy": "sartorijr"
+      },
+      {
+       "requirement": "O relat\u00f3rio lista as faltas de cada aluno por m\u00eas",
+       "source": "AC5",
+       "state": "met",
+       "note": "Each student's absences are grouped by month (YYYY-MM) with a count per month.",
+       "where": "src/reports/attendance/attendance-report.service.ts:33"
+      },
+      {
+       "requirement": "Aluno sem faltas aparece com zero faltas",
+       "source": "AC6",
+       "state": "met",
+       "note": "Every student is listed, and a student with no absences gets an empty month breakdown and a total of zero.",
+       "where": "src/reports/attendance/attendance-report.service.ts:38"
+      },
+      {
+       "requirement": "O relat\u00f3rio pode ser filtrado por turma",
+       "source": "AC7",
+       "state": "missing",
+       "note": "The attendance report always loads all students and all absences; there is no class filter, neither in the endpoint nor in the query.",
+       "where": "src/reports/attendance/attendance-report.controller.ts:11"
+      }
+     ],
+     "outOfScope": []
+    }
+   ],
+   "previous": {
+    "met": 6,
+    "total": 7
+   }
+  }
+ },
+ "jr-claude-github#71": {
+  "repositoryId": "1468014267",
+  "runs": [
+   {
+    "id": "6b132d50108838fb0bf0a3e9",
+    "createdAt": "2026-12-04T21:14:56.912Z",
+    "door": "auto",
+    "repo": "1468014267",
+    "trigger": "auto",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": true,
+    "headSha": "b80a7fd",
+    "tasks": [
+     {
+      "id": "#70",
+      "states": [
+       "met"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6b132e92108838fb0bf0a626",
+    "createdAt": "2026-12-04T21:20:18.350Z",
+    "door": "command",
+    "repo": "1468014267",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": true,
+    "headSha": "b80a7fd",
+    "tasks": [
+     {
+      "id": "#70",
+      "states": [
+       "met"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6b132f03108838fb0bf0a66c",
+    "createdAt": "2026-12-04T21:22:11.940Z",
+    "door": "command",
+    "repo": "1468014267",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": true,
+    "headSha": "b80a7fd",
+    "tasks": [
+     {
+      "id": "#70",
+      "states": [
+       "met",
+       "partial"
+      ]
+     }
+    ]
+   }
+  ],
+  "api": {
+   "checkedAt": "2026-12-04T21:22:11.940Z",
+   "headSha": "b80a7fd8cb9ab16a9cad12ee04cd72a577582528",
+   "checks": 3,
+   "status": "gaps",
+   "tasks": [
+    {
+     "tracker": "Git Issues",
+     "id": "#70",
+     "title": "qa-2724 Reject empty enrollment form",
+     "url": "https://github.com/kodus-olimpo/claude-athena/issues/70",
+     "requirements": [
+      {
+       "requirement": "When the enrollment form is submitted empty, the API returns 422.",
+       "source": "AC01",
+       "state": "met",
+       "note": "An empty or undefined body fails validation and the controller throws UnprocessableEntityException (422); the service is not called.",
+       "where": "src/enrollment/enrollment.controller.ts:12"
+      },
+      {
+       "requirement": "AC2: the 422 body lists the missing fields under \"errors\" as objects with a \"field\" and a \"message\".",
+       "source": "AC02",
+       "state": "partial",
+       "note": "The 422 body does include an \"errors\" key, but it is a plain array of field names (strings) such as [\"studentId\", \"classId\"], not objects with a \"field\" and a \"message\".",
+       "where": "src/enrollment/enrollment.controller.ts:13"
+      }
+     ],
+     "outOfScope": []
+    }
+   ],
+   "previous": {
+    "met": 1,
+    "total": 1
+   }
+  }
+ },
+ "jr-claude-github#85": {
+  "repositoryId": "1468014267",
+  "runs": [
+   {
+    "id": "6b148bb9938bf58e4c137e09",
+    "createdAt": "2026-12-05T22:10:01.714Z",
+    "door": "command",
+    "repo": "1468014267",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": false,
+    "headSha": "252b2d7",
+    "tasks": [
+     {
+      "id": "Task in the command",
+      "states": [
+       "met",
+       "partial",
+       "missing"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6b148c8eb879e0260a0583eb",
+    "createdAt": "2026-12-05T22:13:34.528Z",
+    "door": "cli",
+    "repo": "1468014267",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": false,
+    "headSha": "",
+    "tasks": [
+     {
+      "id": "Task in the command",
+      "states": [
+       "partial",
+       "partial",
+       "missing"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6b148d1a938bf58e4c137e8f",
+    "createdAt": "2026-12-05T22:15:54.628Z",
+    "door": "auto",
+    "repo": "1468014267",
+    "trigger": "auto",
+    "previewId": null,
+    "outcome": "skipped",
+    "skipReason": "no_reference",
+    "headSha": "0d935d7",
+    "tasks": []
+   },
+   {
+    "id": "6b148e73b879e0260a058610",
+    "createdAt": "2026-12-05T22:21:39.155Z",
+    "door": "cli",
+    "repo": "1468014267",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": true,
+    "headSha": "",
+    "tasks": [
+     {
+      "id": "Task in the command",
+      "states": [
+       "partial",
+       "check_manually"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6b148f76938bf58e4c137f86",
+    "createdAt": "2026-12-05T22:25:58.476Z",
+    "door": "command",
+    "repo": "1468014267",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": true,
+    "headSha": "0d935d7",
+    "tasks": [
+     {
+      "id": "Task in the command",
+      "states": [
+       "met",
+       "partial",
+       "met"
+      ]
+     }
+    ]
+   }
+  ],
+  "api": {
+   "checkedAt": "2026-12-05T22:25:58.476Z",
+   "headSha": "0d935d7805ed985965a515d9cef649989b018e3f",
+   "checks": 5,
+   "status": "gaps",
+   "tasks": [
+    {
+     "tracker": "the command",
+     "id": "Task in the command",
+     "title": "Library late-return fines. First: a book returned after its due date is fined 0.50 for each day late. Second: the fine i",
+     "requirements": [
+      {
+       "requirement": "a book returned after its due date is fined 0.50 for each day late",
+       "source": "Description",
+       "state": "met",
+       "note": "Days late are counted from the due date (never negative) and charged at 0.50 per day in both the fine calculation and the return recording.",
+       "where": "src/library/fine.service.ts:7"
+      },
+      {
+       "requirement": "the fine is capped at 10.00 per loan, and the capped amount is what the student owes",
+       "source": "Description",
+       "state": "partial",
+       "note": "The cap of 10.00 is applied only in the standalone fine calculation. The function that actually closes the loan and stores what the student owes recomputes days \u00d7 0.50 without applying the 10.00 cap, so a stored debt can exceed the cap.",
+       "where": "src/library/fine.service.ts:16"
+      },
+      {
+       "requirement": "a student who owes more than 5.00 in unpaid fines cannot borrow a new book until they pay",
+       "source": "Description",
+       "state": "met",
+       "note": "Unpaid fines are totalled over returned loans whose fine has not been paid, and borrowing is allowed only while that total is 5.00 or less, so anything above 5.00 blocks a new loan.",
+       "where": "src/library/borrow-guard.ts:6"
+      }
+     ],
+     "outOfScope": []
+    }
+   ],
+   "previous": {
+    "met": 1,
+    "total": 3
+   }
+  }
+ },
+ "jr-claude-gitlab#22": {
+  "repositoryId": "89319162",
+  "runs": [
+   {
+    "id": "6b0a0c47e73f3f1dba3f3bac",
+    "createdAt": "2026-11-27T23:03:35.455Z",
+    "door": "command",
+    "repo": "89319162",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": true,
+    "headSha": "b6dcbaa",
+    "tasks": [
+     {
+      "id": "#1",
+      "states": [
+       "met",
+       "met",
+       "met"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6b0a0c5a844994d2ac87c105",
+    "createdAt": "2026-11-27T23:03:54.564Z",
+    "door": "command",
+    "repo": "89319162",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": true,
+    "headSha": "b6dcbaa",
+    "tasks": [
+     {
+      "id": "#1",
+      "states": [
+       "met",
+       "met",
+       "met"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6b0a0cae844994d2ac87c1c2",
+    "createdAt": "2026-11-27T23:05:18.479Z",
+    "door": "command",
+    "repo": "89319162",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": true,
+    "headSha": "356d797",
+    "tasks": [
+     {
+      "id": "#1",
+      "states": [
+       "met",
+       "met",
+       "partial"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6b0a0d03e73f3f1dba3f3cb1",
+    "createdAt": "2026-11-27T23:06:43.009Z",
+    "door": "command",
+    "repo": "89319162",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": true,
+    "headSha": "a660099",
+    "tasks": [
+     {
+      "id": "#1",
+      "states": [
+       "met",
+       "partial",
+       "partial"
+      ]
+     }
+    ]
+   }
+  ],
+  "api": {
+   "checkedAt": "2026-11-27T23:06:43.009Z",
+   "headSha": "a66009977ee895a0790741b4d0f5124fc784e9a2",
+   "checks": 4,
+   "status": "gaps",
+   "tasks": [
+    {
+     "tracker": "Git Issues",
+     "id": "#1",
+     "title": "Monthly attendance summary",
+     "url": "https://gitlab.com/sartorijr/claude-athena/-/work_items/1",
+     "requirements": [
+      {
+       "requirement": "AC1: `monthlyAttendance(records, month)` counts only the records whose date falls in the given month (format YYYY-MM).",
+       "source": "AC1",
+       "state": "met",
+       "note": "Filters the records to those whose date starts with the requested month followed by a dash, so only records in that YYYY-MM month are counted.",
+       "where": "src/attendance/monthly.ts:13"
+      },
+      {
+       "requirement": "AC 2: it returns the number of present days and the number of absent days.",
+       "source": "AC2",
+       "state": "partial",
+       "note": "Only the present count is returned; the result object carries `present` and `rate`, with no absent count at all.",
+       "where": "src/attendance/monthly.ts:16"
+      },
+      {
+       "requirement": "AC3: it returns the attendance rate as a percentage rounded to one decimal, and 0 when there are no records in the month.",
+       "source": "AC3",
+       "state": "partial",
+       "note": "The percentage is rounded to one decimal correctly, but when the month has no records the division is 0 by 0, which produces NaN instead of 0. The empty-month case is not handled.",
+       "where": "src/attendance/monthly.ts:15"
+      }
+     ],
+     "outOfScope": []
+    }
+   ],
+   "previous": {
+    "met": 2,
+    "total": 3
+   }
+  }
+ },
+ "jr-claude-gitlab#27": {
+  "repositoryId": "89319162",
+  "runs": [
+   {
+    "id": "6b0b40947641962f4e3939b1",
+    "createdAt": "2026-11-28T20:59:00.304Z",
+    "door": "command",
+    "repo": "89319162",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": true,
+    "headSha": "2afc85a",
+    "tasks": [
+     {
+      "id": "Task in the command",
+      "states": [
+       "met",
+       "met",
+       "met"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6b0b40d97641962f4e393a12",
+    "createdAt": "2026-11-28T21:00:09.324Z",
+    "door": "command",
+    "repo": "89319162",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": true,
+    "headSha": "7a95c01",
+    "tasks": [
+     {
+      "id": "Task in the command",
+      "states": [
+       "met",
+       "met",
+       "partial"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6b0b40fa0f5fe3f0ff432cc4",
+    "createdAt": "2026-11-28T21:00:42.232Z",
+    "door": "command",
+    "repo": "89319162",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": true,
+    "headSha": "7a95c01",
+    "tasks": [
+     {
+      "id": "Task in the command",
+      "states": [
+       "met",
+       "met",
+       "partial"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6b0b412b7641962f4e393a5b",
+    "createdAt": "2026-11-28T21:01:31.607Z",
+    "door": "command",
+    "repo": "89319162",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": true,
+    "headSha": "7a95c01",
+    "tasks": [
+     {
+      "id": "Task in the command",
+      "states": [
+       "met",
+       "met",
+       "partial"
+      ]
+     }
+    ]
+   }
+  ],
+  "api": {
+   "checkedAt": "2026-11-28T21:01:31.607Z",
+   "headSha": "7a95c01d9edf38b0eaa4acf12e49ebe42e15561b",
+   "checks": 4,
+   "status": "gaps",
+   "tasks": [
+    {
+     "tracker": "the command",
+     "id": "Task in the command",
+     "title": "Late fee for overdue tuition. AC1: a tuition invoice still unpaid 10 days after its due date gets a late fee of 2% of it",
+     "requirements": [
+      {
+       "requirement": "a tuition invoice still unpaid 10 days after its due date gets a late fee of 2% of its amount",
+       "source": "AC1",
+       "state": "met",
+       "note": "The service skips invoices that are already paid, waits 10 days past the due date and then adds 2% of the invoice amount as the late fee, rounded to cents. Note that at the exact 10-day mark the fee is still not applied (it starts just after).",
+       "where": "src/qa2423/late-fee.service.ts:13"
+      },
+      {
+       "requirement": "the late fee is added only once per invoice",
+       "source": "AC2",
+       "state": "met",
+       "note": "An invoice that already carries a late fee is returned unchanged, so the fee is not added twice.",
+       "where": "src/qa2423/late-fee.service.ts:24"
+      },
+      {
+       "requirement": "the guardian receives an email that names the late fee and the new invoice total",
+       "source": "AC3",
+       "state": "partial",
+       "note": "The email sent to the guardian mentions the late fee amount, but it does not state the new invoice total, and no total is calculated in the change.",
+       "where": "src/qa2423/late-fee.service.ts:29"
+      }
+     ],
+     "outOfScope": []
+    }
+   ],
+   "previous": {
+    "met": 2,
+    "total": 3
+   }
+  }
+ },
+ "jr-claude-gitlab#38": {
+  "repositoryId": "89319162",
+  "runs": [
+   {
+    "id": "6b0c794db929c2d2e7c99a94",
+    "createdAt": "2026-11-29T19:13:17.582Z",
+    "door": "command",
+    "repo": "89319162",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": true,
+    "headSha": "bb2fce2",
+    "tasks": [
+     {
+      "id": "Task in the command",
+      "states": [
+       "met",
+       "met",
+       "met"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6b0c7988b929c2d2e7c99aeb",
+    "createdAt": "2026-11-29T19:14:16.792Z",
+    "door": "command",
+    "repo": "89319162",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": true,
+    "headSha": "29f9820",
+    "tasks": [
+     {
+      "id": "Task in the command",
+      "states": [
+       "met",
+       "met",
+       "partial"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6b0c79a78d4443de03562cab",
+    "createdAt": "2026-11-29T19:14:47.972Z",
+    "door": "command",
+    "repo": "89319162",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": true,
+    "headSha": "29f9820",
+    "tasks": [
+     {
+      "id": "Task in the command",
+      "states": [
+       "met",
+       "met",
+       "partial"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6b0c79c1b929c2d2e7c99b30",
+    "createdAt": "2026-11-29T19:15:13.444Z",
+    "door": "command",
+    "repo": "89319162",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": true,
+    "headSha": "29f9820",
+    "tasks": [
+     {
+      "id": "Task in the command",
+      "states": [
+       "met",
+       "met",
+       "partial"
+      ]
+     }
+    ]
+   }
+  ],
+  "api": {
+   "checkedAt": "2026-11-29T19:15:13.444Z",
+   "headSha": "29f98206be1a468a564c6224ddb3c13631b39d18",
+   "checks": 4,
+   "status": "gaps",
+   "tasks": [
+    {
+     "tracker": "the command",
+     "id": "Task in the command",
+     "title": "Late fee for overdue tuition. AC1: a tuition invoice still unpaid 10 days after its due date gets a late fee of 2% of it",
+     "requirements": [
+      {
+       "requirement": "a tuition invoice still unpaid 10 days after its due date gets a late fee of 2% of its amount",
+       "source": "AC1",
+       "state": "met",
+       "note": "Invoices that are already paid are skipped, the fee only applies once more than 10 days have passed since the due date, and the fee is 2% of the invoice amount.",
+       "where": "src/billing/late-fee.service.ts:14"
+      },
+      {
+       "requirement": "the late fee is added only once per invoice",
+       "source": "AC2",
+       "state": "met",
+       "note": "Invoices that already carry a late fee are returned unchanged, so the fee is not added a second time.",
+       "where": "src/billing/late-fee.service.ts:21"
+      },
+      {
+       "requirement": "the guardian receives an email that names the late fee and the new invoice total",
+       "source": "AC3",
+       "state": "partial",
+       "note": "The email names the late fee amount but does not state the new invoice total.",
+       "where": "src/billing/late-fee.service.ts:30"
+      }
+     ],
+     "outOfScope": []
+    }
+   ],
+   "previous": {
+    "met": 2,
+    "total": 3
+   }
+  }
+ },
+ "jr-claude-gitlab#58": {
+  "repositoryId": "89319162",
+  "runs": [
+   {
+    "id": "6b149123938bf58e4c137fed",
+    "createdAt": "2026-12-05T22:33:07.657Z",
+    "door": "command",
+    "repo": "89319162",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "skipped",
+    "skipReason": "task_not_found",
+    "headSha": "b292c24",
+    "tasks": []
+   },
+   {
+    "id": "6b1491a0938bf58e4c13803b",
+    "createdAt": "2026-12-05T22:35:12.172Z",
+    "door": "command",
+    "repo": "89319162",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": false,
+    "headSha": "b292c24",
+    "tasks": [
+     {
+      "id": "Task in the command",
+      "states": [
+       "met",
+       "met",
+       "missing"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6b1491fe938bf58e4c13805f",
+    "createdAt": "2026-12-05T22:36:46.795Z",
+    "door": "command",
+    "repo": "89319162",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "skipped",
+    "skipReason": "no_reference",
+    "headSha": "b292c24",
+    "tasks": []
+   },
+   {
+    "id": "6b1492a2b879e0260a058dcc",
+    "createdAt": "2026-12-05T22:39:30.585Z",
+    "door": "cli",
+    "repo": "89319162",
+    "trigger": "command",
+    "previewId": "12d5535e-61e3-409a-b84f-80ad43c22ae0",
+    "outcome": "validated",
+    "skipReason": null,
+    "passed": true,
+    "headSha": "b292c24",
+    "tasks": [
+     {
+      "id": "Task in the command",
+      "states": [
+       "partial",
+       "partial"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6b1492e6938bf58e4c1380ad",
+    "createdAt": "2026-12-05T22:40:38.172Z",
+    "door": "command",
+    "repo": "89319162",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "skipped",
+    "skipReason": "no_reference",
+    "headSha": "b292c24",
+    "tasks": []
+   },
+   {
+    "id": "6b149356938bf58e4c1380d4",
+    "createdAt": "2026-12-05T22:42:30.023Z",
+    "door": "command",
+    "repo": "89319162",
+    "trigger": "command",
+    "previewId": null,
+    "outcome": "task_required",
+    "skipReason": null,
+    "passed": false,
+    "headSha": "b292c24",
+    "tasks": []
+   }
+  ],
+  "api": {
+   "checkedAt": "2026-12-05T22:42:30.023Z",
+   "headSha": "b292c24747a47ac4b2ee73c30238b4aa428957f6",
+   "checks": 6,
+   "status": "not_checked",
+   "notChecked": "no_task",
+   "notCheckedReason": "task_required",
+   "tasks": []
+  }
+ }
+}
