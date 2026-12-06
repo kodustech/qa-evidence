@@ -1,0 +1,47 @@
+{
+ "data": {
+  "result": {
+   "checkedAt": "2026-12-06T22:28:47.989Z",
+   "headSha": "0e558cb1eb97cae6e70c807b7dbb1d1e7f5f9c33",
+   "checks": 1,
+   "status": "met",
+   "tasks": [
+    {
+     "tracker": "Git Issues",
+     "id": "#24",
+     "title": "qa-2724 Overdue tuition report",
+     "url": "https://github.com/kodus-olimpo/claude-2747-app/issues/24",
+     "unreadDocuments": [
+      "artifact #4 qa.md (over the 3-document limit)"
+     ],
+     "requirements": [
+      {
+       "requirement": "`overdueReport(invoices, today)` lists only unpaid invoices whose due date is before today.",
+       "source": "AC1",
+       "state": "met",
+       "note": "The report keeps only invoices without a payment date whose due date is earlier than today, with a strict comparison so invoices due today are left out.",
+       "where": "src/billing/overdue-report.ts:15"
+      },
+      {
+       "requirement": "The report rows are sorted by due date, oldest first.",
+       "source": "AC2",
+       "state": "met",
+       "note": "Rows are ordered by due date ascending, so the oldest overdue invoice comes first.",
+       "where": "src/billing/overdue-report.ts:16"
+      },
+      {
+       "requirement": "Each report row includes the number of whole days the invoice is overdue (`daysOverdue`).",
+       "source": "AC9",
+       "state": "met",
+       "note": "Every row carries `daysOverdue`, computed as the whole number of elapsed days between the due date and today.",
+       "where": "src/billing/overdue-report.ts:22"
+      }
+     ],
+     "outOfScope": []
+    }
+   ]
+  }
+ },
+ "statusCode": 200,
+ "type": "Object"
+}
