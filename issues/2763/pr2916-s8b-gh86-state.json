@@ -1,0 +1,133 @@
+{
+ "comments": [
+  {
+   "id": 7464730489,
+   "user": "sartorijr92",
+   "created_at": "2026-12-06T20:52:21Z",
+   "updated_at": "2026-12-06T20:52:21Z",
+   "body": "@kody -v business-logic Library late-return fines. First: a book returned after its due date is fined 0.50 for each day late. Second: the fine is capped at 10.00 per loan, and the capped amount is what the student owes. Third: a student who owes more than 5.00 in unpaid fines cannot borrow a new book until they pay."
+  },
+  {
+   "id": 7464735720,
+   "user": "sartorijr92",
+   "created_at": "2026-12-06T20:52:42Z",
+   "updated_at": "2026-12-06T21:00:36Z",
+   "body": "<!-- kody-business-logic -->\n## Kody \u00b7 Business Logic\n\n**Task in the command \u00b7 Library late-return fines. First: a book returned after its due date is fined 0.50 for each day late. Second: the fine i**\nAll requirements met\n<sub>Task read 2026-12-06 20:52 UTC \u00b7 at `0d935d7`</sub>\n\n\u2705 2 of 3 met: a book returned after its due date is fined 0.50 for each\u2026, a student who owes more than 5.00 in unpaid fines cannot \u2026\n\n| | Requirement | In this PR |\n|---|---|---|\n| \u2611\ufe0f **PARTIAL \u00b7 ACCEPTED** | the fine is capped at 10.00 per loan, and the capped amount is what the student owes <sub>Description</sub> | Accepted by @sartorijr \u00b7 capping the stored fine ships in a follow-up |\n\n<sub>Disagree with a line? Reply here and mention @kody. Fixed it? Comment `@kody -v business-logic` and this comment is updated.</sub>"
+  },
+  {
+   "id": 7464736586,
+   "user": "sartorijr92",
+   "created_at": "2026-12-06T20:52:46Z",
+   "updated_at": "2026-12-06T20:52:46Z",
+   "body": "Business logic checked. The result is in the Kody \u00b7 Business Logic comment on this pull request."
+  },
+  {
+   "id": 7464847176,
+   "user": "sartorijr",
+   "created_at": "2026-12-06T21:00:31Z",
+   "updated_at": "2026-12-06T21:00:31Z",
+   "body": "@kody I accept \"the fine is capped at 10.00 per loan, and the capped amount is what the student owes\" for this PR: capping the stored fine ships in a follow-up."
+  },
+  {
+   "id": 7464848711,
+   "user": "sartorijr92",
+   "created_at": "2026-12-06T21:00:37Z",
+   "updated_at": "2026-12-06T21:00:37Z",
+   "body": "Got it. I marked \u201cthe fine is capped at 10.00 per loan, and the capped amount is what the student owes\u201d as accepted by @sartorijr and updated the table above. Nothing is left to merge. This decision is recorded on the PR."
+  }
+ ],
+ "runs": [
+  {
+   "id": "6b15cb1b1bfb8a70567d911b",
+   "createdAt": "2026-12-06T20:52:43.014Z",
+   "door": "command",
+   "repo": "1468014267",
+   "trigger": "command",
+   "previewId": null,
+   "outcome": "validated",
+   "skipReason": null,
+   "passed": true,
+   "headSha": "0d935d7",
+   "tasks": [
+    {
+     "id": "Task in the command",
+     "states": [
+      "met",
+      "partial",
+      "met"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6b15ccf51bfb8a70567d9241",
+   "createdAt": "2026-12-06T21:00:37.253Z",
+   "door": "command",
+   "repo": "1468014267",
+   "trigger": "accepted",
+   "previewId": null,
+   "outcome": "validated",
+   "skipReason": null,
+   "passed": true,
+   "headSha": "0d935d7",
+   "tasks": [
+    {
+     "id": "Task in the command",
+     "states": [
+      "met",
+      "partial/waived",
+      "met"
+     ]
+    }
+   ]
+  }
+ ],
+ "api": {
+  "data": {
+   "result": {
+    "checkedAt": "2026-12-06T21:00:37.253Z",
+    "headSha": "0d935d7805ed985965a515d9cef649989b018e3f",
+    "checks": 2,
+    "status": "met",
+    "tasks": [
+     {
+      "tracker": "the command",
+      "id": "Task in the command",
+      "title": "Library late-return fines. First: a book returned after its due date is fined 0.50 for each day late. Second: the fine i",
+      "requirements": [
+       {
+        "requirement": "a book returned after its due date is fined 0.50 for each day late",
+        "source": "Description",
+        "state": "met",
+        "note": "The fine is computed as days late multiplied by 0.50, and days late is never negative for an on-time return.",
+        "where": "src/library/fine.service.ts:14"
+       },
+       {
+        "requirement": "the fine is capped at 10.00 per loan, and the capped amount is what the student owes",
+        "source": "Description",
+        "state": "partial",
+        "note": "The 10.00 cap exists in the standalone calculation, but the function that closes the return and stores the fine the student owes recomputes the amount without the cap, so a loan returned late enough owes more than 10.00.",
+        "where": "src/library/fine.service.ts:21",
+        "acceptedBy": "sartorijr"
+       },
+       {
+        "requirement": "a student who owes more than 5.00 in unpaid fines cannot borrow a new book until they pay",
+        "source": "Description",
+        "state": "met",
+        "note": "Unpaid fines are summed from returned loans that are not marked paid, and borrowing is allowed only when that total is 5.00 or less, so a student owing more than 5.00 is blocked.",
+        "where": "src/library/borrow-guard.ts:13"
+       }
+      ],
+      "outOfScope": []
+     }
+    ],
+    "previous": {
+     "met": 2,
+     "total": 3
+    }
+   }
+  },
+  "statusCode": 200,
+  "type": "Object"
+ }
+}
