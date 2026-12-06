@@ -1,0 +1,37 @@
+{
+ "data": {
+  "result": {
+   "checkedAt": "2026-12-04T21:58:05.517Z",
+   "headSha": "b68f138a263be043c4a82686ae8f2dff9e77797c",
+   "checks": 1,
+   "status": "met",
+   "tasks": [
+    {
+     "tracker": "Git Issues",
+     "id": "#81",
+     "title": "qa-2724 Teacher class report v2",
+     "url": "https://github.com/kodus-olimpo/claude-athena/issues/81",
+     "requirements": [
+      {
+       "requirement": "AC2: the report lists only the teacher's own classes",
+       "source": "AC01",
+       "state": "met",
+       "note": "The report queries classes filtered by the logged-in teacher's id and returns only those classes, so a teacher sees just their own classes.",
+       "where": "src/reports/class-report.service.ts:19"
+      },
+      {
+       "requirement": "AC1: the class report endpoint requires the teacher role",
+       "source": "artifact #2 rules.html",
+       "state": "met",
+       "note": "The report endpoint rejects any user whose role is not teacher, so only teachers can read the report.",
+       "where": "src/reports/class-report.controller.ts:15"
+      }
+     ],
+     "outOfScope": []
+    }
+   ]
+  }
+ },
+ "statusCode": 200,
+ "type": "Object"
+}
