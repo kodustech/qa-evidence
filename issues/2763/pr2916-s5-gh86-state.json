@@ -1,0 +1,92 @@
+{
+ "comments": [
+  {
+   "id": 7464730489,
+   "user": "sartorijr92",
+   "created_at": "2026-12-06T20:52:21Z",
+   "updated_at": "2026-12-06T20:52:21Z",
+   "body": "@kody -v business-logic Library late-return fines. First: a book returned after its due date is fined 0.50 for each day late. Second: the fine is capped at 10.00 per loan, and the capped amount is what the student owes. Third: a student who owes more than 5.00 in unpaid fines cannot borrow a new book until they pay."
+  },
+  {
+   "id": 7464735720,
+   "user": "sartorijr92",
+   "created_at": "2026-12-06T20:52:42Z",
+   "updated_at": "2026-12-06T20:52:42Z",
+   "body": "<!-- kody-business-logic -->\n## Kody \u00b7 Business Logic\n\n**Task in the command \u00b7 Library late-return fines. First: a book returned after its due date is fined 0.50 for each day late. Second: the fine i**\n1 partial\n<sub>Task read 2026-12-06 20:52 UTC \u00b7 re-checked on request at `0d935d7`</sub>\n\n| | Requirement | In this PR |\n|---|---|---|\n| \u2705 **MET** | a book returned after its due date is fined 0.50 for each day late <sub>Description</sub> | `src/library/fine.service.ts:14`, `src/library/fine.service.ts:15` \u00b7 The fine is computed as days late multiplied by 0.50, and days late is never negative for an on-time return. |\n| \ud83d\udfe1 **PARTIAL** | the fine is capped at 10.00 per loan, and the capped amount is what the student owes <sub>Description</sub> | `src/library/fine.service.ts:21`, `src/library/fine.service.ts:22`, `src/library/fine.service.ts:16` \u00b7 The 10.00 cap exists in the standalone calculation, but the function that closes the return and stores the fine the student owes recomputes the amount without the cap, so a loan returned late enough owes more than 10.00. \u00b7 **Do:** Store the capped amount on the loan: use the capped calculation (or apply the 10.00 cap) in the stored fine so the amount the student owes never exceeds 10.00. |\n| \u2705 **MET** | a student who owes more than 5.00 in unpaid fines cannot borrow a new book until they pay <sub>Description</sub> | `src/library/borrow-guard.ts:13`, `src/library/borrow-guard.ts:14` \u00b7 Unpaid fines are summed from returned loans that are not marked paid, and borrowing is allowed only when that total is 5.00 or less, so a student owing more than 5.00 is blocked. |\n\n<sub>Disagree with a line? Reply here and mention @kody. Fixed it? Comment `@kody -v business-logic` and this comment is updated.</sub>"
+  },
+  {
+   "id": 7464736586,
+   "user": "sartorijr92",
+   "created_at": "2026-12-06T20:52:46Z",
+   "updated_at": "2026-12-06T20:52:46Z",
+   "body": "Business logic checked. The result is in the Kody \u00b7 Business Logic comment on this pull request."
+  }
+ ],
+ "runs": [
+  {
+   "id": "6b15cb1b1bfb8a70567d911b",
+   "createdAt": "2026-12-06T20:52:43.014Z",
+   "door": "command",
+   "repo": "1468014267",
+   "trigger": "command",
+   "previewId": null,
+   "outcome": "validated",
+   "skipReason": null,
+   "passed": true,
+   "headSha": "0d935d7",
+   "tasks": [
+    {
+     "id": "Task in the command",
+     "states": [
+      "met",
+      "partial",
+      "met"
+     ]
+    }
+   ]
+  }
+ ],
+ "api": {
+  "data": {
+   "result": {
+    "checkedAt": "2026-12-06T20:52:43.014Z",
+    "headSha": "0d935d7805ed985965a515d9cef649989b018e3f",
+    "checks": 1,
+    "status": "gaps",
+    "tasks": [
+     {
+      "tracker": "the command",
+      "id": "Task in the command",
+      "title": "Library late-return fines. First: a book returned after its due date is fined 0.50 for each day late. Second: the fine i",
+      "requirements": [
+       {
+        "requirement": "a book returned after its due date is fined 0.50 for each day late",
+        "source": "Description",
+        "state": "met",
+        "note": "The fine is computed as days late multiplied by 0.50, and days late is never negative for an on-time return.",
+        "where": "src/library/fine.service.ts:14"
+       },
+       {
+        "requirement": "the fine is capped at 10.00 per loan, and the capped amount is what the student owes",
+        "source": "Description",
+        "state": "partial",
+        "note": "The 10.00 cap exists in the standalone calculation, but the function that closes the return and stores the fine the student owes recomputes the amount without the cap, so a loan returned late enough owes more than 10.00.",
+        "where": "src/library/fine.service.ts:21"
+       },
+       {
+        "requirement": "a student who owes more than 5.00 in unpaid fines cannot borrow a new book until they pay",
+        "source": "Description",
+        "state": "met",
+        "note": "Unpaid fines are summed from returned loans that are not marked paid, and borrowing is allowed only when that total is 5.00 or less, so a student owing more than 5.00 is blocked.",
+        "where": "src/library/borrow-guard.ts:13"
+       }
+      ],
+      "outOfScope": []
+     }
+    ]
+   }
+  },
+  "statusCode": 200,
+  "type": "Object"
+ }
+}
