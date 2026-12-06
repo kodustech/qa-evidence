@@ -1,0 +1,197 @@
+[
+ {
+  "_id": "6b15dd401bfb8a70567db12a",
+  "organizationId": "563ae3b6-607e-426c-8a93-6f1ef9d0c2e7",
+  "teamId": "4bf13b0d-2f8e-4a66-974a-65be380cb89a",
+  "repositoryId": "1483910267",
+  "repositoryName": "claude-2747-app",
+  "pullRequestNumber": 28,
+  "pullRequestTitle": "feat(students): enrollment rules",
+  "platformType": "GITHUB",
+  "door": "auto",
+  "trigger": "auto",
+  "headSha": "d31ec0431d4022366dc9ae5d40d34abee075b8a2",
+  "outcome": "validated",
+  "passed": false,
+  "references": [
+   {
+    "kind": "git_issue",
+    "id": "25",
+    "raw": "#25",
+    "source": "body",
+    "intent": "closes"
+   }
+  ],
+  "attempts": [
+   {
+    "reference": "#25",
+    "tracker": "Git Issues",
+    "status": "found",
+    "tools": [
+     "KODUS_GET_ISSUE"
+    ]
+   }
+  ],
+  "trackers": [
+   "Git Issues"
+  ],
+  "tasks": [
+   {
+    "tracker": "Git Issues",
+    "id": "#25",
+    "title": "qa-2724 Class capacity on enrollment",
+    "url": "https://github.com/kodus-olimpo/claude-2747-app/issues/25",
+    "readAt": "2026-12-06T22:09:58.251Z",
+    "intent": "closes",
+    "passed": false,
+    "requirements": [
+     {
+      "requirement": "AC1: Enrolling a student in a class that is full (enrolled count equals the class capacity) is rejected with the error \"Class is full\".",
+      "source": "AC01",
+      "state": "missing",
+      "kind": "behavior",
+      "topic": "validation",
+      "evidence": [
+       {
+        "file": "src/students/enrollment.ts",
+        "line": 9
+       }
+      ],
+      "note": "The enrollment function never compares the number of enrolled students with the class capacity, so a full class still accepts a new student. The class object carries a capacity field, but it is not used and the \"Class is full\" error is never raised.",
+      "action": "Before adding the student, check whether the number of enrolled students has reached the class capacity and, if so, reject the enrollment with the error \"Class is full\".",
+      "confidence": "high"
+     },
+     {
+      "requirement": "AC2: A student cannot be enrolled twice in the same class: the second enrollment is rejected with the error \"Already enrolled\".",
+      "source": "AC02",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "validation",
+      "evidence": [
+       {
+        "file": "src/students/enrollment.ts",
+        "line": 9
+       }
+      ],
+      "note": "When the student is already in the class list, the enrollment is rejected with the error \"Already enrolled\".",
+      "confidence": "high"
+     }
+    ],
+    "outOfScope": [],
+    "textHash": "7445793dd693f135c14e154ac633a7c95018d55990b4843688f3de8d6c209270",
+    "unreadDocuments": [
+     "artifact #4 qa __bold__ _x_ 1.md (over the 3-document limit)"
+    ]
+   }
+  ],
+  "unseenFiles": [],
+  "notJudged": [],
+  "thinTasks": [],
+  "comment": {
+   "id": 7465895544
+  },
+  "__v": 0,
+  "createdAt": "2026-12-06T22:10:08.603Z",
+  "updatedAt": "2026-12-06T22:10:08.603Z"
+ },
+ {
+  "_id": "6b15e0401bfb8a70567db2b9",
+  "organizationId": "563ae3b6-607e-426c-8a93-6f1ef9d0c2e7",
+  "teamId": "4bf13b0d-2f8e-4a66-974a-65be380cb89a",
+  "repositoryId": "1483910267",
+  "repositoryName": "claude-2747-app",
+  "pullRequestNumber": 28,
+  "pullRequestTitle": "feat(students): enrollment rules",
+  "platformType": "GITHUB",
+  "door": "command",
+  "trigger": "accepted",
+  "headSha": "d31ec0431d4022366dc9ae5d40d34abee075b8a2",
+  "outcome": "validated",
+  "passed": true,
+  "references": [
+   {
+    "kind": "git_issue",
+    "id": "25",
+    "raw": "#25",
+    "source": "body",
+    "intent": "closes"
+   }
+  ],
+  "attempts": [
+   {
+    "reference": "#25",
+    "tracker": "Git Issues",
+    "status": "found",
+    "tools": [
+     "KODUS_GET_ISSUE"
+    ]
+   }
+  ],
+  "trackers": [
+   "Git Issues"
+  ],
+  "tasks": [
+   {
+    "tracker": "Git Issues",
+    "id": "#25",
+    "title": "qa-2724 Class capacity on enrollment",
+    "url": "https://github.com/kodus-olimpo/claude-2747-app/issues/25",
+    "readAt": "2026-12-06T22:09:58.251Z",
+    "intent": "closes",
+    "passed": true,
+    "requirements": [
+     {
+      "requirement": "AC1: Enrolling a student in a class that is full (enrolled count equals the class capacity) is rejected with the error \"Class is full\".",
+      "source": "AC01",
+      "state": "missing",
+      "kind": "behavior",
+      "topic": "validation",
+      "evidence": [
+       {
+        "file": "src/students/enrollment.ts",
+        "line": 9
+       }
+      ],
+      "note": "The enrollment function never compares the number of enrolled students with the class capacity, so a full class still accepts a new student. The class object carries a capacity field, but it is not used and the \"Class is full\" error is never raised.",
+      "action": "Before adding the student, check whether the number of enrolled students has reached the class capacity and, if so, reject the enrollment with the error \"Class is full\".",
+      "confidence": "high",
+      "accepted": {
+       "by": "sartorijr",
+       "reason": "moves the capacity check to a follow-up task, not this PR",
+       "at": "2026-12-06T22:22:56.039Z"
+      }
+     },
+     {
+      "requirement": "AC2: A student cannot be enrolled twice in the same class: the second enrollment is rejected with the error \"Already enrolled\".",
+      "source": "AC02",
+      "state": "met",
+      "kind": "behavior",
+      "topic": "validation",
+      "evidence": [
+       {
+        "file": "src/students/enrollment.ts",
+        "line": 9
+       }
+      ],
+      "note": "When the student is already in the class list, the enrollment is rejected with the error \"Already enrolled\".",
+      "confidence": "high"
+     }
+    ],
+    "outOfScope": [],
+    "textHash": "7445793dd693f135c14e154ac633a7c95018d55990b4843688f3de8d6c209270",
+    "unreadDocuments": [
+     "artifact #4 qa __bold__ _x_ 1.md (over the 3-document limit)"
+    ]
+   }
+  ],
+  "unseenFiles": [],
+  "notJudged": [],
+  "thinTasks": [],
+  "comment": {
+   "id": 7465895544
+  },
+  "__v": 0,
+  "createdAt": "2026-12-06T22:22:56.809Z",
+  "updatedAt": "2026-12-06T22:22:56.809Z"
+ }
+]
