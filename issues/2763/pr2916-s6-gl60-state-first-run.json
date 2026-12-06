@@ -1,0 +1,95 @@
+{
+ "comments": [
+  {
+   "id": 4409754643,
+   "user": "sartorijr",
+   "created_at": "2026-12-06T20:55:26.408Z",
+   "updated_at": "2026-12-06T20:55:36.004Z",
+   "system": false,
+   "body": "@kody -v business-logic Term average on the report card. First: the term average is the mean of the student's scores in that term, rounded to one decimal. Second: a student passes the term with an average of 6.0 or more. Third: the report card lists each subject's score next to the term average."
+  },
+  {
+   "id": 4409754986,
+   "user": "sartorijr",
+   "created_at": "2026-12-06T20:55:35.313Z",
+   "updated_at": "2026-12-06T20:55:35.313Z",
+   "system": false,
+   "body": "<!-- kody-business-logic -->\n## Kody \u00b7 Business Logic\n\n**Task in the command \u00b7 Term average on the report card. First: the term average is the mean of the student's scores in that term, rounded to on**\nAll requirements met \u00b7 1 to check manually\n<sub>Task read 2026-12-06 20:55 UTC \u00b7 re-checked on request at `b292c24`</sub>\n\n\u2705 2 of 3 met: the term average is the mean of the student's scores in t\u2026, a student passes the term with an average of 6.0 or more\n\n| | Requirement | In this PR |\n|---|---|---|\n| \ud83d\udc40 **CHECK MANUALLY** | the report card lists each subject's score next to the term average <sub>Description</sub> | `src/grades/report-card.service.ts:4` \u00b7 No evidence in this PR diff of anything that builds or renders the report card, so the per-subject scores shown next to the term average are not delivered. \u00b7 _Visual or flow requirement; check it in the preview._ |\n\n<sub>Disagree with a line? Reply here and mention @kody. Fixed it? Comment `@kody -v business-logic` and this comment is updated.</sub>"
+  },
+  {
+   "id": 4409755006,
+   "user": "sartorijr",
+   "created_at": "2026-12-06T20:55:35.629Z",
+   "updated_at": "2026-12-06T20:55:35.629Z",
+   "system": false,
+   "body": "Business logic checked. The result is in the Kody \u00b7 Business Logic comment on this pull request."
+  }
+ ],
+ "runs": [
+  {
+   "id": "6b15cbc71bfb8a70567d918a",
+   "createdAt": "2026-12-06T20:55:35.465Z",
+   "door": "command",
+   "repo": "89319162",
+   "trigger": "command",
+   "previewId": null,
+   "outcome": "validated",
+   "skipReason": null,
+   "passed": true,
+   "headSha": "b292c24",
+   "tasks": [
+    {
+     "id": "Task in the command",
+     "states": [
+      "met",
+      "met",
+      "check_manually"
+     ]
+    }
+   ]
+  }
+ ],
+ "api": {
+  "data": {
+   "result": {
+    "checkedAt": "2026-12-06T20:55:35.465Z",
+    "headSha": "b292c24747a47ac4b2ee73c30238b4aa428957f6",
+    "checks": 1,
+    "status": "met",
+    "tasks": [
+     {
+      "tracker": "the command",
+      "id": "Task in the command",
+      "title": "Term average on the report card. First: the term average is the mean of the student's scores in that term, rounded to on",
+      "requirements": [
+       {
+        "requirement": "the term average is the mean of the student's scores in that term, rounded to one decimal",
+        "source": "Description",
+        "state": "met",
+        "note": "The term average takes the student's grades for the term, averages them and rounds the result to one decimal.",
+        "where": "src/grades/report-card.service.ts:4"
+       },
+       {
+        "requirement": "a student passes the term with an average of 6.0 or more",
+        "source": "Description",
+        "state": "met",
+        "note": "The pass rule compares the term average against 6.0 and returns true when it is equal or higher.",
+        "where": "src/grades/report-card.service.ts:15"
+       },
+       {
+        "requirement": "the report card lists each subject's score next to the term average",
+        "source": "Description",
+        "state": "check_manually",
+        "note": "No evidence in this PR diff of anything that builds or renders the report card, so the per-subject scores shown next to the term average are not delivered.",
+        "where": "src/grades/report-card.service.ts:4"
+       }
+      ],
+      "outOfScope": []
+     }
+    ]
+   }
+  },
+  "statusCode": 200,
+  "type": "Object"
+ }
+}
