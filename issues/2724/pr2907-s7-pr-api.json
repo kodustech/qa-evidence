@@ -1,0 +1,51 @@
+{
+ "data": {
+  "result": {
+   "checkedAt": "2026-12-06T22:14:00.135Z",
+   "headSha": "ea6a630e2cdbfd8280f3b087e0c8ceaa809f9607",
+   "checks": 2,
+   "status": "met",
+   "tasks": [
+    {
+     "tracker": "Git Issues",
+     "id": "#24",
+     "title": "qa-2724 Overdue tuition report",
+     "url": "https://github.com/kodus-olimpo/claude-2747-app/issues/24",
+     "unreadDocuments": [
+      "artifact #4 qa.md (over the 3-document limit)"
+     ],
+     "requirements": [
+      {
+       "requirement": "[artifact #2 rules.md] AC1: `overdueReport(invoices, today)` lists only unpaid invoices whose due date is before today.",
+       "source": "AC01",
+       "state": "met",
+       "note": "The report filters out invoices that have a paid date and keeps only those whose due date is strictly before the reference date.",
+       "where": "src/billing/overdue-report.ts:17"
+      },
+      {
+       "requirement": "[artifact #2 rules.md] AC2: The report rows are sorted by due date, oldest first.",
+       "source": "AC02",
+       "state": "met",
+       "note": "Rows are sorted in ascending due-date order, so the oldest overdue invoice comes first.",
+       "where": "src/billing/overdue-report.ts:18"
+      },
+      {
+       "requirement": "[artifact #3 big.md] AC9: Each report row includes the number of whole days the invoice is overdue (`daysOverdue`).",
+       "source": "AC09",
+       "state": "met",
+       "note": "Every row carries a `daysOverdue` number, rounded down to whole days. The calculation divides elapsed milliseconds by a fixed 24-hour day, which the author notes can be off by one around daylight saving time changes; this is a precision caveat, not a missing field.",
+       "where": "src/billing/overdue-report.ts:23"
+      }
+     ],
+     "outOfScope": []
+    }
+   ],
+   "previous": {
+    "met": 3,
+    "total": 3
+   }
+  }
+ },
+ "statusCode": 200,
+ "type": "Object"
+}
