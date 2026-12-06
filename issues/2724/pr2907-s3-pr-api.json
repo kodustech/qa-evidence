@@ -1,0 +1,40 @@
+{
+ "data": {
+  "result": {
+   "checkedAt": "2026-12-06T22:10:08.603Z",
+   "headSha": "d31ec0431d4022366dc9ae5d40d34abee075b8a2",
+   "checks": 1,
+   "status": "gaps",
+   "tasks": [
+    {
+     "tracker": "Git Issues",
+     "id": "#25",
+     "title": "qa-2724 Class capacity on enrollment",
+     "url": "https://github.com/kodus-olimpo/claude-2747-app/issues/25",
+     "unreadDocuments": [
+      "artifact #4 qa __bold__ _x_ 1.md (over the 3-document limit)"
+     ],
+     "requirements": [
+      {
+       "requirement": "AC1: Enrolling a student in a class that is full (enrolled count equals the class capacity) is rejected with the error \"Class is full\".",
+       "source": "AC01",
+       "state": "missing",
+       "note": "The enrollment function never compares the number of enrolled students with the class capacity, so a full class still accepts a new student. The class object carries a capacity field, but it is not used and the \"Class is full\" error is never raised.",
+       "where": "src/students/enrollment.ts:9"
+      },
+      {
+       "requirement": "AC2: A student cannot be enrolled twice in the same class: the second enrollment is rejected with the error \"Already enrolled\".",
+       "source": "AC02",
+       "state": "met",
+       "note": "When the student is already in the class list, the enrollment is rejected with the error \"Already enrolled\".",
+       "where": "src/students/enrollment.ts:9"
+      }
+     ],
+     "outOfScope": []
+    }
+   ]
+  }
+ },
+ "statusCode": 200,
+ "type": "Object"
+}
