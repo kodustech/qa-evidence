@@ -1,0 +1,94 @@
+{
+ "comments": [
+  {
+   "id": 7464945846,
+   "user": "sartorijr92",
+   "created_at": "2026-12-06T21:06:21Z",
+   "updated_at": "2026-12-06T21:07:53Z",
+   "body": "## Code Review Completed! \ud83d\udd25\n\nThe code review was successfully completed based on your current configurations.\n\n\n\n<details>\n<summary>Kody Guide: Usage and Configuration</summary>\n\n<details>\n<summary>Interacting with Kody</summary>\n\n- **Request a Review:** Ask Kody to review your PR manually by adding a comment with the `@kody start-review` command at the root of your PR.\n\n- **Validate Business Logic:** Ask Kody to validate your code against business rules by adding a comment with the `@kody -v business-logic` command.\n\n- **Provide Feedback:** Help Kody learn and improve by reacting to its comments with a \ud83d\udc4d for helpful suggestions or a \ud83d\udc4e if improvements are needed.\n\n</details>\n\n<details>\n<summary>Current Kody Configuration</summary>\n\n<details>\n<summary>Review Options</summary>\n\nThe following review options are enabled or disabled:\n\n| Options                        | Enabled |\n|-------------------------------|---------|\n| **Bug** | \u2705 |\n| **Performance** | \u2705 |\n| **Security** | \u2705 |\n| **Business Logic** | \u2705 |\n\n</details>\n\n**[Access your configuration settings here.](https://qa.web.kodus.io/settings/code-review/global/general)**\n\n</details>\n</details>\n\n<!-- kody-codereview-completed-1796591273057-k0yi1o9h22 -->\n<!-- kody-codereview -->\n&#8203;"
+  },
+  {
+   "id": 7464951102,
+   "user": "sartorijr92",
+   "created_at": "2026-12-06T21:06:40Z",
+   "updated_at": "2026-12-06T21:06:40Z",
+   "body": "<!-- kody-business-logic -->\n## Kody \u00b7 Business Logic\n\n**[#87 \u00b7 qa-2763 Term honor roll](https://github.com/kodus-olimpo/claude-athena/issues/87)**\n1 missing requirement \u00b7 1 partial\n<sub>Task read 2026-12-06 21:06 UTC \u00b7 at `970f721`</sub>\n\n| | Requirement | In this PR |\n|---|---|---|\n| \u2705 **MET** | AC1: `honorRoll(students, term)` returns only the students whose term average is 9.0 or more. <sub>AC01</sub> | `src/grades/honor-roll.ts:13`, `src/grades/honor-roll.ts:8` \u00b7 The function keeps only the students of the requested term whose average is greater than or equal to 9, using a named constant for the threshold. |\n| \ud83d\udfe1 **PARTIAL** | AC2: the honor roll is sorted by term average, highest first; students with the same average are sorted by name, A to Z. <sub>AC02</sub> | `src/grades/honor-roll.ts:14` \u00b7 The list is sorted by average from highest to lowest, but nothing breaks ties between students with the same average, so their order is left to chance instead of name A to Z. \u00b7 **Do:** When two students have the same average, order them by name A to Z. |\n| \u274c **MISSING** | AC3: the coordinator can export the honor roll as a CSV file with the columns name, class and average. <sub>AC03</sub> | `src/grades/honor-roll.ts:11` \u00b7 No evidence in this PR diff of a CSV export of the honor roll; the diff only adds the function that selects and orders the students. The PR description itself says the export comes in a later PR, which does not satisfy the criterion for this task. \u00b7 **Do:** Add the CSV export of the honor roll with the name, class and average columns available to the coordinator. |\n\n> This PR says it is part of #87: what's missing is listed, but not as something to fix here.\n\n<sub>Disagree with a line? Reply here and mention @kody. Fixed it? Comment `@kody -v business-logic` and this comment is updated.</sub>"
+  },
+  {
+   "id": 4818858398,
+   "user": "sartorijr92",
+   "created_at": "2026-12-06T21:07:49Z",
+   "updated_at": "2026-12-06T21:07:49Z",
+   "in_reply_to": null,
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**Honor roll cutoff uses exact floating-point comparison**\n\nBinary floating-point error makes the strict `>=` against `average` silently drop mathematically eligible students from the honor roll. Compare a scaled, rounded value against `HONOR_ROLL_MIN_AVERAGE` so rounding noise cannot exclude them.\n\n\n\n<details>\n<summary>Prompt for LLM</summary>\n\n````text\nFile src/grades/honor-roll.ts, line 13:\n\nHonor roll cutoff uses exact floating-point comparison\n\nThe 9.0 cutoff is compared with a strict `>=` against a floating-point `average`, so a student whose term average is mathematically exactly 9 (for example `(8.8 + 9.1 + 9.1) / 3`, which evaluates to 8.999999999999998) is dropped from the honor roll. Compare on a rounded/scaled value (e.g. `Math.round(s.average * 100) >= HONOR_ROLL_MIN_AVERAGE * 100`) so binary floating-point error cannot silently exclude eligible students.\n\nSuggested code:\n\n.filter((s) => s.term === term && Math.round(s.average * 100) >= HONOR_ROLL_MIN_AVERAGE * 100)\n````\n\n</details>\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with \ud83d\udc4d or \ud83d\udc4e to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  }
+ ],
+ "runs": [
+  {
+   "id": "6b15ce601bfb8a70567d941d",
+   "createdAt": "2026-12-06T21:06:40.703Z",
+   "door": "auto",
+   "repo": "1468014267",
+   "trigger": "auto",
+   "previewId": null,
+   "outcome": "validated",
+   "skipReason": null,
+   "passed": true,
+   "headSha": "970f721",
+   "tasks": [
+    {
+     "id": "#87",
+     "states": [
+      "met",
+      "partial",
+      "missing"
+     ]
+    }
+   ]
+  }
+ ],
+ "api": {
+  "data": {
+   "result": {
+    "checkedAt": "2026-12-06T21:06:40.703Z",
+    "headSha": "970f72163d0eca42c95b4e2dad575322e589ac80",
+    "checks": 1,
+    "status": "gaps",
+    "tasks": [
+     {
+      "tracker": "Git Issues",
+      "id": "#87",
+      "title": "qa-2763 Term honor roll",
+      "url": "https://github.com/kodus-olimpo/claude-athena/issues/87",
+      "requirements": [
+       {
+        "requirement": "AC1: `honorRoll(students, term)` returns only the students whose term average is 9.0 or more.",
+        "source": "AC1",
+        "state": "met",
+        "note": "The function keeps only the students of the requested term whose average is greater than or equal to 9, using a named constant for the threshold.",
+        "where": "src/grades/honor-roll.ts:13"
+       },
+       {
+        "requirement": "AC2: the honor roll is sorted by term average, highest first; students with the same average are sorted by name, A to Z.",
+        "source": "AC2",
+        "state": "partial",
+        "note": "The list is sorted by average from highest to lowest, but nothing breaks ties between students with the same average, so their order is left to chance instead of name A to Z.",
+        "where": "src/grades/honor-roll.ts:14"
+       },
+       {
+        "requirement": "AC3: the coordinator can export the honor roll as a CSV file with the columns name, class and average.",
+        "source": "AC3",
+        "state": "missing",
+        "note": "No evidence in this PR diff of a CSV export of the honor roll; the diff only adds the function that selects and orders the students. The PR description itself says the export comes in a later PR, which does not satisfy the criterion for this task.",
+        "where": "src/grades/honor-roll.ts:11"
+       }
+      ],
+      "outOfScope": []
+     }
+    ]
+   }
+  },
+  "statusCode": 200,
+  "type": "Object"
+ }
+}
