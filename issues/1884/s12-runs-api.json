@@ -1,0 +1,143 @@
+200
+{
+ "data": [
+  {
+   "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+   "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+   "repositoryId": "1468014677",
+   "repositoryName": "claude-ares",
+   "pullRequestNumber": 23,
+   "pullRequestTitle": "Add front-desk check-in",
+   "platformType": "GITHUB",
+   "door": "auto",
+   "trigger": "auto",
+   "headSha": "515f81019bd0307abd1f99831312cb7f6bedb393",
+   "outcome": "validated",
+   "passed": false,
+   "references": [
+    {
+     "kind": "key",
+     "id": "QA-1884",
+     "raw": "qa-1884",
+     "source": "branch",
+     "intent": "closes"
+    },
+    {
+     "kind": "git_issue",
+     "id": "22",
+     "raw": "#22",
+     "source": "body",
+     "intent": "closes"
+    }
+   ],
+   "attempts": [
+    {
+     "reference": "#22",
+     "tracker": "Git Issues",
+     "status": "found",
+     "tools": [
+      "KODUS_GET_ISSUE"
+     ]
+    }
+   ],
+   "trackers": [
+    "Git Issues"
+   ],
+   "tasks": [
+    {
+     "tracker": "Git Issues",
+     "id": "#22",
+     "title": "Member check-in at the front desk",
+     "url": "https://github.com/kodus-olimpo/claude-ares/issues/22",
+     "readAt": "2026-12-07T01:51:10.724Z",
+     "intent": "closes",
+     "passed": false,
+     "requirements": [
+      {
+       "requirement": "`POST /api/checkins` with a `memberId` records a check-in for that member, stamped with the current UTC time, and returns 201 with the new check-in.",
+       "source": "AC01",
+       "state": "met",
+       "kind": "behavior",
+       "topic": "data_and_persistence",
+       "evidence": [
+        {
+         "file": "src/Ares.Api/CheckIns/CheckInsController.cs",
+         "line": 25
+        },
+        {
+         "file": "src/Ares.Api/CheckIns/CheckInsController.cs",
+         "line": 45
+        },
+        {
+         "file": "src/Ares.Api/CheckIns/CheckInsController.cs",
+         "line": 50
+        },
+        {
+         "file": "src/Ares.Api/CheckIns/CheckIn.cs",
+         "line": 7
+        }
+       ],
+       "note": "The endpoint reads the current UTC time from the injected clock, saves the check-in for the given member with that timestamp, and returns 201 with the created check-in.",
+       "confidence": "high"
+      },
+      {
+       "requirement": "When the member's membership has expired (its `EndsOn` date is before today), the check-in is refused with 403 and nothing is recorded.",
+       "source": "AC02",
+       "state": "met",
+       "kind": "behavior",
+       "topic": "permissions",
+       "evidence": [
+        {
+         "file": "src/Ares.Api/CheckIns/CheckInsController.cs",
+         "line": 36
+        },
+        {
+         "file": "src/Ares.Api/CheckIns/CheckInsController.cs",
+         "line": 38
+        },
+        {
+         "file": "src/Ares.Api/CheckIns/CheckInsController.cs",
+         "line": 47
+        }
+       ],
+       "note": "The latest membership by `EndsOn` is checked against today's date before any check-in is created; an expired membership returns 403 and nothing is saved.",
+       "confidence": "high"
+      },
+      {
+       "requirement": "A second check-in for the same member less than 30 minutes after the previous one is refused with 409, so a double scan at the turnstile does not count twice.",
+       "source": "AC03",
+       "state": "missing",
+       "kind": "behavior",
+       "topic": "validation",
+       "evidence": [
+        {
+         "file": "src/Ares.Api/CheckIns/CheckInsController.cs",
+         "line": 41
+        }
+       ],
+       "note": "No evidence in this PR diff of any check of the member's previous check-in: the endpoint always saves a new check-in, so a double scan counts twice.",
+       "action": "Before saving, look up the member's most recent check-in and, if it happened less than 30 minutes ago, return 409 without recording a new one.",
+       "confidence": "high"
+      }
+     ],
+     "outOfScope": [],
+     "textHash": "d98910b1e1c49791483700be553ce0c336660aa3767e9951372c46a6068a2622"
+    }
+   ],
+   "unseenFiles": [],
+   "notJudged": [],
+   "thinTasks": [],
+   "author": {
+    "kind": "person",
+    "login": "sartorijr92"
+   },
+   "comment": {
+    "id": 7469267135
+   },
+   "createdAt": "2026-12-07T01:51:39.972Z",
+   "id": "6b16112b1bfb8a70567db851"
+  }
+ ],
+ "statusCode": 200,
+ "type": "Array"
+}
