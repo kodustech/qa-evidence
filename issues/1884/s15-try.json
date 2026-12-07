@@ -1,0 +1,46 @@
+{
+ "label": "s15-get_ticket-T1234",
+ "request": {
+  "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+  "task": "T1234",
+  "settings": {
+   "taskSource": "e4d562d5-36b0-4cf1-9473-9be031144f5c",
+   "taskSourceTool": "get_ticket",
+   "taskIdPattern": "T(\\d{4})"
+  },
+  "repositoryId": "89319162"
+ },
+ "http": 201,
+ "seconds": 6.16,
+ "response": {
+  "data": {
+   "status": "found",
+   "task": {
+    "id": "1234",
+    "title": "Gift cards at checkout",
+    "tracker": "QA Tickets 1884",
+    "descriptionLength": 410,
+    "acceptanceCriteria": 3,
+    "criteriaFromSettings": false,
+    "criteriaNotWhereSaid": false,
+    "canJudge": true,
+    "hasAttachments": false,
+    "subtasks": 0
+   }
+  },
+  "statusCode": 201,
+  "type": "Object"
+ },
+ "stub_tool_calls": [
+  {
+   "t": "2026-12-07T01:43:28.164Z",
+   "rpc": "tools/call",
+   "tool": "get_ticket",
+   "args": {
+    "id": "1234",
+    "workspace": "qa"
+   },
+   "mode": "normal"
+  }
+ ]
+}
