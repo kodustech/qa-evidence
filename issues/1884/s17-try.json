@@ -1,0 +1,118 @@
+{
+ "label": "s17-delete_ticket-T1234",
+ "request": {
+  "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+  "task": "T1234",
+  "settings": {
+   "taskSource": "e4d562d5-36b0-4cf1-9473-9be031144f5c",
+   "taskSourceTool": "delete_ticket",
+   "taskIdPattern": "T(\\d{4})"
+  },
+  "repositoryId": "89319162"
+ },
+ "http": 201,
+ "seconds": 2.3,
+ "response": {
+  "data": {
+   "status": "cant_read",
+   "message": "The chosen task source has no tool picked to read a task. Pick one above."
+  },
+  "statusCode": 201,
+  "type": "Object"
+ },
+ "stub_tool_calls": []
+}
+{
+ "label": "s17-create_ticket-T1234",
+ "request": {
+  "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+  "task": "T1234",
+  "settings": {
+   "taskSource": "e4d562d5-36b0-4cf1-9473-9be031144f5c",
+   "taskSourceTool": "create_ticket",
+   "taskIdPattern": "T(\\d{4})"
+  },
+  "repositoryId": "89319162"
+ },
+ "http": 201,
+ "seconds": 2.24,
+ "response": {
+  "data": {
+   "status": "cant_read",
+   "message": "The chosen task source has no tool picked to read a task. Pick one above."
+  },
+  "statusCode": 201,
+  "type": "Object"
+ },
+ "stub_tool_calls": []
+}
+{
+ "label": "s17-complete_task-T1234",
+ "request": {
+  "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+  "task": "T1234",
+  "settings": {
+   "taskSource": "e4d562d5-36b0-4cf1-9473-9be031144f5c",
+   "taskSourceTool": "complete_task",
+   "taskIdPattern": "T(\\d{4})"
+  },
+  "repositoryId": "89319162"
+ },
+ "http": 201,
+ "seconds": 2.23,
+ "response": {
+  "data": {
+   "status": "cant_read",
+   "message": "The chosen task source has no tool picked to read a task. Pick one above."
+  },
+  "statusCode": 201,
+  "type": "Object"
+ },
+ "stub_tool_calls": []
+}
+{
+ "label": "s17-fetch_ticket-T1234",
+ "request": {
+  "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+  "task": "T1234",
+  "settings": {
+   "taskSource": "e4d562d5-36b0-4cf1-9473-9be031144f5c",
+   "taskSourceTool": "fetch_ticket",
+   "taskIdPattern": "T(\\d{4})"
+  },
+  "repositoryId": "89319162"
+ },
+ "http": 201,
+ "seconds": 2.58,
+ "response": {
+  "data": {
+   "status": "found",
+   "task": {
+    "id": "1234",
+    "title": "Gift cards at checkout",
+    "tracker": "QA Tickets 1884",
+    "descriptionLength": 410,
+    "acceptanceCriteria": 3,
+    "criteriaFromSettings": false,
+    "criteriaNotWhereSaid": false,
+    "canJudge": true,
+    "hasAttachments": false,
+    "subtasks": 0
+   }
+  },
+  "statusCode": 201,
+  "type": "Object"
+ },
+ "stub_tool_calls": [
+  {
+   "t": "2026-12-07T01:43:45.158Z",
+   "rpc": "tools/call",
+   "tool": "fetch_ticket",
+   "args": {
+    "id": "1234",
+    "action": "get"
+   },
+   "mode": "normal"
+  }
+ ]
+}
