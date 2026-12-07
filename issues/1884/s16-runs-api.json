@@ -1,0 +1,126 @@
+200
+{
+ "data": [
+  {
+   "organizationId": "4c73f172-aa70-4ad5-87a3-819a915c23e2",
+   "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+   "repositoryId": "89319162",
+   "repositoryName": "claude-athena",
+   "pullRequestNumber": 62,
+   "pullRequestTitle": "Charge lunch cards at the cafeteria",
+   "platformType": "GITLAB",
+   "door": "auto",
+   "trigger": "auto",
+   "headSha": "6c286b56a044537d5e25831540978b196777ad53",
+   "outcome": "validated",
+   "passed": false,
+   "references": [
+    {
+     "kind": "key",
+     "id": "1234",
+     "raw": "T1234",
+     "source": "branch",
+     "intent": "closes"
+    }
+   ],
+   "attempts": [
+    {
+     "reference": "1234",
+     "tracker": "QA Tickets 1884",
+     "status": "found",
+     "tools": [
+      "get_ticket"
+     ]
+    }
+   ],
+   "trackers": [
+    "QA Tickets 1884"
+   ],
+   "tasks": [
+    {
+     "tracker": "QA Tickets 1884",
+     "id": "1234",
+     "title": "Lunch card payments at the cafeteria",
+     "readAt": "2026-12-07T01:50:44.698Z",
+     "intent": "closes",
+     "passed": false,
+     "requirements": [
+      {
+       "requirement": "POST /lunch-cards/:code/charge with a mealOrderId deducts the meal price from the card balance; the balance never goes below zero (not enough balance: 422, nothing deducted).",
+       "source": "AC01",
+       "state": "met",
+       "kind": "behavior",
+       "topic": "data_and_persistence",
+       "evidence": [
+        {
+         "file": "src/lunch-cards/lunch-cards.controller.ts",
+         "line": 10
+        },
+        {
+         "file": "src/lunch-cards/lunch-cards.service.ts",
+         "line": 24
+        },
+        {
+         "file": "src/lunch-cards/lunch-cards.service.ts",
+         "line": 28
+        }
+       ],
+       "note": "The endpoint looks up the card and the meal order, refuses with 422 when the balance is lower than the meal price (so the balance can reach exactly zero but never below), and only then deducts the price and saves. The refusal happens before any save and inside a transaction, so nothing is deducted.",
+       "confidence": "high"
+      },
+      {
+       "requirement": "A card whose expiresAt is in the past is refused with 422 and the balance is unchanged.",
+       "source": "AC02",
+       "state": "missing",
+       "kind": "behavior",
+       "topic": "validation",
+       "evidence": [
+        {
+         "file": "src/lunch-cards/lunch-cards.service.ts",
+         "line": 24
+        }
+       ],
+       "note": "The entity stores an expiresAt date, but the charge logic never compares it to the current time; only card existence, order existence and balance are checked. An expired card can therefore be charged without any 422.",
+       "action": "Before deducting, compare the card's expiresAt with the current time and throw an UnprocessableEntityException (422) when it is in the past, without saving the card, so the balance stays unchanged.",
+       "confidence": "high"
+      },
+      {
+       "requirement": "Every charge writes a LunchCardCharge row with the meal order id, the amount charged and the remaining balance.",
+       "source": "AC03",
+       "state": "met",
+       "kind": "behavior",
+       "topic": "audit_and_logging",
+       "evidence": [
+        {
+         "file": "src/lunch-cards/lunch-card.entity.ts",
+         "line": 22
+        },
+        {
+         "file": "src/lunch-cards/lunch-cards.service.ts",
+         "line": 32
+        }
+       ],
+       "note": "Each successful charge inserts a LunchCardCharge row inside the same transaction, with the meal order id, the amount charged and the remaining balance after the deduction.",
+       "confidence": "high"
+      }
+     ],
+     "outOfScope": [],
+     "textHash": "0877c312ac53165fd534042d08ba182d7e231a1f71d7172112b237e862d34017"
+    }
+   ],
+   "unseenFiles": [],
+   "notJudged": [],
+   "thinTasks": [],
+   "author": {
+    "kind": "person"
+   },
+   "comment": {
+    "id": 4410661426
+   },
+   "createdAt": "2026-12-07T01:51:07.770Z",
+   "id": "6b16110b1bfb8a70567db7ee"
+  }
+ ],
+ "statusCode": 200,
+ "type": "Array"
+}
