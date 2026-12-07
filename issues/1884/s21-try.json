@@ -1,0 +1,154 @@
+{
+ "label": "s21-saved-unsafe-nina/T1234-gift-cards",
+ "request": {
+  "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+  "task": "nina/T1234-gift-cards",
+  "repositoryId": "89319162"
+ },
+ "http": 201,
+ "seconds": 1.35,
+ "response": {
+  "data": {
+   "status": "no_reference",
+   "message": "That is not a task id or link Kody recognizes."
+  },
+  "statusCode": 201,
+  "type": "Object"
+ },
+ "stub_tool_calls": []
+}
+{
+ "label": "s21-saved-unsafe-AB#1234",
+ "request": {
+  "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+  "task": "AB#1234",
+  "repositoryId": "89319162"
+ },
+ "http": 201,
+ "seconds": 1.45,
+ "response": {
+  "data": {
+   "status": "no_tracker",
+   "message": "No task tracker is connected. Connect one in Plugins."
+  },
+  "statusCode": 201,
+  "type": "Object"
+ },
+ "stub_tool_calls": []
+}
+{
+ "label": "s21-onscreen-unsafe-nina/T1234-gift-cards",
+ "request": {
+  "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+  "task": "nina/T1234-gift-cards",
+  "settings": {
+   "taskSource": "e4d562d5-36b0-4cf1-9473-9be031144f5c",
+   "taskSourceTool": "get_ticket",
+   "taskIdPattern": "(a+)+"
+  },
+  "repositoryId": "89319162"
+ },
+ "http": 201,
+ "seconds": 1.34,
+ "response": {
+  "data": {
+   "status": "no_reference",
+   "message": "That is not a task id or link Kody recognizes."
+  },
+  "statusCode": 201,
+  "type": "Object"
+ },
+ "stub_tool_calls": []
+}
+{
+ "label": "s21-onscreen-unsafe-AB#1234",
+ "request": {
+  "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+  "task": "AB#1234",
+  "settings": {
+   "taskSource": "e4d562d5-36b0-4cf1-9473-9be031144f5c",
+   "taskSourceTool": "get_ticket",
+   "taskIdPattern": "(a+)+"
+  },
+  "repositoryId": "89319162"
+ },
+ "http": 201,
+ "seconds": 6.61,
+ "response": {
+  "data": {
+   "status": "found",
+   "task": {
+    "id": "AB#1234",
+    "title": "Gift cards at checkout",
+    "tracker": "QA Tickets 1884",
+    "descriptionLength": 410,
+    "acceptanceCriteria": 3,
+    "criteriaFromSettings": false,
+    "criteriaNotWhereSaid": false,
+    "canJudge": true,
+    "hasAttachments": false,
+    "subtasks": 0
+   }
+  },
+  "statusCode": 201,
+  "type": "Object"
+ },
+ "stub_tool_calls": [
+  {
+   "t": "2026-12-07T01:48:01.991Z",
+   "rpc": "tools/call",
+   "tool": "get_ticket",
+   "args": {
+    "id": "1234",
+    "workspace": "qa"
+   },
+   "mode": "normal"
+  }
+ ]
+}
+{
+ "label": "s21-slow-pattern-25k",
+ "request": {
+  "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+  "task": "AAAAAAAAAAAAAAAA T1234 AB#1234",
+  "settings": {
+   "taskSource": "e4d562d5-36b0-4cf1-9473-9be031144f5c",
+   "taskSourceTool": "get_ticket",
+   "taskIdPattern": "[A-Z]+\\w*-\\d+"
+  },
+  "repositoryId": "89319162"
+ },
+ "http": 201,
+ "seconds": 4.96,
+ "response": {
+  "data": {
+   "status": "found",
+   "task": {
+    "id": "AB#1234",
+    "title": "Gift cards at checkout",
+    "tracker": "QA Tickets 1884",
+    "descriptionLength": 410,
+    "acceptanceCriteria": 3,
+    "criteriaFromSettings": false,
+    "criteriaNotWhereSaid": false,
+    "canJudge": true,
+    "hasAttachments": false,
+    "subtasks": 0
+   }
+  },
+  "statusCode": 201,
+  "type": "Object"
+ },
+ "stub_tool_calls": [
+  {
+   "t": "2026-12-07T01:48:07.967Z",
+   "rpc": "tools/call",
+   "tool": "get_ticket",
+   "args": {
+    "id": "1234",
+    "workspace": "qa"
+   },
+   "mode": "normal"
+  }
+ ]
+}
