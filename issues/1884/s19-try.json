@@ -1,0 +1,94 @@
+{
+ "label": "s19-get_ticket-unchecked",
+ "request": {
+  "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+  "task": "T1234",
+  "settings": {
+   "taskSource": "e4d562d5-36b0-4cf1-9473-9be031144f5c",
+   "taskSourceTool": "get_ticket",
+   "taskIdPattern": "T(\\d{4})"
+  },
+  "repositoryId": "89319162"
+ },
+ "http": 201,
+ "seconds": 7.1,
+ "response": {
+  "data": {
+   "status": "not_found",
+   "message": "1234 doesn't exist in the chosen task source."
+  },
+  "statusCode": 201,
+  "type": "Object"
+ },
+ "stub_tool_calls": []
+}
+{
+ "label": "s19-get_ticket-unchecked-run2",
+ "request": {
+  "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+  "task": "T1234",
+  "settings": {
+   "taskSource": "e4d562d5-36b0-4cf1-9473-9be031144f5c",
+   "taskSourceTool": "get_ticket",
+   "taskIdPattern": "T(\\d{4})"
+  },
+  "repositoryId": "89319162"
+ },
+ "http": 201,
+ "seconds": 7.59,
+ "response": {
+  "data": {
+   "status": "not_found",
+   "message": "1234 doesn't exist in the chosen task source."
+  },
+  "statusCode": 201,
+  "type": "Object"
+ },
+ "stub_tool_calls": []
+}
+{
+ "label": "s19-get_ticket-rechecked",
+ "request": {
+  "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+  "task": "T1234",
+  "settings": {
+   "taskSource": "e4d562d5-36b0-4cf1-9473-9be031144f5c",
+   "taskSourceTool": "get_ticket",
+   "taskIdPattern": "T(\\d{4})"
+  },
+  "repositoryId": "89319162"
+ },
+ "http": 201,
+ "seconds": 5.31,
+ "response": {
+  "data": {
+   "status": "found",
+   "task": {
+    "id": "1234",
+    "title": "Gift cards at checkout",
+    "tracker": "QA Tickets 1884",
+    "descriptionLength": 410,
+    "acceptanceCriteria": 3,
+    "criteriaFromSettings": false,
+    "criteriaNotWhereSaid": false,
+    "canJudge": true,
+    "hasAttachments": false,
+    "subtasks": 0
+   }
+  },
+  "statusCode": 201,
+  "type": "Object"
+ },
+ "stub_tool_calls": [
+  {
+   "t": "2026-12-07T01:44:57.556Z",
+   "rpc": "tools/call",
+   "tool": "get_ticket",
+   "args": {
+    "id": "1234",
+    "workspace": "qa"
+   },
+   "mode": "normal"
+  }
+ ]
+}
