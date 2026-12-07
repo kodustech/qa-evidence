@@ -1,0 +1,131 @@
+{
+ "label": "s18a-nopick-T1234",
+ "request": {
+  "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+  "task": "T1234",
+  "settings": {
+   "taskSource": "e4d562d5-36b0-4cf1-9473-9be031144f5c",
+   "taskIdPattern": "T(\\d{4})"
+  },
+  "repositoryId": "89319162"
+ },
+ "http": 201,
+ "seconds": 2.65,
+ "response": {
+  "data": {
+   "status": "found",
+   "task": {
+    "id": "1234",
+    "title": "Gift cards at checkout",
+    "tracker": "QA Tickets 1884",
+    "descriptionLength": 410,
+    "acceptanceCriteria": 3,
+    "criteriaFromSettings": false,
+    "criteriaNotWhereSaid": false,
+    "canJudge": true,
+    "hasAttachments": false,
+    "subtasks": 0
+   }
+  },
+  "statusCode": 201,
+  "type": "Object"
+ },
+ "stub_tool_calls": [
+  {
+   "t": "2026-12-07T01:43:53.825Z",
+   "rpc": "tools/call",
+   "tool": "ticket_read",
+   "args": {
+    "id": "1234"
+   },
+   "mode": "normal"
+  }
+ ]
+}
+{
+ "label": "s18b-nopick-omitid-T1234",
+ "request": {
+  "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+  "task": "T1234",
+  "settings": {
+   "taskSource": "e4d562d5-36b0-4cf1-9473-9be031144f5c",
+   "taskIdPattern": "T(\\d{4})"
+  },
+  "repositoryId": "89319162"
+ },
+ "http": 201,
+ "seconds": 7.12,
+ "response": {
+  "data": {
+   "status": "found",
+   "task": {
+    "id": "1234",
+    "title": "Gift cards at checkout",
+    "tracker": "QA Tickets 1884",
+    "descriptionLength": 410,
+    "acceptanceCriteria": 3,
+    "criteriaFromSettings": false,
+    "criteriaNotWhereSaid": false,
+    "canJudge": true,
+    "hasAttachments": false,
+    "subtasks": 0
+   }
+  },
+  "statusCode": 201,
+  "type": "Object"
+ },
+ "stub_tool_calls": [
+  {
+   "t": "2026-12-07T01:43:56.568Z",
+   "rpc": "tools/call",
+   "tool": "ticket_read",
+   "args": {
+    "id": "1234"
+   },
+   "mode": "omit-id"
+  },
+  {
+   "t": "2026-12-07T01:43:59.392Z",
+   "rpc": "tools/call",
+   "tool": "get_ticket",
+   "args": {
+    "id": "1234",
+    "workspace": "qa"
+   },
+   "mode": "omit-id"
+  }
+ ]
+}
+{
+ "label": "s18c-nopick-T9999",
+ "request": {
+  "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+  "task": "T9999",
+  "settings": {
+   "taskSource": "e4d562d5-36b0-4cf1-9473-9be031144f5c",
+   "taskIdPattern": "T(\\d{4})"
+  },
+  "repositoryId": "89319162"
+ },
+ "http": 201,
+ "seconds": 2.8,
+ "response": {
+  "data": {
+   "status": "not_found",
+   "message": "9999 doesn't exist in the chosen task source."
+  },
+  "statusCode": 201,
+  "type": "Object"
+ },
+ "stub_tool_calls": [
+  {
+   "t": "2026-12-07T01:44:03.922Z",
+   "rpc": "tools/call",
+   "tool": "ticket_read",
+   "args": {
+    "id": "9999"
+   },
+   "mode": "normal"
+  }
+ ]
+}
