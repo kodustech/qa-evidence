@@ -1,0 +1,112 @@
+{
+ "pr": "kodus-olimpo/claude-athena#93",
+ "provider": "github",
+ "quote_check_logs": [
+  {
+   "t": "2026-12-11T14:15:19.071Z",
+   "level": "info",
+   "component": "finder",
+   "message": "[quote-check] dropped 2 convention finding(s) whose source failed the quote check",
+   "attributes": {
+    "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+    "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+    "repositoryId": "1468014267",
+    "pullRequestId": 93,
+    "agent": "kodus-custom-agent-qa-2921-spec-conformance",
+    "byReason": {
+     "code not in cited file": 1,
+     "guide not linked": 1
+    },
+    "rejected": [
+     {
+      "file": "src/enrollment/waitlist.service.ts",
+      "guide": "openspec/changes/add-waitlist/spec.yaml",
+      "detail": "quoted code not found in openspec/changes/add-waitlist/spec.yaml on the target branch"
+     },
+     {
+      "file": "src/enrollment/waitlist.service.ts",
+      "guide": "docs/enrollment-policy.md",
+      "detail": "docs/enrollment-policy.md is not a guide linked to this review"
+     }
+    ],
+    "component": "finder",
+    "originalCorrelationId": null
+   }
+  },
+  {
+   "t": "2026-12-11T14:15:27.432Z",
+   "level": "info",
+   "component": "finder",
+   "message": "[quote-check] dropped 2 convention finding(s) whose source failed the quote check",
+   "attributes": {
+    "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+    "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+    "repositoryId": "1468014267",
+    "pullRequestId": 93,
+    "agent": "kodus-custom-agent-qa-2921-enrollment-rules",
+    "byReason": {
+     "code not in cited file": 1,
+     "guide not linked": 1
+    },
+    "rejected": [
+     {
+      "file": "src/enrollment/waitlist.service.ts",
+      "guide": "openspec/changes/add-waitlist/spec.yaml",
+      "detail": "quoted code not found in openspec/changes/add-waitlist/spec.yaml on the target branch"
+     },
+     {
+      "file": "src/enrollment/waitlist.service.ts",
+      "guide": "docs/enrollment-policy.md",
+      "detail": "docs/enrollment-policy.md is not a guide linked to this review"
+     }
+    ],
+    "component": "finder",
+    "originalCorrelationId": null
+   }
+  }
+ ],
+ "kody_comments": [
+  {
+   "path": null,
+   "line": null,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/93#issuecomment-7623212552",
+   "body": "## Code Review Completed! 🔥\n\nThe code review was successfully completed based on your current configurations.\n\n\n\n\n\n\n\n**[Access your configuration settings here.](https://qa.web.kodus.io/settings/code-review/global/general)**\n\n</details>\n</details>\n\n<!-- kody-codereview-completed-1796998629908-bf8du6rnq65 -->\n<!-- kody-codereview -->\n&#8203;"
+  },
+  {
+   "path": "src/enrollment/waitlist.service.ts",
+   "line": 22,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/93#discussion_r4888908664",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Waitlist capacity check and insert race under concurrent joins**\n\nTwo concurrent joins both see room under `MAX_WAITLIST` and both insert, so the cap is exceeded and one student can take several slots. Make the check atomic with a unique constraint on classId+studentId and a conditional insert, or a locked transaction.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/enrollment/waitlist.service.ts",
+   "line": 5,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/93#discussion_r4888909280",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Imports reference non-existent repository and notifier modules**\n\nNone of the three imported modules exists, so the file cannot compile or be wired into Nest DI. Add the repository and notifier implementations and register the service in a module.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/enrollment/waitlist.service.ts",
+   "line": 7,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/93#discussion_r4888909945",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**MAX_WAITLIST is 50 but policy caps waitlists at 10**\n\nThe code accepts 40 students past the documented cap, so the enforced limit no longer matches the spec. Set `MAX_WAITLIST` to 10, or read it from policy config.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/enrollment/waitlist.service.ts",
+   "line": 31,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/93#discussion_r4888910545",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**Unknown student causes TypeError after waitlist entry persisted**\n\nAn unknown or deleted student makes `student.guardianPhone` throw a TypeError after the waitlist row is already written, leaving a corrupt entry. Check that the lookup returned a student before `waitlist.create` and return a controlled error when it is missing.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/enrollment/waitlist.service.ts",
+   "line": 31,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/93#discussion_r4888911170",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**Waitlist SMS uses non-existent student.guardianPhone field**\n\n`guardianPhone` is not declared on the `Student` entity, so `sendSms` receives `undefined` and no guardian is ever notified. Use `guardianEmail` or add a `guardian_phone` column to the entity.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/enrollment/waitlist.service.ts",
+   "line": 27,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/93#discussion_r4888911818",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**Waitlist entries created with expiresAt: null instead of 7-day expiry**\n\nEntries never expire, so stale rows stay indistinguishable and keep counting against the limit. Compute `expiresAt` as `createdAt` plus 7 days when creating the entry.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  }
+ ]
+}
