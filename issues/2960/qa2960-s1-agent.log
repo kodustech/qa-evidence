@@ -1,0 +1,48 @@
+## control: Remote uses
+2026-12-11T14:20:56.298Z warn E2BSandboxService | [SANDBOX] Remote uses sha256 objects; checking out again in that format | {'organizationId': 'unknown'}
+2026-12-11T14:20:59.462Z warn E2BSandboxService | [SANDBOX] Remote uses sha256 objects; checking out again in that format | {'organizationId': 'unknown'}
+2 rows
+## errors (all components, window)
+2026-12-11T14:24:02.023Z error GithubService | Error instantiating instanceOctokit | {'organizationId': '45174470-6d30-4566-8d37-ff0555472717'}
+2026-12-11T14:24:02.024Z error CodeBaseConfigService | Error getting code review config parameters | {'organizationId': '45174470-6d30-4566-8d37-ff0555472717'}
+2026-12-11T14:24:05.000Z error GithubService approvePullRequest | Error to approve pull request #8 | {'organizationId': '458e859c-1514-496d-b39b-f1a8f677e2de'}
+2026-12-11T14:24:05.001Z error CheckIfPRCanBeApprovedCronProvider | Error in shouldApprovePR | {'organizationId': '458e859c-1514-496d-b39b-f1a8f677e2de'}
+2026-12-11T14:24:05.562Z error GithubService approvePullRequest | Error to approve pull request #8 | {'organizationId': '74539e8e-37c5-4759-a8e6-8a2bb90d7b3a'}
+2026-12-11T14:24:08.448Z error GithubService approvePullRequest | Error to approve pull request #11 | {'organizationId': '74539e8e-37c5-4759-a8e6-8a2bb90d7b3a'}
+6 rows
+## PR#1 / review pipeline lines
+2026-12-11T14:20:53.341Z info ForgejoPullRequestHandler | Processing Forgejo 'pull_request' event for PR #1 (https://codeberg.org/sartorijr/claude-athena-sha256/pulls/1) | {'organizationId': 'unknown'}
+2026-12-11T14:20:53.947Z info ForgejoService | Fetched 1 files with 1 patches for PR#1 | {'organizationId': 'unknown'}
+2026-12-11T14:20:54.184Z info PullRequestsService | Starting pull request data aggregation for PR#1 | {'organizationId': 'unknown'}
+2026-12-11T14:20:54.841Z info RunCodeReviewAutomationUseCase | RunCodeReviewAutomationUseCase PR#1 | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:20:55.648Z info ValidateNewCommitsStage | Processing 1 new commits for PR#1 (1 total) | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:20:55.873Z info ForgejoService | Fetched 1 files with 1 patches for PR#1 | {'organizationId': 'unknown'}
+2026-12-11T14:20:56.319Z info FetchChangedFilesStage | Found 1 files to analyze for PR#1 (1 total, 0 ignored) | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:20:56.972Z info CommentManagerService | Created initial comment for PR#1 | {'organizationId': 'unknown'}
+2026-12-11T14:20:57.048Z info CreateSandboxStage | Acquiring sandbox lease for PR#1 | {'organizationId': 'unknown'}
+2026-12-11T14:20:57.060Z info E2BSandboxService | [DEBUG] Creating E2B sandbox for PR#1 branch=qa2960-sha256 | {'organizationId': 'unknown'}
+2026-12-11T14:21:03.058Z info CreateSandboxStage | Sandbox lease acquired for PR#1 (type=e2b, baseBranch=main) | {'organizationId': 'unknown'}
+2026-12-11T14:21:24.134Z info build-orchestrator-input | Threaded 1 commit(s) into the orchestrator input for PR#1 | {'organizationId': 'unknown'}
+2026-12-11T14:21:24.136Z info ReviewOrchestratorService | [AGENT] Dispatching 1 agents in parallel for PR#1: generalist | {'organizationId': 'unknown'}
+2026-12-11T14:21:24.149Z info AgentTools | [AGENT-TOOLS] registered=grep,readFile,listDir,findFile,checkTypes,getCallers,searchDocs gitHubToken=[REDACTED] | {'organizationId': 'unknown'}
+2026-12-11T14:21:24.559Z info AgentTools | [AGENT-TOOLS] registered=grep,readFile,listDir,findFile,checkTypes,getCallers,searchDocs gitHubToken=[REDACTED] | {'organizationId': 'unknown'}
+2026-12-11T14:22:19.618Z info ReviewOrchestratorService | [AGENT] Orchestrator completed for PR#1: 1 suggestions, 0 failures, 0 incomplete in 55482ms | {'organizationId': 'unknown'}
+2026-12-11T14:22:28.179Z info AgentReviewStage | [ENRICH] PR#1: enriched 1, failed 0, skipped 0 | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:22:30.085Z info CreatePrLevelCommentsStage | No PR-level suggestions to process for PR#1 | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:22:30.136Z info CreateFileCommentsStage | Starting file comments creation for PR#1 | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:22:30.665Z info CommentManagerService | Create Line Comments PR#1 | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:22:30.673Z info ForgejoService | Creating review comment for PR#1 | {'organizationId': 'unknown'}
+2026-12-11T14:22:31.420Z info ForgejoService | Created review comment for PR#1 | {'organizationId': 'unknown'}
+2026-12-11T14:22:31.453Z info PullRequestsService | handleExistingPullRequest bulk-applied changes for PR#1 | {'organizationId': 'unknown'}
+2026-12-11T14:22:31.462Z info CreateFileCommentsStage | Successfully processed file comments for PR#1 | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:22:31.483Z warn AggregateResultsStage | No valid suggestions to aggregate for PR#1 | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:22:31.505Z info UpdateCommentsAndGenerateSummaryStage | Generating summary for PR#1 | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:22:31.787Z info CommentManagerService | GenerateSummaryPR: Start PR#1. After get PR data | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:22:40.189Z info CommentManagerService | GenerateSummaryPR: End PR#1. After concatenate | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:22:41.071Z info CommentManagerService | Updated summary for PR#1 | {'organizationId': 'unknown'}
+2026-12-11T14:22:41.402Z info CommentManagerService | Updated overall comment for PR#1 | {'organizationId': 'unknown'}
+2026-12-11T14:22:41.444Z info RequestChangesOrApproveStage | Finished processing PR#1 | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:22:42.436Z info AutomationCodeReviewService | Successfully handled pull request for PR#1 | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:22:45.756Z info ForgejoService | Fetched 1 files with 1 patches for PR#1 | {'organizationId': 'unknown'}
+2026-12-11T14:22:49.642Z info SuggestionService | Implementation check for PR#1: 1 decided, 0 raised, 0 unmeasured | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+34 rows
