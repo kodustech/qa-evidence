@@ -1,0 +1,74 @@
+{
+ "pr": "sartorijr/claude-ares#4",
+ "provider": "gitlab",
+ "quote_check_logs": [
+  {
+   "t": "2026-12-11T14:01:13.112Z",
+   "level": "info",
+   "component": "finder",
+   "message": "[quote-check] passed 1 convention finding(s) quoting a spec read in this run",
+   "attributes": {
+    "organizationId": "4c73f172-aa70-4ad5-87a3-819a915c23e2",
+    "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+    "repositoryId": "89319184",
+    "pullRequestId": 4,
+    "agent": "kodus-custom-agent-qa-2921-spec-conformance",
+    "patterns": [
+     "openspec/changes/**"
+    ],
+    "specs": [
+     {
+      "file": "src/Ares.Domain/Memberships/FreezeService.cs",
+      "spec": "openspec/changes/add-membership-freeze/specs/memberships/spec.md"
+     }
+    ],
+    "component": "finder",
+    "originalCorrelationId": null
+   }
+  }
+ ],
+ "kody_comments": [
+  {
+   "path": null,
+   "line": null,
+   "url": "https://gitlab.com/sartorijr/claude-ares/-/merge_requests/4#note_4459478169",
+   "created": "2026-12-11T14:00:03.209Z",
+   "body": "## Code Review Completed! 🔥\n\nThe code review was successfully completed based on your current configurations.\n\n\n\n\n\n\n\n**[Access your configuration settings here.](https://qa.web.kodus.io/settings/code-review/global/general)**\n\n</details>\n</details>\n\n<!-- kody-codereview-completed-1796997797172-v7e0opt9d4 -->\n<!-- kody-codereview -->\n&#8203;"
+  },
+  {
+   "path": "src/Ares.Domain/Memberships/FreezeService.cs",
+   "line": 25,
+   "url": "https://gitlab.com/sartorijr/claude-ares/-/merge_requests/4#note_4459504703",
+   "created": "2026-12-11T14:03:07.427Z",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Freeze overwrites an active freeze instead of rejecting it**\n\nGuard the current state before saving.\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/Ares.Domain/Memberships/FreezeService.cs",
+   "line": 7,
+   "url": "https://gitlab.com/sartorijr/claude-ares/-/merge_requests/4#note_4459504790",
+   "created": "2026-12-11T14:03:08.164Z",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![qa-2921-spec-conformance](https://img.shields.io/badge/qa--2921--spec--conformance-7c3aed) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Freeze limit of 180 days exceeds the spec's 90-day maximum**\n\nThe spec caps a freeze at 90 days, but `MaxFreezeDays` of 180 lets a request like 120 days through and keeps the membership frozen twice as long as allowed. Set the constant to 90 so the range check rejects anything longer.\n\n**Rule** (`openspec/changes/add-membership-freeze/specs/memberships/spec.md`):\n> A membership freeze SHALL last at most 90 days; a longer request SHALL be refused.\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/Ares.Domain/Memberships/FreezeService.cs",
+   "line": 25,
+   "url": "https://gitlab.com/sartorijr/claude-ares/-/merge_requests/4#note_4459504875",
+   "created": "2026-12-11T14:03:08.865Z",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**NullReferenceException when freezing a non-existent membership**\n\nDereferencing the result of `_memberships.Get(membershipId)` without a null check throws a NullReferenceException for an unknown or deleted membership id instead of a domain not-found error. Validate the lookup result or use a throwing `GetRequired` before assigning `FrozenFrom`.\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/Ares.Domain/Memberships/FreezeService.cs",
+   "line": 26,
+   "url": "https://gitlab.com/sartorijr/claude-ares/-/merge_requests/4#note_4459505025",
+   "created": "2026-12-11T14:03:09.829Z",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**_clock.Today read twice; midnight rollover adds an extra freeze day**\n\nReading `_clock.Today` twice lets a midnight rollover compute `FrozenUntil` from a different day than `FrozenFrom`, silently extending the freeze by a day. Capture the date once in a local and use it for both assignments.\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": null,
+   "line": null,
+   "url": "https://gitlab.com/sartorijr/claude-ares/-/merge_requests/4#note_4459505979",
+   "created": "2026-12-11T14:03:16.798Z",
+   "body": "changed the description"
+  }
+ ]
+}
