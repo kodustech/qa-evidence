@@ -1,0 +1,27 @@
+# S2(a): live use of the delayed-message plugin in the code QA runs (f4bf869, the backend live on QA since the 2026-12-11 10:49/10:57 UTC restarts; HEAD d6eb1fe27 has no change under apps/api, apps/worker, apps/webhooks, apps/runtime, libs vs f4bf869)
+
+$ git grep -nE "x-delayed-message|'x-delay'|\.delayed'" f4bf869 -- apps libs
+f4bf869:apps/runtime/src/worker/consumer/runtime-run-retry.integration.spec.ts:113:        expect(new RegExp(policy.write).test('workflow.exchange.delayed')).toBe(
+f4bf869:apps/runtime/src/worker/consumer/runtime-run-retry.integration.spec.ts:251:            await channel.assertExchange('workflow.exchange.delayed', 'topic', {
+f4bf869:apps/runtime/src/worker/consumer/runtime-run-retry.integration.spec.ts:287:                    'workflow.exchange.delayed',
+f4bf869:apps/runtime/src/worker/consumer/runtime-run-retry.integration.spec.ts:514:                    'workflow.exchange.delayed',
+f4bf869:apps/runtime/src/worker/consumer/runtime-run-retry.integration.spec.ts:518:                    'workflow.exchange.delayed',
+f4bf869:apps/runtime/src/worker/consumer/runtime-run-retry.spec.ts:166:        expect(properties.headers).not.toHaveProperty('x-delay');
+f4bf869:apps/runtime/src/worker/consumer/runtime-run-retry.ts:121:        delete headers['x-delay'];
+f4bf869:libs/core/infrastructure/queue/config/rabbitmq-topology.config.ts:6: * No `x-delayed-message` exchange is declared: declaring one fails on a broker
+f4bf869:libs/core/infrastructure/queue/rabbitmq-dlq.initializer.spec.ts:144:            expect(ch.assertExchange).not.toHaveBeenCalledWith('workflow.exchange.runtime_retry', 'x-delayed-message', expect.anything());
+f4bf869:libs/core/infrastructure/queue/rabbitmq-error.handler.spec.ts:295:            ).not.toHaveProperty('x-delay');
+f4bf869:libs/core/infrastructure/queue/rabbitmq-error.handler.spec.ts:320:                'x-delay': 20_000,
+f4bf869:libs/core/infrastructure/queue/rabbitmq-error.handler.spec.ts:323:            msg.fields.exchange = 'workflow.exchange.delayed';
+f4bf869:libs/core/infrastructure/queue/rabbitmq-error.handler.spec.ts:416:            const msg = makeMessage({ 'x-retry-count': 1, 'x-delay': 4000 });
+f4bf869:libs/core/infrastructure/queue/rabbitmq-error.handler.spec.ts:417:            msg.fields.exchange = 'workflow.exchange.delayed';
+f4bf869:libs/core/infrastructure/queue/rabbitmq-error.handler.spec.ts:424:            expect(headers).not.toHaveProperty('x-delay');
+f4bf869:libs/core/infrastructure/queue/rabbitmq-error.handler.ts:194:        delete headers['x-delay'];
+f4bf869:libs/core/infrastructure/queue/rabbitmq-error.handler.ts:297:        delete headers['x-delay'];
+f4bf869:libs/core/infrastructure/queue/rabbitmq-error.handler.ts:395:        if (exchange.endsWith('.delayed')) {
+f4bf869:libs/core/infrastructure/queue/rabbitmq-error.handler.ts:396:            return exchange.slice(0, -'.delayed'.length);
+
+Non-spec hits only: the two 'delete headers["x-delay"]' (rabbitmq-error.handler.ts:194,297 and runtime-run-retry.ts:121), getBaseExchange stripping '.delayed' (rabbitmq-error.handler.ts:395-396) and a doc comment (rabbitmq-topology.config.ts:6). No assertExchange of type x-delayed-message and no publish with an x-delay header.
+
+$ git grep -n 'x-delayed\|delayed_message\|delayed-message' f4bf869 -- docker scripts
+f4bf869:docker/rabbitMQ/Dockerfile:14:# No delayed-message plugin: it is unmaintained and cannot run on RabbitMQ
