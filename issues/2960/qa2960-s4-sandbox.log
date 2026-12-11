@@ -1,0 +1,21 @@
+2026-12-11T14:29:04.714Z info CreateSandboxStage | Acquiring sandbox lease for PR#1 | {'organizationId': 'unknown'}
+2026-12-11T14:29:04.717Z info SandboxLeaseManager | SandboxLeaseManager: acquire prKey="d1be5448-1918-44e7-8a52-363ad1ec07ed:3020234:1" consumer="review" | {'organizationId': 'unknown'}
+2026-12-11T14:29:04.726Z info SandboxLeaseManager | SandboxLeaseManager: creator path — creating sandbox prKey="d1be5448-1918-44e7-8a52-363ad1ec07ed:3020234:1" consumer="review" | {'organizationId': 'unknown'}
+2026-12-11T14:29:04.726Z info E2BSandboxService | [DEBUG] Creating E2B sandbox for PR#1 branch=qa2960-sha256 | {'organizationId': 'unknown'}
+2026-12-11T14:29:04.931Z info E2BSandboxService | [DEBUG] E2B sandbox created (template=true, id=ibak22m27b9m0ysixjeyg) | {'organizationId': 'unknown'}
+2026-12-11T14:29:04.934Z info E2BSandboxService | [DEBUG] No E2B_PROXY_HOST configured, skipping proxy setup | {'organizationId': 'unknown'}
+2026-12-11T14:29:04.934Z info E2BSandboxService | [egress] route=fixed_ip (rollout_off) | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:29:05.844Z info E2BSandboxService | [DEBUG] Git clone starting: refspec=refs/pull/1/head localRef=pr-head cloneUrl=https://codeberg.org/sartorijr/claude-athena-sha256.git | {'organizationId': 'unknown'}
+2026-12-11T14:29:07.201Z warn E2BSandboxService | [SANDBOX] Remote uses sha256 objects; checking out again in that format | {'organizationId': 'unknown'}
+2026-12-11T14:29:08.737Z info E2BSandboxService | [DEBUG] Git clone finished: exitCode=0 stdout=58chars stderr=620chars | {'organizationId': 'unknown'}
+2026-12-11T14:29:08.991Z info E2BSandboxService | [DEBUG] Repo contents after clone (first 500 chars): total 25 drwxr-xr-x 4 user user 4096 Dec 11 14:29 . drwxr-xr-x 3 user user 4096 Dec 11 14:29 .. drwxr-xr-x 8 user user 4096 Dec 11 14:29 .git -rw-r--r-- 1 user user  873 Dec 11 14:29 AGENTS.md -rw-r--r-- 1 u | {'organizationId': 'unknown'}
+2026-12-11T14:29:08.992Z info E2BSandboxService | [DEBUG] Fetching base branch: main | {'organizationId': 'unknown'}
+2026-12-11T14:29:10.801Z info E2BSandboxService | [DEBUG] Base branch fetched successfully: origin/main | {'organizationId': 'unknown'}
+2026-12-11T14:29:10.893Z info SandboxLeaseManager | SandboxLeaseManager: sandbox READY prKey="d1be5448-1918-44e7-8a52-363ad1ec07ed:3020234:1" consumer="review" leaseId="01d55b6e-7124-414d-a96a-aa194c0eff40" | {'organizationId': 'unknown'}
+2026-12-11T14:29:10.894Z info CreateSandboxStage | Sandbox lease acquired for PR#1 (type=e2b, baseBranch=main) | {'organizationId': 'unknown'}
+2026-12-11T14:30:26.822Z warn E2BSandboxService | [SANDBOX-READ] Empty result for .gitmodules: exitCode=1 stderr=cat: /home/user/repo/.gitmodules: No such file or directory  cmd=f='/home/user/repo/.gitmodules'; r=$(realpath '/home/user/repo') || exit 1; if [ "$r" != '/home/user/repo' ]; then echo "Not a real  | {'organizationId': 'unknown'}
+2026-12-11T14:30:39.621Z info SandboxLeaseManager | SandboxLeaseManager: released leaseId="01d55b6e-7124-414d-a96a-aa194c0eff40" prKey="d1be5448-1918-44e7-8a52-363ad1ec07ed:3020234:1" leaseCount=0 | {'organizationId': 'unknown'}
+2026-12-11T14:30:39.628Z info SandboxLeaseManager | SandboxLeaseManager: scheduled idle-kill at 2026-12-11T14:31:09.609Z for sandboxId="ibak22m27b9m0ysixjeyg" | {'organizationId': 'unknown'}
+18 rows
+['success', '2026-12-11 14:20:54.860264', '[{"kind": "BAD_FIX_DOWNGRADED", "detail": "1 suggestion(s) were published without their code suggestion because the proposed fix was empty, identical to the existing code, or truncated", "reason": "unusable_fix", "agentName": "agent-review", "modelName": "openai_compatible:opencode_go/deepseek-v4.1-flash", "contextWindowTokens": 0}]']
+['success', '2026-12-11 14:29:02.653656', '<none>']
