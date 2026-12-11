@@ -1,0 +1,13 @@
+# S11: real self-hosted doctor brokerCheck(amqpBrokerProbe) (apps/api/src/doctor/checks/broker.checks.ts, default RETRY_PROBE_WAIT_MS 8000) on RabbitMQ 4.3.8 + khepri_db (kodus-rabbitmq:sha-0185974), after the app setup; review queues declared with WORKFLOW_JOB_QUEUE_ARGUMENTS and one consumer each
+2026-12-11T13:43:45.208Z S11 doctor broker check took 1033 ms; results=[{"check":"worker.consumers","status":"ok","title":"A worker is taking Git events and code reviews."},{"check":"broker.retry_delivery","status":"ok","title":"A test retry came back: retries are delivered."}]
+2026-12-11T13:43:46.739Z S11 kodus.retry.wait.1000 messages before=0 after=0
+note: the 1 message left in the decoy (bound # on workflow.exchange) is the doctor probe's own copy (rk kodus.doctor.probe.<uuid>, exchange kodus.retry.return): the probe publishes to workflow.exchange, so a catch-all binding there also receives it. Expected; not a leak.
+Tests:       1 passed, 1 total
+Time:        2.732 s
+
+## control: same check on a vhost where the app never ran its setup
+2026-12-11T13:43:56.472Z S11 control (vhost without app setup)
+  worker.consumers fail - No worker has ever connected for Git events (new PRs, pushes).
+  worker.consumers fail - No worker has ever connected for code reviews.
+  broker.retry_path fail - The message queue cannot schedule retries.
+Tests:       1 passed, 1 total
