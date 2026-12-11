@@ -1,0 +1,46 @@
+# Local harness: suggestion-title.ts, strip-review-scaffolding.ts, prefer-specific-keep.ts (+ suggestion-body-shape.ts) copied unchanged from kodus-ai main d6eb1fe27 (contains the #2181 merge) with git show; only import paths rewritten, isAnalyzerSuggestion stubbed with the real ANALYZER_SOURCE ('kodus-analyzer'). Run: node 25 (type stripping) run.ts
+## S9 titles (MAX_TITLE_CHARS=100)
+PASS #174 title (146 chars): cut moves before the open span, even backticks, <=100
+   -> "`Array.prototype.forEach` does not await its async callback, so `bulkReassign` returns…"
+PASS title opening with a 108-char span: span closed then ellipsis
+   -> "`await Promise.all(students.map((student) => repo.moveToClass(student.id, targetClassId, {`…"
+PASS pt-BR title 154 chars with accents: <=100, even backticks
+   -> "O método `notificarResponsável` usa o campo `parentEmail`, que não existe na entidade `Student`…"
+PASS short title untouched (trailing period dropped)
+   -> "Short title with `code`"
+PASS empty summary -> first sentence of body
+   -> "The retry fires with zero delay on the first failure"
+
+## S9 stripReviewScaffolding (case 5)
+PASS #381 shape: every part capitalized, no labels
+   -> "The comparator sorts ascending. Surfaces the least urgent tickets at the top. Return `b - a` so the most urgent come first."
+PASS !56 shape: "the retry" -> "The retry"; inline-code lead kept
+   -> "`delayMs * attempt` is 0 on the first retry. The retry fires with zero delay and hammers the mail server. Use `delayMs * (attempt + 1)`."
+PASS single-letter identifiers x/n kept lowercase; accented lead capitalized
+   -> "x is never reset between students. É usado como contador global. n should be local."
+PASS no labels -> untouched
+   -> "Plain prose without labels. it stays as is."
+
+## S10 preferSpecificKeep / isSameSpot (case 3a)
+PASS #174 shape keep 14-32 / dup 22-31 both high with fix -> keep becomes 22-31
+   -> [{"keep":1,"duplicates":[0]}]
+PASS dup rated lower -> no swap
+   -> [{"keep":0,"duplicates":[1]}]
+PASS keep has fix, dup has none -> no swap
+   -> [{"keep":0,"duplicates":[1]}]
+PASS analyzer keep stays survivor
+   -> [{"keep":0,"duplicates":[1]}]
+PASS dup index also listed in unique -> not moved
+   -> [{"keep":0,"duplicates":[1]}]
+PASS two nested dups -> narrowest promoted
+   -> [{"keep":2,"duplicates":[0,1]}]
+PASS dup in other file -> no swap
+   -> [{"keep":0,"duplicates":[1]}]
+PASS isSameSpot(14-32, 22-31) true
+   -> true
+PASS isSameSpot other file false
+   -> false
+PASS isSameSpot overlapping-not-nested false
+   -> false
+
+0 failing checks
