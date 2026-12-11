@@ -1,0 +1,123 @@
+{
+ "pr": "kodus-olimpo/claude-athena#91",
+ "provider": "github",
+ "quote_check_logs": [
+  {
+   "t": "2026-12-11T14:07:13.521Z",
+   "level": "info",
+   "component": "finder",
+   "message": "[quote-check] passed 1 convention finding(s) quoting a spec read in this run",
+   "attributes": {
+    "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+    "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+    "repositoryId": "1468014267",
+    "pullRequestId": 91,
+    "agent": "kodus-custom-agent-qa-2921-spec-conformance",
+    "patterns": [
+     "openspec/changes/**"
+    ],
+    "specs": [
+     {
+      "file": "src/enrollment/enrollment.controller.ts",
+      "spec": "openspec/changes/add-enrollment-cap/specs/enrollment/spec.md"
+     }
+    ],
+    "component": "finder",
+    "originalCorrelationId": null
+   }
+  },
+  {
+   "t": "2026-12-11T14:08:15.210Z",
+   "level": "info",
+   "component": "finder",
+   "message": "[quote-check] dropped 1 convention finding(s) whose source failed the quote check",
+   "attributes": {
+    "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+    "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+    "repositoryId": "1468014267",
+    "pullRequestId": 91,
+    "agent": "kodus-custom-agent-qa-2921-enrollment-rules",
+    "byReason": {
+     "guide not linked": 1
+    },
+    "rejected": [
+     {
+      "file": "src/enrollment/enrollment.controller.ts",
+      "guide": "openspec/changes/add-enrollment-cap/proposal.md",
+      "detail": "openspec/changes/add-enrollment-cap/proposal.md is not a guide linked to this review"
+     }
+    ],
+    "component": "finder",
+    "originalCorrelationId": null
+   }
+  }
+ ],
+ "kody_comments": [
+  {
+   "path": null,
+   "line": null,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/91#issuecomment-7622804421",
+   "body": "## Code Review Completed! 🔥\n\nThe code review was successfully completed based on your current configurations.\n\n\n\n\n\n\n\n**[Access your configuration settings here.](https://qa.web.kodus.io/settings/code-review/global/general)**\n\n</details>\n</details>\n\n<!-- kody-codereview-completed-1796997861031-zg9n5k7x72j -->\n<!-- kody-codereview -->\n&#8203;"
+  },
+  {
+   "path": null,
+   "line": null,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/91#issuecomment-7622978906",
+   "body": "## Code Review Completed! 🔥\n\nThe code review was successfully completed based on your current configurations.\n\n\n\n\n\n\n\n**[Access your configuration settings here.](https://qa.web.kodus.io/settings/code-review/global/general)**\n\n</details>\n</details>\n\n<!-- kody-codereview-completed-1796998189269-w33m70mj8zo -->\n<!-- kody-codereview -->\n&#8203;"
+  },
+  {
+   "path": "src/enrollment/enrollment.service.ts",
+   "line": 33,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/91#discussion_r4888751711",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Enrollment capacity check and insert are not atomic, allowing overbooking**\n\nTwo concurrent `enroll` calls can both pass the check and insert, leaving the class overbooked, which is the defect this PR targets. Do the count and insert in one transaction with a lock on the class row, such as `SELECT ... FOR UPDATE` or a conditional insert.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/enrollment/enrollment.service.ts",
+   "line": 26,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/91#discussion_r4888752362",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![qa-2921-spec-conformance](https://img.shields.io/badge/qa--2921--spec--conformance-7c3aed) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Refusal returns HTTP 400 instead of the required 409**\n\nClients and tests built against the `Add-enrollment-cap` capacity requirement expect 409 and read a 400 as a validation error. Throw with `HttpStatus.CONFLICT` instead.\n\n**Rule** (`openspec/changes/add-enrollment-cap/specs/enrollment/spec.md`):\n> An enrollment SHALL be refused with HTTP 409 and the field `availableSeats` when the class is full.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/enrollment/enrollment.service.ts",
+   "line": 40,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/91#discussion_r4888752965",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**Enrollment SMS uses nonexistent Student.guardianPhone field**\n\nThe SMS always goes to `undefined`, so the guardian is never notified. Read the phone from a field `Student` actually has, or add the missing column to src/students/student.entity.ts.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/enrollment/enrollment.service.ts",
+   "line": 40,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/91#discussion_r4888753652",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**Enrollment persisted before student lookup and SMS notification**\n\nBecause the row is already committed, a null `findById` result or a rejected `sendSms` makes the caller see a failure and retry, creating a duplicate enrollment. Catch and log notification errors so they don't fail the committed enrollment.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/enrollment/enrollment.service.ts",
+   "line": 24,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/91#discussion_r4888754250",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**Unguarded class lookup causes TypeError on unknown classId**\n\nAn unknown or deleted classId makes `cls.capacity` throw a TypeError and surface as a 500. Check the `findById` result first and throw a 404 when it is null.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/enrollment/enrollment.service.ts",
+   "line": 34,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/91#discussion_r4888754852",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![qa-2921-spec-conformance](https://img.shields.io/badge/qa--2921--spec--conformance-7c3aed) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**Service uses console.log instead of the injected Logger**\n\nThe success trace has no request id, so it can't be correlated with the request as the standards require. Replace the `console.log` with `this.logger.log`, as the refusal branch already does.\n\n**Rule** (`docs/coding-standards.md`):\n> Services must not call console.log; they log through the injected Logger so every line carries the request id.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/enrollment/enrollment.controller.ts",
+   "line": 22,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/91#discussion_r4888824593",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**Missing studentId validation causes 500 instead of 400**\n\nA missing `studentId` reaches `enrollmentService.enroll` as `undefined`, violating NOT NULL and surfacing as an opaque 500 instead of a 400. Validate `studentId` with a DTO and `ValidationPipe` so malformed requests are rejected before enrollment.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/enrollment/enrollment.controller.ts",
+   "line": 21,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/91#discussion_r4888825130",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![qa-2921-spec-conformance](https://img.shields.io/badge/qa--2921--spec--conformance-7c3aed) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**Closed-class refusal is not logged with the class id**\n\nThe spec requires every refused enrollment to be logged with the class id, but this path throws before the service runs and nothing records it. Inject `Logger` and warn the `classId` before throwing.\n\n**Rule** (`openspec/changes/add-enrollment-cap/specs/enrollment/spec.md`):\n> Every refused enrollment SHALL be logged with the class id.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/enrollment/enrollment.controller.ts",
+   "line": 22,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/91#discussion_r4888825815",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![qa-2921-enrollment-rules](https://img.shields.io/badge/qa--2921--enrollment--rules-0891b2) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**Enrollment response omits the remaining seats the proposal requires**\n\nThe proposal promises the front office the remaining seats, yet this handler returns only the enrollment, so no capacity or count reaches it. Return `capacity` and seats remaining from `cls.capacity` minus the active count.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  }
+ ]
+}
