@@ -1,0 +1,109 @@
+# S9 L1 broker facts: ghcr.io/kodustech/kodus-rabbitmq:sha-0185974 (docker/rabbitMQ at 0185974 == HEAD d6eb1fe27), run with init-definitions.sh, fresh named volume, disk_free_limit 500MB (local disk), captured 2026-12-11
+
+$ rabbitmqctl version
+4.3.8
+
+$ rabbitmq-plugins list -e
+Listing plugins with pattern ".*" ...
+ Configured: E = explicitly enabled; e = implicitly enabled
+ | Status: * = running on rabbit@qa2654l1
+ |/
+[E*] rabbitmq_management       4.3.8
+[e*] rabbitmq_management_agent 4.3.8
+[E*] rabbitmq_prometheus       4.3.8
+[e*] rabbitmq_web_dispatch     4.3.8
+
+$ rabbitmqctl list_feature_flags name state | grep -iE "khepri|delayed"
+khepri_db	enabled
+
+$ rabbitmqctl list_vhosts
+Listing vhosts ...
+name
+kodus-ast
+/
+kodus-ai
+
+$ rabbitmqctl environment | grep consumer_timeout|max_channels|disk_free|vm_memory
+      {channel_max,2048},
+      {consumer_timeout,7200000},
+      {consumer_timeout_response,notify_consumer},
+      {disk_free_limit,{mem_relative,1.2}},
+      {vm_memory_high_watermark,0.4},
+
+$ ls plugins dir | grep -i delayed
+(no delayed-message plugin file)
+
+$ rabbitmq-diagnostics metadata_store_status (raft leader = Khepri store)
+Status of metadata store on node rabbit@qa2654l1 ...
+lqwqwqwqwqwqwqwqwqwqk
+x Node Name       x Raft State x Membership x Last Log Index x Last Written x Last Applied x Commit Index x Snapshot Index x Term x Machine Version x
+tqnqnqnqnqnqnqnqnqnqu
+x rabbit@qa2654l1 x leader     x voter      x 78             x 78           x 78           x 78           x -1             x 1    x 3               x
+mqvqvqvqvqvqvqvqvqvqj
+
+$ boot log lines (Starting RabbitMQ / khepri / delayed / metadata store)
+2026-12-11 13:38:41.096212+00:00 [notice] <0.533.0> RabbitMQ metadata store: candidate -> leader in term: 1 machine version: 3, last applied 0
+2026-12-11 13:38:41.096644+00:00 [info] <0.209.0>  Starting RabbitMQ 4.3.8 on Erlang 27.3.4.20 [jit]
+2026-12-11 13:38:41.190141+00:00 [notice] <0.536.0> Feature flags: attempt to enable `khepri_db`...
+2026-12-11 13:38:41.209803+00:00 [notice] <0.536.0> Feature flags: `khepri_db` enabled
+2026-12-11 13:38:41.363466+00:00 [notice] <0.209.0> Found the following metadata store members: [{rabbitmq_metadata,
+
+## Environment note (not a code finding)
+The first run on a named volume raised the expected "Free disk space alarm": the image's rabbitmq.conf sets disk_free_limit.relative = 1.20 (1.2 x RAM) and the local Docker VM disk had 52 MB free. The broker was restarted with /var/lib/rabbitmq on a 600 MB tmpfs and `rabbitmqctl set_disk_free_limit 50MB` at runtime; after that `rabbitmq-diagnostics alarms` reported no alarms. Facts above (version, khepri_db enabled, no delayed plugin, vhosts, consumer_timeout 7200000) were identical on both boots.
+
+## PR integration spec libs/core/infrastructure/queue/rabbitmq-retry-topology.integration.spec.ts (TEST_RABBITMQ_URI -> this broker, vhost kodus-ai)
+Tests:       4 passed, 4 total
+Time:        5.738 s
+
+## rabbitmqctl -p kodus-ai list_queues name type messages consumers (after spec)
+Timeout: 60.0 seconds ...
+Listing queues for vhost kodus-ai ...
+name	type	messages	consumers
+kodus.retry.wait.5000	quorum	0	0
+kodus.retry.wait.120000	quorum	0	0
+kodus.retry.wait.1000	quorum	0	0
+kodus.retry.wait.1200000	quorum	0	0
+kodus.retry.wait.60000	quorum	0	0
+kodus.retry.wait.30000	quorum	0	0
+kodus.retry.wait.1800000	quorum	0	0
+kodus.retry.wait.900000	quorum	0	0
+it.retry.workflow.events.1796996479921.0.09093212517530191	quorum	0	0
+it.retry.workflow.exchange.1796996479918.0.6419814506295204	quorum	0	0
+kodus.retry.wait.300000	quorum	0	0
+it.retry.orchestrator.exchange.1796996483319.0.0682799041164952	quorum	0	0
+kodus.retry.wait.2000	quorum	0	0
+kodus.retry.wait.20000	quorum	0	0
+it.retry.workflow.exchange.1796996484569.0.407897073477408	quorum	0	0
+kodus.retry.wait.600000	quorum	1	0
+it.retry.orchestrator.exchange.1796996483301.0.4262364396184456	quorum	0	0
+kodus.retry.wait.2700000	quorum	0	0
+kodus.retry.wait.10000	quorum	0	0
+kodus.retry.wait.3600000	quorum	0	0
+(purged kodus.retry.wait.600000: the spec's rate-limit test parks one copy for 10 min; removed so it cannot reach the S8 decoy bound to workflow.exchange #)
+
+## rabbitmqctl -p kodus-ai list_exchanges name type (after S8/S11)
+Listing exchanges for vhost kodus-ai ...
+name	type
+	direct
+kodus.retry	headers
+kodus.retry.return	headers
+notification.exchange	topic
+orchestrator.exchange	direct
+orchestrator.exchange.dlx	topic
+workflow.events	topic
+workflow.events.dlx	topic
+workflow.exchange	topic
+workflow.exchange.dlx	topic
+
+## bindings from kodus.retry.return and on workflow.events
+	workflow.events.stage.completed	queue	workflow.events.stage.completed	[]
+	workflow.events.ast	queue	workflow.events.ast	[]
+	it.retry.workflow.events.1796996479921.0.09093212517530191	queue	it.retry.workflow.events.1796996479921.0.09093212517530191	[]
+	workflow.events.dlq	queue	workflow.events.dlq	[]
+workflow.events	it.retry.workflow.events.1796996479921.0.09093212517530191	queue	workflow.jobs.created.CODE_REVIEW	[]
+workflow.events	workflow.events.stage.completed	queue	stage.completed.*	[]
+kodus.retry.return	workflow.exchange	exchange		[{"kodus-retry-target","workflow.exchange"},{"x-match","all"}]
+workflow.events.dlx	workflow.events.dlq	queue	#	[]
+workflow.events	workflow.events.ast	queue	ast.task.completed	[]
+kodus.retry.return	workflow.events	exchange		[{"kodus-retry-target","workflow.events"},{"x-match","all"}]
+kodus.retry.return	orchestrator.exchange	exchange		[{"kodus-retry-target","orchestrator.exchange"},{"x-match","all"}]
