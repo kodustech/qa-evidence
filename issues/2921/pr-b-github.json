@@ -1,0 +1,62 @@
+{
+ "pr": "kodus-olimpo/claude-athena#92",
+ "provider": "github",
+ "quote_check_logs": [
+  {
+   "t": "2026-12-11T14:07:24.110Z",
+   "level": "info",
+   "component": "finder",
+   "message": "[quote-check] passed 1 convention finding(s) quoting a spec read in this run",
+   "attributes": {
+    "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+    "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+    "repositoryId": "1468014267",
+    "pullRequestId": 92,
+    "agent": "kodus-custom-agent-qa-2921-spec-conformance",
+    "patterns": [
+     "openspec/changes/**"
+    ],
+    "specs": [
+     {
+      "file": "src/grades/export.ts",
+      "spec": "openspec/changes/add-grade-export/specs/grades/spec.md"
+     }
+    ],
+    "component": "finder",
+    "originalCorrelationId": null
+   }
+  }
+ ],
+ "kody_comments": [
+  {
+   "path": null,
+   "line": null,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/92#issuecomment-7622981543",
+   "body": "## Code Review Completed! 🔥\n\nThe code review was successfully completed based on your current configurations.\n\n\n\n\n\n\n\n**[Access your configuration settings here.](https://qa.web.kodus.io/settings/code-review/global/general)**\n\n</details>\n</details>\n\n<!-- kody-codereview-completed-1796998169505-0mvswxysue5o -->\n<!-- kody-codereview -->\n&#8203;"
+  },
+  {
+   "path": "src/grades/export.ts",
+   "line": 2,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/92#discussion_r4888817541",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**export.ts imports non-existent grade.entity and grade.repository modules**\n\nThe imports reference modules that do not exist anywhere in the tree, so the file cannot compile. Add the `Grade` entity and `GradeRepository` with a `findByClass` method, or import them from their actual location.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/grades/export.ts",
+   "line": 12,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/92#discussion_r4888818229",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![qa-2921-spec-conformance](https://img.shields.io/badge/qa--2921--spec--conformance-7c3aed) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Grade export does not exclude students with `withdrawn` enrollment status**\n\nStudents with `withdrawn` enrollment still reach the CSV sent to the district office, violating the spec. Filter rows by enrollment status before pushing them, or query only non-withdrawn enrollments.\n\n**Rule** (`openspec/changes/add-grade-export/specs/grades/spec.md`):\n> The grade export SHALL leave out every student whose enrollment status is `withdrawn`.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/grades/export.ts",
+   "line": 11,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/92#discussion_r4888818819",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**CSV export does not escape commas, quotes, or newlines**\n\nCommas, quotes, and newlines in `studentId` or `courseId` shift columns or split records, so rows no longer match the header. Reuse the existing `csvEscape` from `src/app/index.ts` on every string field.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/grades/export.ts",
+   "line": 11,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/92#discussion_r4888819451",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Security](https://img.shields.io/badge/Security-D50000) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**CSV export allows formula injection from grade fields**\n\nA `studentId` or `courseId` starting with `=`, `+`, `-`, or `@` is evaluated as a formula when the file opens in Excel or Sheets, enabling formula injection. Prefix-guard or strip cells whose first character is in that set before emitting them.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  }
+ ]
+}
