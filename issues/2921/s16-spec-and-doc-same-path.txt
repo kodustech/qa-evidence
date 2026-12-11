@@ -1,0 +1,97 @@
+commit a6c56483ebaf2ef8f4b7106227dcf81d4559d504
+save 201 {'data': True, 'statusCode': 201, 'type': 'Boolean'}
+('352dc858-008d-4d57-b190-f86699dece89', '{"repo": {"customAgents": ["qa-2921-guard-agent"], "knowledge": [{"kind": "spec", "path": "openspec/changes/**", "linkedTo": [{"agentId": "qa-2921-guard-agent"}]}, {"kind": "spec", "path": "openspec/changes/add-grade-export/specs/grades/spec.md", "linkedTo": [{"agentId": "qa-2921-guard-agent"}]}, {"kind": "doc", "path": "openspec/changes/add-grade-export/specs/grades/spec.md", "linkedTo": [{"agentId": "qa-2921-guard-agent"}]}]}, "global": {"customAgents": [], "knowledge": null}}')
+resolve 201
+{
+ "data": {
+  "repository": {
+   "id": "1468014677",
+   "name": "claude-ares",
+   "branch": "main"
+  },
+  "agentIssues": [],
+  "astGrep": {
+   "ruleCount": 0,
+   "ruleIds": [],
+   "errors": []
+  },
+  "knowledge": {
+   "status": "ok",
+   "items": [
+    {
+     "path": "openspec/changes/**",
+     "kind": "spec",
+     "found": true,
+     "issues": [],
+     "documents": 2,
+     "linkedTo": [
+      {
+       "agentId": "qa-2921-guard-agent"
+      }
+     ],
+     "kodyRuleSource": false,
+     "branch": "main"
+    },
+    {
+     "path": "openspec/changes/add-grade-export/specs/grades/spec.md",
+     "kind": "spec",
+     "found": true,
+     "issues": [],
+     "documents": 1,
+     "linkedTo": [
+      {
+       "agentId": "qa-2921-guard-agent"
+      }
+     ],
+     "kodyRuleSource": false,
+     "branch": "main"
+    },
+    {
+     "path": "openspec/changes/add-grade-export/specs/grades/spec.md",
+     "kind": "doc",
+     "found": true,
+     "issues": [],
+     "tokens": 65,
+     "linkedTo": [
+      {
+       "agentId": "qa-2921-guard-agent"
+      }
+     ],
+     "kodyRuleSource": false,
+     "branch": "main"
+    }
+   ],
+   "budgets": [
+    {
+     "target": "agent:qa-2921-guard-agent",
+     "skills": 0,
+     "docs": 1,
+     "docTokens": 65,
+     "over": []
+    }
+   ],
+   "linkedRepositories": []
+  },
+  "mcp": {
+   "status": "ok",
+   "integrations": [
+    {
+     "integrationId": "kodus-issues-default",
+     "name": "Git Issues",
+     "tools": [
+      {
+       "name": "KODUS_LIST_ISSUES",
+       "description": "List issues from the repository's issue tracker (GitHub, GitLab, Bitbucket, or Forgejo) using the team's code-management integration."
+      },
+      {
+       "name": "KODUS_GET_ISSUE",
+       "description": "Get a single issue by number from the repository's issue tracker using the team's code-management integration."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "statusCode": 201,
+ "type": "Object"
+}
