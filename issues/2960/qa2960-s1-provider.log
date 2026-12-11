@@ -1,0 +1,29 @@
+repo object_format_name: sha256
+PR #1 head sha: 902321d748bed84fd10d106b96d96ecf79fbfe2c406f86ef37011da936532114 len 64
+Kody inline comment src/report-cards/report-card.service.ts line 45 :
+ ![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)
+
+
+**honorRoll threshold HONOR_ROLL_AVERAGE compares 90 against a 0-10 average**
+
+Since `SubjectAverage.average` tops out at 10, `HONOR_ROLL_AVERAGE` of 90 never matches, so no student is ever flagged for honor roll. Express the threshold on the same 0-10 scale, matching `PASSING_AVERAGE`, or scale the average by 10 before comparing.
+<details>
+<summary>Prompt for LLM</summary>
+
+````text
+File src/report-cards/report-card.service.ts, lines 42-45:
+
+honorRoll threshold HONOR_ROLL_AVERAGE compares 90 against a 0-10 average
+
+`HONOR_ROLL_AVERAGE = 90` is compared against `SubjectAverage.average`, but that average is on a 0-10 scale (grade-calculator.ts:12-13, computed as `(score / maxScore) * 10`, and `hasPassed` uses `PASSING_AVERAGE = 6`). Since the maximum possible average is 10, `s.average >= 90` is never true, so `honorRoll` always evaluates to `false` and no student is ever flagged. `HONOR_ROLL_AVERAGE` must be expressed on the same 0-10 scale as the average it is compared to — immediately below `PASSING_AVERAGE`'s scale, or by comparing `s.average * 10 >= 90`.
+````
+
+</details>
+
+
+<sub>Talk to Kody by mentioning @kody</sub>
+
+<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>
+<!-- kody-codereview -->&#8203;
+&#8203;
+automation_execution: [['success', '2026-12-11 14:20:54.860264', '[{"kind": "BAD_FIX_DOWNGRADED", "detail": "1 suggestion(s) were published without their code suggestion because the proposed fix was empty, identical to the existing code, or truncated", "reason": "unusable_fix", "agentName": "agent-review", "modelName": "openai_compatible:opencode_go/deepseek-v4.1-flash", "contextWindowTokens": 0}]']]
