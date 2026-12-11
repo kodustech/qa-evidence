@@ -1,0 +1,54 @@
+## sandbox components, window 2026-12-11T14:33:15Z..2026-12-11T14:36:22Z
+2026-12-11T14:33:34.222Z info CreateSandboxStage | Acquiring sandbox lease for PR#32 | {'organizationId': 'unknown'}
+2026-12-11T14:33:34.237Z info E2BSandboxService | [DEBUG] Creating E2B sandbox for PR#32 branch=qa2960-sha1 | {'organizationId': 'unknown'}
+2026-12-11T14:33:34.445Z info E2BSandboxService | [DEBUG] E2B sandbox created (template=true, id=islwh3dr52k4nt8kb3d7m) | {'organizationId': 'unknown'}
+2026-12-11T14:33:34.449Z info E2BSandboxService | [egress] route=fixed_ip (rollout_off) | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:33:34.449Z info E2BSandboxService | [DEBUG] No E2B_PROXY_HOST configured, skipping proxy setup | {'organizationId': 'unknown'}
+2026-12-11T14:33:35.283Z info E2BSandboxService | [DEBUG] Git clone starting: refspec=refs/pull/32/head localRef=pr-head cloneUrl=https://codeberg.org/kodus/claude-athena.git | {'organizationId': 'unknown'}
+2026-12-11T14:33:36.940Z info E2BSandboxService | [DEBUG] Git clone finished: exitCode=0 stdout=58chars stderr=610chars | {'organizationId': 'unknown'}
+2026-12-11T14:33:37.036Z info E2BSandboxService | [DEBUG] Repo contents after clone (first 500 chars): total 21 drwxr-xr-x 8 user user 4096 Dec 11 14:33 . drwxr-xr-x 3 user user 4096 Dec 11 14:33 .. drwxr-xr-x 8 user user 4096 Dec 11 14:33 .git -rw-r--r-- 1 user user  791 Dec 11 14:33 AGENTS.md -rw-r--r-- 1 u | {'organizationId': 'unknown'}
+2026-12-11T14:33:37.036Z info E2BSandboxService | [DEBUG] Fetching base branch: main | {'organizationId': 'unknown'}
+2026-12-11T14:33:38.551Z info E2BSandboxService | [DEBUG] Base branch fetched successfully: origin/main | {'organizationId': 'unknown'}
+2026-12-11T14:33:38.644Z info CreateSandboxStage | Sandbox lease acquired for PR#32 (type=e2b, baseBranch=main) | {'organizationId': 'unknown'}
+11 rows
+## Remote uses lines in window (any)
+0 rows
+## PR#32 pipeline / fidelity
+2026-12-11T14:33:31.442Z info ForgejoService | Fetched 1 files with 1 patches for PR#32 | {'organizationId': 'unknown'}
+2026-12-11T14:33:31.728Z info PullRequestsService | Starting pull request data aggregation for PR#32 | {'organizationId': 'unknown'}
+2026-12-11T14:33:32.040Z info RunCodeReviewAutomationUseCase | RunCodeReviewAutomationUseCase PR#32 | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:33:32.931Z info ValidateNewCommitsStage | Processing 1 new commits for PR#32 (1 total) | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:33:33.157Z info ForgejoService | Fetched 1 files with 1 patches for PR#32 | {'organizationId': 'unknown'}
+2026-12-11T14:33:33.524Z info FetchChangedFilesStage | Found 1 files to analyze for PR#32 (1 total, 0 ignored) | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:33:34.174Z info CommentManagerService | Created initial comment for PR#32 | {'organizationId': 'unknown'}
+2026-12-11T14:33:34.222Z info CreateSandboxStage | Acquiring sandbox lease for PR#32 | {'organizationId': 'unknown'}
+2026-12-11T14:33:34.237Z info E2BSandboxService | [DEBUG] Creating E2B sandbox for PR#32 branch=qa2960-sha1 | {'organizationId': 'unknown'}
+2026-12-11T14:33:38.644Z info CreateSandboxStage | Sandbox lease acquired for PR#32 (type=e2b, baseBranch=main) | {'organizationId': 'unknown'}
+2026-12-11T14:33:55.535Z info build-orchestrator-input | Threaded 1 commit(s) into the orchestrator input for PR#32 | {'organizationId': 'unknown'}
+2026-12-11T14:33:55.535Z info ReviewOrchestratorService | [AGENT] Dispatching 1 agents in parallel for PR#32: generalist | {'organizationId': 'unknown'}
+2026-12-11T14:35:17.979Z info ReviewOrchestratorService | [AGENT] Orchestrator completed for PR#32: 1 suggestions, 0 failures, 0 incomplete in 82443ms | {'organizationId': 'unknown'}
+2026-12-11T14:35:40.468Z info AgentReviewStage | [ENRICH] PR#32: enriched 1, failed 0, skipped 0 | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:35:42.805Z info CreatePrLevelCommentsStage | No PR-level suggestions to process for PR#32 | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:35:42.844Z info CreateFileCommentsStage | Starting file comments creation for PR#32 | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:35:43.418Z info CommentManagerService | Create Line Comments PR#32 | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:35:43.424Z info ForgejoService | Creating review comment for PR#32 | {'organizationId': 'unknown'}
+2026-12-11T14:35:44.037Z info ForgejoService | Created review comment for PR#32 | {'organizationId': 'unknown'}
+2026-12-11T14:35:44.064Z info PullRequestsService | handleExistingPullRequest bulk-applied changes for PR#32 | {'organizationId': 'unknown'}
+2026-12-11T14:35:44.072Z info CreateFileCommentsStage | Successfully processed file comments for PR#32 | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:35:44.096Z warn AggregateResultsStage | No valid suggestions to aggregate for PR#32 | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:35:44.116Z info UpdateCommentsAndGenerateSummaryStage | Generating summary for PR#32 | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:35:44.334Z info CommentManagerService | GenerateSummaryPR: Start PR#32. After get PR data | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:35:48.065Z info CommentManagerService | GenerateSummaryPR: End PR#32. After concatenate | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:35:48.563Z info CommentManagerService | Updated summary for PR#32 | {'organizationId': 'unknown'}
+2026-12-11T14:35:48.849Z info CommentManagerService | Updated overall comment for PR#32 | {'organizationId': 'unknown'}
+2026-12-11T14:35:48.893Z info RequestChangesOrApproveStage | Finished processing PR#32 | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:35:49.870Z info AutomationCodeReviewService | Successfully handled pull request for PR#32 | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:35:51.131Z info ForgejoService | Fetched 1 files with 1 patches for PR#32 | {'organizationId': 'unknown'}
+2026-12-11T14:35:53.605Z info SuggestionService | Implementation check for PR#32: 1 decided, 0 raised, 0 unmeasured | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+31 rows
+## execution row
+[['success', '2026-12-11 14:33:32.053052', '<none>']]
+repo object_format_name: sha1
+PR #32 head 08b340e380361fda39f9bc614e06fe766c6d3549 40
+comment sartorijr None None | ## Code Review Completed! 🔥  The code review was successfully completed based on your current configurations.    <details> <summary>Kody Guide: Usage and Config
+comment sartorijr qa2960/tuition-late-fee.ts 19 | ![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://i
