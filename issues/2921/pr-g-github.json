@@ -1,0 +1,56 @@
+{
+ "pr": "kodus-olimpo/claude-athena#94",
+ "provider": "github",
+ "quote_check_logs": [
+  {
+   "t": "2026-12-11T14:15:21.768Z",
+   "level": "info",
+   "component": "finder",
+   "message": "[quote-check] passed 1 convention finding(s) quoting a spec read in this run",
+   "attributes": {
+    "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+    "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+    "repositoryId": "1468014267",
+    "pullRequestId": 94,
+    "agent": "kodus-custom-agent-qa-2921-spec-conformance",
+    "patterns": [
+     "openspec/changes/**"
+    ],
+    "specs": [
+     {
+      "file": "src/grades/report-card.ts",
+      "spec": "openspec/changes/add-report-card/specs/report-card/spec.md"
+     }
+    ],
+    "component": "finder",
+    "originalCorrelationId": null
+   }
+  }
+ ],
+ "kody_comments": [
+  {
+   "path": null,
+   "line": null,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/94#issuecomment-7623218792",
+   "body": "## Code Review Completed! 🔥\n\nThe code review was successfully completed based on your current configurations.\n\n\n\n\n\n\n\n**[Access your configuration settings here.](https://qa.web.kodus.io/settings/code-review/global/general)**\n\n</details>\n</details>\n\n<!-- kody-codereview-completed-1796998694243-0bgmportiuvh -->\n<!-- kody-codereview -->\n&#8203;"
+  },
+  {
+   "path": "src/grades/report-card.ts",
+   "line": 13,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/94#discussion_r4888923262",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![qa-2921-spec-conformance](https://img.shields.io/badge/qa--2921--spec--conformance-7c3aed) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Failing threshold 4.0 contradicts the spec's below 5.0 rule**\n\nGrades between 4.0 and 4.99 are labeled `PASSING`, contradicting the spec's below-5.0 failing rule and misreporting those students. Compare against `5.0` instead.\n\n**Rule** (`openspec/changes/add-report-card/specs/report-card/spec.md`):\n> The report card SHALL mark every grade below 5.0 as failing, with the label `FAILING`.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/grades/report-card.ts",
+   "line": 1,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/94#discussion_r4888923934",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Import references non-existent './grade.entity' module**\n\nThe `./grade.entity` import cannot resolve because no such file exists in `src/grades`. Add the missing entity or correct the import.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/grades/report-card.ts",
+   "line": 15,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/94#discussion_r4888924557",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**Report card emits one line per grade row instead of per course**\n\nThe `grades` table holds several rows per student per course, so emitting one line per `grades.map` entry duplicates courses and misreports the card. Group and average the rows per course before building each line.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  }
+ ]
+}
