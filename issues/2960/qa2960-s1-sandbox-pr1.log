@@ -1,0 +1,27 @@
+2026-12-11T14:20:53.410Z info E2BSandboxService | [DEBUG] Creating E2B sandbox for PR#? branch=main | {'organizationId': 'unknown'}
+2026-12-11T14:20:53.697Z info E2BSandboxService | [DEBUG] E2B sandbox created (template=true, id=in5yqzd4rhrtinnvo8k3p) | {'organizationId': 'unknown'}
+2026-12-11T14:20:53.701Z info E2BSandboxService | [egress] route=fixed_ip (rollout_off) | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:20:53.702Z info E2BSandboxService | [DEBUG] No E2B_PROXY_HOST configured, skipping proxy setup | {'organizationId': 'unknown'}
+2026-12-11T14:20:54.805Z info E2BSandboxService | [DEBUG] Git clone starting: refspec=refs/heads/main localRef=cli-head cloneUrl=https://codeberg.org/sartorijr/claude-athena-sha256.git | {'organizationId': 'unknown'}
+2026-12-11T14:20:56.298Z warn E2BSandboxService | [SANDBOX] Remote uses sha256 objects; checking out again in that format | {'organizationId': 'unknown'}
+2026-12-11T14:20:57.048Z info CreateSandboxStage | Acquiring sandbox lease for PR#1 | {'organizationId': 'unknown'}
+2026-12-11T14:20:57.049Z info SandboxLeaseManager | SandboxLeaseManager: acquire prKey="d1be5448-1918-44e7-8a52-363ad1ec07ed:3020234:1" consumer="review" | {'organizationId': 'unknown'}
+2026-12-11T14:20:57.060Z info E2BSandboxService | [DEBUG] Creating E2B sandbox for PR#1 branch=qa2960-sha256 | {'organizationId': 'unknown'}
+2026-12-11T14:20:57.060Z info SandboxLeaseManager | SandboxLeaseManager: creator path — creating sandbox prKey="d1be5448-1918-44e7-8a52-363ad1ec07ed:3020234:1" consumer="review" | {'organizationId': 'unknown'}
+2026-12-11T14:20:57.256Z info E2BSandboxService | [egress] route=fixed_ip (rollout_off) | {'organizationId': 'd1be5448-1918-44e7-8a52-363ad1ec07ed'}
+2026-12-11T14:20:57.256Z info E2BSandboxService | [DEBUG] E2B sandbox created (template=true, id=ilaor8qbclmp0ehqc4qzk) | {'organizationId': 'unknown'}
+2026-12-11T14:20:57.257Z info E2BSandboxService | [DEBUG] No E2B_PROXY_HOST configured, skipping proxy setup | {'organizationId': 'unknown'}
+2026-12-11T14:20:57.793Z info E2BSandboxService | [DEBUG] Git clone finished: exitCode=0 stdout=58chars stderr=616chars | {'organizationId': 'unknown'}
+2026-12-11T14:20:57.882Z info E2BSandboxService | [DEBUG] Repo contents after clone (first 500 chars): total 25 drwxr-xr-x 4 user user 4096 Dec 11 14:20 . drwxr-xr-x 3 user user 4096 Dec 11 14:20 .. drwxr-xr-x 8 user user 4096 Dec 11 14:20 .git -rw-r--r-- 1 user user  873 Dec 11 14:20 AGENTS.md -rw-r--r-- 1 u | {'organizationId': 'unknown'}
+2026-12-11T14:20:58.074Z info E2BSandboxService | [DEBUG] Git clone starting: refspec=refs/pull/1/head localRef=pr-head cloneUrl=https://codeberg.org/sartorijr/claude-athena-sha256.git | {'organizationId': 'unknown'}
+2026-12-11T14:20:59.462Z warn E2BSandboxService | [SANDBOX] Remote uses sha256 objects; checking out again in that format | {'organizationId': 'unknown'}
+2026-12-11T14:21:00.951Z info E2BSandboxService | [DEBUG] Git clone finished: exitCode=0 stdout=58chars stderr=620chars | {'organizationId': 'unknown'}
+2026-12-11T14:21:01.048Z info E2BSandboxService | [DEBUG] Fetching base branch: main | {'organizationId': 'unknown'}
+2026-12-11T14:21:01.048Z info E2BSandboxService | [DEBUG] Repo contents after clone (first 500 chars): total 25 drwxr-xr-x 4 user user 4096 Dec 11 14:21 . drwxr-xr-x 3 user user 4096 Dec 11 14:20 .. drwxr-xr-x 8 user user 4096 Dec 11 14:21 .git -rw-r--r-- 1 user user  873 Dec 11 14:21 AGENTS.md -rw-r--r-- 1 u | {'organizationId': 'unknown'}
+2026-12-11T14:21:02.790Z info E2BSandboxService | [DEBUG] Base branch fetched successfully: origin/main | {'organizationId': 'unknown'}
+2026-12-11T14:21:03.057Z info SandboxLeaseManager | SandboxLeaseManager: sandbox READY prKey="d1be5448-1918-44e7-8a52-363ad1ec07ed:3020234:1" consumer="review" leaseId="68025cc1-10e9-431a-852f-216f76e1e85b" | {'organizationId': 'unknown'}
+2026-12-11T14:21:03.058Z info CreateSandboxStage | Sandbox lease acquired for PR#1 (type=e2b, baseBranch=main) | {'organizationId': 'unknown'}
+2026-12-11T14:22:16.035Z warn E2BSandboxService | [SANDBOX-READ] Empty result for .gitmodules: exitCode=1 stderr=cat: /home/user/repo/.gitmodules: No such file or directory  cmd=f='/home/user/repo/.gitmodules'; r=$(realpath '/home/user/repo') || exit 1; if [ "$r" != '/home/user/repo' ]; then echo "Not a real  | {'organizationId': 'unknown'}
+2026-12-11T14:22:19.648Z info SandboxLeaseManager | SandboxLeaseManager: released leaseId="68025cc1-10e9-431a-852f-216f76e1e85b" prKey="d1be5448-1918-44e7-8a52-363ad1ec07ed:3020234:1" leaseCount=0 | {'organizationId': 'unknown'}
+2026-12-11T14:22:19.653Z info SandboxLeaseManager | SandboxLeaseManager: scheduled idle-kill at 2026-12-11T14:22:49.618Z for sandboxId="ilaor8qbclmp0ehqc4qzk" | {'organizationId': 'unknown'}
+48 rows
