@@ -1,0 +1,9 @@
+# mutant run (cut() without the span guard, capitalizeLead disabled, preferSpecificKeep span check removed)
+FAIL #174 title (146 chars): cut moves before the open span, even backticks, <=100
+FAIL title opening with a 108-char span: span closed then ellipsis
+FAIL #381 shape: every part capitalized, no labels
+FAIL !56 shape: "the retry" -> "The retry"; inline-code lead kept
+FAIL single-letter identifiers x/n kept lowercase; accented lead capitalized
+FAIL #174 shape keep 14-32 / dup 22-31 both high with fix -> keep becomes 22-31
+FAIL two nested dups -> narrowest promoted
+7 failing checks
