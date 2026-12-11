@@ -1,0 +1,80 @@
+{
+ "pr": "kodus-olimpo/claude-athena#95",
+ "provider": "github",
+ "quote_check_logs": [
+  {
+   "t": "2026-12-11T14:15:42.147Z",
+   "level": "info",
+   "component": "finder",
+   "message": "[quote-check] passed 1 convention finding(s) quoting a spec read in this run",
+   "attributes": {
+    "organizationId": "1376936a-961c-4267-862b-cbc19d309ce4",
+    "teamId": "8aecb3fa-b4e5-46e4-99ea-cdcf7007363d",
+    "repositoryId": "1468014267",
+    "pullRequestId": 95,
+    "agent": "kodus-custom-agent-qa-2921-spec-conformance",
+    "patterns": [
+     "openspec/changes/**"
+    ],
+    "specs": [
+     {
+      "file": "src/attendance/absence-alert.job.ts",
+      "spec": "openspec/changes/add-attendance-alerts/specs/attendance/spec.md"
+     }
+    ],
+    "component": "finder",
+    "originalCorrelationId": null
+   }
+  }
+ ],
+ "kody_comments": [
+  {
+   "path": null,
+   "line": null,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/95#issuecomment-7623224014",
+   "body": "## Code Review Completed! 🔥\n\nThe code review was successfully completed based on your current configurations.\n\n\n\n\n\n\n\n**[Access your configuration settings here.](https://qa.web.kodus.io/settings/code-review/global/general)**\n\n</details>\n</details>\n\n<!-- kody-codereview-completed-1796998755434-jgr9htnfxph -->\n<!-- kody-codereview -->\n&#8203;"
+  },
+  {
+   "path": "src/attendance/absence-alert.job.ts",
+   "line": 17,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/95#discussion_r4888934547",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Call to nonexistent AttendanceRepository.findUnexcusedAbsencesToday throws every run**\n\nEvery cron run throws a TypeError, so no guardian is ever alerted. Use `findBetween` with today's date range, or add `findUnexcusedAbsencesToday` to `AttendanceRepository`.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/attendance/absence-alert.job.ts",
+   "line": 5,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/95#discussion_r4888935187",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Import of nonexistent ../guardians/guardian.notifier breaks compilation**\n\nThe module fails to compile and the `GuardianNotifier.sendSms` dependency has no implementation anywhere in the repo. Provide a real `GuardianNotifier` at a resolvable path before wiring this job.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/attendance/absence-alert.job.ts",
+   "line": 23,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/95#discussion_r4888935871",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**A single sendSms failure aborts all remaining absence alerts**\n\nOne provider rejection aborts the batch, so every guardian later in the list silently gets no alert. Catch and record failures per absence so a bad recipient cannot suppress the rest.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/attendance/absence-alert.job.ts",
+   "line": 16,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/95#discussion_r4888936550",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**AbsenceAlertJob is never registered, so the cron job never runs**\n\nNo module declares `AbsenceAlertJob` as a provider and no root module imports `ScheduleModule.forRoot()`, so alerts are silently never sent. Register the job in a module that imports `ScheduleModule.forRoot()`.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/attendance/absence-alert.job.ts",
+   "line": 22,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/95#discussion_r4888937136",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**SMS targets non-existent absence.guardianPhone field**\n\nNo guardian phone exists in the data model; the only contact field is `Student.guardianEmail` in `src/students/student.entity.ts`. Every send targets undefined; add a phone field or resolve the phone from a guardian record before calling `sendSms`.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/attendance/absence-alert.job.ts",
+   "line": 15,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/95#discussion_r4888937779",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![qa-2921-spec-conformance](https://img.shields.io/badge/qa--2921--spec--conformance-7c3aed) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**@Cron fires at 18:00, missing the spec's 10:00 alert deadline**\n\nWith the register closing at 09:30, an 18:00 run delivers the SMS roughly eight hours past the spec's 10:00 deadline, failing every scenario. Schedule it just after register close.\n\n**Rule** (`openspec/changes/add-attendance-alerts/specs/attendance/spec.md`):\n> An absence alert SHALL be sent to the guardian no later than 10:00 on the day of the absence.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/attendance/absence-alert.job.ts",
+   "line": 23,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/95#discussion_r4888938372",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Performance](https://img.shields.io/badge/Performance-FF6D00) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**Absence alerts load all rows and send SMS sequentially**\n\n`findUnexcusedAbsencesToday()` loads every absence with no limit and each `sendSms` blocks the next, so runtime grows with volume and can miss the alert window. Bound the query and send with controlled concurrency or a queued batch.\n\n\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  }
+ ]
+}
