@@ -1,0 +1,85 @@
+{
+ "pr": "sartorijr/claude-ares#5",
+ "provider": "gitlab",
+ "quote_check_logs": [
+  {
+   "t": "2026-12-11T14:16:31.828Z",
+   "level": "info",
+   "component": "finder",
+   "message": "[quote-check] passed 2 convention finding(s) quoting a spec read in this run",
+   "attributes": {
+    "organizationId": "4c73f172-aa70-4ad5-87a3-819a915c23e2",
+    "teamId": "7d0eb518-f057-4778-8edc-88ba78db9551",
+    "repositoryId": "89319184",
+    "pullRequestId": 5,
+    "agent": "kodus-custom-agent-qa-2921-spec-conformance",
+    "patterns": [
+     "openspec/changes/**"
+    ],
+    "specs": [
+     {
+      "file": "src/Ares.Domain/Classes/BookingLimits.cs",
+      "spec": "openspec/changes/add-class-booking/specs/booking/spec.md"
+     },
+     {
+      "file": "src/Ares.Domain/Classes/BookingLimits.cs",
+      "spec": "openspec/changes/add-class-booking/specs/booking/spec.md"
+     }
+    ],
+    "component": "finder",
+    "originalCorrelationId": null
+   }
+  }
+ ],
+ "kody_comments": [
+  {
+   "path": null,
+   "line": null,
+   "url": "https://gitlab.com/sartorijr/claude-ares/-/merge_requests/5#note_4459534410",
+   "created": "2026-12-11T14:06:29.409Z",
+   "body": "## Code Review Completed! 🔥\n\nThe code review was successfully completed based on your current configurations.\n\n\n\n\n\n\n\n**[Access your configuration settings here.](https://qa.web.kodus.io/settings/code-review/global/general)**\n\n</details>\n</details>\n\n<!-- kody-codereview-completed-1796998668347-4lcp16ayauk -->\n<!-- kody-codereview -->\n&#8203;"
+  },
+  {
+   "path": "src/Ares.Domain/Classes/BookingService.cs",
+   "line": 19,
+   "url": "https://gitlab.com/sartorijr/claude-ares/-/merge_requests/5#note_4459557942",
+   "created": "2026-12-11T14:09:09.973Z",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![qa-2921-spec-conformance](https://img.shields.io/badge/qa--2921--spec--conformance-7c3aed) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Cancellation cutoff is 15 minutes, not the spec's 2-hour window**\n\nMembers cancelling between 2 hours and 15 minutes before the class starts are wrongly refused, so the spec's cancellation window is not implemented. Compare against `booking.ClassStartsAt.AddHours(-2)` instead.\n\n**Rule** (`openspec/changes/add-class-booking/specs/booking/spec.md`):\n> A member SHALL be able to cancel a class booking up to 2 hours before the class starts; a later cancellation SHALL be refused and the slot kept.\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/Ares.Domain/Classes/BookingService.cs",
+   "line": 18,
+   "url": "https://gitlab.com/sartorijr/claude-ares/-/merge_requests/5#note_4459558217",
+   "created": "2026-12-11T14:09:11.798Z",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**Cancel dereferences a missing booking and throws NullReferenceException**\n\nCancelling an unknown or already-removed booking id throws a NullReferenceException at `booking.ClassStartsAt` instead of returning a domain-level not-found error. Add a guard for a null `booking` before reading its properties.\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": null,
+   "line": null,
+   "url": "https://gitlab.com/sartorijr/claude-ares/-/merge_requests/5#note_4459559609",
+   "created": "2026-12-11T14:09:21.416Z",
+   "body": "changed the description"
+  },
+  {
+   "path": null,
+   "line": null,
+   "url": "https://gitlab.com/sartorijr/claude-ares/-/merge_requests/5#note_4459605873",
+   "created": "2026-12-11T14:14:34.309Z",
+   "body": "added 1 commit\n\n<ul><li>cc09bf5620ec9e398b1f2300d55725de5eb2d8c7 - feat(classes): limit future bookings</li></ul>\n\n[Compare with previous version](/sartorijr/claude-ares/-/merge_requests/5/diffs?diff_id=2273083851&start_sha=022fbc57f3bcc173353a1e84db9ae28d8dd641b4)"
+  },
+  {
+   "path": "src/Ares.Domain/Classes/BookingLimits.cs",
+   "line": 7,
+   "url": "https://gitlab.com/sartorijr/claude-ares/-/merge_requests/5#note_4459630912",
+   "created": "2026-12-11T14:17:40.560Z",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![qa-2921-spec-conformance](https://img.shields.io/badge/qa--2921--spec--conformance-7c3aed) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Booking cap is 5, but the spec requires the fourth booking to be refused**\n\nSetting `MaxFutureBookings` to 5 lets members hold five future bookings, so the fourth is never refused as the spec requires. Set the constant to 3 so the fourth concurrent booking is rejected.\n\n**Rule** (`openspec/changes/add-class-booking/specs/booking/spec.md`):\n> A member SHALL hold at most 3 future bookings at the same time; a fourth booking SHALL be refused.\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "path": "src/Ares.Domain/Classes/BookingLimits.cs",
+   "line": 13,
+   "url": "https://gitlab.com/sartorijr/claude-ares/-/merge_requests/5#note_4459632432",
+   "created": "2026-12-11T14:17:46.625Z",
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![qa-2921-spec-conformance](https://img.shields.io/badge/qa--2921--spec--conformance-7c3aed) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Booking-limit guard is never called, so a fourth booking is never refused**\n\nNo booking-creation path calls `EnsureCanBook`, so no booking is ever rejected and the fourth-booking requirement is unimplemented. Call `EnsureCanBook(memberId)` from the booking-creation flow in `BookingService` before the booking is saved.\n\n**Rule** (`openspec/changes/add-class-booking/specs/booking/spec.md`):\n> A member SHALL hold at most 3 future bookings at the same time; a fourth\n> booking SHALL be refused.\n\n\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  }
+ ]
+}
