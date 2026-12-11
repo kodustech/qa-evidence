@@ -1,0 +1,148 @@
+[
+ [
+  "before",
+  [
+   "00395830-8040-418c-8ca5-d7b89e2ea61e",
+   "{\"repo\": {\"customAgents\": [], \"knowledge\": null}, \"global\": {\"customAgents\": [], \"knowledge\": null}}"
+  ]
+ ],
+ [
+  "**",
+  "/parameters/create-or-update-code-review",
+  400,
+  "**: a spec pattern starts with a folder name, like openspec/changes/**"
+ ],
+ [
+  "**",
+  "/parameters/create-or-update",
+  400,
+  "**: a spec pattern starts with a folder name, like openspec/changes/**"
+ ],
+ [
+  "**/*.md",
+  "/parameters/create-or-update-code-review",
+  400,
+  "**/*.md: a spec pattern starts with a folder name, like openspec/changes/**"
+ ],
+ [
+  "**/*.md",
+  "/parameters/create-or-update",
+  400,
+  "**/*.md: a spec pattern starts with a folder name, like openspec/changes/**"
+ ],
+ [
+  "/openspec/x",
+  "/parameters/create-or-update-code-review",
+  400,
+  "/openspec/x: a spec pattern is a path inside the reviewed repository"
+ ],
+ [
+  "/openspec/x",
+  "/parameters/create-or-update",
+  400,
+  "/openspec/x: a spec pattern is a path inside the reviewed repository"
+ ],
+ [
+  "../x",
+  "/parameters/create-or-update-code-review",
+  400,
+  "../x: a spec pattern is a path inside the reviewed repository"
+ ],
+ [
+  "../x",
+  "/parameters/create-or-update",
+  400,
+  "../x: a spec pattern is a path inside the reviewed repository"
+ ],
+ [
+  "a/.git/x",
+  "/parameters/create-or-update-code-review",
+  400,
+  "a/.git/x: a spec pattern is a path inside the reviewed repository"
+ ],
+ [
+  "a/.git/x",
+  "/parameters/create-or-update",
+  400,
+  "a/.git/x: a spec pattern is a path inside the reviewed repository"
+ ],
+ [
+  "leading space",
+  "/parameters/create-or-update-code-review",
+  400,
+  "\" openspec/changes/**\": a spec pattern has no spaces around it and no invisible characters"
+ ],
+ [
+  "leading space",
+  "/parameters/create-or-update",
+  400,
+  "\" openspec/changes/**\": a spec pattern has no spaces around it and no invisible characters"
+ ],
+ [
+  "zero-width space",
+  "/parameters/create-or-update-code-review",
+  400,
+  "\"openspec/\u200bchanges/**\": a spec pattern has no spaces around it and no invisible characters"
+ ],
+ [
+  "zero-width space",
+  "/parameters/create-or-update",
+  400,
+  "\"openspec/\u200bchanges/**\": a spec pattern has no spaces around it and no invisible characters"
+ ],
+ [
+  "repository set",
+  "/parameters/create-or-update-code-review",
+  400,
+  "kodus-olimpo/claude-athena:openspec/changes/** is a spec of another repository; a spec is read from the pull request, so link a pattern of the reviewed repository"
+ ],
+ [
+  "repository set",
+  "/parameters/create-or-update",
+  400,
+  "kodus-olimpo/claude-athena:openspec/changes/** is a spec of another repository; a spec is read from the pull request, so link a pattern of the reviewed repository"
+ ],
+ [
+  "linked to main-review",
+  "/parameters/create-or-update-code-review",
+  400,
+  "openspec/changes/** is a spec, which only custom agents follow; unlink it from the main review"
+ ],
+ [
+  "linked to main-review",
+  "/parameters/create-or-update",
+  400,
+  "openspec/changes/** is a spec, which only custom agents follow; unlink it from the main review"
+ ],
+ [
+  "11 specs",
+  "/parameters/create-or-update-code-review",
+  400,
+  "configValue.knowledge allows at most 20 skills, 10 docs and 10 specs per target"
+ ],
+ [
+  "11 specs",
+  "/parameters/create-or-update",
+  400,
+  "configValue.knowledge allows at most 20 skills, 10 docs and 10 specs per target"
+ ],
+ [
+  "after invalid",
+  [
+   "00395830-8040-418c-8ca5-d7b89e2ea61e",
+   "{\"repo\": {\"customAgents\": [], \"knowledge\": null}, \"global\": {\"customAgents\": [], \"knowledge\": null}}"
+  ]
+ ],
+ [
+  "valid 3",
+  201,
+  null
+ ],
+ [
+  "after valid",
+  [
+   "cbae1a18-e1ee-492f-aef2-389b2339652e",
+   "{\"repo\": {\"customAgents\": [\"qa-2921-guard-agent\"], \"knowledge\": [{\"kind\": \"spec\", \"path\": \"openspec/changes/**\", \"linkedTo\": [{\"agentId\": \"qa-2921-guard-agent\"}]}, {\"kind\": \"spec\", \"path\": \"specs\", \"linkedTo\": [{\"agentId\": \"qa-2921-guard-agent\"}]}, {\"kind\": \"spec\", \"path\": \"docs/**\", \"linkedTo\": [{\"agentId\": \"qa-2921-guard-agent\"}]}]}, \"global\": {\"customAgents\": [], \"knowledge\": null}}"
+  ]
+ ]
+]
