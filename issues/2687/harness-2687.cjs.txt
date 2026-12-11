@@ -1,0 +1,84 @@
+// Harness #2687: runs libs/llm/structured-output-repair.ts at parent (6acdb90a99), fix (6710fc5d41), main (f4bf869d0)
+const path = require('path');
+const { jsonSchema, NoObjectGeneratedError, JSONParseError } = require('ai');
+const builds = ['parent', 'fix', 'main'].map((n) => [n, require(path.join(__dirname, n, 'sor.js'))]);
+const F = '```';
+const schema = { type: 'object', properties: { description: { type: 'string' } }, required: ['description'] };
+const wireFor = (m) => m.ensureValidatingSchema(jsonSchema(schema));
+const fences = (s) => (s.match(/```/g) || []).length;
+const wrap = (desc, open = F + 'json', close = F, pre = '') => `${pre}${open}\n${JSON.stringify({ description: desc })}\n${close}`;
+
+const issueDesc = `Summary.\n${F}ts\nconst ready = true;\n${F}\nDetails.`;
+const multi = `## Summary\nAdds StudentService.\n\n${F}ts\n@Injectable()\nexport class StudentService {}\n${F}\n\n## DTO\n\n${F}ts\nexport class CreateStudentDto { name: string; }\n${F}\n\nDone.`;
+const jsonEx = `## Config\nUpdates config.\n\n${F}json\n{"enrollment": {"maxStudents": 30, "tags": ["a","b"]}}\n${F}\n\nThat is all.`;
+const csharp = `## Controller\n\n${F}csharp\npublic class MembersController : ControllerBase\n{\n    [HttpGet]\n    public IActionResult Get() { return Ok(new { id = 1 }); }\n}\n${F}\nEnd.`;
+let big = '## Overview\nThis PR adds a scheduling module.\n';
+let i = 0;
+while (big.length < 9800) { big += `\n### Section ${++i}\nText about the change number ${i} with {braces} and "quotes".\n${F}ts\nexport function f${i}(x: number) { return { v: x * ${i} }; }\n${F}\n`; }
+big = big.slice(0, 9800) + '\nEnd.';
+
+const S3 = [
+  ['S3a several code blocks', multi, wrap(multi)],
+  ['S3b json example inside', jsonEx, wrap(jsonEx)],
+  ['S3c C# block with braces', csharp, wrap(csharp)],
+  ['S3d four-backtick outer fence', issueDesc, wrap(issueDesc, '````json', '````')],
+  ['S3e prose before fence', issueDesc, wrap(issueDesc, F + 'json', F, 'Here is the summary:\n')],
+  ['S3f outer fence without tag', issueDesc, wrap(issueDesc, F, F)],
+  [`S3g ~9.9k chars (${big.length} desc)`, big, wrap(big)],
+];
+
+const S1text = wrap(issueDesc);
+const rawNl = `${F}json\n{"description":"${issueDesc}"}\n${F}`; // real newlines inside string
+const crlf = S1text.replace(/\n/g, '\r\n');
+
+function noObj(text, finishReason) {
+  return new NoObjectGeneratedError({ message: 'No object generated: could not parse the response.', text, cause: new JSONParseError({ text, cause: new Error('Unexpected token') }), response: { id: 'x', timestamp: new Date(), modelId: 'm' }, usage: {}, finishReason });
+}
+function show(r, expected) {
+  if (r === undefined) return 'undefined';
+  const d = r && r.description;
+  return `desc len=${d?.length} exact=${expected !== undefined ? d === expected : 'n/a'} fences=${typeof d === 'string' ? fences(d) : '-'}${expected === undefined ? ' value=' + JSON.stringify(d).slice(0, 60) : ''}`;
+}
+(async () => {
+  const out = [];
+  const row = async (id, fn, expected) => {
+    for (const [n, m] of builds) {
+      let r; try { r = await fn(m); } catch (e) { r = 'THROW ' + e.message; }
+      out.push(`${id} | ${n} | ${typeof r === 'string' ? r : show(r, expected)}`);
+    }
+  };
+  out.push(`ai ${require('ai/package.json').version}, ajv ${require('ajv/package.json').version}, node ${process.version}`);
+  await row('S1 repairAndValidate issue shape', (m) => m.repairAndValidate(wireFor(m), S1text), issueDesc);
+  await row('S1 lastChance', (m) => m.repairAndValidate(wireFor(m), S1text, { lastChance: true }), issueDesc);
+  await row('S2 salvage stop', (m) => m.salvageStructuredError(noObj(S1text, 'stop'), wireFor(m)), issueDesc);
+  await row('S2 salvage stop lastChance', (m) => m.salvageStructuredError(noObj(S1text, 'stop'), wireFor(m), { lastChance: true }), issueDesc);
+  for (const [id, exp, text] of S3) await row(id, (m) => m.repairAndValidate(wireFor(m), text), exp);
+  for (const [id, exp, text] of S3) await row(id + ' via salvage', (m) => m.salvageStructuredError(noObj(text, 'stop'), wireFor(m)), exp);
+  await row('S4 raw newlines in string', (m) => m.repairAndValidate(wireFor(m), rawNl), issueDesc);
+  await row('S4 CRLF', (m) => m.repairAndValidate(wireFor(m), crlf), issueDesc);
+  await row('S4 CRLF (expected CRLF-normalised? show value)', (m) => m.repairAndValidate(wireFor(m), crlf), undefined);
+  const cut = S1text.slice(0, Math.floor(S1text.length * 0.6));
+  await row('S5 truncated 60% direct', (m) => m.repairAndValidate(wireFor(m), cut));
+  await row('S5 truncated 60% direct lastChance', (m) => m.repairAndValidate(wireFor(m), cut, { lastChance: true }));
+  await row('S5 truncated 60% salvage length lastChance', (m) => m.salvageStructuredError(noObj(cut, 'length'), wireFor(m), { lastChance: true }));
+  const cutBig = wrap(big).slice(0, Math.floor(wrap(big).length * 0.6));
+  await row('S5 big truncated 60% salvage length lastChance', (m) => m.salvageStructuredError(noObj(cutBig, 'length'), wireFor(m), { lastChance: true }));
+  const after = S1text + '\nEmpty would be {"description":""}';
+  const before = 'Format: {"description":"..."}\n' + S1text;
+  await row('S6 example AFTER answer', (m) => m.repairAndValidate(wireFor(m), after), issueDesc);
+  await row('S6 example AFTER lastChance', (m) => m.repairAndValidate(wireFor(m), after, { lastChance: true }), issueDesc);
+  await row('S6 example BEFORE answer', (m) => m.repairAndValidate(wireFor(m), before), issueDesc);
+  await row('S6 example BEFORE lastChance', (m) => m.repairAndValidate(wireFor(m), before, { lastChance: true }), issueDesc);
+  // S7 timing
+  let huge = 'Intro.\n';
+  for (let k = 0; k < 500; k++) huge += `### Block ${k}\n${F}ts\nexport const v${k} = { a: ${k}, b: [${k}, ${k + 1}] };\n${F}\n` + 'x'.repeat(320) + '\n';
+  const hugeText = wrap(huge);
+  out.push(`S7 desc len=${huge.length}, text len=${hugeText.length}, fences in desc=${fences(huge)}`);
+  for (const [n, m] of builds) {
+    const w = wireFor(m); const ts = []; let r;
+    for (let k = 0; k < 20; k++) { const t = performance.now(); r = await m.repairAndValidate(w, hugeText); ts.push(performance.now() - t); }
+    ts.sort((a, b) => a - b);
+    out.push(`S7 timing | ${n} | median=${ts[10].toFixed(1)}ms max=${ts[19].toFixed(1)}ms | ${show(r, huge)}`);
+  }
+  console.log(out.join('\n'));
+})();
