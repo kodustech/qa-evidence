@@ -1,0 +1,87 @@
+{
+ "status": 200,
+ "seconds": 1.48,
+ "data": {
+  "executionId": "e316e59d-7336-4821-a48d-e32caba590cb",
+  "reviewedAt": "2026-12-12T15:43:19.100Z",
+  "policies": [
+   {
+    "id": "p1",
+    "name": "Team Alpha only",
+    "status": "not-matched",
+    "reason": "author-mismatch",
+    "reasonText": "The PR author did not match."
+   },
+   {
+    "id": "p2",
+    "name": "Team Beta only",
+    "status": "not-matched",
+    "reason": "author-mismatch",
+    "reasonText": "The PR author did not match."
+   },
+   {
+    "id": "p3",
+    "name": "Docs title rule",
+    "status": "matched",
+    "reason": "matched",
+    "reasonText": "Matched.",
+    "rationale": "The PR title starts with the exact required prefix [docs]."
+   },
+   {
+    "id": "p4",
+    "name": "Tiny changes",
+    "status": "not-matched",
+    "reason": "line-limit-exceeded",
+    "reasonText": "The changed-line limit was exceeded.",
+    "detail": {
+     "changedLines": 3,
+     "maxChangedLines": 2
+    }
+   },
+   {
+    "id": "p5",
+    "name": "No notes",
+    "status": "not-evaluated",
+    "reason": "earlier-policy-matched",
+    "reasonText": "An earlier policy matched."
+   },
+   {
+    "id": "p6",
+    "name": "Ticket gate",
+    "status": "not-evaluated",
+    "reason": "earlier-policy-matched",
+    "reasonText": "An earlier policy matched."
+   },
+   {
+    "id": "p7",
+    "name": "Old team (off)",
+    "status": "disabled",
+    "reason": "disabled",
+    "reasonText": "Disabled."
+   }
+  ],
+  "decision": {
+   "kind": "hold",
+   "reason": "The Git provider did not accept the approval. Kody will try again at the next check."
+  },
+  "risk": {
+   "status": "disabled"
+  },
+  "reviewedHeadSha": "6066ac748aa9549ef9efeee6445a37a1081d85b5",
+  "isLatestRun": true,
+  "reviewInProgress": false
+ },
+ "list": [
+  {
+   "prNumber": 5,
+   "repositoryName": "claude-1663-retry",
+   "approvalDecision": {
+    "kind": "hold",
+    "reason": "The Git provider did not accept the approval. Kody will try again at the next check."
+   },
+   "status": "open",
+   "updatedAt": "2026-12-12T15:44:07.163Z",
+   "executionId": "e316e59d-7336-4821-a48d-e32caba590cb"
+  }
+ ]
+}
