@@ -1,0 +1,61 @@
+# parent a0807cd vs merge 3ae9fe0, Secrets removed, checksum/secrets lines (random generated secrets) filtered
+== variant: default
+@@ -2328,6 +2328,7 @@
+         seccompProfile:
+           type: RuntimeDefault
+         fsGroup: 999
++        fsGroupChangePolicy: OnRootMismatch
+         runAsUser: 999
+       containers:
+         - name: mongodb
+@@ -2451,6 +2452,7 @@
+         seccompProfile:
+           type: RuntimeDefault
+         fsGroup: 999
++        fsGroupChangePolicy: OnRootMismatch
+         runAsUser: 999
+       containers:
+         - name: postgres
+@@ -2576,6 +2578,7 @@
+         seccompProfile:
+           type: RuntimeDefault
+         fsGroup: 999
++        fsGroupChangePolicy: OnRootMismatch
+         runAsUser: 999
+       initContainers:
+         # fsGroup makes the kubelet add group rw to every file on the PVC at each
+fsGroupChangePolicy count at merge: 3; fsGroup lines in StatefulSets at merge: 3
+== variant: dev
+@@ -1864,6 +1864,7 @@
+         seccompProfile:
+           type: RuntimeDefault
+         fsGroup: 999
++        fsGroupChangePolicy: OnRootMismatch
+         runAsUser: 999
+       containers:
+         - name: mongodb
+@@ -1987,6 +1988,7 @@
+         seccompProfile:
+           type: RuntimeDefault
+         fsGroup: 999
++        fsGroupChangePolicy: OnRootMismatch
+         runAsUser: 999
+       containers:
+         - name: postgres
+@@ -2112,6 +2114,7 @@
+         seccompProfile:
+           type: RuntimeDefault
+         fsGroup: 999
++        fsGroupChangePolicy: OnRootMismatch
+         runAsUser: 999
+       initContainers:
+         # fsGroup makes the kubelet add group rw to every file on the PVC at each
+fsGroupChangePolicy count at merge: 3; fsGroup lines in StatefulSets at merge: 3
+== variant: openshift
+fsGroupChangePolicy count at merge: 0; fsGroup lines in StatefulSets at merge: 0
+== variant: platform-openshift
+fsGroupChangePolicy count at merge: 0; fsGroup lines in StatefulSets at merge: 0
+== variant: external
+fsGroupChangePolicy count at merge: 0; fsGroup lines in StatefulSets at merge: 0
+== variant: operator (postgres.operator.image set)
+fsGroupChangePolicy count at merge: 0
