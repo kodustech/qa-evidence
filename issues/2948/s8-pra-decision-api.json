@@ -1,0 +1,124 @@
+{
+ "status": 200,
+ "seconds": 1.21,
+ "data": {
+  "executionId": "5aadfdaa-52f1-4ec7-9cc3-a7edf682afba",
+  "reviewedAt": "2026-12-12T15:31:06.334Z",
+  "policies": [
+   {
+    "id": "p1",
+    "name": "Team Alpha only",
+    "status": "not-matched",
+    "reason": "author-mismatch",
+    "reasonText": "The PR author did not match."
+   },
+   {
+    "id": "p2",
+    "name": "Team Beta only",
+    "status": "not-matched",
+    "reason": "author-mismatch",
+    "reasonText": "The PR author did not match."
+   },
+   {
+    "id": "p3",
+    "name": "Docs title rule",
+    "status": "matched",
+    "reason": "matched",
+    "reasonText": "Matched.",
+    "rationale": "The PR title starts with the exact required prefix [docs], satisfying the whole eligibility instruction."
+   },
+   {
+    "id": "p4",
+    "name": "Tiny changes",
+    "status": "not-matched",
+    "reason": "line-limit-exceeded",
+    "reasonText": "The changed-line limit was exceeded.",
+    "detail": {
+     "changedLines": 24,
+     "maxChangedLines": 2
+    }
+   },
+   {
+    "id": "p5",
+    "name": "No notes",
+    "status": "not-matched",
+    "reason": "excluded-file",
+    "reasonText": "The PR changes an excluded file.",
+    "detail": {
+     "files": [
+      "qa2948/notes-1.md",
+      "qa2948/notes-2.md",
+      "qa2948/notes-3.md",
+      "qa2948/notes-4.md",
+      "qa2948/notes-5.md"
+     ],
+     "moreFiles": 3
+    }
+   },
+   {
+    "id": "p6",
+    "name": "Ticket gate",
+    "status": "not-evaluated",
+    "reason": "earlier-policy-matched",
+    "reasonText": "An earlier policy matched."
+   },
+   {
+    "id": "p7",
+    "name": "Old team (off)",
+    "status": "disabled",
+    "reason": "disabled",
+    "reasonText": "Disabled."
+   }
+  ],
+  "decision": {
+   "kind": "approve",
+   "reason": "Approved by policy `Docs title rule`.",
+   "matchedPolicy": {
+    "id": "p3",
+    "name": "Docs title rule"
+   }
+  },
+  "risk": {
+   "status": "disabled"
+  },
+  "reviewedHeadSha": "31517bed0c3a199b52cdc1f86bb792955f8147fc",
+  "isLatestRun": true,
+  "reviewInProgress": false
+ },
+ "list": [
+  {
+   "prNumber": 3,
+   "repositoryName": "claude-1663-retry",
+   "approvalDecision": {
+    "kind": "approve",
+    "reason": "Approved by policy `Docs title rule`.",
+    "matchedPolicy": {
+     "id": "p3",
+     "name": "Docs title rule"
+    }
+   },
+   "status": "open",
+   "updatedAt": "2026-12-12T15:36:08.466Z",
+   "executionId": "5aadfdaa-52f1-4ec7-9cc3-a7edf682afba"
+  },
+  {
+   "prNumber": 3,
+   "repositoryName": "claude-1663-retry",
+   "approvalDecision": null,
+   "status": "open",
+   "updatedAt": "2026-12-12T15:36:08.466Z",
+   "executionId": "363bb524-0fc1-48b1-804b-02429f914c11"
+  },
+  {
+   "prNumber": 3,
+   "repositoryName": "claude-1663-retry",
+   "approvalDecision": {
+    "kind": "out-of-scope",
+    "reason": "No approval policy matched.\n- `Docs title rule`: The eligibility instruction did not match.\n- `Tiny changes`: The changed-line limit was exceeded.\n- `No notes`: The PR changes an excluded file.\n- `Ticket gate`: The eligibility instruction could not be evaluated.\n2 other policies apply only to different PR authors."
+   },
+   "status": "open",
+   "updatedAt": "2026-12-12T15:36:08.466Z",
+   "executionId": "39898e3e-0cbb-440b-a972-5db6582f495b"
+  }
+ ]
+}
