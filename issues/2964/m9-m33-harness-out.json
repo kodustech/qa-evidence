@@ -1,0 +1,60 @@
+{
+ "NEAR_SUGGESTION_LINES": 40,
+ "PATCH_TIMEOUT_MS": 2000,
+ "cases": [
+  {
+   "name": "M9 narrowing: fix at 200, noise at 230, append at end",
+   "hunks": [
+    "@@ -197,7 +197,7 @@",
+    "@@ -227,7 +227,7 @@",
+    "@@ -1497,4 +1497,304 @@"
+   ],
+   "narrowedForH1": [
+    "@@ -197,7 +197,7 @@",
+    "@@ -227,7 +227,7 @@"
+   ],
+   "narrowedForH1HasFix": true,
+   "narrowedForH1HasAppend": false,
+   "narrowedForH2": null,
+   "narrowedForBoth": [
+    "@@ -197,7 +197,7 @@",
+    "@@ -227,7 +227,7 @@"
+   ]
+  },
+  {
+   "name": "boundary",
+   "p2hunks": [
+    "@@ -237,7 +237,7 @@"
+   ],
+   "near200_single_hunk_returns": null,
+   "p3hunks": [
+    "@@ -237,7 +237,7 @@",
+    "@@ -1398,7 +1398,7 @@"
+   ],
+   "near200_two_hunks": [
+    "@@ -237,7 +237,7 @@"
+   ]
+  },
+  {
+   "name": "shapes",
+   "unchanged": null,
+   "addedFileHeader": "@@ -0,0 +1,2 @@",
+   "deletedAllHeader": "@@ -1,2 +0,0 @@"
+  },
+  {
+   "name": "15k-line reindent timeout=2000",
+   "result": "undefined (unreadable)",
+   "ms": 2003
+  },
+  {
+   "name": "15k-line reindent timeout=200",
+   "result": "undefined (unreadable)",
+   "ms": 202
+  },
+  {
+   "name": "6k interleaved edits default timeout",
+   "result": "patch 64418",
+   "ms": 1411
+  }
+ ]
+}
