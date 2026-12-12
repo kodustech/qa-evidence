@@ -1,0 +1,132 @@
+### M12: upgrade stuck parent install (cookie 660, NotReady) to merge render
+### M12 before upgrade (stuck state from M9) @ 15:09:18Z
+pvc uid=669c5cb9-4472-42ad-b634-31f7d64b61e9 pv=pvc-669c5cb9-4472-42ad-b634-31f7d64b61e9
+node stat (mode uid gid ctime name):
+2775 0:999 2026-12-12 15:07:10.745809949 +0000 <pv>
+660 999:999 2026-12-12 15:07:10.744809945 +0000 <pv>/.erlang.cookie
+660 999:999 2026-12-12 15:07:10.745809949 +0000 <pv>/canary
+pod: ready=false restarts=0 uid=25f38657-4706-47a1-8a53-f84ba3c46a02 podSC={"fsGroup":999,"runAsNonRoot":true,"runAsUser":999,"seccompProfile":{"type":"RuntimeDefault"}}
+endpointslice ready: 10.244.0.9 ready=false
+
+15:09:21.451 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+
+15:09:21.456 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+
+15:09:21.457 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+
+15:09:21.457 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+
+15:09:21.458 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+$ kubectl apply (merge render: same values, same fixed password)
+secret/kodus-postgres-secret configured
+secret/kodus-mongodb-secret configured
+secret/kodus-rabbitmq-secret configured
+configmap/kodus-rabbitmq-conf unchanged
+service/kodus-rabbitmq unchanged
+statefulset.apps/kodus-rabbitmq configured
+Waiting for statefulset spec update to be observed...
+Waiting for 1 pods to be ready...
+error: timed out waiting for the condition
+### M12 after upgrade @ 15:14:22Z
+pvc uid=669c5cb9-4472-42ad-b634-31f7d64b61e9 pv=pvc-669c5cb9-4472-42ad-b634-31f7d64b61e9
+node stat (mode uid gid ctime name):
+2775 0:999 2026-12-12 15:07:10.745809949 +0000 <pv>
+660 999:999 2026-12-12 15:07:10.744809945 +0000 <pv>/.erlang.cookie
+660 999:999 2026-12-12 15:07:10.745809949 +0000 <pv>/canary
+pod: ready=false restarts=0 uid=25f38657-4706-47a1-8a53-f84ba3c46a02 podSC={"fsGroup":999,"runAsNonRoot":true,"runAsUser":999,"seccompProfile":{"type":"RuntimeDefault"}}
+endpointslice ready: 10.244.0.9 ready=false
+init container fix-cookie-perms: Completed exit=0
+sts template securityContext: {"fsGroup":999,"fsGroupChangePolicy":"OnRootMismatch","runAsNonRoot":true,"runAsUser":999,"seccompProfile":{"type":"RuntimeDefault"}}
+vhosts after upgrade:
+
+15:14:29.054 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+
+15:14:29.059 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+
+15:14:29.138 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+
+15:14:29.139 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+
+15:14:29.140 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+
+15:14:29.140 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+
+15:14:29.141 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+
+15:14:29.141 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+
+15:14:29.142 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+
+15:14:29.142 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+
+15:14:29.143 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+
+15:14:29.143 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+
+15:14:29.144 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+
+15:14:29.144 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+
+15:14:29.144 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+
+15:14:29.145 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+
+15:14:29.145 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+
+15:14:29.146 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+
+15:14:29.146 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+
+15:14:29.147 [error] Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only
+Distribution failed: {{:shutdown, {:failed_to_start_child, :auth, {~c"Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only", [{:auth, :init_no_setcookie, 0, [file: ~c"auth.erl", line: 360]}, {:auth, :init, 1, [file: ~c"auth.erl", line: 207]}, {:gen_server, :init_it, 2, [file: ~c"gen_server.erl", line: 2229]}, {:gen_server, :init_it, 6, [file: ~c"gen_server.erl", line: 2184]}, {:proc_lib, :init_p_do_apply, 3, [file: ~c"proc_lib.erl", line: 329]}]}}}, {:child, :undefined, :net_sup_dynamic, {:erl_distribution, :start_link, [%{name: :"rabbitmqcli-924-rabbit@kodus-rabbitmq-0", supervisor: :net_sup_dynamic, net_tickintensity: 4, net_ticktime: 60, name_domain: :shortnames, clean_halt: false}]}, :permanent, false, 1000, :supervisor, [:erl_distribution]}}
+command terminated with exit code 78
+### M12 (cont.) StatefulSet did not replace the NotReady pod: pod uid/revision unchanged 5+ min after apply
+pod uid=25f38657-4706-47a1-8a53-f84ba3c46a02 revision=kodus-rabbitmq-5d686dd99c
+sts currentRevision=kodus-rabbitmq-5d686dd99c updateRevision=kodus-rabbitmq-6d8b459d8d updateStrategy={"rollingUpdate":{"maxUnavailable":1,"partition":0},"type":"RollingUpdate"} podManagementPolicy=OrderedReady
+$ kubectl delete pod kodus-rabbitmq-0 (manual step)
+pod "kodus-rabbitmq-0" deleted
+pod/kodus-rabbitmq-0 condition met
+### M12 after manual pod delete @ 15:16:34Z
+pvc uid=669c5cb9-4472-42ad-b634-31f7d64b61e9 pv=pvc-669c5cb9-4472-42ad-b634-31f7d64b61e9
+node stat (mode uid gid ctime name):
+2775 0:999 2026-12-12 15:07:10.745809949 +0000 <pv>
+600 999:999 2026-12-12 15:15:42.721717681 +0000 <pv>/.erlang.cookie
+660 999:999 2026-12-12 15:07:10.745809949 +0000 <pv>/canary
+pod: ready=true restarts=0 uid=ac5b3f55-3d78-4c3d-8aa8-4a216ddcf5dd podSC={"fsGroup":999,"fsGroupChangePolicy":"OnRootMismatch","runAsNonRoot":true,"runAsUser":999,"seccompProfile":{"type":"RuntimeDefault"}}
+endpointslice ready: 10.244.0.10 ready=true
+revision=kodus-rabbitmq-6d8b459d8d init: Completed exit=0
+name
+kodus-ast
+/
+kodus-ai
+### M12 merge (upgraded) kubelet restart BEFORE kubelet restart @ 15:16:52Z
+pvc uid=669c5cb9-4472-42ad-b634-31f7d64b61e9 pv=pvc-669c5cb9-4472-42ad-b634-31f7d64b61e9
+node stat (mode uid gid ctime name):
+2775 0:999 2026-12-12 15:07:10.745809949 +0000 <pv>
+600 999:999 2026-12-12 15:15:42.721717681 +0000 <pv>/.erlang.cookie
+600 999:999 2026-12-12 15:16:52.095952479 +0000 <pv>/canary
+pod: ready=true restarts=0 uid=ac5b3f55-3d78-4c3d-8aa8-4a216ddcf5dd podSC={"fsGroup":999,"fsGroupChangePolicy":"OnRootMismatch","runAsNonRoot":true,"runAsUser":999,"seccompProfile":{"type":"RuntimeDefault"}}
+endpointslice ready: 10.244.0.10 ready=true
+>>> kubelet restart at 2026-12-12T15:16:52Z
+### M12 merge (upgraded) kubelet restart AFTER kubelet restart (+120s) @ 15:18:53Z
+pvc uid=669c5cb9-4472-42ad-b634-31f7d64b61e9 pv=pvc-669c5cb9-4472-42ad-b634-31f7d64b61e9
+node stat (mode uid gid ctime name):
+2775 0:999 2026-12-12 15:07:10.745809949 +0000 <pv>
+600 999:999 2026-12-12 15:15:42.721717681 +0000 <pv>/.erlang.cookie
+600 999:999 2026-12-12 15:16:52.095952479 +0000 <pv>/canary
+pod: ready=true restarts=0 uid=ac5b3f55-3d78-4c3d-8aa8-4a216ddcf5dd podSC={"fsGroup":999,"fsGroupChangePolicy":"OnRootMismatch","runAsNonRoot":true,"runAsUser":999,"seccompProfile":{"type":"RuntimeDefault"}}
+endpointslice ready: 10.244.0.10 ready=true
+events since restart:
+LAST                   TYPE      REASON                   MSG
+Distribution failed: {{:shutdown, {:failed_to_start_child, :auth, {~c"Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only", [{:auth, :init_no_setcookie, 0, [file: ~c"auth.erl", line: 360]}, {:auth, :init, 1, [file: ~c"auth.erl", line:
+Distribution failed: {{:shutdown, {:failed_to_start_child, :auth, {~c"Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only", [{:auth, :init_no_setcookie, 0, [file: ~c"auth.erl", line: 360]}, {:auth, :init, 1, [file: ~c"auth.erl", line:
+Distribution failed: {{:shutdown, {:failed_to_start_child, :auth, {~c"Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only", [{:auth, :init_no_setcookie, 0, [file: ~c"auth.erl", line: 360]}, {:auth, :init, 1, [file: ~c"auth.erl", line:
+Distribution failed: {{:shutdown, {:failed_to_start_child, :auth, {~c"Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only", [{:auth, :init_no_setcookie, 0, [file: ~c"auth.erl", line: 360]}, {:auth, :init, 1, [file: ~c"auth.erl", line:
+Distribution failed: {{:shutdown, {:failed_to_start_child, :auth, {~c"Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only", [{:auth, :init_no_setcookie, 0, [file: ~c"auth.erl", line: 360]}, {:auth, :init, 1, [file: ~c"auth.erl", line:
+Distribution failed: {{:shutdown, {:failed_to_start_child, :auth, {~c"Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only", [{:auth, :init_no_setcookie, 0, [file: ~c"auth.erl", line: 360]}, {:auth, :init, 1, [file: ~c"auth.erl", line:
+Distribution failed: {{:shutdown, {:failed_to_start_child, :auth, {~c"Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only", [{:auth, :init_no_setcookie, 0, [file: ~c"auth.erl", line: 360]}, {:auth, :init, 1, [file: ~c"auth.erl", line:
+Distribution failed: {{:shutdown, {:failed_to_start_child, :auth, {~c"Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only", [{:auth, :init_no_setcookie, 0, [file: ~c"auth.erl", line: 360]}, {:auth, :init, 1, [file: ~c"auth.erl", line:
+Distribution failed: {{:shutdown, {:failed_to_start_child, :auth, {~c"Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only", [{:auth, :init_no_setcookie, 0, [file: ~c"auth.erl", line: 360]}, {:auth, :init, 1, [file: ~c"auth.erl", line:
+Distribution failed: {{:shutdown, {:failed_to_start_child, :auth, {~c"Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only", [{:auth, :init_no_setcookie, 0, [file: ~c"auth.erl", line: 360]}, {:auth, :init, 1, [file: ~c"auth.erl", line:
+kubelet journal (volume setup / ownership) since restart:
+Dec 12 15:16:54 qa2894-control-plane kubelet[10004]: I1212 15:16:54.253595   10004 operation_generator.go:560] "MountVolume.MountDevice succeeded for volume \"pvc-669c5cb9-4472-42ad-b634-31f7d64b61e9\" (UniqueName: \"kubernetes.io/csi/hostpath.csi.k8s.io^905e4d3c-f63d-11f1-8f2f-1ad9d865e311\") pod \
