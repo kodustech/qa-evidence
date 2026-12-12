@@ -1,0 +1,337 @@
+{
+ "window": "startDate=2026-12-07&endDate=2026-12-13",
+ "api": {
+  "gh:charts/implementation-rate-by-custom-agent": [
+   {
+    "agentId": "qa-2921-spec-conformance-gh",
+    "agentName": "qa-2921-spec-conformance",
+    "sent": 6,
+    "implemented": 0,
+    "notMeasured": 0,
+    "thumbsUp": 0,
+    "thumbsDown": 0,
+    "implementationRate": 0
+   },
+   {
+    "agentId": "qa2964-single",
+    "agentName": "QA2964 Single",
+    "sent": 4,
+    "implemented": 3,
+    "notMeasured": 0,
+    "thumbsUp": 1,
+    "thumbsDown": 0,
+    "implementationRate": 0.75
+   },
+   {
+    "agentId": "qa2964-inline",
+    "agentName": "QA2964 Inline Renamed",
+    "sent": 2,
+    "implemented": 1,
+    "notMeasured": 0,
+    "thumbsUp": 0,
+    "thumbsDown": 2,
+    "implementationRate": 0.5
+   },
+   {
+    "agentId": "qa-2921-enrollment-rules-gh",
+    "agentName": "qa-2921-enrollment-rules",
+    "sent": 1,
+    "implemented": 0,
+    "notMeasured": 0,
+    "thumbsUp": 0,
+    "thumbsDown": 0,
+    "implementationRate": 0
+   }
+  ],
+  "gh:charts/implementation-rate-by-category": [
+   {
+    "category": "bug",
+    "sent": 40,
+    "implemented": 3,
+    "rate": 0.07
+   },
+   {
+    "category": "custom_agent",
+    "sent": 13,
+    "implemented": 4,
+    "rate": 0.31
+   },
+   {
+    "category": "security",
+    "sent": 2,
+    "implemented": 0,
+    "rate": 0
+   },
+   {
+    "category": "performance",
+    "sent": 1,
+    "implemented": 0,
+    "rate": 0
+   }
+  ],
+  "gh:charts/implementation-rate-weekly": [
+   {
+    "weekStart": "2026-12-07",
+    "sent": 56,
+    "implemented": 7,
+    "notMeasured": 0,
+    "rate": 0.13,
+    "bySeverity": {
+     "high": {
+      "sent": 19,
+      "implemented": 0,
+      "notMeasured": 0,
+      "rate": 0
+     },
+     "medium": {
+      "sent": 37,
+      "implemented": 7,
+      "notMeasured": 0,
+      "rate": 0.19
+     }
+    },
+    "notImplementedThumbsDown": 2
+   }
+  ],
+  "gh:suggestions/custom-agents": [
+   {
+    "agentId": "qa-2921-enrollment-rules-gh",
+    "agentName": "qa-2921-enrollment-rules"
+   },
+   {
+    "agentId": "qa-2921-spec-conformance-gh",
+    "agentName": "qa-2921-spec-conformance"
+   },
+   {
+    "agentId": "qa2964-inline",
+    "agentName": "QA2964 Inline Renamed"
+   },
+   {
+    "agentId": "qa2964-single",
+    "agentName": "QA2964 Single"
+   }
+  ],
+  "gh:explorer:qa2964-single": {
+   "total": 4,
+   "page": 1,
+   "pageSize": 50,
+   "items": [
+    {
+     "suggestionId": "9fe16e73-38a4-4e35-9edc-98bb960e8a87",
+     "repository": "kodus-olimpo/claude-athena",
+     "repositoryId": "1468014267",
+     "filePath": "qa2964/src/orders.ts",
+     "category": "custom_agent",
+     "severity": "medium",
+     "implementationStatus": null,
+     "notMeasured": false,
+     "summary": "isSingle uses loose equality `qty == 1` instead of strict equality",
+     "existingCode": "export function isSingle(qty: number | string): boolean {\n    return qty == 1;\n}",
+     "improvedCode": "export function isSingle(qty: number | string): boolean {\n    return qty === 1;\n}",
+     "language": "typescript",
+     "pullRequestId": "6b1d751584939df3bab30d63",
+     "prNumber": 100,
+     "commentId": null,
+     "createdAt": "2026-12-12T17:14:58Z",
+     "customAgentId": "qa2964-single",
+     "customAgentName": "QA2964 Single",
+     "singleCommentId": "8788cd64-eb5d-4a54-ac9c-34d3e1817220"
+    },
+    {
+     "suggestionId": "47937f6c-c384-4174-a16e-ecd2c6db21e6",
+     "repository": "kodus-olimpo/claude-athena",
+     "repositoryId": "1468014267",
+     "filePath": "qa2964/src/cart.ts",
+     "category": "custom_agent",
+     "severity": "medium",
+     "implementationStatus": "implemented",
+     "notMeasured": false,
+     "summary": "Loose `==` with string literal '0' versus a number amount",
+     "existingCode": "    if (coupon.amount == '0') return 0;",
+     "improvedCode": "    if (coupon.amount === 0) return 0;",
+     "language": "typescript",
+     "pullRequestId": "6b1d751584939df3bab30d63",
+     "prNumber": 100,
+     "commentId": null,
+     "createdAt": "2026-12-12T16:27:26Z",
+     "customAgentId": "qa2964-single",
+     "customAgentName": "QA2964 Single",
+     "singleCommentId": "274bf843-c0f7-456a-888c-099dc7823b33"
+    },
+    {
+     "suggestionId": "b6b41d04-f512-4ff2-8984-1c341104b0f5",
+     "repository": "kodus-olimpo/claude-athena",
+     "repositoryId": "1468014267",
+     "filePath": "qa2964/src/orders.ts",
+     "category": "custom_agent",
+     "severity": "medium",
+     "implementationStatus": "implemented",
+     "notMeasured": false,
+     "summary": "Loose inequality `items.length != 0` in averagePrice()",
+     "existingCode": "    if (items.length != 0) {",
+     "improvedCode": "",
+     "language": "typescript",
+     "pullRequestId": "6b1d751584939df3bab30d63",
+     "prNumber": 100,
+     "commentId": null,
+     "createdAt": "2026-12-12T16:27:26Z",
+     "customAgentId": "qa2964-single",
+     "customAgentName": "QA2964 Single",
+     "singleCommentId": "274bf843-c0f7-456a-888c-099dc7823b33"
+    },
+    {
+     "suggestionId": "b6cfe0b1-02bf-4d8e-9363-10d4bcf52743",
+     "repository": "kodus-olimpo/claude-athena",
+     "repositoryId": "1468014267",
+     "filePath": "qa2964/src/cart.ts",
+     "category": "custom_agent",
+     "severity": "medium",
+     "implementationStatus": "implemented",
+     "notMeasured": false,
+     "summary": "Loose equality `coupon == null` in discount() coerces unintended values",
+     "existingCode": "    if (coupon == null) return 0;",
+     "improvedCode": "    if (coupon === undefined || coupon === null) return 0;",
+     "language": "typescript",
+     "pullRequestId": "6b1d751584939df3bab30d63",
+     "prNumber": 100,
+     "commentId": null,
+     "createdAt": "2026-12-12T16:27:26Z",
+     "customAgentId": "qa2964-single",
+     "customAgentName": "QA2964 Single",
+     "singleCommentId": "274bf843-c0f7-456a-888c-099dc7823b33"
+    }
+   ]
+  },
+  "gh:explorer:qa2964-inline": {
+   "total": 2,
+   "page": 1,
+   "pageSize": 50,
+   "items": [
+    {
+     "suggestionId": "75317d43-e93a-4c07-ae21-e56aa4072fda",
+     "repository": "kodus-olimpo/claude-athena",
+     "repositoryId": "1468014267",
+     "filePath": "qa2964/src/orders.ts",
+     "category": "custom_agent",
+     "severity": "high",
+     "implementationStatus": "not_implemented",
+     "notMeasured": false,
+     "summary": "dropFirst mutates its items parameter via shift()",
+     "existingCode": "export function dropFirst(items: Item[]): Item[] {\n    items.shift();\n    return items;\n}",
+     "improvedCode": "export function dropFirst(items: Item[]): Item[] {\n    return items.slice(1);\n}",
+     "language": "typescript",
+     "pullRequestId": "6b1d751584939df3bab30d63",
+     "prNumber": 100,
+     "commentId": 4899629123,
+     "createdAt": "2026-12-12T17:14:58Z",
+     "customAgentId": "qa2964-inline",
+     "customAgentName": "QA2964 Inline Renamed",
+     "singleCommentId": null
+    },
+    {
+     "suggestionId": "4ff0bfe1-ac59-485e-a476-2062324f21e1",
+     "repository": "kodus-olimpo/claude-athena",
+     "repositoryId": "1468014267",
+     "filePath": "qa2964/src/cart.ts",
+     "category": "custom_agent",
+     "severity": "medium",
+     "implementationStatus": "implemented",
+     "notMeasured": false,
+     "summary": "sortedItems sorts its array parameter in place",
+     "existingCode": "    items.sort((a, b) => a.name.localeCompare(b.name));\n    return items;",
+     "improvedCode": "    return [...items].sort((a, b) => a.name.localeCompare(b.name));",
+     "language": "typescript",
+     "pullRequestId": "6b1d751584939df3bab30d63",
+     "prNumber": 100,
+     "commentId": 4899431245,
+     "createdAt": "2026-12-12T16:27:26Z",
+     "customAgentId": "qa2964-inline",
+     "customAgentName": "QA2964 Inline",
+     "singleCommentId": null
+    }
+   ]
+  },
+  "gl:charts/implementation-rate-by-custom-agent": [],
+  "gl:charts/implementation-rate-by-category": [
+   {
+    "category": "bug",
+    "sent": 17,
+    "implemented": 0,
+    "rate": 0
+   }
+  ],
+  "gl:charts/implementation-rate-weekly": [
+   {
+    "weekStart": "2026-12-07",
+    "sent": 17,
+    "implemented": 0,
+    "notMeasured": 0,
+    "rate": 0,
+    "bySeverity": {
+     "high": {
+      "sent": 4,
+      "implemented": 0,
+      "notMeasured": 0,
+      "rate": 0
+     },
+     "medium": {
+      "sent": 13,
+      "implemented": 0,
+      "notMeasured": 0,
+      "rate": 0
+     }
+    },
+    "notImplementedThumbsDown": 0
+   }
+  ],
+  "gl:suggestions/custom-agents": [
+   {
+    "agentId": "qa-2921-spec-conformance-gl",
+    "agentName": "qa-2921-spec-conformance"
+   },
+   {
+    "agentId": "qa2964-inline",
+    "agentName": "QA2964 Inline"
+   }
+  ],
+  "gl:explorer:qa2964-single": {
+   "total": 0,
+   "page": 1,
+   "pageSize": 50,
+   "items": []
+  },
+  "gl:explorer:qa2964-inline": {
+   "total": 1,
+   "page": 1,
+   "pageSize": 50,
+   "items": [
+    {
+     "suggestionId": "a70f69e1-d848-446d-af99-6e2f7550077e",
+     "repository": "sartorijr/claude-athena",
+     "repositoryId": "89319162",
+     "filePath": "qa2964/src/ledger.ts",
+     "category": "custom_agent",
+     "severity": "high",
+     "implementationStatus": "implemented",
+     "notMeasured": false,
+     "summary": "`refund` mutates the `items` array it receives as a parameter",
+     "existingCode": "    const idx = items.findIndex((i) => i.name === id);\n    items.splice(idx, 1);\n    return items;",
+     "improvedCode": "    return items.filter((i) => i.name !== id);",
+     "language": "typescript",
+     "pullRequestId": "6b1d75169fe1db7537627cdc",
+     "prNumber": 68,
+     "commentId": 4466992348,
+     "createdAt": "2026-12-12T16:26:42Z",
+     "customAgentId": "qa2964-inline",
+     "customAgentName": "QA2964 Inline",
+     "singleCommentId": null
+    }
+   ]
+  }
+ },
+ "warehouse_feedback_join": "[['7b0b0740', 't', '0', '1', 'not_implemented', 'decided', ''], ['4ff0bfe1', 't', '0', '1', 'implemented', 'decided', 'QA2964 Inline'], ['75317d43', 't', '0', '1', 'not_implemented', '', 'QA2964 Inline Renamed'], ['b6cfe0b1', 't', '1', '0', 'implemented', 'decided', 'QA2964 Single'], ['09806357', 'f', '0', '1', 'not_implemented', 'unmeasured']]\n",
+ "explorer_links": {
+  "single": "/pull-requests/1468014267/100?suggestion=8788cd64-eb5d-4a54-ac9c-34d3e1817220",
+  "inline": "/pull-requests/1468014267/100?file=qa2964%2Fsrc%2Forders.ts&suggestion=75317d43-e93a-4c07-ae21-e56aa4072fda"
+ }
+}
