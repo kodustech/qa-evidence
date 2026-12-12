@@ -1,0 +1,33 @@
+### M11 merge: new PVC provisioned, before any pod mounts it @ 15:19:46Z
+pvc uid=0de959e0-5c3d-468f-b6c3-52a7709fe203 pv=pvc-0de959e0-5c3d-468f-b6c3-52a7709fe203
+node stat (mode uid gid ctime name):
+755 0:0 2026-12-12 15:19:46.261467431 +0000 <pv>
+stat: cannot statx '<pv>/.erlang.cookie': No such file or directory
+stat: cannot statx '<pv>/canary': No such file or directory
+Error from server (NotFound): pods "kodus-rabbitmq-0" not found
+(merge render applied with SC=qa-csi-imm, adopting the pre-provisioned PVC)
+### M11 merge: after first mount + boot @ 15:20:57Z
+pvc uid=0de959e0-5c3d-468f-b6c3-52a7709fe203 pv=pvc-0de959e0-5c3d-468f-b6c3-52a7709fe203
+node stat (mode uid gid ctime name):
+2775 0:999 2026-12-12 15:20:14.188565400 +0000 <pv>
+400 999:999 2026-12-12 15:20:10.081360158 +0000 <pv>/.erlang.cookie
+stat: cannot statx '<pv>/canary': No such file or directory
+pod: ready=true restarts=0 uid=5b3a2d9c-f82a-4b56-a4bc-451378586a9f podSC={"fsGroup":999,"fsGroupChangePolicy":"OnRootMismatch","runAsNonRoot":true,"runAsUser":999,"seccompProfile":{"type":"RuntimeDefault"}}
+endpointslice ready: 10.244.0.11 ready=true
+init: Completed exit=0
+events of this pod uid:
+T                      TYPE      R                        M
+2026-12-12T15:19:52Z   Normal    Scheduled                Successfully assigned kodus/kodus-rabbitmq-0 to qa2894-control-plane
+2026-12-12T15:19:52Z   Normal    SuccessfulAttachVolume   AttachVolume.Attach succeeded for volume "pvc-0de959e0-5c3d-468f-b6c3-52a7709fe203" 
+2026-12-12T15:19:57Z   Normal    Pulled                   Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+2026-12-12T15:19:57Z   Normal    Created                  Container created
+2026-12-12T15:19:59Z   Normal    Started                  Container started
+2026-12-12T15:20:00Z   Normal    Pulled                   Container image "ghcr.io/kodustech/kodus-rabbitmq:4.2.2-kodus.1" already present on machine and can be
+2026-12-12T15:20:00Z   Normal    Created                  Container created
+2026-12-12T15:20:00Z   Normal    Started                  Container started
+2026-12-12T15:20:41Z   Warning   Unhealthy                Startup probe failed: dial tcp 10.244.0.11:5672: connect: connection refused
+RabbitMQ on node rabbit@kodus-rabbitmq-0 is fully booted and running
+check_running exit=0
+name
+/
+kodus-ai
