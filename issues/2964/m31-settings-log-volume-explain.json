@@ -1,0 +1,74 @@
+{
+ "indexes": [
+  {
+   "name": "_id_",
+   "key": {
+    "_id": 1
+   }
+  },
+  {
+   "name": "idx_org_createdAt",
+   "key": {
+    "organizationId": 1,
+    "createdAt": -1
+   }
+  }
+ ],
+ "top30d": [
+  {
+   "_id": "43ba1748-5b1f-4770-8ef5-570b377ee998",
+   "n": 438,
+   "latest": "2026-12-11T21:25:22.901Z"
+  },
+  {
+   "_id": "4aae350c-c6bc-4c26-999f-88a24d06ea81",
+   "n": 419,
+   "latest": "2026-12-11T21:33:19.469Z"
+  },
+  {
+   "_id": "7bd1a43b-5468-46c9-a3c9-fd986b450028",
+   "n": 380,
+   "latest": "2026-12-11T21:41:33.312Z"
+  },
+  {
+   "_id": "2cef0d18-d327-4506-b6ec-c7ce9aa5cbea",
+   "n": 289,
+   "latest": "2026-12-11T20:50:10.272Z"
+  },
+  {
+   "_id": "1376936a-961c-4267-862b-cbc19d309ce4",
+   "n": 253,
+   "latest": "2026-12-07T01:54:54.877Z"
+  }
+ ],
+ "sinceMerge": [
+  {
+   "_id": "43ba1748-5b1f-4770-8ef5-570b377ee998",
+   "n": 438
+  },
+  {
+   "_id": "4aae350c-c6bc-4c26-999f-88a24d06ea81",
+   "n": 419
+  },
+  {
+   "_id": "7bd1a43b-5468-46c9-a3c9-fd986b450028",
+   "n": 380
+  },
+  {
+   "_id": "2cef0d18-d327-4506-b6ec-c7ce9aa5cbea",
+   "n": 289
+  },
+  {
+   "_id": "dca5648b-95ad-40a8-ae45-1a54e8638521",
+   "n": 5
+  }
+ ],
+ "explainOrg": "top30d[0]",
+ "nReturned": 438,
+ "totalKeysExamined": 438,
+ "totalDocsExamined": 438,
+ "executionTimeMillis": 3,
+ "plan": "{\"isCached\":false,\"stage\":\"FETCH\",\"nss\":\"kodus_db.codeReviewSettingsLog\",\"inputStage\":{\"stage\":\"IXSCAN\",\"nss\":\"kodus_db.codeReviewSettingsLog\",\"keyPattern\":{\"organizationId\":1,\"createdAt\":-1},\"indexName\":\"idx_org_createdAt\",\"isMultiKey\":false,\"multiKeyPaths\":{\"organizationId\":[],\"createdAt\":[]},\"isUnique\":false,\"isSparse\":false,\"isPartial\":false,\"indexVersion\":2,\"direction\":\"backward\",\"indexBounds\":{\"organizationId\":[\"[\\\"43ba1748-5b1f-4770-8ef5-570b377ee998\\\", \\\"43ba1748-5b1f-4770-8ef5-570b377ee998\\\"]\"],\"createdAt\":[\"[new Date(1791903610037), new Date(1797087610037)]\"]}}}",
+ "fetchMs": 975,
+ "bytes": 729325
+}
