@@ -1,0 +1,25 @@
+
+### Chart [ kodus ] charts/kodus
+
+ FAIL  bundled datastore pod security context	charts/kodus/tests/datastore_security_test.yaml
+	- leaves fsGroup and its change policy to the SCC on OpenShift
+
+		- asserts[1] `notExists` fail
+			Template:	kodus/templates/datastores/bundled-mongodb.yaml
+			DocumentIndex:	0
+			Path:	spec.template.spec.securityContext.fsGroupChangePolicy expected to NOT exists
+			Template:	kodus/templates/datastores/bundled-postgres.yaml
+			DocumentIndex:	0
+			Path:	spec.template.spec.securityContext.fsGroupChangePolicy expected to NOT exists
+			Template:	kodus/templates/datastores/bundled-rabbitmq.yaml
+			DocumentIndex:	0
+			Path:	spec.template.spec.securityContext.fsGroupChangePolicy expected to NOT exists
+
+
+Charts:      1 failed, 0 passed, 1 total
+Test Suites: 1 failed, 0 passed, 1 total
+Tests:       1 failed, 1 passed, 2 total
+Snapshot:    0 passed, 0 total
+Time:        18.68275ms
+
+Error: plugin "unittest" exited with error
