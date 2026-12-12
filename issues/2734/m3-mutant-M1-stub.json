@@ -1,0 +1,59 @@
+{
+ "id": "M1",
+ "env": {
+  "API_LLM_PROVIDER_MODEL": "qa-local-coder-7b",
+  "API_OPENAI_FORCE_BASE_URL": "http://127.0.0.1:<port>/v1",
+  "API_OPEN_AI_API_KEY": "<fake key set>"
+ },
+ "stub": [
+  {
+   "stub": "env",
+   "method": "POST",
+   "path": "/v1/chat/completions",
+   "model": "gpt-5.4-mini",
+   "hasAuth": true,
+   "bodyKeys": [
+    "messages",
+    "model"
+   ],
+   "status": 404,
+   "promptHead": "You are a code review comment editor. Each suggestion is sho"
+  }
+ ],
+ "egress": [],
+ "logs": [
+  {
+   "level": "warn",
+   "context": "SuggestionFormatter",
+   "message": "[FORMATTER] Formatting failed: The model `gpt-5.4-mini` does not exist"
+  },
+  {
+   "level": "warn",
+   "context": "SuggestionFormatter",
+   "message": "[FORMATTER] The model `gpt-5.4-mini` does not exist \u2014 stripped WHAT/WHY/HOW locally for 2/2 suggestion(s) so the scaffolding does not ship",
+   "metadata": {
+    "organizationId": "qa-2734-org"
+   }
+  }
+ ],
+ "routedSlot": "undefined",
+ "result": {
+  "formatted": 2,
+  "formatTargets": 2,
+  "shapeCounts": {
+   "shaped": 2,
+   "removedFences": 0,
+   "droppedTitleRepeat": 2,
+   "capped": 0,
+   "impactActionFallback": 0,
+   "titleRewritten": 0,
+   "titleCut": 0
+  }
+ },
+ "bodies": [
+  "The last read throws on an empty list. Stop at length minus one.",
+  "The last read throws on an empty list. Stop at length minus one.",
+  "- pkg@1.0.0: CVE-0000-0000"
+ ],
+ "mainReviewModel": "openai_compatible:qa-local-coder-7b"
+}
