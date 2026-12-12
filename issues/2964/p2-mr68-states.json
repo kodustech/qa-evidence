@@ -1,0 +1,108 @@
+{
+ "review1": {
+  "status": "open",
+  "updatedAt": "2026-12-12T16:26:52.019Z",
+  "suggestions": [
+   {
+    "file": "ledger.ts",
+    "id": "7d585484-44da-4ccc-94bb-a91bc0e49b93",
+    "line": 200,
+    "end": 201,
+    "label": "bug",
+    "delivery": "sent",
+    "comment": 4466992225,
+    "status": "not_implemented",
+    "content": "When `id` is unknown, `findIndex` returns -1 and `splice(-1, 1)` deletes the last item, si"
+   },
+   {
+    "file": "ledger.ts",
+    "id": "09806357-7a97-422b-829f-67bc72d0ce7b",
+    "line": 1199,
+    "end": 1201,
+    "label": "bug",
+    "delivery": "sent",
+    "comment": 4466992278,
+    "status": "not_implemented",
+    "content": "Since `days - days` is always 0, `lateFee` returns `Infinity` or `NaN` and poisons downstr"
+   },
+   {
+    "file": "ledger.ts",
+    "id": "a70f69e1-d848-446d-af99-6e2f7550077e",
+    "line": 200,
+    "end": 202,
+    "label": "custom_agent",
+    "agent": "QA2964 Inline",
+    "delivery": "sent",
+    "comment": 4466992348,
+    "status": "not_implemented",
+    "content": "`splice` shrinks the caller's `items` array in place, so every caller's list is silently m"
+   }
+  ],
+  "prLevel": []
+ },
+ "after_push": [
+  {
+   "file": "ledger.ts",
+   "id": "7d585484",
+   "line": 200,
+   "end": 201,
+   "delivery": "sent",
+   "status": "implemented",
+   "check": {
+    "checkedAt": "2026-12-12T16:53:30.723Z",
+    "version": 2,
+    "outcome": "decided",
+    "verdict": "implemented"
+   }
+  },
+  {
+   "file": "ledger.ts",
+   "id": "09806357",
+   "line": 1199,
+   "end": 1201,
+   "delivery": "sent",
+   "status": "not_implemented",
+   "check": {
+    "checkedAt": "2026-12-12T16:53:30.723Z",
+    "version": 2,
+    "outcome": "unmeasured",
+    "reason": "diff_too_large"
+   }
+  },
+  {
+   "file": "ledger.ts",
+   "id": "a70f69e1",
+   "line": 200,
+   "end": 202,
+   "agent": "QA2964 Inline",
+   "delivery": "sent",
+   "status": "implemented",
+   "check": {
+    "checkedAt": "2026-12-12T16:53:30.723Z",
+    "version": 2,
+    "outcome": "decided",
+    "verdict": "implemented"
+   }
+  }
+ ],
+ "push_logs": [
+  {
+   "t": "2026-12-12T16:53:27.318Z",
+   "l": "warn",
+   "m": "Automated Review is disabled \u2014 Enable 'Automated Code Review' in General Settings",
+   "a": "{\"prNumber\":68,\"repositoryName\":\"claude-athena\",\"id\":\"89319162\",\"organizationAndTeamData\":{\"teamId\":\"7d0eb518-f057-4778-8edc-88ba78db9551\",\"integrationId\":\"cf59dd9b-c903-4413-a589-f14382b96c23\",\"organizationId\":\"4c73f172-aa70-4ad5-87a3-819a915c23e2\",\"organizationName\":\"jr-claude-gitlab\"},\"reviewCadence\":\"automatic\",\"component\":\"ValidateConfigStage\",\"organizationId\":\"4c73f172-aa70-4ad5-87a3-819a915c23e2\",\"teamId\":\"7d0eb518-f057-4778-8edc-88ba78db9551\",\"originalCorrelationId\":null}"
+  },
+  {
+   "t": "2026-12-12T16:53:27.328Z",
+   "l": "info",
+   "m": "Pipeline 'CodeReviewPipeline' skipped due to SKIP status 6f4f63cb-e5ea-4abe-8917-74ced2ae3d03",
+   "a": "{\"lastExecution\":{\"heavy\":false,\"noteId\":4466978726,\"threadId\":null,\"commentId\":4466978726,\"reviewMode\":\"balanced\",\"platformType\":\"GITLAB\",\"providerHost\":\"gitlab.com\",\"repositoryId\":\"89319162\",\"correlationId\":\"corr_pUUPv6zoQ1HL_mxkmjv9k\",\"workflowJobId\":\"97614498-2c1a-47e3-8d1c-f5219ea9162f\",\"riskAssessment\":{\"status\":\"disabled\"},\"reviewedBaseSha\":\"0751a51574eb022c66e853e697b8a4198920be20\",\"pullRequestNumber\":68,\"lastAnalyzedCommit\":{\"sha\":\"c6af2b638282399d77a3c2e0000fda25ede7914a\"},\"reviewedBaseBranch\":\"main\",\"codeManagementEvent\":\"Merge Request Hook\",\"reviewRoutingReason\":\"default\",\"automaticReviewStatus\":{\"currentStatus\":\"automatic\",\"previousStatus\":\"automatic\"},\"organizationAndTeamData\":{\"teamId\":\"7d0eb518-f057-4778-8edc-88ba78db9551\",\"integrationId\":\"cf59dd9b-c903-4413-a589-f14382b96c23\",\"organizationId\":\"4c73f172-aa70-4ad5-87a3-819a915c23e2\"},\"uuid\":\"6c11c09e-e2e2-43f9-8e0c-a825d1a"
+  },
+  {
+   "t": "2026-12-12T16:53:30.734Z",
+   "l": "info",
+   "m": "Implementation check for PR#68: 2 decided, 2 raised, 1 unmeasured",
+   "a": "{\"organizationAndTeamData\":{\"teamId\":\"7d0eb518-f057-4778-8edc-88ba78db9551\",\"integrationId\":\"cf59dd9b-c903-4413-a589-f14382b96c23\",\"organizationId\":\"4c73f172-aa70-4ad5-87a3-819a915c23e2\"},\"prNumber\":68,\"diffSource\":\"incremental\",\"candidates\":3,\"onChangedFiles\":3,\"files\":1,\"decided\":{\"implemented\":2},\"raised\":2,\"unmeasured\":{\"diff_too_large\":1},\"component\":\"SuggestionService\",\"organizationId\":\"4c73f172-aa70-4ad5-87a3-819a915c23e2\",\"teamId\":\"7d0eb518-f057-4778-8edc-88ba78db9551\",\"originalCorrelationId\":null}"
+  }
+ ]
+}
