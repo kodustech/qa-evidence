@@ -1,0 +1,7 @@
+I1212 15:06:12.577279       1 server.go:98] GRPC call: /csi.v1.Node/NodePublishVolume
+I1212 15:07:10.736169       1 server.go:98] GRPC call: /csi.v1.Node/NodePublishVolume
+I1212 15:15:34.185849       1 server.go:98] GRPC call: /csi.v1.Node/NodeUnpublishVolume
+I1212 15:15:39.845234       1 server.go:98] GRPC call: /csi.v1.Node/NodePublishVolume
+I1212 15:16:54.257691       1 server.go:98] GRPC call: /csi.v1.Node/NodePublishVolume
+# kubelet restarts: 15:07:09Z (parent, M9) and 15:16:52Z (merge after upgrade, M12); pod (re)starts: 15:06:12 (parent install), 15:15:39 (pod delete after upgrade).
+# NodePublishVolume = CSI MountVolume.SetUp; it is called again after each kubelet restart, so the volume SetUp (and fsGroup handling) runs in both cases.
