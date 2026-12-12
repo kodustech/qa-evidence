@@ -1,0 +1,115 @@
+{
+ "status": 200,
+ "seconds": 2.83,
+ "data": {
+  "executionId": "a0f7722d-22b0-4970-985d-a929c0399aea",
+  "reviewedAt": "2026-12-12T15:58:21.191Z",
+  "policies": [
+   {
+    "id": "p1",
+    "name": "Team Alpha only",
+    "status": "not-matched",
+    "reason": "author-mismatch",
+    "reasonText": "The PR author did not match."
+   },
+   {
+    "id": "p2",
+    "name": "Team Beta only",
+    "status": "not-matched",
+    "reason": "author-mismatch",
+    "reasonText": "The PR author did not match."
+   },
+   {
+    "id": "p3",
+    "name": "Docs title rule",
+    "status": "not-matched",
+    "reason": "outside-included-files",
+    "reasonText": "The PR changes files outside the included paths.",
+    "detail": {
+     "files": [
+      "qa2950/payments/README.md"
+     ]
+    }
+   },
+   {
+    "id": "p4",
+    "name": "Tiny changes",
+    "status": "not-matched",
+    "reason": "line-limit-exceeded",
+    "reasonText": "The changed-line limit was exceeded.",
+    "detail": {
+     "changedLines": 3,
+     "maxChangedLines": 2
+    }
+   },
+   {
+    "id": "p5",
+    "name": "No notes",
+    "status": "matched",
+    "reason": "matched",
+    "reasonText": "Matched."
+   },
+   {
+    "id": "p6",
+    "name": "Ticket gate",
+    "status": "not-evaluated",
+    "reason": "earlier-policy-matched",
+    "reasonText": "An earlier policy matched."
+   },
+   {
+    "id": "p7",
+    "name": "Old team (off)",
+    "status": "disabled",
+    "reason": "disabled",
+    "reasonText": "Disabled."
+   },
+   {
+    "id": "p9",
+    "name": "Everything",
+    "status": "not-evaluated",
+    "reason": "earlier-policy-matched",
+    "reasonText": "An earlier policy matched."
+   }
+  ],
+  "decision": {
+   "kind": "approve",
+   "reason": "Approved by policy `No notes`.",
+   "matchedPolicy": {
+    "id": "p5",
+    "name": "No notes"
+   }
+  },
+  "risk": {
+   "status": "assessed",
+   "riskIdentified": true,
+   "reason": "The only change is a new README under the payments folder. No security, money logic, data, CI or contract behavior changes, so no behavioral rule applies; however, the team's path-scoped rule qa2950-payments explicitly requires a human reviewer for any change to qa2950/payments/README.md, which this PR adds.",
+   "rules": [
+    {
+     "id": "qa2950-payments",
+     "name": "Payments area"
+    }
+   ],
+   "reviewedHeadSha": "80cae2d49f1d49bfd61b7a62c937b92a78cffbf5"
+  },
+  "reviewedHeadSha": "80cae2d49f1d49bfd61b7a62c937b92a78cffbf5",
+  "isLatestRun": true,
+  "reviewInProgress": false
+ },
+ "list": [
+  {
+   "prNumber": 6,
+   "repositoryName": "claude-1663-retry",
+   "approvalDecision": {
+    "kind": "approve",
+    "reason": "Approved by policy `No notes`.",
+    "matchedPolicy": {
+     "id": "p5",
+     "name": "No notes"
+    }
+   },
+   "status": "open",
+   "updatedAt": "2026-12-12T16:04:06.287Z",
+   "executionId": "a0f7722d-22b0-4970-985d-a929c0399aea"
+  }
+ ]
+}
