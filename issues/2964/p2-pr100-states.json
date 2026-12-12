@@ -1,0 +1,434 @@
+{
+ "review1": {
+  "status": "open",
+  "updatedAt": "2026-12-12T16:27:26.540Z",
+  "suggestions": [
+   {
+    "file": "cart.ts",
+    "id": "7b0b0740-c757-4da9-9656-84e909eee1fd",
+    "line": 95,
+    "end": 95,
+    "label": "bug",
+    "delivery": "sent",
+    "comment": 4899431079,
+    "status": "not_implemented",
+    "content": "Reading `items[i].price` past the array end throws a TypeError, so `subtotal` crashes on e"
+   },
+   {
+    "file": "cart.ts",
+    "id": "4ff0bfe1-ac59-485e-a476-2062324f21e1",
+    "line": 19,
+    "end": 20,
+    "label": "custom_agent",
+    "agent": "QA2964 Inline",
+    "delivery": "sent",
+    "comment": 4899431245,
+    "status": "not_implemented",
+    "content": "Callers that keep a reference to their own items list get it silently reordered as a side "
+   },
+   {
+    "file": "cart.ts",
+    "id": "b6cfe0b1-02bf-4d8e-9363-10d4bcf52743",
+    "line": 56,
+    "end": 56,
+    "label": "custom_agent",
+    "agent": "QA2964 Single",
+    "delivery": "sent_in_single_comment",
+    "single": "274bf843-c0f7-456a-888c-099dc7823b33",
+    "content": "Loose equality coerces, so any value that coerces to null or undefined silently becomes a "
+   },
+   {
+    "file": "cart.ts",
+    "id": "47937f6c-c384-4174-a16e-ecd2c6db21e6",
+    "line": 57,
+    "end": 57,
+    "label": "custom_agent",
+    "agent": "QA2964 Single",
+    "delivery": "sent_in_single_comment",
+    "single": "274bf843-c0f7-456a-888c-099dc7823b33",
+    "content": "The loose operator hides a number/string mismatch and relies on coercion to detect a zero "
+   },
+   {
+    "file": "cart.ts",
+    "id": "55e43e2f-99c4-4300-b75b-94c5c549fec1",
+    "line": 19,
+    "end": 20,
+    "label": "bug",
+    "delivery": "not_sent",
+    "content": "`sortedItems` now sorts the caller's array in place (`items.sort(...)`) instead of sorting"
+   },
+   {
+    "file": "cart.ts",
+    "id": "0bbba0f8-e436-40f1-aa91-5391ba43a892",
+    "line": null,
+    "end": null,
+    "label": "custom_agent",
+    "agent": "QA2964 Single",
+    "delivery": "not_sent",
+    "content": "`sort` mutates the input array in place; copy before sorting so the caller's array is not "
+   },
+   {
+    "file": "cart.ts",
+    "id": "9bc17713-d112-408b-a4c1-e60045f79dc6",
+    "line": null,
+    "end": null,
+    "label": "custom_agent",
+    "agent": "QA2964 Single",
+    "delivery": "not_sent",
+    "content": "Loop condition `i <= items.length` reads past the end of the array in `subtotal`; the boun"
+   },
+   {
+    "file": "orders.ts",
+    "id": "ef4f97d1-953e-4311-a208-04bff0a409af",
+    "line": 14,
+    "end": 17,
+    "label": "bug",
+    "delivery": "sent",
+    "comment": 4899431461,
+    "status": "not_implemented",
+    "content": "Restore the zero-length early return so empty carts report a price of 0."
+   },
+   {
+    "file": "orders.ts",
+    "id": "b6b41d04-f512-4ff2-8984-1c341104b0f5",
+    "line": 14,
+    "end": 14,
+    "label": "custom_agent",
+    "agent": "QA2964 Single",
+    "delivery": "sent_in_single_comment",
+    "single": "274bf843-c0f7-456a-888c-099dc7823b33",
+    "content": "Loose inequality coerces both operands, making the length check depend on coercion rules a"
+   }
+  ],
+  "prLevel": [
+   {
+    "id": "274bf843-c0f7-456a-888c-099dc7823b33",
+    "agent": "QA2964 Single",
+    "delivery": "sent",
+    "comment": 7655550186,
+    "content": "1. **Loose equality `coupon == null` in discount() coerces unintended values** \u2014"
+   }
+  ]
+ },
+ "after_push2": [
+  {
+   "file": "cart.ts",
+   "id": "7b0b0740",
+   "line": 95,
+   "delivery": "sent",
+   "status": "not_implemented",
+   "check": {
+    "checkedAt": "2026-12-12T16:56:57.143Z",
+    "version": 2,
+    "outcome": "decided",
+    "verdict": "not_implemented"
+   }
+  },
+  {
+   "file": "cart.ts",
+   "id": "4ff0bfe1",
+   "line": 19,
+   "agent": "QA2964 Inline",
+   "delivery": "sent",
+   "status": "implemented",
+   "check": {
+    "checkedAt": "2026-12-12T16:56:57.143Z",
+    "version": 2,
+    "outcome": "decided",
+    "verdict": "implemented"
+   }
+  },
+  {
+   "file": "cart.ts",
+   "id": "b6cfe0b1",
+   "line": 56,
+   "agent": "QA2964 Single",
+   "delivery": "sent_in_single_comment",
+   "status": "implemented",
+   "check": {
+    "checkedAt": "2026-12-12T16:56:57.143Z",
+    "version": 2,
+    "outcome": "decided",
+    "verdict": "implemented"
+   }
+  },
+  {
+   "file": "cart.ts",
+   "id": "47937f6c",
+   "line": 57,
+   "agent": "QA2964 Single",
+   "delivery": "sent_in_single_comment",
+   "status": "implemented",
+   "check": {
+    "checkedAt": "2026-12-12T16:56:57.143Z",
+    "version": 2,
+    "outcome": "decided",
+    "verdict": "implemented"
+   }
+  },
+  {
+   "file": "cart.ts",
+   "id": "55e43e2f",
+   "line": 19,
+   "delivery": "not_sent"
+  },
+  {
+   "file": "cart.ts",
+   "id": "0bbba0f8",
+   "line": null,
+   "agent": "QA2964 Single",
+   "delivery": "not_sent"
+  },
+  {
+   "file": "cart.ts",
+   "id": "9bc17713",
+   "line": null,
+   "agent": "QA2964 Single",
+   "delivery": "not_sent"
+  },
+  {
+   "file": "orders.ts",
+   "id": "ef4f97d1",
+   "line": 14,
+   "delivery": "sent",
+   "status": "implemented",
+   "check": {
+    "checkedAt": "2026-12-12T16:49:55.263Z",
+    "version": 2,
+    "outcome": "decided",
+    "verdict": "implemented"
+   }
+  },
+  {
+   "file": "orders.ts",
+   "id": "b6b41d04",
+   "line": 14,
+   "agent": "QA2964 Single",
+   "delivery": "sent_in_single_comment",
+   "status": "implemented",
+   "check": {
+    "checkedAt": "2026-12-12T16:49:55.263Z",
+    "version": 2,
+    "outcome": "decided",
+    "verdict": "implemented"
+   }
+  }
+ ],
+ "after_review2": {
+  "status": "open",
+  "updatedAt": "2026-12-12T17:14:58.432Z",
+  "suggestions": [
+   {
+    "file": "cart.ts",
+    "id": "7b0b0740-c757-4da9-9656-84e909eee1fd",
+    "line": 95,
+    "end": 95,
+    "label": "bug",
+    "delivery": "sent",
+    "comment": 4899431079,
+    "status": "not_implemented",
+    "check": {
+     "checkedAt": "2026-12-12T17:11:33.401Z",
+     "version": 2,
+     "outcome": "decided",
+     "verdict": "not_implemented"
+    },
+    "content": "Reading `items[i].price` past the array end throws a TypeError, so `subtotal` crashes on e"
+   },
+   {
+    "file": "cart.ts",
+    "id": "4ff0bfe1-ac59-485e-a476-2062324f21e1",
+    "line": 19,
+    "end": 20,
+    "label": "custom_agent",
+    "agent": "QA2964 Inline",
+    "delivery": "sent",
+    "comment": 4899431245,
+    "status": "implemented",
+    "check": {
+     "checkedAt": "2026-12-12T16:56:57.143Z",
+     "version": 2,
+     "outcome": "decided",
+     "verdict": "implemented"
+    },
+    "content": "Callers that keep a reference to their own items list get it silently reordered as a side "
+   },
+   {
+    "file": "cart.ts",
+    "id": "b6cfe0b1-02bf-4d8e-9363-10d4bcf52743",
+    "line": 56,
+    "end": 56,
+    "label": "custom_agent",
+    "agent": "QA2964 Single",
+    "delivery": "sent_in_single_comment",
+    "single": "274bf843-c0f7-456a-888c-099dc7823b33",
+    "status": "implemented",
+    "check": {
+     "checkedAt": "2026-12-12T16:56:57.143Z",
+     "version": 2,
+     "outcome": "decided",
+     "verdict": "implemented"
+    },
+    "content": "Loose equality coerces, so any value that coerces to null or undefined silently becomes a "
+   },
+   {
+    "file": "cart.ts",
+    "id": "47937f6c-c384-4174-a16e-ecd2c6db21e6",
+    "line": 57,
+    "end": 57,
+    "label": "custom_agent",
+    "agent": "QA2964 Single",
+    "delivery": "sent_in_single_comment",
+    "single": "274bf843-c0f7-456a-888c-099dc7823b33",
+    "status": "implemented",
+    "check": {
+     "checkedAt": "2026-12-12T16:56:57.143Z",
+     "version": 2,
+     "outcome": "decided",
+     "verdict": "implemented"
+    },
+    "content": "The loose operator hides a number/string mismatch and relies on coercion to detect a zero "
+   },
+   {
+    "file": "cart.ts",
+    "id": "55e43e2f-99c4-4300-b75b-94c5c549fec1",
+    "line": 19,
+    "end": 20,
+    "label": "bug",
+    "delivery": "not_sent",
+    "content": "`sortedItems` now sorts the caller's array in place (`items.sort(...)`) instead of sorting"
+   },
+   {
+    "file": "cart.ts",
+    "id": "0bbba0f8-e436-40f1-aa91-5391ba43a892",
+    "line": null,
+    "end": null,
+    "label": "custom_agent",
+    "agent": "QA2964 Single",
+    "delivery": "not_sent",
+    "content": "`sort` mutates the input array in place; copy before sorting so the caller's array is not "
+   },
+   {
+    "file": "cart.ts",
+    "id": "9bc17713-d112-408b-a4c1-e60045f79dc6",
+    "line": null,
+    "end": null,
+    "label": "custom_agent",
+    "agent": "QA2964 Single",
+    "delivery": "not_sent",
+    "content": "Loop condition `i <= items.length` reads past the end of the array in `subtotal`; the boun"
+   },
+   {
+    "file": "orders.ts",
+    "id": "ef4f97d1-953e-4311-a208-04bff0a409af",
+    "line": 14,
+    "end": 17,
+    "label": "bug",
+    "delivery": "sent",
+    "comment": 4899431461,
+    "status": "implemented",
+    "check": {
+     "checkedAt": "2026-12-12T16:49:55.263Z",
+     "version": 2,
+     "outcome": "decided",
+     "verdict": "implemented"
+    },
+    "content": "Restore the zero-length early return so empty carts report a price of 0."
+   },
+   {
+    "file": "orders.ts",
+    "id": "b6b41d04-f512-4ff2-8984-1c341104b0f5",
+    "line": 14,
+    "end": 14,
+    "label": "custom_agent",
+    "agent": "QA2964 Single",
+    "delivery": "sent_in_single_comment",
+    "single": "274bf843-c0f7-456a-888c-099dc7823b33",
+    "status": "implemented",
+    "check": {
+     "checkedAt": "2026-12-12T16:49:55.263Z",
+     "version": 2,
+     "outcome": "decided",
+     "verdict": "implemented"
+    },
+    "content": "Loose inequality coerces both operands, making the length check depend on coercion rules a"
+   },
+   {
+    "file": "orders.ts",
+    "id": "75317d43-e93a-4c07-ae21-e56aa4072fda",
+    "line": 20,
+    "end": 23,
+    "label": "custom_agent",
+    "agent": "QA2964 Inline Renamed",
+    "delivery": "sent",
+    "comment": 4899629123,
+    "status": "not_implemented",
+    "content": "The caller's array is silently shortened because `items.shift()` mutates the parameter. Op"
+   },
+   {
+    "file": "orders.ts",
+    "id": "9fe16e73-38a4-4e35-9edc-98bb960e8a87",
+    "line": 25,
+    "end": 27,
+    "label": "custom_agent",
+    "agent": "QA2964 Single",
+    "delivery": "sent_in_single_comment",
+    "single": "8788cd64-eb5d-4a54-ac9c-34d3e1817220",
+    "content": "Loose equality coerces `true`, `[1]`, `'1'` and `'0x1'` to 1, so malformed or boolean quan"
+   }
+  ],
+  "prLevel": [
+   {
+    "id": "274bf843-c0f7-456a-888c-099dc7823b33",
+    "agent": "QA2964 Single",
+    "delivery": "sent",
+    "comment": 7655550186,
+    "content": "1. **Loose equality `coupon == null` in discount() coerces unintended values** \u2014"
+   },
+   {
+    "id": "8788cd64-eb5d-4a54-ac9c-34d3e1817220",
+    "agent": "QA2964 Single",
+    "delivery": "sent",
+    "comment": 7656278192,
+    "content": "1. **isSingle uses loose equality `qty == 1` instead of strict equality** \u2014 `qa2"
+   }
+  ]
+ },
+ "github_comments_before_review2": [
+  {
+   "user": "sartorijr92",
+   "path": null,
+   "line": null,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/100#issuecomment-7655497266",
+   "head": "## Code Review Completed! \ud83d\udd25\n\nThe code review was successfully completed based on"
+  },
+  {
+   "user": "sartorijr92",
+   "path": null,
+   "line": null,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/100#issuecomment-7655550186",
+   "head": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelC"
+  },
+  {
+   "user": "sartorijr92",
+   "path": "qa2964/src/cart.ts",
+   "line": 96,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/100#discussion_r4899431079",
+   "head": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelC"
+  },
+  {
+   "user": "sartorijr92",
+   "path": "qa2964/src/cart.ts",
+   "line": null,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/100#discussion_r4899431245",
+   "head": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelC"
+  },
+  {
+   "user": "sartorijr92",
+   "path": "qa2964/src/orders.ts",
+   "line": null,
+   "url": "https://github.com/kodus-olimpo/claude-athena/pull/100#discussion_r4899431461",
+   "head": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelC"
+  }
+ ]
+}
