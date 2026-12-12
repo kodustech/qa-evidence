@@ -1,0 +1,24 @@
+M19 T8 risk page: checked radio = When risk is found
+Runs only after Risk assessment confirms a risk on the pull request. | Save enabled on load = false
+M19 T7 control page: checked radio = Every pull request
+Runs whenever a pull request changes its files. | Save enabled on load = false
+T7 before {"runWhen":null,"prConditions":null,"enabled":true}
+(a) conditions picked: conditions blocks = 1 | alert = ["Your OpenAI-compatible key is being rejected\n\nOpenAI-compatible refused the API key — check that it hasn't been revoked or expired. Reviews using this model may fail until it's resolved.\n\nShow details\nView","Condition 1 needs at least one value, or remove it.",""] | Save enabled = false
+(b) typed QAT- (no Enter); Save enabled before click = false
+(b) after ONE click: stored = {"runWhen":"always","prConditions":[{"field":"title-or-description","values":["QAT-"],"operator":"contains"}],"enabled":true} | Save enabled now = false
+(f) reload: checked = Pull requests that meet conditions
+Runs only when the title, description, branch or labels match. | tags text = Title or description
+contains
+QAT-
+(c) field Label: operator text = is one of | operator disabled = true
+(c) back to Branch: operator = contains | disabled = false | values = Branch
+contains
+QAT-
+(d) trash with 1 condition = 0
+(d) after clicking Add: conditions = 10 | Add enabled = false | trash buttons = 10 | alert = ["Your OpenAI-compatible key is being rejected\n\nOpenAI-compatible refused the API key — check that it hasn't been revoked or expired. Reviews using this model may fail until it's resolved.\n\nShow details\nView","Condition 2 needs at least one value, or remove it.",""] | Save enabled = false
+(e) Every saved: stored = {"runWhen":"always","prConditions":null,"enabled":true}
+(e) Risk saved: stored = {"runWhen":"risk-found","prConditions":null,"enabled":true}
+(e) reload after risk: checked = When risk is found
+Runs only after Risk assessment confirms a risk on the pull request.
+(e) risk -> conditions shows 1 blank condition; Save enabled = false
+(e) restored Every: stored = {"runWhen":"always","prConditions":null,"enabled":true}
