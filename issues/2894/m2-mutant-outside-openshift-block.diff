@@ -1,0 +1,18 @@
+diff --git a/charts/kodus-common/templates/_security.tpl b/charts/kodus-common/templates/_security.tpl
+index fa87e38..cc23d30 100644
+--- a/charts/kodus-common/templates/_security.tpl
++++ b/charts/kodus-common/templates/_security.tpl
+@@ -39,12 +39,12 @@ refuses it. The volume root keeps gid 999 after the first mount, so later
+ mounts skip the recursive change.
+ */}}
+ {{- define "kodus-common.datastorePodSecurityContext" -}}
++fsGroupChangePolicy: OnRootMismatch
+ runAsNonRoot: true
+ seccompProfile:
+   type: RuntimeDefault
+ {{- if ne .Values.platform "openshift" }}
+ fsGroup: 999
+-fsGroupChangePolicy: OnRootMismatch
+ runAsUser: 999
+ {{- end }}
+ {{- end }}
