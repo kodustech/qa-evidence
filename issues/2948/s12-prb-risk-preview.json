@@ -1,0 +1,49 @@
+{
+ "preview_status": 201,
+ "preview": {
+  "assessment": {
+   "status": "assessed",
+   "riskIdentified": false,
+   "reason": "This is a documentation-only change adding a README that describes the payments folder's purpose. It contains no code, no payment logic, and touches no runtime, build, CI, or security behavior, so none of the risk rules apply.",
+   "snapshot": {
+    "organizationId": "811ddc12-c1e1-4869-a5a6-fdbc7a23aebb",
+    "repositoryId": "1485979427",
+    "prNumber": 6,
+    "baseSha": "539b38ff5ae25c2f1f519f2f24601d0caae085a5",
+    "headSha": "80cae2d49f1d49bfd61b7a62c937b92a78cffbf5",
+    "configurationKey": "2f2cea6a18b7683e089f4383893babee342559603b07e71ca881c5e6a52b5709",
+    "descriptionKey": "99649be3805ce92210169122e6684c7c5e5191c36925c597bb08985d6ef58962",
+    "assessmentKey": "8ebcc6dc5021013889bd1c564717ebb2e6c1fba4ab49752c0611d3aa43fe6640"
+   },
+   "areaMapVersion": "563fe310c1c700574632af4975e6af111c23a3daf712797e1d1f7ff96a7ca40a"
+  },
+  "files": [
+   {
+    "path": "qa2950/payments/README.md",
+    "status": "added"
+   }
+  ]
+ },
+ "stored_risk_md5_before": [
+  [
+   "7819e5f6ecdc763556fb54375b828b61"
+  ]
+ ],
+ "stored_risk_md5_after": [
+  [
+   "7819e5f6ecdc763556fb54375b828b61"
+  ]
+ ],
+ "card_api_risk_after_preview": {
+  "status": "assessed",
+  "riskIdentified": true,
+  "reason": "The only change is a new README under the payments folder. No security, money logic, data, CI or contract behavior changes, so no behavioral rule applies; however, the team's path-scoped rule qa2950-payments explicitly requires a human reviewer for any change to qa2950/payments/README.md, which this PR adds.",
+  "rules": [
+   {
+    "id": "qa2950-payments",
+    "name": "Payments area"
+   }
+  ],
+  "reviewedHeadSha": "80cae2d49f1d49bfd61b7a62c937b92a78cffbf5"
+ }
+}
