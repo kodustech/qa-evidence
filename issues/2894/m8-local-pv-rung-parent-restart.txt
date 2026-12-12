@@ -1,0 +1,22 @@
+### M9 parent run1 BEFORE kubelet restart @ 15:00:54Z
+pvc uid=04bb1328-0cf4-4773-9952-bb625827891f pv=pvc-04bb1328-0cf4-4773-9952-bb625827891f
+node stat (mode uid gid ctime name):
+2777 0:999 2026-12-12 15:00:54.855791281 +0000 <pv>
+400 999:999 2026-12-12 14:59:42.915969112 +0000 <pv>/.erlang.cookie
+600 999:999 2026-12-12 15:00:54.857791235 +0000 <pv>/canary
+pod: ready=true restarts=0 uid=e6c3e37f-b123-4be5-b102-3472ab5e799a podSC={"fsGroup":999,"runAsNonRoot":true,"runAsUser":999,"seccompProfile":{"type":"RuntimeDefault"}}
+endpointslice ready: 10.244.0.6 ready=true
+>>> kubelet restart at 2026-12-12T15:00:55Z
+### M9 parent run1 AFTER kubelet restart (+120s) @ 15:02:55Z
+pvc uid=04bb1328-0cf4-4773-9952-bb625827891f pv=pvc-04bb1328-0cf4-4773-9952-bb625827891f
+node stat (mode uid gid ctime name):
+2777 0:999 2026-12-12 15:00:54.855791281 +0000 <pv>
+400 999:999 2026-12-12 14:59:42.915969112 +0000 <pv>/.erlang.cookie
+600 999:999 2026-12-12 15:00:54.857791235 +0000 <pv>/canary
+pod: ready=true restarts=0 uid=e6c3e37f-b123-4be5-b102-3472ab5e799a podSC={"fsGroup":999,"runAsNonRoot":true,"runAsUser":999,"seccompProfile":{"type":"RuntimeDefault"}}
+endpointslice ready: 10.244.0.6 ready=true
+events since restart:
+LAST                   TYPE      REASON      MSG
+kubelet journal (volume setup / ownership) since restart:
+Dec 12 15:00:55 qa2894-control-plane kubelet[3041]: I1212 15:00:55.469047    3041 reconstruct.go:67] "Could not construct volume information" podName="e6c3e37f-b123-4be5-b102-3472ab5e799a" volumeSpecName="pvc-04bb1328-0cf4-4773-9952-bb625827891f" err="reconstructVolume.NewMounter failed for volume \
+Dec 12 15:00:56 qa2894-control-plane kubelet[3041]: I1212 15:00:56.599522    3041 operation_generator.go:560] "MountVolume.MountDevice succeeded for volume \"pvc-04bb1328-0cf4-4773-9952-bb625827891f\" (UniqueName: \"kubernetes.io/local-volume/pvc-04bb1328-0cf4-4773-9952-bb625827891f\") pod \"kodus-r
