@@ -1,0 +1,55 @@
+{
+ "saved set": {
+  "status": 201,
+  "response": {
+   "snapshot": {
+    "headSha": "8498c6d8e742ad692049fe56a247f905f70a47ec",
+    "baseSha": "8a1ef5ef95823bffe127d4b0366ccd5c9f1a67c4"
+   },
+   "assumptions": {
+    "cleanReview": true,
+    "automaticApproval": true,
+    "draftPolicies": false
+   },
+   "decision": {
+    "kind": "approve",
+    "reason": "Approved by policy `Docs title rule`.",
+    "matchedPolicy": {
+     "id": "b3",
+     "name": "Docs title rule"
+    },
+    "policies": [
+     {
+      "policyId": "b1",
+      "policyName": "Team Alpha only",
+      "status": "not-matched",
+      "reason": "author-mismatch"
+     },
+     {
+      "policyId": "b2",
+      "policyName": "Team Beta only",
+      "status": "not-matched",
+      "reason": "author-mismatch"
+     },
+     {
+      "policyId": "b3",
+      "policyName": "Docs title rule",
+      "status": "matched",
+      "reason": "matched",
+      "rationale": "The PR title begins with the required exact prefix [docs]."
+     }
+    ]
+   }
+  }
+ },
+ "labels policy (X1 check)": {
+  "status": 400,
+  "response": {
+   "statusCode": 400,
+   "timestamp": "2026-12-12T15:21:43.780Z",
+   "path": "/code-review/risk/approval-preview",
+   "error": "Bad Request",
+   "message": "PR label conditions are unavailable on this provider."
+  }
+ }
+}
