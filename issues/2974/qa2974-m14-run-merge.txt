@@ -1,0 +1,45 @@
+PASS | pf vs "upfront fix" (title contains) | expected false got false
+PASS | pf vs "(pf12)" | expected true got true
+PASS | pf vs "pf-12" | expected true got true
+PASS | pf vs "feat_pf-1" (underscore = word char) | expected false got false
+PASS | PF (upper) vs "PFX-3" word start | expected true got true
+PASS | #12 vs "abc#12" (punctuation-first matches anywhere) | expected true got true
+PASS | ação vs reação (unicode letter before) | expected false got false
+PASS | ação vs "a ação" | expected true got true
+PASS | ÉPICO-1 vs épico-1 (case) | expected true got true
+PASS | ÇA- vs "ça-9" | expected true got true
+PASS | starts-with with leading "\n  " | expected true got true
+PASS | starts-with on body starting with summary block | expected true got true
+PASS | value with outer spaces "  QAT- " | expected true got true
+PASS | all-blank values ["  "] (not met) | expected false got false
+PASS | values [] (not met) | expected false got false
+PASS | label via tags strings | expected true got true
+PASS | label via labels objects {name} | expected true got true
+PASS | label via labels strings | expected true got true
+PASS | label {name: undefined} | expected false got false
+PASS | GitLab-shaped labels [{title}] with no tags (only tags carry GitLab labels) | expected false got false
+PASS | label partial "bu" not match | expected false got false
+PASS | branch refs/heads/fix/x starts-with fix/ | expected true got true
+PASS | branch contains fix (feature/fix-x) | expected true got true
+PASS | unterminated summary start (text counted) | expected true got true
+PASS | two summary blocks stripped | expected false got false
+PASS | text between two blocks kept | expected true got true
+PASS | title-or-description: matched in description | expected true got true
+PASS | title-or-description: only inside summary block | expected false got false
+PASS | pullRequest undefined | expected false got false
+PASS | empty title/body | expected false got false
+PASS | AND: title ok, label missing -> condition 2 | {"status":"pr-condition-not-met","reason":"condition 2: label is-one-of"}
+PASS | AND: both fail -> first failing (condition 1) | {"status":"pr-condition-not-met","reason":"condition 1: title contains"}
+PASS | onlySlug bypass | undefined
+PASS | risk-found, risk disabled | {"status":"risk-condition-not-met","reason":"risk-disabled"}
+PASS | risk-found, assessed not found | {"status":"risk-condition-not-met","reason":"risk-not-found"}
+PASS | no conditions, no PR | undefined
+PASS | prConditions [] = every PR | undefined
+PASS | reason has no PR text nor value | "clean"
+PASS | select on non-matching PR | ["qa2974 control"]
+PASS | select on matching PR | ["qa2974 ticket","qa2974 control"]
+PASS | -v disabled agent with unmet condition runs | ["qa2974 disabled"]
+PASS | 65k body, ~10k near-miss occurrences: 0.7 ms (<50) | true
+PASS | M20: old (task-references.ts@first parent) vs new withoutKodySummary identical on 9 bodies | true
+
+ALL PASS
