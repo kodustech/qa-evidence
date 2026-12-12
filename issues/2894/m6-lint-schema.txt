@@ -1,0 +1,25 @@
+$ helm lint charts/kodus -f charts/kodus/values-dev.yaml
+==> Linting charts/kodus
+
+1 chart(s) linted, 0 chart(s) failed
+$ helm lint charts/kodus -f values-dev -f values-openshift
+==> Linting charts/kodus
+
+1 chart(s) linted, 0 chart(s) failed
+$ ./scripts/validate-chart-schema.sh
+  [0;32m✔[0m API_MCP_MANAGER_ENCRYPTION_SECRET generated as hex — schema: hex32
+  [0;32m✔[0m API_JWT_SECRET generated as base64 — schema: not hex32
+  [0;32m✔[0m API_JWT_REFRESH_SECRET generated as base64 — schema: not hex32
+  [0;32m✔[0m WEB_NEXTAUTH_SECRET generated as base64 — schema: not hex32
+  [0;32m✔[0m API_MCP_MANAGER_JWT_SECRET generated as base64 — schema: not hex32
+  [0;32m✔[0m CODE_MANAGEMENT_WEBHOOK_TOKEN generated as base64 — schema: not hex32
+[1;33m== Required app secrets wired & named correctly ==[0m
+  [0;32m✔[0m API_JWT_SECRET is a valid required secret in the schema
+  [0;32m✔[0m API_JWT_REFRESH_SECRET is a valid required secret in the schema
+  [0;32m✔[0m WEB_NEXTAUTH_SECRET is a valid required secret in the schema
+  [0;32m✔[0m NEXTAUTH_SECRET is a valid required secret in the schema
+  [0;32m✔[0m API_CRYPTO_KEY is a valid required secret in the schema
+  [0;32m✔[0m CODE_MANAGEMENT_SECRET is a valid required secret in the schema
+
+[0;32mChart is in sync with the schema.[0m
+exit=0
