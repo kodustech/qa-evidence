@@ -1,0 +1,44 @@
+[
+ {
+  "case": "control: PoisonIvy owner reads its own PR decision",
+  "as": "PoisonIvy owner",
+  "status": 200,
+  "seconds": 1.23,
+  "body": "{\"data\": {\"executionId\": \"03df5887-e029-457a-ba75-6aea17df7a3e\", \"reviewedAt\": \"2026-11-14T18:16:03.039Z\", \"policies\": [], \"decision\": {\"kind\": \"hold\", \"reason\": \"A newer commit arrived while Kody reviewed this one; Kody decides on the next reviewed commit.\"}, \"risk\": {\"status\": \"disabled\"}, \"isLate"
+ },
+ {
+  "case": "a: foreign teamId + foreign repositoryId",
+  "as": "jr-claude-1663 owner",
+  "status": 404,
+  "seconds": 1.22,
+  "body": "null"
+ },
+ {
+  "case": "a2: foreign teamId + foreign repositoryId + repositoryName",
+  "as": "jr-claude-1663 owner",
+  "status": 404,
+  "seconds": 0.55,
+  "body": "null"
+ },
+ {
+  "case": "b: own teamId + foreign repositoryId",
+  "as": "jr-claude-1663 owner",
+  "status": 404,
+  "seconds": 0.56,
+  "body": "null"
+ },
+ {
+  "case": "b2: own teamId + foreign repositoryId + repositoryName",
+  "as": "jr-claude-1663 owner",
+  "status": 404,
+  "seconds": 0.57,
+  "body": "null"
+ },
+ {
+  "case": "d: missing teamId",
+  "as": "jr-claude-1663 owner",
+  "status": 404,
+  "seconds": 0.55,
+  "body": "{\"statusCode\": 404, \"timestamp\": \"2026-12-12T14:50:34.953Z\", \"path\": \"/pull-requests/decision?repositoryId=930932849&prNumber=487\", \"error\": \"Not Found\", \"message\": \"Missing required parameters\"}"
+ }
+]
