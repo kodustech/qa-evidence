@@ -1,0 +1,22 @@
+### M15 postgres parent BEFORE kubelet restart @ 15:49:53Z
+2775 0:999 2026-12-12 15:49:53.404211105 +0000 <vol root=/var/lib/postgresql/data>
+700 999:999 2026-12-12 15:49:49.423199097 +0000 <vol root=/var/lib/postgresql/data>/pgdata
+600 999:999 2026-12-12 15:49:53.406180111 +0000 <vol root=/var/lib/postgresql/data>/canary
+pod ready=true restarts=0 podSC={"fsGroup":999,"runAsNonRoot":true,"runAsUser":999,"seccompProfile":{"type":"RuntimeDefault"}}
+>>> kubelet restart at 15:49:54Z
+### M15 postgres parent AFTER kubelet restart (+120s) @ 15:51:54Z
+2775 0:999 2026-12-12 15:49:55.550217578 +0000 <vol root=/var/lib/postgresql/data>
+2770 999:999 2026-12-12 15:49:55.550217578 +0000 <vol root=/var/lib/postgresql/data>/pgdata
+660 999:999 2026-12-12 15:49:55.550217578 +0000 <vol root=/var/lib/postgresql/data>/canary
+pod ready=true restarts=0 podSC={"fsGroup":999,"runAsNonRoot":true,"runAsUser":999,"seccompProfile":{"type":"RuntimeDefault"}}
+### M15 postgres merge BEFORE kubelet restart @ 15:52:17Z
+2775 0:999 2026-12-12 15:52:17.321644125 +0000 <vol root=/var/lib/postgresql/data>
+700 999:999 2026-12-12 15:52:11.519626871 +0000 <vol root=/var/lib/postgresql/data>/pgdata
+600 999:999 2026-12-12 15:52:17.322644128 +0000 <vol root=/var/lib/postgresql/data>/canary
+pod ready=true restarts=0 podSC={"fsGroup":999,"fsGroupChangePolicy":"OnRootMismatch","runAsNonRoot":true,"runAsUser":999,"seccompProfile":{"type":"RuntimeDefault"}}
+>>> kubelet restart at 15:52:17Z
+### M15 postgres merge AFTER kubelet restart (+120s) @ 15:54:18Z
+2775 0:999 2026-12-12 15:52:17.321644125 +0000 <vol root=/var/lib/postgresql/data>
+700 999:999 2026-12-12 15:52:11.519626871 +0000 <vol root=/var/lib/postgresql/data>/pgdata
+600 999:999 2026-12-12 15:52:17.322644128 +0000 <vol root=/var/lib/postgresql/data>/canary
+pod ready=true restarts=0 podSC={"fsGroup":999,"fsGroupChangePolicy":"OnRootMismatch","runAsNonRoot":true,"runAsUser":999,"seccompProfile":{"type":"RuntimeDefault"}}
