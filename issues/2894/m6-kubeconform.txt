@@ -1,0 +1,10 @@
+### k8s schema version: master
+$ helm template (values-dev) | kubeconform -strict
+Summary: 28 resources found parsing stdin - Valid: 28, Invalid: 0, Errors: 0, Skipped: 0
+$ helm template (values-dev + openshift) | kubeconform -strict
+Summary: 31 resources found parsing stdin - Valid: 28, Invalid: 0, Errors: 0, Skipped: 3
+### k8s schema version: 1.23.0
+$ helm template (values-dev) | kubeconform -strict
+Summary: 28 resources found parsing stdin - Valid: 28, Invalid: 0, Errors: 0, Skipped: 0
+$ helm template (values-dev + openshift) | kubeconform -strict
+Summary: 31 resources found parsing stdin - Valid: 28, Invalid: 0, Errors: 0, Skipped: 3
