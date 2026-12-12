@@ -1,0 +1,35 @@
+(node:23342) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS test/qa-2734/after.spec.ts
+  QA #2734 at main
+    ✓ M1 configured model + force base URL + key, no BYOK: formatter asks only for the configured model (49 ms)
+    ✓ M4 endpoint 404 on the configured model: one model, no second id, warn not error, labels stripped (5 ms)
+    ✓ M4 endpoint 500 on the configured model: one model, no second id, warn not error, labels stripped (502 ms)
+    ✓ M5 declared path API_LLM_PROVIDER=openai_compatible + API_LLM_BASE_URL + API_LLM_API_KEY (9 ms)
+    ✓ M6 owner literal two vars, no key: record where the formatter and the main review go (5 ms)
+    ✓ M7 model auto with key: formatter and main review on the Fireworks default (6 ms)
+    ✓ M7 model unset with key: formatter and main review on the Fireworks default (4 ms)
+    ✓ M9 vendor-looking id gpt-5.4 behind the forced base URL stays on the stub (3 ms)
+    ✓ M9 vendor-looking id gpt-6.1-sol behind the forced base URL stays on the stub (1 ms)
+    ✓ M9 vendor-looking id claude-sonnet-5-5 behind the forced base URL stays on the stub (2 ms)
+    ✓ M9 vendor-looking id gemini-3-flash behind the forced base URL stays on the stub (1 ms)
+    ✓ M10 sibling secondary calls use the configured model (80 ms)
+    ✓ M11 base URL trailing-slash (2 ms)
+    ✓ M11 base URL full-suffix (1 ms)
+    ✓ M12 custom agent writing voice: a second formatter call, same model (1 ms)
+    ✓ M13 usage span names the model actually called; M14 request params (2 ms)
+    M8 stored BYOK wins over env
+      ✓ with API_ALLOWED_PRIVATE_HOSTS: only the BYOK model, on the BYOK stub (28 ms)
+      ✓ without the allowance: guard refuses loopback, env model never used (4 ms)
+
+PASS test/qa-2734/before.spec.ts
+  QA #2734 before (2.1.33)
+    ✓ M2 configured model + force base URL + key: the only request asks for gpt-5.4-mini and the raw text ships (27 ms)
+    ✓ M6-old keyless (only model + base URL): no pin, getInternalModel returns null, formatter skipped
+    ✓ M10-old severity classifier shared the pin (2 ms)
+
+Test Suites: 2 passed, 2 total
+Tests:       21 passed, 21 total
+Snapshots:   0 total
+Time:        1.173 s, estimated 2 s
+Ran all test suites matching test/qa-2734.
