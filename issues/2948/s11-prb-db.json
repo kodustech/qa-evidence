@@ -1,0 +1,91 @@
+{
+ "approvalDecision": {
+  "kind": "hold",
+  "reason": "Risk rule: `Payments area`.",
+  "policies": [
+   {
+    "reason": "unjudged",
+    "status": "not-evaluated",
+    "policyId": "p1",
+    "policyName": "Team Alpha only"
+   },
+   {
+    "reason": "unjudged",
+    "status": "not-evaluated",
+    "policyId": "p2",
+    "policyName": "Team Beta only"
+   },
+   {
+    "reason": "unjudged",
+    "status": "not-evaluated",
+    "policyId": "p3",
+    "policyName": "Docs title rule"
+   },
+   {
+    "reason": "unjudged",
+    "status": "not-evaluated",
+    "policyId": "p4",
+    "policyName": "Tiny changes"
+   },
+   {
+    "reason": "unjudged",
+    "status": "not-evaluated",
+    "policyId": "p5",
+    "policyName": "No notes"
+   },
+   {
+    "reason": "unjudged",
+    "status": "not-evaluated",
+    "policyId": "p6",
+    "policyName": "Ticket gate"
+   },
+   {
+    "reason": "disabled",
+    "status": "disabled",
+    "policyId": "p7",
+    "policyName": "Old team (off)"
+   },
+   {
+    "reason": "unjudged",
+    "status": "not-evaluated",
+    "policyId": "p9",
+    "policyName": "Everything"
+   }
+  ],
+  "reviewedBaseSha": "539b38ff5ae25c2f1f519f2f24601d0caae085a5",
+  "reviewedHeadSha": "80cae2d49f1d49bfd61b7a62c937b92a78cffbf5",
+  "reviewedMetadataKey": "863e1efe46104057ca35ccae0fdf269ca439643250218b94e5c74792a3b22a2a",
+  "requiresHumanApproval": true
+ },
+ "approvalPolicyEligibility": {},
+ "approvalReviewSummary": {
+  "complete": true,
+  "prFindings": 0,
+  "lineFindings": 0,
+  "lineCommentIds": []
+ },
+ "approvalRecheck": null,
+ "riskAssessment": {
+  "rules": [
+   {
+    "id": "qa2950-payments",
+    "name": "Payments area"
+   }
+  ],
+  "reason": "The only change is a new README under the payments folder. No security, money logic, data, CI or contract behavior changes, so no behavioral rule applies; however, the team's path-scoped rule qa2950-payments explicitly requires a human reviewer for any change to qa2950/payments/README.md, which this PR adds.",
+  "status": "assessed",
+  "snapshot": {
+   "baseSha": "539b38ff5ae25c2f1f519f2f24601d0caae085a5",
+   "headSha": "80cae2d49f1d49bfd61b7a62c937b92a78cffbf5",
+   "prNumber": 6,
+   "repositoryId": "1485979427",
+   "assessmentKey": "4208b5f374ce85bb7856d59a32ea3d1fff2ed546a9bf5eef3cbd05721170694f",
+   "descriptionKey": "99649be3805ce92210169122e6684c7c5e5191c36925c597bb08985d6ef58962",
+   "organizationId": "811ddc12-c1e1-4869-a5a6-fdbc7a23aebb",
+   "configurationKey": "14de3cab1f1c0cdaec9e0aa32a82244fbf15f28b9754eee09fcfffb32778a5b3"
+  },
+  "riskIdentified": true
+ },
+ "_updatedAt": "2026-12-12 15:58:58.193945",
+ "_status": "success"
+}
