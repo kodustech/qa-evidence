@@ -1,0 +1,26 @@
+[
+ {
+  "case": "control: 1663 owner, own PR#5",
+  "as": "jr-claude-1663 owner",
+  "status": 200,
+  "body": "{\"data\": {\"executionId\": \"e316e59d-…\", \"reviewedAt\": \"2026-12-12T15:43:19.100Z\", \"policies\": [{\"id\": \"p1\", \"name\": \"Team Alpha only\", \"status\": \"not-matched\", \"reason\": \"auth"
+ },
+ {
+  "case": "c: PoisonIvy owner, 1663 teamId + repo + name",
+  "as": "PoisonIvy owner",
+  "status": 404,
+  "body": "null"
+ },
+ {
+  "case": "c2: bitbucket owner, 1663 teamId + repo",
+  "as": "jr-claude-bitbucket owner",
+  "status": 404,
+  "body": "null"
+ },
+ {
+  "case": "c3: bitbucket owner, own teamId + 1663 repo",
+  "as": "jr-claude-bitbucket owner",
+  "status": 404,
+  "body": "null"
+ }
+]
