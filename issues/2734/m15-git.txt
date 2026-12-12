@@ -1,0 +1,37 @@
+$ tags: selfhosted-2.2.14=0a6be4db8 2.2.20=0a6be4db8 2.2.0=f441dbbba 2.1.33=bad9ce2e9 selfhosted-2.1.33=1d3e89d89
+
+$ files compared:
+  libs/llm/managed-slot.ts
+  libs/llm/env-declared-provider.ts
+  libs/llm/byok-to-vercel.ts
+  libs/llm/llm.ts
+  libs/llm/structured-review-call.ts
+  libs/llm/model-invocation.ts
+  libs/llm/model-failover.ts
+  libs/llm/byok-defaults.ts
+  libs/code-review/infrastructure/agents/engine/format-suggestion-content.ts
+  libs/code-review/infrastructure/agents/engine/format-and-shape-suggestions.ts
+  libs/code-review/infrastructure/agents/engine/format-prompt.ts
+  libs/code-review/pipeline/stages/route-code-review-model.ts
+
+$ git diff --stat selfhosted-2.2.14 5afaa065f -- <files>
+(exit 0; no output = identical)
+
+$ secondary-pass-model.ts pin at each ref
+  2.1.33                     export const SECONDARY_PASS_MODEL_ID = 'gpt-5.4-mini';
+  selfhosted-2.1.33          export const SECONDARY_PASS_MODEL_ID = 'gpt-5.4-mini';
+  selfhosted-2.1.34-rc.137   file absent
+  selfhosted-2.2.0-rc.132    file absent
+  2.2.0                      file absent
+  selfhosted-2.2.14          file absent
+  5afaa065f                  file absent
+
+$ gpt-5.4-mini in platformSecondaryModel at 55f5ef431^ vs 55f5ef431
+  55f5ef431^   3
+  55f5ef431    0
+$ dates
+  selfhosted-2.2.14 0a6be4db8 2026-12-09 15:53:59 -0300
+  5afaa065f 5afaa065f 2026-12-11 17:20:27 -0300
+  selfhosted-2.2.14 is an ancestor of main
+  commits between: 1378
+  repo-wide files changed between:     4457
