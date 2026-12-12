@@ -1,0 +1,1092 @@
+{
+ "M1": {
+  "id": "M1",
+  "env": {
+   "API_LLM_PROVIDER_MODEL": "qa-local-coder-7b",
+   "API_OPENAI_FORCE_BASE_URL": "http://127.0.0.1:<port>/v1",
+   "API_OPEN_AI_API_KEY": "<fake key set>"
+  },
+  "stub": [
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "qa-local-coder-7b",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model"
+    ],
+    "status": 200,
+    "promptHead": "You are a code review comment editor. Each suggestion is sho"
+   }
+  ],
+  "egress": [],
+  "logs": [
+   {
+    "level": "log",
+    "context": "SuggestionFormatter",
+    "message": "[FORMATTER] Formatted 2/2 suggestions"
+   }
+  ],
+  "routedSlot": "undefined",
+  "result": {
+   "formatted": 2,
+   "formatTargets": 2,
+   "shapeCounts": {
+    "shaped": 2,
+    "removedFences": 0,
+    "droppedTitleRepeat": 0,
+    "capped": 0,
+    "impactActionFallback": 0,
+    "titleRewritten": 0,
+    "titleCut": 0
+   }
+  },
+  "bodies": [
+   "QA-PROSE-0: the loop reads one item past the end.",
+   "QA-PROSE-1: the loop reads one item past the end.",
+   "- pkg@1.0.0: CVE-0000-0000"
+  ],
+  "mainReviewModel": "openai_compatible:qa-local-coder-7b"
+ },
+ "M10-old": {
+  "id": "M10-old",
+  "code": "tag 2.1.33 (bad9ce2e9) extracted files",
+  "stub": [
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/responses",
+    "model": "gpt-5.4-mini",
+    "hasAuth": true,
+    "bodyKeys": [
+     "input",
+     "model"
+    ],
+    "status": 404
+   }
+  ],
+  "egress": [],
+  "getInternalModelCalls": [],
+  "logs": [
+   {
+    "level": "error",
+    "message": "[SEVERITY] Classification failed, defaulting to medium"
+   }
+  ],
+  "severity": {
+   "0": "medium",
+   "1": "medium"
+  }
+ },
+ "M10": {
+  "id": "M10",
+  "env": {
+   "API_LLM_PROVIDER_MODEL": "qa-local-coder-7b",
+   "API_OPENAI_FORCE_BASE_URL": "http://127.0.0.1:<port>/v1",
+   "API_OPEN_AI_API_KEY": "<fake key set>"
+  },
+  "stub": [
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "qa-local-coder-7b",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model"
+    ],
+    "status": 200,
+    "promptHead": "Assign each code review comment below one severity: low, med"
+   },
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "qa-local-coder-7b",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model",
+     "response_format"
+    ],
+    "response_format": "json_schema",
+    "status": 200,
+    "promptHead": "<Finding> label: bug file: src/a.ts cited lines: 1-1 text: W"
+   },
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "qa-local-coder-7b",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model"
+    ],
+    "status": 200,
+    "promptHead": "ping"
+   },
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "qa-local-coder-7b",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model"
+    ],
+    "status": 200,
+    "promptHead": "ping"
+   },
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "qa-local-coder-7b",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model"
+    ],
+    "status": 200,
+    "promptHead": "ping"
+   },
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "qa-local-coder-7b",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model",
+     "response_format"
+    ],
+    "response_format": "json_schema",
+    "status": 200,
+    "promptHead": "ping"
+   }
+  ],
+  "egress": [],
+  "logs": [
+   {
+    "level": "log",
+    "context": "SeverityClassifier",
+    "message": "[SEVERITY] Classified 2 suggestions: high, low"
+   }
+  ],
+  "calls": {
+   "severity": {
+    "0": "high",
+    "1": "low"
+   },
+   "enrich": {
+    "oneSentenceSummary": "Loop reads past the end",
+    "fixStatus": "local",
+    "improvedCode": "for (let i = 0; i < xs.length; i++)"
+   },
+   "plain": "pong",
+   "prSummaryOverride": "pong",
+   "trialOverride": "pong",
+   "structured": {
+    "ok": true
+   },
+   "hasManagedModelKey": true
+  }
+ },
+ "M11-full-suffix": {
+  "id": "M11-full-suffix",
+  "env": {
+   "API_LLM_PROVIDER_MODEL": "qa-local-coder-7b",
+   "API_OPENAI_FORCE_BASE_URL": "http://127.0.0.1:<port>/v1/chat/completions",
+   "API_OPEN_AI_API_KEY": "<fake key set>"
+  },
+  "stub": [
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "qa-local-coder-7b",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model"
+    ],
+    "status": 200,
+    "promptHead": "You are a code review comment editor. Each suggestion is sho"
+   }
+  ],
+  "egress": [],
+  "logs": [
+   {
+    "level": "log",
+    "context": "SuggestionFormatter",
+    "message": "[FORMATTER] Formatted 2/2 suggestions"
+   }
+  ],
+  "result": {
+   "formatted": 2,
+   "formatTargets": 2,
+   "shapeCounts": {
+    "shaped": 2,
+    "removedFences": 0,
+    "droppedTitleRepeat": 0,
+    "capped": 0,
+    "impactActionFallback": 0,
+    "titleRewritten": 0,
+    "titleCut": 0
+   }
+  },
+  "bodies": [
+   "QA-PROSE-0: the loop reads one item past the end.",
+   "QA-PROSE-1: the loop reads one item past the end.",
+   "- pkg@1.0.0: CVE-0000-0000"
+  ]
+ },
+ "M11-trailing-slash": {
+  "id": "M11-trailing-slash",
+  "env": {
+   "API_LLM_PROVIDER_MODEL": "qa-local-coder-7b",
+   "API_OPENAI_FORCE_BASE_URL": "http://127.0.0.1:<port>/v1/",
+   "API_OPEN_AI_API_KEY": "<fake key set>"
+  },
+  "stub": [
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "qa-local-coder-7b",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model"
+    ],
+    "status": 200,
+    "promptHead": "You are a code review comment editor. Each suggestion is sho"
+   }
+  ],
+  "egress": [],
+  "logs": [
+   {
+    "level": "log",
+    "context": "SuggestionFormatter",
+    "message": "[FORMATTER] Formatted 2/2 suggestions"
+   }
+  ],
+  "result": {
+   "formatted": 2,
+   "formatTargets": 2,
+   "shapeCounts": {
+    "shaped": 2,
+    "removedFences": 0,
+    "droppedTitleRepeat": 0,
+    "capped": 0,
+    "impactActionFallback": 0,
+    "titleRewritten": 0,
+    "titleCut": 0
+   }
+  },
+  "bodies": [
+   "QA-PROSE-0: the loop reads one item past the end.",
+   "QA-PROSE-1: the loop reads one item past the end.",
+   "- pkg@1.0.0: CVE-0000-0000"
+  ]
+ },
+ "M12": {
+  "id": "M12",
+  "env": {
+   "API_LLM_PROVIDER_MODEL": "qa-local-coder-7b",
+   "API_OPENAI_FORCE_BASE_URL": "http://127.0.0.1:<port>/v1",
+   "API_OPEN_AI_API_KEY": "<fake key set>"
+  },
+  "stub": [
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "qa-local-coder-7b",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model"
+    ],
+    "status": 200,
+    "promptHead": "You are a code review comment editor. Each suggestion is sho"
+   },
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "qa-local-coder-7b",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model"
+    ],
+    "status": 200,
+    "promptHead": "You are a code review comment editor. Each suggestion is sho"
+   }
+  ],
+  "egress": [],
+  "logs": [
+   {
+    "level": "log",
+    "context": "SuggestionFormatter",
+    "message": "[FORMATTER] Formatted 1/1 suggestions"
+   },
+   {
+    "level": "log",
+    "context": "SuggestionFormatter",
+    "message": "[FORMATTER] Formatted 1/1 suggestions"
+   }
+  ],
+  "result": {
+   "formatted": 2,
+   "formatTargets": 2,
+   "shapeCounts": {
+    "shaped": 2,
+    "removedFences": 0,
+    "droppedTitleRepeat": 0,
+    "capped": 0,
+    "impactActionFallback": 0,
+    "titleRewritten": 0,
+    "titleCut": 0
+   }
+  },
+  "bodies": [
+   "QA-PROSE-0: the loop reads one item past the end.",
+   "QA-PROSE-0: the loop reads one item past the end.",
+   "- pkg@1.0.0: CVE-0000-0000"
+  ]
+ },
+ "M13-M14": {
+  "id": "M13-M14",
+  "env": {
+   "API_LLM_PROVIDER_MODEL": "qa-local-coder-7b",
+   "API_OPENAI_FORCE_BASE_URL": "http://127.0.0.1:<port>/v1",
+   "API_OPEN_AI_API_KEY": "<fake key set>"
+  },
+  "stub": [
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "qa-local-coder-7b",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model"
+    ],
+    "status": 200,
+    "promptHead": "You are a code review comment editor. Each suggestion is sho"
+   }
+  ],
+  "egress": [],
+  "logs": [
+   {
+    "level": "log",
+    "context": "SuggestionFormatter",
+    "message": "[FORMATTER] Formatted 2/2 suggestions"
+   }
+  ],
+  "result": {
+   "formatted": 2,
+   "formatTargets": 2,
+   "shapeCounts": {
+    "shaped": 2,
+    "removedFences": 0,
+    "droppedTitleRepeat": 0,
+    "capped": 0,
+    "impactActionFallback": 0,
+    "titleRewritten": 0,
+    "titleCut": 0
+   }
+  },
+  "bodies": [
+   "QA-PROSE-0: the loop reads one item past the end.",
+   "QA-PROSE-1: the loop reads one item past the end.",
+   "- pkg@1.0.0: CVE-0000-0000"
+  ],
+  "spans": [
+   {
+    "spanName": "suggestion-formatter",
+    "runName": "suggestion-formatter",
+    "model": "openai_compatible:qa-local-coder-7b",
+    "attrs": {
+     "fallback": false,
+     "type": "system",
+     "organizationId": "qa-2734-org"
+    }
+   }
+  ],
+  "mainReviewModel": "openai_compatible:qa-local-coder-7b"
+ },
+ "M2": {
+  "id": "M2",
+  "code": "tag 2.1.33 (bad9ce2e9) extracted files",
+  "stub": [
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/responses",
+    "model": "gpt-5.4-mini",
+    "hasAuth": true,
+    "bodyKeys": [
+     "input",
+     "model"
+    ],
+    "status": 404
+   }
+  ],
+  "egress": [],
+  "getInternalModelCalls": [],
+  "logs": [
+   {
+    "level": "warn",
+    "message": "[FORMATTER] Formatting failed: The model `gpt-5.4-mini` does not exist"
+   }
+  ],
+  "pin": "gpt-5.4-mini",
+  "returnedMapSize": 0
+ },
+ "M4-404": {
+  "id": "M4-404",
+  "env": {
+   "API_LLM_PROVIDER_MODEL": "qa-local-coder-7b",
+   "API_OPENAI_FORCE_BASE_URL": "http://127.0.0.1:<port>/v1",
+   "API_OPEN_AI_API_KEY": "<fake key set>"
+  },
+  "stub": [
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "qa-local-coder-7b",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model"
+    ],
+    "status": 404,
+    "promptHead": "You are a code review comment editor. Each suggestion is sho"
+   }
+  ],
+  "egress": [],
+  "logs": [
+   {
+    "level": "warn",
+    "context": "SuggestionFormatter",
+    "message": "[FORMATTER] Formatting failed: The model `qa-local-coder-7b` does not exist"
+   },
+   {
+    "level": "warn",
+    "context": "SuggestionFormatter",
+    "message": "[FORMATTER] The model `qa-local-coder-7b` does not exist \u2014 stripped WHAT/WHY/HOW locally for 2/2 suggestion(s) so the scaffolding does not ship",
+    "metadata": {
+     "organizationId": "qa-2734-org"
+    }
+   }
+  ],
+  "result": {
+   "formatted": 2,
+   "formatTargets": 2,
+   "shapeCounts": {
+    "shaped": 2,
+    "removedFences": 0,
+    "droppedTitleRepeat": 2,
+    "capped": 0,
+    "impactActionFallback": 0,
+    "titleRewritten": 0,
+    "titleCut": 0
+   }
+  },
+  "bodies": [
+   "The last read throws on an empty list. Stop at length minus one.",
+   "The last read throws on an empty list. Stop at length minus one.",
+   "- pkg@1.0.0: CVE-0000-0000"
+  ]
+ },
+ "M4-500": {
+  "id": "M4-500",
+  "env": {
+   "API_LLM_PROVIDER_MODEL": "qa-local-coder-7b",
+   "API_OPENAI_FORCE_BASE_URL": "http://127.0.0.1:<port>/v1",
+   "API_OPEN_AI_API_KEY": "<fake key set>"
+  },
+  "stub": [
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "qa-local-coder-7b",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model"
+    ],
+    "status": 500,
+    "promptHead": "You are a code review comment editor. Each suggestion is sho"
+   },
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "qa-local-coder-7b",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model"
+    ],
+    "status": 500,
+    "promptHead": "You are a code review comment editor. Each suggestion is sho"
+   }
+  ],
+  "egress": [],
+  "logs": [
+   {
+    "level": "warn",
+    "context": "SuggestionFormatter",
+    "message": "[FORMATTER] Formatting failed: internal error"
+   },
+   {
+    "level": "warn",
+    "context": "SuggestionFormatter",
+    "message": "[FORMATTER] internal error \u2014 stripped WHAT/WHY/HOW locally for 2/2 suggestion(s) so the scaffolding does not ship",
+    "metadata": {
+     "organizationId": "qa-2734-org"
+    }
+   }
+  ],
+  "result": {
+   "formatted": 2,
+   "formatTargets": 2,
+   "shapeCounts": {
+    "shaped": 2,
+    "removedFences": 0,
+    "droppedTitleRepeat": 2,
+    "capped": 0,
+    "impactActionFallback": 0,
+    "titleRewritten": 0,
+    "titleCut": 0
+   }
+  },
+  "bodies": [
+   "The last read throws on an empty list. Stop at length minus one.",
+   "The last read throws on an empty list. Stop at length minus one.",
+   "- pkg@1.0.0: CVE-0000-0000"
+  ]
+ },
+ "M5": {
+  "id": "M5",
+  "env": {
+   "API_LLM_PROVIDER": "openai_compatible",
+   "API_LLM_PROVIDER_MODEL": "qa-local-coder-7b",
+   "API_LLM_BASE_URL": "http://127.0.0.1:<port>/v1",
+   "API_LLM_API_KEY": "<fake key set>"
+  },
+  "stub": [
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "qa-local-coder-7b",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model"
+    ],
+    "status": 200,
+    "promptHead": "You are a code review comment editor. Each suggestion is sho"
+   }
+  ],
+  "egress": [],
+  "logs": [
+   {
+    "level": "log",
+    "context": "SuggestionFormatter",
+    "message": "[FORMATTER] Formatted 2/2 suggestions"
+   }
+  ],
+  "result": {
+   "formatted": 2,
+   "formatTargets": 2,
+   "shapeCounts": {
+    "shaped": 2,
+    "removedFences": 0,
+    "droppedTitleRepeat": 0,
+    "capped": 0,
+    "impactActionFallback": 0,
+    "titleRewritten": 0,
+    "titleCut": 0
+   }
+  },
+  "bodies": [
+   "QA-PROSE-0: the loop reads one item past the end.",
+   "QA-PROSE-1: the loop reads one item past the end.",
+   "- pkg@1.0.0: CVE-0000-0000"
+  ],
+  "mainReviewModel": "openai_compatible:qa-local-coder-7b"
+ },
+ "M6-old": {
+  "id": "M6-old",
+  "code": "tag 2.1.33 (bad9ce2e9) extracted files",
+  "stub": [],
+  "egress": [],
+  "getInternalModelCalls": [
+   "qa-local-coder-7b",
+   "qa-local-coder-7b"
+  ],
+  "logs": [
+   {
+    "level": "warn",
+    "message": "No model available for suggestion formatting, skipping"
+   }
+  ],
+  "returnedMapSize": 0,
+  "resolvedModel": null
+ },
+ "M6": {
+  "id": "M6",
+  "env": {
+   "API_LLM_PROVIDER_MODEL": "qa-local-coder-7b",
+   "API_OPENAI_FORCE_BASE_URL": "http://127.0.0.1:<port>/v1"
+  },
+  "stub": [],
+  "egress": [
+   {
+    "host": "api.fireworks.ai",
+    "path": "/inference/v1/chat/completions",
+    "model": "accounts/fireworks/models/deepseek-v4p1-flash"
+   }
+  ],
+  "logs": [
+   {
+    "level": "warn",
+    "context": "SuggestionFormatter",
+    "message": "[FORMATTER] Formatting failed: QA egress guard: refused api.fireworks.ai"
+   },
+   {
+    "level": "warn",
+    "context": "SuggestionFormatter",
+    "message": "[FORMATTER] QA egress guard: refused api.fireworks.ai \u2014 stripped WHAT/WHY/HOW locally for 2/2 suggestion(s) so the scaffolding does not ship",
+    "metadata": {
+     "organizationId": "qa-2734-org"
+    }
+   }
+  ],
+  "result": {
+   "formatted": 2,
+   "formatTargets": 2,
+   "shapeCounts": {
+    "shaped": 2,
+    "removedFences": 0,
+    "droppedTitleRepeat": 2,
+    "capped": 0,
+    "impactActionFallback": 0,
+    "titleRewritten": 0,
+    "titleCut": 0
+   }
+  },
+  "bodies": [
+   "The last read throws on an empty list. Stop at length minus one.",
+   "The last read throws on an empty list. Stop at length minus one.",
+   "- pkg@1.0.0: CVE-0000-0000"
+  ],
+  "resolveEnvProvider": null,
+  "mainReviewModel": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "hasManagedModelKey": false
+ },
+ "M7-auto": {
+  "id": "M7-auto",
+  "env": {
+   "API_OPENAI_FORCE_BASE_URL": "http://127.0.0.1:<port>/v1",
+   "API_OPEN_AI_API_KEY": "<fake key set>",
+   "API_FIREWORKS_BASE_URL": "http://127.0.0.1:<port>/fw/v1",
+   "API_LLM_PROVIDER_MODEL": "auto"
+  },
+  "stub": [
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/fw/v1/chat/completions",
+    "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+    "hasAuth": false,
+    "bodyKeys": [
+     "messages",
+     "model"
+    ],
+    "status": 200,
+    "promptHead": "You are a code review comment editor. Each suggestion is sho"
+   }
+  ],
+  "egress": [],
+  "logs": [
+   {
+    "level": "log",
+    "context": "SuggestionFormatter",
+    "message": "[FORMATTER] Formatted 2/2 suggestions"
+   }
+  ],
+  "result": {
+   "formatted": 2,
+   "formatTargets": 2,
+   "shapeCounts": {
+    "shaped": 2,
+    "removedFences": 0,
+    "droppedTitleRepeat": 0,
+    "capped": 0,
+    "impactActionFallback": 0,
+    "titleRewritten": 0,
+    "titleCut": 0
+   }
+  },
+  "bodies": [
+   "QA-PROSE-0: the loop reads one item past the end.",
+   "QA-PROSE-1: the loop reads one item past the end.",
+   "- pkg@1.0.0: CVE-0000-0000"
+  ],
+  "mainReviewModel": "accounts/fireworks/models/deepseek-v4p1-flash"
+ },
+ "M7-unset": {
+  "id": "M7-unset",
+  "env": {
+   "API_OPENAI_FORCE_BASE_URL": "http://127.0.0.1:<port>/v1",
+   "API_OPEN_AI_API_KEY": "<fake key set>",
+   "API_FIREWORKS_BASE_URL": "http://127.0.0.1:<port>/fw/v1"
+  },
+  "stub": [
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/fw/v1/chat/completions",
+    "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+    "hasAuth": false,
+    "bodyKeys": [
+     "messages",
+     "model"
+    ],
+    "status": 200,
+    "promptHead": "You are a code review comment editor. Each suggestion is sho"
+   }
+  ],
+  "egress": [],
+  "logs": [
+   {
+    "level": "log",
+    "context": "SuggestionFormatter",
+    "message": "[FORMATTER] Formatted 2/2 suggestions"
+   }
+  ],
+  "result": {
+   "formatted": 2,
+   "formatTargets": 2,
+   "shapeCounts": {
+    "shaped": 2,
+    "removedFences": 0,
+    "droppedTitleRepeat": 0,
+    "capped": 0,
+    "impactActionFallback": 0,
+    "titleRewritten": 0,
+    "titleCut": 0
+   }
+  },
+  "bodies": [
+   "QA-PROSE-0: the loop reads one item past the end.",
+   "QA-PROSE-1: the loop reads one item past the end.",
+   "- pkg@1.0.0: CVE-0000-0000"
+  ],
+  "mainReviewModel": "accounts/fireworks/models/deepseek-v4p1-flash"
+ },
+ "M8-allowed": {
+  "id": "M8-allowed",
+  "env": {
+   "API_LLM_PROVIDER_MODEL": "qa-local-coder-7b",
+   "API_OPENAI_FORCE_BASE_URL": "http://127.0.0.1:<port>/v1",
+   "API_OPEN_AI_API_KEY": "<fake key set>",
+   "API_ALLOWED_PRIVATE_HOSTS": "127.0.0.1"
+  },
+  "stub": [
+   {
+    "stub": "byok",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "qa-byok-model",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model"
+    ],
+    "status": 200,
+    "promptHead": "You are a code review comment editor. Each suggestion is sho"
+   }
+  ],
+  "egress": [],
+  "logs": [
+   {
+    "level": "log",
+    "context": "SuggestionFormatter",
+    "message": "[FORMATTER] Formatted 2/2 suggestions"
+   }
+  ],
+  "result": {
+   "formatted": 2,
+   "formatTargets": 2,
+   "shapeCounts": {
+    "shaped": 2,
+    "removedFences": 0,
+    "droppedTitleRepeat": 0,
+    "capped": 0,
+    "impactActionFallback": 0,
+    "titleRewritten": 0,
+    "titleCut": 0
+   }
+  },
+  "bodies": [
+   "QA-PROSE-0: the loop reads one item past the end.",
+   "QA-PROSE-1: the loop reads one item past the end.",
+   "- pkg@1.0.0: CVE-0000-0000"
+  ],
+  "routedModel": "qa-byok-model"
+ },
+ "M8-refused": {
+  "id": "M8-refused",
+  "env": {
+   "API_LLM_PROVIDER_MODEL": "qa-local-coder-7b",
+   "API_OPENAI_FORCE_BASE_URL": "http://127.0.0.1:<port>/v1",
+   "API_OPEN_AI_API_KEY": "<fake key set>"
+  },
+  "stub": [],
+  "egress": [],
+  "logs": [
+   {
+    "level": "warn",
+    "context": "SuggestionFormatter",
+    "message": "[FORMATTER] Formatting failed: TypeError: fetch failed"
+   },
+   {
+    "level": "warn",
+    "context": "SuggestionFormatter",
+    "message": "[FORMATTER] TypeError: fetch failed \u2014 stripped WHAT/WHY/HOW locally for 2/2 suggestion(s) so the scaffolding does not ship",
+    "metadata": {
+     "organizationId": "qa-2734-org"
+    }
+   }
+  ],
+  "result": {
+   "formatted": 2,
+   "formatTargets": 2,
+   "shapeCounts": {
+    "shaped": 2,
+    "removedFences": 0,
+    "droppedTitleRepeat": 2,
+    "capped": 0,
+    "impactActionFallback": 0,
+    "titleRewritten": 0,
+    "titleCut": 0
+   }
+  },
+  "bodies": [
+   "The last read throws on an empty list. Stop at length minus one.",
+   "The last read throws on an empty list. Stop at length minus one.",
+   "- pkg@1.0.0: CVE-0000-0000"
+  ],
+  "guardErrorChain": [
+   {
+    "name": "TypeError",
+    "message": "fetch failed"
+   },
+   {
+    "name": "Error",
+    "message": "GatewayAddressRefusedError: BYOK base URL host \"127.0.0.1\" resolves to a private or reserved address (127.0.0.1); the call was not sent."
+   }
+  ]
+ },
+ "M9-claude-sonnet-5-5": {
+  "id": "M9-claude-sonnet-5-5",
+  "env": "openai_compat",
+  "stub": [
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "claude-sonnet-5-5",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model"
+    ],
+    "status": 200,
+    "promptHead": "You are a code review comment editor. Each suggestion is sho"
+   }
+  ],
+  "egress": [],
+  "logs": [
+   {
+    "level": "log",
+    "context": "SuggestionFormatter",
+    "message": "[FORMATTER] Formatted 2/2 suggestions"
+   }
+  ],
+  "result": {
+   "formatted": 2,
+   "formatTargets": 2,
+   "shapeCounts": {
+    "shaped": 2,
+    "removedFences": 0,
+    "droppedTitleRepeat": 0,
+    "capped": 0,
+    "impactActionFallback": 0,
+    "titleRewritten": 0,
+    "titleCut": 0
+   }
+  },
+  "bodies": [
+   "QA-PROSE-0: the loop reads one item past the end.",
+   "QA-PROSE-1: the loop reads one item past the end.",
+   "- pkg@1.0.0: CVE-0000-0000"
+  ],
+  "mainReviewModel": "openai_compatible:claude-sonnet-5-5"
+ },
+ "M9-gemini-3-flash": {
+  "id": "M9-gemini-3-flash",
+  "env": "openai_compat",
+  "stub": [
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "gemini-3-flash",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model"
+    ],
+    "status": 200,
+    "promptHead": "You are a code review comment editor. Each suggestion is sho"
+   }
+  ],
+  "egress": [],
+  "logs": [
+   {
+    "level": "log",
+    "context": "SuggestionFormatter",
+    "message": "[FORMATTER] Formatted 2/2 suggestions"
+   }
+  ],
+  "result": {
+   "formatted": 2,
+   "formatTargets": 2,
+   "shapeCounts": {
+    "shaped": 2,
+    "removedFences": 0,
+    "droppedTitleRepeat": 0,
+    "capped": 0,
+    "impactActionFallback": 0,
+    "titleRewritten": 0,
+    "titleCut": 0
+   }
+  },
+  "bodies": [
+   "QA-PROSE-0: the loop reads one item past the end.",
+   "QA-PROSE-1: the loop reads one item past the end.",
+   "- pkg@1.0.0: CVE-0000-0000"
+  ],
+  "mainReviewModel": "openai_compatible:gemini-3-flash"
+ },
+ "M9-gpt-5.4": {
+  "id": "M9-gpt-5.4",
+  "env": "openai_compat",
+  "stub": [
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "gpt-5.4",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model"
+    ],
+    "status": 200,
+    "promptHead": "You are a code review comment editor. Each suggestion is sho"
+   }
+  ],
+  "egress": [],
+  "logs": [
+   {
+    "level": "log",
+    "context": "SuggestionFormatter",
+    "message": "[FORMATTER] Formatted 2/2 suggestions"
+   }
+  ],
+  "result": {
+   "formatted": 2,
+   "formatTargets": 2,
+   "shapeCounts": {
+    "shaped": 2,
+    "removedFences": 0,
+    "droppedTitleRepeat": 0,
+    "capped": 0,
+    "impactActionFallback": 0,
+    "titleRewritten": 0,
+    "titleCut": 0
+   }
+  },
+  "bodies": [
+   "QA-PROSE-0: the loop reads one item past the end.",
+   "QA-PROSE-1: the loop reads one item past the end.",
+   "- pkg@1.0.0: CVE-0000-0000"
+  ],
+  "mainReviewModel": "openai_compatible:gpt-5.4"
+ },
+ "M9-gpt-6.1-sol": {
+  "id": "M9-gpt-6.1-sol",
+  "env": "openai_compat",
+  "stub": [
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "gpt-6.1-sol",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model"
+    ],
+    "status": 200,
+    "promptHead": "You are a code review comment editor. Each suggestion is sho"
+   }
+  ],
+  "egress": [],
+  "logs": [
+   {
+    "level": "log",
+    "context": "SuggestionFormatter",
+    "message": "[FORMATTER] Formatted 2/2 suggestions"
+   }
+  ],
+  "result": {
+   "formatted": 2,
+   "formatTargets": 2,
+   "shapeCounts": {
+    "shaped": 2,
+    "removedFences": 0,
+    "droppedTitleRepeat": 0,
+    "capped": 0,
+    "impactActionFallback": 0,
+    "titleRewritten": 0,
+    "titleCut": 0
+   }
+  },
+  "bodies": [
+   "QA-PROSE-0: the loop reads one item past the end.",
+   "QA-PROSE-1: the loop reads one item past the end.",
+   "- pkg@1.0.0: CVE-0000-0000"
+  ],
+  "mainReviewModel": "openai_compatible:gpt-6.1-sol"
+ }
+}
