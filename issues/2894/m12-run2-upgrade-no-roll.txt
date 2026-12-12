@@ -1,0 +1,21 @@
+### M12 run2: stuck parent install (from M9 run2) -> apply merge render at 15:43:09Z
+before: pod uid=fc98f2c9-071f-4ce6-8b38-b1faf8479518 revision=kodus-rabbitmq-5d686dd99c ready=false
+secret/kodus-postgres-secret configured
+secret/kodus-mongodb-secret configured
+secret/kodus-rabbitmq-secret configured
+configmap/kodus-rabbitmq-conf unchanged
+service/kodus-rabbitmq unchanged
+statefulset.apps/kodus-rabbitmq configured
+Waiting for statefulset spec update to be observed...
+Waiting for 1 pods to be ready...
+error: timed out waiting for the condition
+after 4 min: pod uid=fc98f2c9-071f-4ce6-8b38-b1faf8479518 revision=kodus-rabbitmq-5d686dd99c ready=false
+sts currentRevision=kodus-rabbitmq-5d686dd99c updateRevision=kodus-rabbitmq-6d8b459d8d readyReplicas=
+### M12 run2 after apply, no manual step @ 15:47:10Z
+pvc uid=b9c6af9c-aa50-4f2f-9894-6d6d27b8e1c1 pv=pvc-b9c6af9c-aa50-4f2f-9894-6d6d27b8e1c1
+node stat (mode uid gid ctime name):
+2775 0:999 2026-12-12 15:41:02.242594604 +0000 <pv>
+660 999:999 2026-12-12 15:41:02.241594601 +0000 <pv>/.erlang.cookie
+660 999:999 2026-12-12 15:41:02.242594604 +0000 <pv>/canary
+pod: ready=false restarts=0 uid=fc98f2c9-071f-4ce6-8b38-b1faf8479518 podSC={"fsGroup":999,"runAsNonRoot":true,"runAsUser":999,"seccompProfile":{"type":"RuntimeDefault"}}
+endpointslice ready: 10.244.0.8 ready=false
