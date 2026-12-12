@@ -1,0 +1,34 @@
+## 0. state
+[["qa2974 ticket", true, null, [{"field": "title-or-description", "values": ["QAT-"], "operator": "contains"}]], ["qa2974 branch", true, null, [{"field": "branch", "values": ["fix/"], "operator": "starts-with"}]], ["qa2974 label", true, null, [{"field": "label", "values": ["Bug", "hotfix"], "operator": "is-one-of"}]], ["qa2974 control", true, null, null]]
+## 1. update control instructions only (merge CLI)
+Agent qa2974 control updated (claude-athena).
+[["qa2974 ticket", true, null, [{"field": "title-or-description", "values": ["QAT-"], "operator": "contains"}]], ["qa2974 branch", true, null, [{"field": "branch", "values": ["fix/"], "operator": "starts-with"}]], ["qa2974 label", true, null, [{"field": "label", "values": ["Bug", "hotfix"], "operator": "is-one-of"}]], ["qa2974 control", true, null, null]]
+## 2. disable control
+qa2974 control turned off (claude-athena).
+[["qa2974 ticket", true, null, [{"field": "title-or-description", "values": ["QAT-"], "operator": "contains"}]], ["qa2974 branch", true, null, [{"field": "branch", "values": ["fix/"], "operator": "starts-with"}]], ["qa2974 label", true, null, [{"field": "label", "values": ["Bug", "hotfix"], "operator": "is-one-of"}]], ["qa2974 control", false, null, null]]
+## 3. set two conditions on control
+Agent qa2974 control updated (claude-athena).
+[["qa2974 ticket", true, null, [{"field": "title-or-description", "values": ["QAT-"], "operator": "contains"}]], ["qa2974 branch", true, null, [{"field": "branch", "values": ["fix/"], "operator": "starts-with"}]], ["qa2974 label", true, null, [{"field": "label", "values": ["Bug", "hotfix"], "operator": "is-one-of"}]], ["qa2974 control", false, null, [{"field": "label", "values": ["bug", "hotfix"], "operator": "is-one-of"}, {"field": "branch", "values": ["fix/"], "operator": "starts-with"}]]]
+## 4. show control
+qa2974 control (qa2974-qa2974-control)
+  Only on PRs where: label is-one-of bug, hotfix AND branch starts-with fix/
+## 5. invalid: "title"
+Invalid --pr-condition 'title'. Use "<field> <operator> <value>[,<value>…]", e.g. "title-or-description contains PROJ-" or "label is-one-of bug,hotfix".
+## 6. invalid: label contains bug
+Invalid --pr-condition operator for label 'contains'. Use one of: is-one-of.
+## 7. invalid: title contains ,
+Invalid --pr-condition 'title contains ,': no value. Use "<field> <operator> <value>[,<value>…]", e.g. "title-or-description contains PROJ-" or "label is-one-of bug,hotfix".
+## 8. invalid: --run-when risk-found on agent with conditions
+An agent runs on pull requests that meet its conditions or when risk is found, not both. Pass --clear-pr-conditions or --run-when always.
+## 9. --run-when risk-found + --pr-condition together
+An agent runs on pull requests that meet its conditions or when risk is found, not both. Pass --clear-pr-conditions or --run-when always.
+## 10. clear conditions
+Agent qa2974 control updated (claude-athena).
+[["qa2974 ticket", true, null, [{"field": "title-or-description", "values": ["QAT-"], "operator": "contains"}]], ["qa2974 branch", true, null, [{"field": "branch", "values": ["fix/"], "operator": "starts-with"}]], ["qa2974 label", true, null, [{"field": "label", "values": ["Bug", "hotfix"], "operator": "is-one-of"}]], ["qa2974 control", false, null, null]]
+## 11. risk-found after clear
+Agent qa2974 control updated (claude-athena).
+[["qa2974 ticket", true, null, [{"field": "title-or-description", "values": ["QAT-"], "operator": "contains"}]], ["qa2974 branch", true, null, [{"field": "branch", "values": ["fix/"], "operator": "starts-with"}]], ["qa2974 label", true, null, [{"field": "label", "values": ["Bug", "hotfix"], "operator": "is-one-of"}]], ["qa2974 control", false, "risk-found", null]]
+## 12. back to always + enable
+Agent qa2974 control updated (claude-athena).
+qa2974 control turned on (claude-athena).
+[["qa2974 ticket", true, null, [{"field": "title-or-description", "values": ["QAT-"], "operator": "contains"}]], ["qa2974 branch", true, null, [{"field": "branch", "values": ["fix/"], "operator": "starts-with"}]], ["qa2974 label", true, null, [{"field": "label", "values": ["Bug", "hotfix"], "operator": "is-one-of"}]], ["qa2974 control", true, "always", null]]
