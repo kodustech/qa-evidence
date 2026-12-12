@@ -1,0 +1,23 @@
+### chart 0.4.1: appVersion: 2.2.13 version: 0.4.1 
+kodus-common
+grep in packaged kodus-common helper:
+rendered (default values), bundled StatefulSets:
+count=0
+### chart 0.4.2: appVersion: 2.2.14 version: 0.4.2 
+kodus-common
+grep in packaged kodus-common helper:
+33:fsGroupChangePolicy OnRootMismatch: with the default (Always) the kubelet
+47:fsGroupChangePolicy: OnRootMismatch
+rendered (default values), bundled StatefulSets:
+2396-        fsGroup: 999
+2397:        fsGroupChangePolicy: OnRootMismatch
+2398-        runAsUser: 999
+--
+2519-        fsGroup: 999
+2520:        fsGroupChangePolicy: OnRootMismatch
+2521-        runAsUser: 999
+--
+2644-        fsGroup: 999
+2645:        fsGroupChangePolicy: OnRootMismatch
+2646-        runAsUser: 999
+count=3
