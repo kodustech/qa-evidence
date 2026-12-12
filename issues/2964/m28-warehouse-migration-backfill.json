@@ -1,0 +1,87 @@
+{
+ "columns": [
+  [
+   "suggestionImplementationCheckVersion",
+   "integer"
+  ],
+  [
+   "customAgentId",
+   "text"
+  ],
+  [
+   "customAgentName",
+   "text"
+  ]
+ ],
+ "index": [
+  [
+   "idx_sugg_mv_org_custom_agent",
+   "t",
+   "t",
+   "CREATE INDEX idx_sugg_mv_org_custom_agent ON analytics.suggestions_mv USING btree (\"organizationId\", \"customAgentId\")"
+  ]
+ ],
+ "migrations": [
+  [
+   "AddSuggestionCustomAgentAndCheckVersion2026121012000000",
+   "6121012000000"
+  ],
+  [
+   "IndexAndBackfillSuggestionCustomAgent2026121012100000",
+   "6121012100000"
+  ]
+ ],
+ "rows": [
+  [
+   "13798",
+   "65",
+   "0"
+  ]
+ ],
+ "unfilled": [
+  [
+   "0"
+  ]
+ ],
+ "name_mismatch": [
+  [
+   "0"
+  ]
+ ],
+ "version_without_raw": [
+  [
+   "0"
+  ]
+ ],
+ "version_raw_vs_col": [
+  [
+   "0"
+  ]
+ ],
+ "sic_status": [
+  [
+   "sent",
+   "9409"
+  ],
+  [
+   "not_sent",
+   "2399"
+  ],
+  [
+   "",
+   "1862"
+  ],
+  [
+   "failed",
+   "110"
+  ],
+  [
+   "failed_lines_mismatch",
+   "14"
+  ],
+  [
+   "replaced",
+   "4"
+  ]
+ ]
+}
