@@ -1,0 +1,39 @@
+### M9 parent csi run1 BEFORE kubelet restart @ 15:07:08Z
+pvc uid=669c5cb9-4472-42ad-b634-31f7d64b61e9 pv=pvc-669c5cb9-4472-42ad-b634-31f7d64b61e9
+node stat (mode uid gid ctime name):
+2775 0:999 2026-12-12 15:07:08.753800659 +0000 <pv>
+400 999:999 2026-12-12 15:06:19.347860274 +0000 <pv>/.erlang.cookie
+600 999:999 2026-12-12 15:07:08.827801004 +0000 <pv>/canary
+pod: ready=true restarts=0 uid=25f38657-4706-47a1-8a53-f84ba3c46a02 podSC={"fsGroup":999,"runAsNonRoot":true,"runAsUser":999,"seccompProfile":{"type":"RuntimeDefault"}}
+endpointslice ready: 10.244.0.9 ready=true
+>>> kubelet restart at 2026-12-12T15:07:09Z
+### M9 parent csi run1 AFTER kubelet restart (+120s) @ 15:09:09Z
+pvc uid=669c5cb9-4472-42ad-b634-31f7d64b61e9 pv=pvc-669c5cb9-4472-42ad-b634-31f7d64b61e9
+node stat (mode uid gid ctime name):
+2775 0:999 2026-12-12 15:07:10.745809949 +0000 <pv>
+660 999:999 2026-12-12 15:07:10.744809945 +0000 <pv>/.erlang.cookie
+660 999:999 2026-12-12 15:07:10.745809949 +0000 <pv>/canary
+pod: ready=false restarts=0 uid=25f38657-4706-47a1-8a53-f84ba3c46a02 podSC={"fsGroup":999,"runAsNonRoot":true,"runAsUser":999,"seccompProfile":{"type":"RuntimeDefault"}}
+endpointslice ready: 10.244.0.9 ready=false
+events since restart:
+LAST                   TYPE      REASON                   MSG
+2026-12-12T15:07:17Z   Warning   Unhealthy                Readiness probe failed: 
+Distribution failed: {{:shutdown, {:failed_to_start_child, :auth, {~c"Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only", [{:auth, :init_no_setcookie, 0, [file: ~c"auth.erl", line: 360]}, {:auth, :init, 1, [file: ~c"auth.erl", line:
+2026-12-12T15:07:32Z   Warning   Unhealthy                Readiness probe failed: 
+Distribution failed: {{:shutdown, {:failed_to_start_child, :auth, {~c"Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only", [{:auth, :init_no_setcookie, 0, [file: ~c"auth.erl", line: 360]}, {:auth, :init, 1, [file: ~c"auth.erl", line:
+2026-12-12T15:07:47Z   Warning   Unhealthy                Readiness probe failed: 
+Distribution failed: {{:shutdown, {:failed_to_start_child, :auth, {~c"Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only", [{:auth, :init_no_setcookie, 0, [file: ~c"auth.erl", line: 360]}, {:auth, :init, 1, [file: ~c"auth.erl", line:
+2026-12-12T15:07:49Z   Warning   Unhealthy                Readiness probe failed: 
+Distribution failed: {{:shutdown, {:failed_to_start_child, :auth, {~c"Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only", [{:auth, :init_no_setcookie, 0, [file: ~c"auth.erl", line: 360]}, {:auth, :init, 1, [file: ~c"auth.erl", line:
+2026-12-12T15:08:05Z   Warning   Unhealthy                Readiness probe failed: 
+Distribution failed: {{:shutdown, {:failed_to_start_child, :auth, {~c"Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only", [{:auth, :init_no_setcookie, 0, [file: ~c"auth.erl", line: 360]}, {:auth, :init, 1, [file: ~c"auth.erl", line:
+2026-12-12T15:08:20Z   Warning   Unhealthy                Readiness probe failed: 
+Distribution failed: {{:shutdown, {:failed_to_start_child, :auth, {~c"Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only", [{:auth, :init_no_setcookie, 0, [file: ~c"auth.erl", line: 360]}, {:auth, :init, 1, [file: ~c"auth.erl", line:
+2026-12-12T15:08:34Z   Warning   Unhealthy                Readiness probe failed: 
+Distribution failed: {{:shutdown, {:failed_to_start_child, :auth, {~c"Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only", [{:auth, :init_no_setcookie, 0, [file: ~c"auth.erl", line: 360]}, {:auth, :init, 1, [file: ~c"auth.erl", line:
+2026-12-12T15:08:50Z   Warning   Unhealthy                Readiness probe failed: 
+Distribution failed: {{:shutdown, {:failed_to_start_child, :auth, {~c"Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only", [{:auth, :init_no_setcookie, 0, [file: ~c"auth.erl", line: 360]}, {:auth, :init, 1, [file: ~c"auth.erl", line:
+2026-12-12T15:08:55Z   Warning   Unhealthy                Readiness probe failed: 
+Distribution failed: {{:shutdown, {:failed_to_start_child, :auth, {~c"Cookie file /var/lib/rabbitmq/.erlang.cookie must be accessible by owner only", [{:auth, :init_no_setcookie, 0, [file: ~c"auth.erl", line: 360]}, {:auth, :init, 1, [file: ~c"auth.erl", line:
+kubelet journal (volume setup / ownership) since restart:
+Dec 12 15:07:10 qa2894-control-plane kubelet[6229]: I1212 15:07:10.728875    6229 operation_generator.go:560] "MountVolume.MountDevice succeeded for volume \"pvc-669c5cb9-4472-42ad-b634-31f7d64b61e9\" (UniqueName: \"kubernetes.io/csi/hostpath.csi.k8s.io^905e4d3c-f63d-11f1-8f2f-1ad9d865e311\") pod \"
