@@ -1,0 +1,29 @@
+(node:23511) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS test/qa-2734/after.spec.ts
+  QA #2734 at main
+    ✓ M1 configured model + force base URL + key, no BYOK: formatter asks only for the configured model (46 ms)
+    ○ skipped M4 endpoint 404 on the configured model: one model, no second id, warn not error, labels stripped
+    ○ skipped M4 endpoint 500 on the configured model: one model, no second id, warn not error, labels stripped
+    ○ skipped M5 declared path API_LLM_PROVIDER=openai_compatible + API_LLM_BASE_URL + API_LLM_API_KEY
+    ○ skipped M6 owner literal two vars, no key: record where the formatter and the main review go
+    ○ skipped M7 model auto with key: formatter and main review on the Fireworks default
+    ○ skipped M7 model unset with key: formatter and main review on the Fireworks default
+    ○ skipped M9 vendor-looking id gpt-5.4 behind the forced base URL stays on the stub
+    ○ skipped M9 vendor-looking id gpt-6.1-sol behind the forced base URL stays on the stub
+    ○ skipped M9 vendor-looking id claude-sonnet-5-5 behind the forced base URL stays on the stub
+    ○ skipped M9 vendor-looking id gemini-3-flash behind the forced base URL stays on the stub
+    ○ skipped M10 sibling secondary calls use the configured model
+    ○ skipped M11 base URL trailing-slash
+    ○ skipped M11 base URL full-suffix
+    ○ skipped M12 custom agent writing voice: a second formatter call, same model
+    ○ skipped M13 usage span names the model actually called; M14 request params
+    M8 stored BYOK wins over env
+      ○ skipped with API_ALLOWED_PRIVATE_HOSTS: only the BYOK model, on the BYOK stub
+      ○ skipped without the allowance: guard refuses loopback, env model never used
+
+Test Suites: 1 passed, 1 total
+Tests:       17 skipped, 1 passed, 18 total
+Snapshots:   0 total
+Time:        0.436 s, estimated 1 s
+Ran all test suites matching test/qa-2734/after.spec.ts with tests matching "M1 ".
