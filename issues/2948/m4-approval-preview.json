@@ -1,0 +1,268 @@
+{
+ "V1 only P1+P2 (+P7 off)": {
+  "status": 201,
+  "response": {
+   "snapshot": {
+    "headSha": "55f900e54c7130228838ea0030faca2ea0a9e00f",
+    "baseSha": "539b38ff5ae25c2f1f519f2f24601d0caae085a5"
+   },
+   "assumptions": {
+    "cleanReview": true,
+    "automaticApproval": true,
+    "draftPolicies": true
+   },
+   "decision": {
+    "kind": "out-of-scope",
+    "reason": "No approval policy matched.\nNo approval policy applies to this PR's author.",
+    "policies": [
+     {
+      "policyId": "p1",
+      "policyName": "Team Alpha only",
+      "status": "not-matched",
+      "reason": "author-mismatch"
+     },
+     {
+      "policyId": "p2",
+      "policyName": "Team Beta only",
+      "status": "not-matched",
+      "reason": "author-mismatch"
+     },
+     {
+      "policyId": "p7",
+      "policyName": "Old team (off)",
+      "status": "disabled",
+      "reason": "disabled"
+     }
+    ]
+   }
+  }
+ },
+ "V2 P1 + P4": {
+  "status": 201,
+  "response": {
+   "snapshot": {
+    "headSha": "55f900e54c7130228838ea0030faca2ea0a9e00f",
+    "baseSha": "539b38ff5ae25c2f1f519f2f24601d0caae085a5"
+   },
+   "assumptions": {
+    "cleanReview": true,
+    "automaticApproval": true,
+    "draftPolicies": true
+   },
+   "decision": {
+    "kind": "out-of-scope",
+    "reason": "No approval policy matched.\n- `Tiny changes`: The changed-line limit was exceeded.\n1 other policy applies only to different PR authors.",
+    "policies": [
+     {
+      "policyId": "p1",
+      "policyName": "Team Alpha only",
+      "status": "not-matched",
+      "reason": "author-mismatch"
+     },
+     {
+      "policyId": "p4",
+      "policyName": "Tiny changes",
+      "status": "not-matched",
+      "reason": "line-limit-exceeded",
+      "detail": {
+       "changedLines": 21,
+       "maxChangedLines": 2
+      }
+     }
+    ]
+   }
+  }
+ },
+ "V3 P1 authors=[SARTORIJR92] includedFiles src/** + P2": {
+  "status": 201,
+  "response": {
+   "snapshot": {
+    "headSha": "55f900e54c7130228838ea0030faca2ea0a9e00f",
+    "baseSha": "539b38ff5ae25c2f1f519f2f24601d0caae085a5"
+   },
+   "assumptions": {
+    "cleanReview": true,
+    "automaticApproval": true,
+    "draftPolicies": true
+   },
+   "decision": {
+    "kind": "out-of-scope",
+    "reason": "No approval policy matched.\n- `Team Alpha only`: The PR changes files outside the included paths.\n1 other policy applies only to different PR authors.",
+    "policies": [
+     {
+      "policyId": "p1",
+      "policyName": "Team Alpha only",
+      "status": "not-matched",
+      "reason": "outside-included-files",
+      "detail": {
+       "files": [
+        "qa2948/notes-1.md",
+        "qa2948/notes-2.md",
+        "qa2948/notes-3.md",
+        "qa2948/notes-4.md",
+        "qa2948/notes-5.md"
+       ],
+       "moreFiles": 2
+      }
+     },
+     {
+      "policyId": "p2",
+      "policyName": "Team Beta only",
+      "status": "not-matched",
+      "reason": "author-mismatch"
+     }
+    ]
+   }
+  }
+ },
+ "V4 authorTeams qa-no-such-team": {
+  "status": 201,
+  "response": {
+   "snapshot": {
+    "headSha": "55f900e54c7130228838ea0030faca2ea0a9e00f",
+    "baseSha": "539b38ff5ae25c2f1f519f2f24601d0caae085a5"
+   },
+   "assumptions": {
+    "cleanReview": true,
+    "automaticApproval": true,
+    "draftPolicies": true
+   },
+   "decision": {
+    "kind": "out-of-scope",
+    "reason": "No approval policy matched.\n- `No such team`: Team membership could not be verified.\n- `Tiny changes`: The changed-line limit was exceeded.",
+    "policies": [
+     {
+      "policyId": "p8",
+      "policyName": "No such team",
+      "status": "unavailable",
+      "reason": "author-unavailable"
+     },
+     {
+      "policyId": "p4",
+      "policyName": "Tiny changes",
+      "status": "not-matched",
+      "reason": "line-limit-exceeded",
+      "detail": {
+       "changedLines": 21,
+       "maxChangedLines": 2
+      }
+     }
+    ]
+   }
+  }
+ },
+ "V5 saved set (no override)": {
+  "status": 201,
+  "response": {
+   "snapshot": {
+    "headSha": "55f900e54c7130228838ea0030faca2ea0a9e00f",
+    "baseSha": "539b38ff5ae25c2f1f519f2f24601d0caae085a5"
+   },
+   "assumptions": {
+    "cleanReview": true,
+    "automaticApproval": true,
+    "draftPolicies": false
+   },
+   "decision": {
+    "kind": "out-of-scope",
+    "reason": "No approval policy matched.\n- `Docs title rule`: The eligibility instruction did not match.\n- `Tiny changes`: The changed-line limit was exceeded.\n- `No notes`: The PR changes an excluded file.\n- `Ticket gate`: The eligibility instruction could not be evaluated.\n2 other policies apply only to different PR authors.",
+    "policies": [
+     {
+      "policyId": "p1",
+      "policyName": "Team Alpha only",
+      "status": "not-matched",
+      "reason": "author-mismatch"
+     },
+     {
+      "policyId": "p2",
+      "policyName": "Team Beta only",
+      "status": "not-matched",
+      "reason": "author-mismatch"
+     },
+     {
+      "policyId": "p3",
+      "policyName": "Docs title rule",
+      "status": "not-matched",
+      "reason": "instruction-mismatch",
+      "rationale": "The PR title does not start with the required exact prefix [docs]."
+     },
+     {
+      "policyId": "p4",
+      "policyName": "Tiny changes",
+      "status": "not-matched",
+      "reason": "line-limit-exceeded",
+      "detail": {
+       "changedLines": 21,
+       "maxChangedLines": 2
+      }
+     },
+     {
+      "policyId": "p5",
+      "policyName": "No notes",
+      "status": "not-matched",
+      "reason": "excluded-file",
+      "detail": {
+       "files": [
+        "qa2948/notes-1.md",
+        "qa2948/notes-2.md",
+        "qa2948/notes-3.md",
+        "qa2948/notes-4.md",
+        "qa2948/notes-5.md"
+       ],
+       "moreFiles": 2
+      }
+     },
+     {
+      "policyId": "p6",
+      "policyName": "Ticket gate",
+      "status": "unavailable",
+      "reason": "instruction-unavailable",
+      "rationale": "The PR evidence contains no linked Jira ticket or its status, so the requirement that the linked ticket be Done cannot be verified."
+     },
+     {
+      "policyId": "p7",
+      "policyName": "Old team (off)",
+      "status": "disabled",
+      "reason": "disabled"
+     }
+    ]
+   }
+  }
+ },
+ "V6 markup name in a listed policy": {
+  "status": 201,
+  "response": {
+   "snapshot": {
+    "headSha": "55f900e54c7130228838ea0030faca2ea0a9e00f",
+    "baseSha": "539b38ff5ae25c2f1f519f2f24601d0caae085a5"
+   },
+   "assumptions": {
+    "cleanReview": true,
+    "automaticApproval": true,
+    "draftPolicies": true
+   },
+   "decision": {
+    "kind": "out-of-scope",
+    "reason": "No approval policy matched.\n- `Docs *v2* <b>x</b>`: The changed-line limit was exceeded.\n1 other policy applies only to different PR authors.",
+    "policies": [
+     {
+      "policyId": "p10",
+      "policyName": "Docs *v2* <b>x</b>",
+      "status": "not-matched",
+      "reason": "line-limit-exceeded",
+      "detail": {
+       "changedLines": 21,
+       "maxChangedLines": 1
+      }
+     },
+     {
+      "policyId": "p1",
+      "policyName": "Team Alpha only",
+      "status": "not-matched",
+      "reason": "author-mismatch"
+     }
+    ]
+   }
+  }
+ }
+}
