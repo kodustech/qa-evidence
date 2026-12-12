@@ -1,0 +1,215 @@
+{
+ "poison_store#481": {
+  "status": 200,
+  "data": {
+   "executionId": "ba9fbe4a-…",
+   "reviewedAt": "2026-11-14T17:51:30.895Z",
+   "policies": [
+    {
+     "id": "p4-bot",
+     "name": "Bot",
+     "status": "disabled",
+     "reason": "disabled",
+     "reasonText": "Disabled."
+    },
+    {
+     "id": "p1-docs",
+     "name": "Docs",
+     "status": "matched",
+     "reason": "matched",
+     "reasonText": "Matched."
+    },
+    {
+     "id": "p2-small-src",
+     "name": "Small src",
+     "status": "not-matched",
+     "reason": "outside-included-files",
+     "reasonText": "The PR changes files outside the included paths."
+    },
+    {
+     "id": "p3-deps",
+     "name": "Deps",
+     "status": "not-matched",
+     "reason": "outside-included-files",
+     "reasonText": "The PR changes files outside the included paths."
+    },
+    {
+     "id": "p6-labeled",
+     "name": "Labeled",
+     "status": "not-matched",
+     "reason": "labels-mismatch",
+     "reasonText": "Required labels did not match."
+    }
+   ],
+   "decision": {
+    "kind": "hold",
+    "reason": "Automatic approval could not be confirmed. Run a new review if the PR changed.",
+    "matchedPolicy": {
+     "id": "p1-docs",
+     "name": "Docs"
+    }
+   },
+   "risk": {
+    "status": "assessed",
+    "riskIdentified": false,
+    "reason": "This PR contains exactly one changed file: `docs/m.md`, which is added as a brand-new file with a single line of content (+1/-0): \"A short note for M.\" That is the entire diff, and the diff was not truncated, so there is no hidden portion of the change that could carry semantic weight. The file is a documentation artifact, not source code, configuration, a build script, a CI workflow, a dependency manifest, a lockfile, a migration, a schema, an API contract, or anything that participates in runtime behavior, data handling, billing, authentication, or network compatibility. Nothing imports `docs/m.md`, nothing executes it, and no existing file was modified, so there is no way for this addition to alter the behavior of any executable path or to change the contents of any previously shipped artifact. The realistic worst case is cosmetic: if the repository has a documentation linter or a static-site generator with strict frontmatter or navigation requirements, the new page might need formatting tweaks, but such a tooling failure would be immediately visible in CI and would be trivially reversible by editing or deleting one added file, with zero blast radius on production systems, users, or stored data. The historical evidence supplied shows an empty record for this area (no discovered merged PRs, no linked bug-fix PRs, no recent evidence), and the history scan is reported as complete with coverage of the given window; the absence of recorded bugs here is therefore not a signal of hidden churn, but it also is not being treated as proof of safety on its own. The decisive factor is the nature of the change itself: a one-line addition of a new, unreferenced documentation file has no mechanism to break builds, checks, automation, or compatibility. A clean automated review is consistent with that assessment, and a human reviewer would have nothing consequential to inspect beyond the single line of prose. I would therefore let a human skip review of this exact change, while...",
+    "reviewedHeadSha": "5446d3d9e694c4d15a2d25a2362c0bfea3a50dc3"
+   },
+   "reviewedHeadSha": "5446d3d9e694c4d15a2d25a2362c0bfea3a50dc3",
+   "isLatestRun": false,
+   "reviewInProgress": false
+  }
+ },
+ "poison_store#480": {
+  "status": 200,
+  "data": {
+   "executionId": "027f1c51-…",
+   "reviewedAt": "2026-11-14T17:45:52.763Z",
+   "policies": [
+    {
+     "id": "p4-bot",
+     "name": "Bot",
+     "status": "disabled",
+     "reason": "disabled",
+     "reasonText": "Disabled."
+    },
+    {
+     "id": "p1-docs",
+     "name": "Docs",
+     "status": "not-matched",
+     "reason": "outside-included-files",
+     "reasonText": "The PR changes files outside the included paths."
+    },
+    {
+     "id": "p2-small-src",
+     "name": "Small src",
+     "status": "not-matched",
+     "reason": "outside-included-files",
+     "reasonText": "The PR changes files outside the included paths."
+    },
+    {
+     "id": "p3-deps",
+     "name": "Deps",
+     "status": "not-matched",
+     "reason": "outside-included-files",
+     "reasonText": "The PR changes files outside the included paths."
+    },
+    {
+     "id": "p6-labeled",
+     "name": "Labeled",
+     "status": "matched",
+     "reason": "matched",
+     "reasonText": "Matched."
+    }
+   ],
+   "decision": {
+    "kind": "approve",
+    "reason": "Approved by policy \u201cLabeled\u201d.",
+    "matchedPolicy": {
+     "id": "p6-labeled",
+     "name": "Labeled"
+    }
+   },
+   "risk": {
+    "status": "disabled"
+   },
+   "reviewedHeadSha": "8831ef29f7835972bcab407b70b836f795f1e691",
+   "isLatestRun": true,
+   "reviewInProgress": false
+  }
+ },
+ "poison_store#477": {
+  "status": 200,
+  "data": {
+   "executionId": "3319003f-…",
+   "reviewedAt": "2026-11-14T17:41:22.102Z",
+   "policies": [
+    {
+     "id": "p4-bot",
+     "name": "Bot",
+     "status": "not-matched",
+     "reason": "author-mismatch",
+     "reasonText": "The PR author did not match."
+    },
+    {
+     "id": "p1-docs",
+     "name": "Docs",
+     "status": "not-matched",
+     "reason": "outside-included-files",
+     "reasonText": "The PR changes files outside the included paths."
+    },
+    {
+     "id": "p2-small-src",
+     "name": "Small src",
+     "status": "not-matched",
+     "reason": "outside-included-files",
+     "reasonText": "The PR changes files outside the included paths."
+    },
+    {
+     "id": "p3-deps",
+     "name": "Deps",
+     "status": "not-matched",
+     "reason": "outside-included-files",
+     "reasonText": "The PR changes files outside the included paths."
+    },
+    {
+     "id": "p6-labeled",
+     "name": "Labeled",
+     "status": "not-matched",
+     "reason": "labels-mismatch",
+     "reasonText": "Required labels did not match."
+    }
+   ],
+   "decision": {
+    "kind": "out-of-scope",
+    "reason": "No approval policy matched.\n- Bot: The PR author did not match.\n- Docs: The PR changes files outside the included paths.\n- Small src: The PR changes files outside the included paths.\n- Deps: The PR changes files outside the included paths.\n- Labeled: Required labels did not match."
+   },
+   "risk": {
+    "status": "disabled"
+   },
+   "reviewedHeadSha": "b121e0fcc67f32f1b060b04ea576a358d704d573",
+   "isLatestRun": true,
+   "reviewInProgress": false
+  }
+ },
+ "poison_store#475": {
+  "status": 200,
+  "data": {
+   "executionId": "c8eceba9-…",
+   "reviewedAt": "2026-11-14T17:37:58.347Z",
+   "policies": [
+    {
+     "id": "p1-docs",
+     "name": "Docs",
+     "status": "not-matched",
+     "reason": "outside-included-files",
+     "reasonText": "The PR changes files outside the included paths."
+    },
+    {
+     "id": "p2-small-src",
+     "name": "Small src",
+     "status": "not-matched",
+     "reason": "outside-included-files",
+     "reasonText": "The PR changes files outside the included paths."
+    },
+    {
+     "id": "p3-deps",
+     "name": "Deps",
+     "status": "not-matched",
+     "reason": "outside-included-files",
+     "reasonText": "The PR changes files outside the included paths."
+    }
+   ],
+   "decision": {
+    "kind": "out-of-scope",
+    "reason": "No approval policy matched.\n- Docs: The PR changes files outside the included paths.\n- Small src: The PR changes files outside the included paths.\n- Deps: The PR changes files outside the included paths."
+   },
+   "risk": {
+    "status": "disabled"
+   },
+   "reviewedHeadSha": "2c8c24ac0143f0b530d2eaee63b2ebc7b6fad803",
+   "isLatestRun": true,
+   "reviewInProgress": false
+  }
+ }
+}
