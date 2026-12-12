@@ -1,0 +1,81 @@
+{
+ "approvalDecision": {
+  "kind": "hold",
+  "reason": "The PR already has an approval, so Kody did not approve again.",
+  "policies": [
+   {
+    "reason": "author-mismatch",
+    "status": "not-matched",
+    "policyId": "p1",
+    "policyName": "Team Alpha only"
+   },
+   {
+    "reason": "author-mismatch",
+    "status": "not-matched",
+    "policyId": "p2",
+    "policyName": "Team Beta only"
+   },
+   {
+    "reason": "matched",
+    "status": "matched",
+    "policyId": "p3",
+    "rationale": "The PR title starts with the required exact prefix [docs].",
+    "policyName": "Docs title rule"
+   },
+   {
+    "detail": {
+     "changedLines": 4,
+     "maxChangedLines": 2
+    },
+    "reason": "line-limit-exceeded",
+    "status": "not-matched",
+    "policyId": "p4",
+    "policyName": "Tiny changes"
+   },
+   {
+    "reason": "earlier-policy-matched",
+    "status": "not-evaluated",
+    "policyId": "p5",
+    "policyName": "No notes"
+   },
+   {
+    "reason": "earlier-policy-matched",
+    "status": "not-evaluated",
+    "policyId": "p6",
+    "policyName": "Ticket gate"
+   },
+   {
+    "reason": "disabled",
+    "status": "disabled",
+    "policyId": "p7",
+    "policyName": "Old team (off)"
+   }
+  ],
+  "matchedPolicy": {
+   "id": "p3",
+   "name": "Docs title rule"
+  },
+  "reviewedBaseSha": "539b38ff5ae25c2f1f519f2f24601d0caae085a5",
+  "reviewedHeadSha": "38125af5292f9d15dd8c37ed1f28cbf77a6032ec",
+  "reviewedMetadataKey": "6e176375d0587483173f5d1aa412d7f00aab155e225522896b5f93b462406bb1"
+ },
+ "approvalPolicyEligibility": {
+  "375cf2ace0d158115e334ba549585fa6fee2283a2bb8c0f7870fe93db2be7255": {
+   "key": "375cf2ace0d158115e334ba549585fa6fee2283a2bb8c0f7870fe93db2be7255",
+   "status": "eligible",
+   "rationale": "The PR title starts with the required exact prefix [docs]."
+  }
+ },
+ "approvalReviewSummary": {
+  "complete": true,
+  "prFindings": 0,
+  "lineFindings": 0,
+  "lineCommentIds": []
+ },
+ "approvalRecheck": null,
+ "riskAssessment": {
+  "status": "disabled"
+ },
+ "_updatedAt": "2026-12-12 15:42:14.667484",
+ "_status": "success"
+}
