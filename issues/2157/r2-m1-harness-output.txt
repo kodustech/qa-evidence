@@ -1,0 +1,48 @@
+variant=merge
+id | case | range | comment start_line-line | anchor result | GitLab new_line | defect | on defect
+i1 | !63 report 26-28 (round-1 Mongo range) | 26-28 | 26-28 | line=28 startLine=26 snapped=false | 28 | 27 | NO
+i2 | !63 at-risk 16-18 | 16-18 | 16-18 | line=18 startLine=16 snapped=false | 18 | 17 | NO
+i3 | !63 notifier 19-26 | 19-26 | 19-26 | line=26 startLine=19 snapped=false | 26 | 25 | NO
+i4 | !63 bulk-reassign 34-43 | 34-43 | 34-43 | line=43 startLine=34 snapped=false | 43 | 34 | NO
+i5 | !63 bulk-reassign 34-41 (GitHub #90 range) | 34-41 | 34-41 | line=41 startLine=34 snapped=false | 41 | 34 | NO
+f | single line 34-34 | 34-34 | undefined-34 | line=34 startLine=undefined snapped=false | 34 | 34 | yes
+ii | summary: added start 14, context end 16 | 14-16 | 14-16 | line=14 startLine=undefined snapped=true | 14 | 14 | yes
+iii | summary: context start 12, added end 14 | 12-14 | 12-14 | line=14 startLine=12 snapped=false | 14 | 14 | yes
+mid | summary: context 13-16 around added 14 | 13-16 | 13-16 | line=14 startLine=undefined snapped=true | 14 | 14 | yes
+v | summary: span 15-17 has no added line | 15-17 | 15-17 | null (discarded-by-code-diff) | - | - | -
+e | synthetic: added 13 and 17, range 13-18 (18 context) | 13-18 | 13-18 | line=17 startLine=undefined snapped=true | 17 | 17 | yes
+g14 | report 21-35 (end-start=14, ranged) | 21-35 | 21-35 | line=35 startLine=21 snapped=false | 35 | - | -
+g15 | report 21-36 (end-start=15, 16 lines) | 21-36 | undefined-21 | line=21 startLine=undefined snapped=false | 21 | - | -
+
+variant=parent
+id | case | range | comment start_line-line | anchor result | GitLab new_line | defect | on defect
+i1 | !63 report 26-28 (round-1 Mongo range) | 26-28 | 26-28 | line=28 startLine=26 snapped=false | 26 | 27 | NO
+i2 | !63 at-risk 16-18 | 16-18 | 16-18 | line=18 startLine=16 snapped=false | 16 | 17 | NO
+i3 | !63 notifier 19-26 | 19-26 | 19-26 | line=26 startLine=19 snapped=false | 19 | 25 | NO
+i4 | !63 bulk-reassign 34-43 | 34-43 | 34-43 | line=43 startLine=34 snapped=false | 34 | 34 | yes
+i5 | !63 bulk-reassign 34-41 (GitHub #90 range) | 34-41 | 34-41 | line=41 startLine=34 snapped=false | 34 | 34 | yes
+f | single line 34-34 | 34-34 | undefined-34 | line=34 startLine=undefined snapped=false | 34 | 34 | yes
+ii | summary: added start 14, context end 16 | 14-16 | 14-16 | line=16 startLine=14 snapped=false | 14 | 14 | yes
+iii | summary: context start 12, added end 14 | 12-14 | 12-14 | line=14 startLine=undefined snapped=true | 14 | 14 | yes
+mid | summary: context 13-16 around added 14 | 13-16 | 13-16 | line=14 startLine=undefined snapped=true | 14 | 14 | yes
+v | summary: span 15-17 has no added line | 15-17 | 15-17 | null (discarded-by-code-diff) | - | - | -
+e | synthetic: added 13 and 17, range 13-18 (18 context) | 13-18 | 13-18 | line=18 startLine=13 snapped=false | 13 | 17 | NO
+g14 | report 21-35 (end-start=14, ranged) | 21-35 | 21-35 | line=35 startLine=21 snapped=false | 21 | - | -
+g15 | report 21-36 (end-start=15, 16 lines) | 21-36 | undefined-21 | line=21 startLine=undefined snapped=false | 21 | - | -
+
+variant=mutant
+id | case | range | comment start_line-line | anchor result | GitLab new_line | defect | on defect
+i1 | !63 report 26-28 (round-1 Mongo range) | 26-28 | 26-28 | line=28 startLine=26 snapped=false | 28 | 27 | NO
+i2 | !63 at-risk 16-18 | 16-18 | 16-18 | line=18 startLine=16 snapped=false | 18 | 17 | NO
+i3 | !63 notifier 19-26 | 19-26 | 19-26 | line=26 startLine=19 snapped=false | 26 | 25 | NO
+i4 | !63 bulk-reassign 34-43 | 34-43 | 34-43 | line=43 startLine=34 snapped=false | 43 | 34 | NO
+i5 | !63 bulk-reassign 34-41 (GitHub #90 range) | 34-41 | 34-41 | line=41 startLine=34 snapped=false | 41 | 34 | NO
+f | single line 34-34 | 34-34 | undefined-34 | line=34 startLine=undefined snapped=false | 34 | 34 | yes
+ii | summary: added start 14, context end 16 | 14-16 | 14-16 | line=16 startLine=14 snapped=false | 16 | 14 | NO
+iii | summary: context start 12, added end 14 | 12-14 | 12-14 | line=14 startLine=undefined snapped=true | 14 | 14 | yes
+mid | summary: context 13-16 around added 14 | 13-16 | 13-16 | line=14 startLine=undefined snapped=true | 14 | 14 | yes
+v | summary: span 15-17 has no added line | 15-17 | 15-17 | null (discarded-by-code-diff) | - | - | -
+e | synthetic: added 13 and 17, range 13-18 (18 context) | 13-18 | 13-18 | line=18 startLine=13 snapped=false | 18 | 17 | NO
+g14 | report 21-35 (end-start=14, ranged) | 21-35 | 21-35 | line=35 startLine=21 snapped=false | 35 | - | -
+g15 | report 21-36 (end-start=15, 16 lines) | 21-36 | undefined-21 | line=21 startLine=undefined snapped=false | 21 | - | -
+
