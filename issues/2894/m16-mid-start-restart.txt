@@ -1,0 +1,57 @@
+### M16: fresh PVC at merge, kubelet restarted while rabbitmq container Running but not Ready
+container running since 2026-12-12T15:35:38Z ready=false started=false
+### M16 mid-start, before kubelet restart @ 15:35:42Z
+pvc uid=3ed514c8-0c85-4295-ba7a-0f6248f86592 pv=pvc-3ed514c8-0c85-4295-ba7a-0f6248f86592
+node stat (mode uid gid ctime name):
+2775 0:999 2026-12-12 15:35:35.702583174 +0000 <pv>
+stat: cannot statx '<pv>/.erlang.cookie': No such file or directory
+stat: cannot statx '<pv>/canary': No such file or directory
+pod: ready=false restarts=0 uid=1f3e0730-7b63-4762-81f1-24118e20b2c8 podSC={"fsGroup":999,"fsGroupChangePolicy":"OnRootMismatch","runAsNonRoot":true,"runAsUser":999,"seccompProfile":{"type":"RuntimeDefault"}}
+endpointslice ready: 10.244.0.7 ready=false
+>>> kubelet restart at 15:35:43Z
+15:35:43 kodus-rabbitmq-0   0/1   Running   0     19s
+15:35:48 kodus-rabbitmq-0   0/1   Running   0     24s
+15:35:53 kodus-rabbitmq-0   0/1   Running   0     29s
+15:35:58 kodus-rabbitmq-0   0/1   Running   0     35s
+15:36:04 kodus-rabbitmq-0   0/1   Running   0     40s
+15:36:09 kodus-rabbitmq-0   0/1   Running   0     45s
+15:36:14 kodus-rabbitmq-0   0/1   Running   0     50s
+15:36:19 kodus-rabbitmq-0   0/1   Running   0     55s
+15:36:24 kodus-rabbitmq-0   0/1   Running   0     60s
+15:36:29 kodus-rabbitmq-0   0/1   Running   0     65s
+15:36:34 kodus-rabbitmq-0   0/1   Running   0     70s
+15:36:39 kodus-rabbitmq-0   0/1   Running   0     75s
+15:36:44 kodus-rabbitmq-0   1/1   Running   0     80s
+15:36:49 kodus-rabbitmq-0   1/1   Running   0     85s
+15:36:54 kodus-rabbitmq-0   1/1   Running   0     90s
+15:36:59 kodus-rabbitmq-0   1/1   Running   0     95s
+15:37:04 kodus-rabbitmq-0   1/1   Running   0     101s
+15:37:10 kodus-rabbitmq-0   1/1   Running   0     106s
+15:37:15 kodus-rabbitmq-0   1/1   Running   0     111s
+15:37:20 kodus-rabbitmq-0   1/1   Running   0     116s
+15:37:25 kodus-rabbitmq-0   1/1   Running   0     2m1s
+15:37:30 kodus-rabbitmq-0   1/1   Running   0     2m6s
+15:37:35 kodus-rabbitmq-0   1/1   Running   0     2m11s
+15:37:40 kodus-rabbitmq-0   1/1   Running   0     2m16s
+15:37:45 kodus-rabbitmq-0   1/1   Running   0     2m21s
+15:37:50 kodus-rabbitmq-0   1/1   Running   0     2m26s
+15:37:55 kodus-rabbitmq-0   1/1   Running   0     2m31s
+15:38:00 kodus-rabbitmq-0   1/1   Running   0     2m36s
+15:38:05 kodus-rabbitmq-0   1/1   Running   0     2m42s
+15:38:11 kodus-rabbitmq-0   1/1   Running   0     2m47s
+15:38:16 kodus-rabbitmq-0   1/1   Running   0     2m57s
+15:38:26 kodus-rabbitmq-0   1/1   Running   0     3m2s
+15:38:31 kodus-rabbitmq-0   1/1   Running   0     3m7s
+15:38:36 kodus-rabbitmq-0   1/1   Running   0     3m12s
+15:38:41 kodus-rabbitmq-0   1/1   Running   0     3m18s
+15:38:47 kodus-rabbitmq-0   1/1   Running   0     3m23s
+### M16 +3 min after kubelet restart @ 15:38:52Z
+pvc uid=3ed514c8-0c85-4295-ba7a-0f6248f86592 pv=pvc-3ed514c8-0c85-4295-ba7a-0f6248f86592
+node stat (mode uid gid ctime name):
+2775 0:999 2026-12-12 15:35:49.542623641 +0000 <pv>
+400 999:999 2026-12-12 15:35:44.025079633 +0000 <pv>/.erlang.cookie
+stat: cannot statx '<pv>/canary': No such file or directory
+pod: ready=true restarts=0 uid=1f3e0730-7b63-4762-81f1-24118e20b2c8 podSC={"fsGroup":999,"fsGroupChangePolicy":"OnRootMismatch","runAsNonRoot":true,"runAsUser":999,"seccompProfile":{"type":"RuntimeDefault"}}
+endpointslice ready: 10.244.0.7 ready=true
+RabbitMQ on node rabbit@kodus-rabbitmq-0 is fully booted and running
+check_running exit=0
