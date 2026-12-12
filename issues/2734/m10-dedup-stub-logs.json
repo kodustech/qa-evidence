@@ -1,0 +1,178 @@
+{
+ "run1": {
+  "id": "M10-dedup",
+  "entry": "finding-dedup.ts deduplicateFindings + createFindingDedupDeps (real)",
+  "hasManagedModelKey": true,
+  "stub": [
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "qa-local-coder-7b",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model",
+     "response_format"
+    ],
+    "response_format": "json_schema",
+    "status": 200,
+    "promptHead": "You have 2 code review suggestions across multiple files in "
+   },
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "qa-local-coder-7b",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model",
+     "response_format"
+    ],
+    "response_format": "json_schema",
+    "status": 200,
+    "promptHead": "Two code review findings on the same PR. Decide whether post"
+   }
+  ],
+  "egress": [
+   {
+    "host": "api.openai.com",
+    "path": "/v1/embeddings",
+    "model": "text-embedding-3-small"
+   },
+   {
+    "host": "api.openai.com",
+    "path": "/v1/embeddings",
+    "model": "text-embedding-3-small"
+   }
+  ],
+  "trace": {
+   "status": "success",
+   "uniqueCount": 0,
+   "removedCount": 1,
+   "groupsCount": 1
+  },
+  "kept": [
+   "s0"
+  ],
+  "logs": [
+   {
+    "level": "debug",
+    "message": "[LLM-SUCCESS] code-review-dedup: \"managed-default\" ok"
+   },
+   {
+    "level": "log",
+    "message": "[DEDUP-DEBUG] PR#2734: input=2, groups=1, unique=0"
+   },
+   {
+    "level": "warn",
+    "message": "[DEDUP-GUARD] embedding unavailable, falling back to the tiebreak"
+   },
+   {
+    "level": "warn",
+    "message": "[DEDUP-GUARD] embedding unavailable, falling back to the tiebreak"
+   },
+   {
+    "level": "debug",
+    "message": "[LLM-SUCCESS] dedup-tiebreak: \"managed-default\" ok"
+   },
+   {
+    "level": "log",
+    "message": "[DEDUP-REMOVED] PR#2734 src/a.ts:12-12 [bug/undefined] \"Undefined element read on last pass\""
+   },
+   {
+    "level": "log",
+    "message": "[DEDUP] PR#2734: 2 \u2192 1 (removed 1 duplicates, 1 groups merged)"
+   }
+  ]
+ },
+ "run2": {
+  "id": "M10-dedup",
+  "entry": "finding-dedup.ts deduplicateFindings + createFindingDedupDeps (real)",
+  "hasManagedModelKey": true,
+  "stub": [
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "qa-local-coder-7b",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model",
+     "response_format"
+    ],
+    "response_format": "json_schema",
+    "status": 200,
+    "promptHead": "You have 2 code review suggestions across multiple files in "
+   },
+   {
+    "stub": "env",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "qa-local-coder-7b",
+    "hasAuth": true,
+    "bodyKeys": [
+     "messages",
+     "model",
+     "response_format"
+    ],
+    "response_format": "json_schema",
+    "status": 200,
+    "promptHead": "Two code review findings on the same PR. Decide whether post"
+   }
+  ],
+  "egress": [
+   {
+    "host": "api.openai.com",
+    "path": "/v1/embeddings",
+    "model": "text-embedding-3-small"
+   },
+   {
+    "host": "api.openai.com",
+    "path": "/v1/embeddings",
+    "model": "text-embedding-3-small"
+   }
+  ],
+  "trace": {
+   "status": "success",
+   "uniqueCount": 0,
+   "removedCount": 1,
+   "groupsCount": 1
+  },
+  "kept": [
+   "s0"
+  ],
+  "logs": [
+   {
+    "level": "debug",
+    "message": "[LLM-SUCCESS] code-review-dedup: \"managed-default\" ok"
+   },
+   {
+    "level": "log",
+    "message": "[DEDUP-DEBUG] PR#2734: input=2, groups=1, unique=0"
+   },
+   {
+    "level": "warn",
+    "message": "[DEDUP-GUARD] embedding unavailable, falling back to the tiebreak"
+   },
+   {
+    "level": "warn",
+    "message": "[DEDUP-GUARD] embedding unavailable, falling back to the tiebreak"
+   },
+   {
+    "level": "debug",
+    "message": "[LLM-SUCCESS] dedup-tiebreak: \"managed-default\" ok"
+   },
+   {
+    "level": "log",
+    "message": "[DEDUP-REMOVED] PR#2734 src/a.ts:12-12 [bug/undefined] \"Undefined element read on last pass\""
+   },
+   {
+    "level": "log",
+    "message": "[DEDUP] PR#2734: 2 \u2192 1 (removed 1 duplicates, 1 groups merged)"
+   }
+  ]
+ }
+}
