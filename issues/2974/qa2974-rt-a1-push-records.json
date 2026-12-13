@@ -1,0 +1,119 @@
+{
+ "executions": [
+  {
+   "uuid": "9ece5361-7073-469b-964f-47cb9a9371bf",
+   "status": "skipped",
+   "origin": "System",
+   "createdAt": "2026-12-13 23:00:54.539663",
+   "updatedAt": "2026-12-13 23:00:56.639802",
+   "errorMessage": "All Files Ignored \u2014 Check your 'Ignored files' patterns in settings (Ignored: /yarn.lock) Some agents run only on pull requests matching their conditions.",
+   "customAgentRiskSkips": [
+    {
+     "id": "95646711-0dc2-5eeb-ac14-199360fd2cfc",
+     "reason": "condition 1: label is-one-of"
+    },
+    {
+     "id": "56a51e00-c7ad-5b4e-8ddb-9861b21f41f7",
+     "reason": "condition 1: label is-one-of"
+    }
+   ],
+   "dataExecutionKeys": [
+    "codeManagementEvent",
+    "correlationId",
+    "customAgentRiskSkips",
+    "organizationAndTeamData",
+    "platformType",
+    "providerHost",
+    "pullRequestNumber",
+    "repositoryId",
+    "riskAssessment",
+    "workflowJobId"
+   ],
+   "approval": {}
+  },
+  {
+   "uuid": "95502ed4-49eb-4cc2-ad3e-e9c76d19a0bd",
+   "status": "success",
+   "origin": "System",
+   "createdAt": "2026-12-13 23:02:34.218619",
+   "updatedAt": "2026-12-13 23:03:32.672367",
+   "errorMessage": "",
+   "customAgentRiskSkips": [
+    {
+     "id": "56a51e00-c7ad-5b4e-8ddb-9861b21f41f7",
+     "reason": "condition 1: label is-one-of"
+    }
+   ],
+   "dataExecutionKeys": [
+    "automaticReviewStatus",
+    "codeManagementEvent",
+    "commentId",
+    "correlationId",
+    "customAgentRiskSkips",
+    "heavy",
+    "lastAnalyzedCommit",
+    "noteId",
+    "organizationAndTeamData",
+    "platformType",
+    "providerHost",
+    "pullRequestNumber",
+    "repositoryId",
+    "reviewMode",
+    "reviewRoutingReason",
+    "reviewedBaseBranch",
+    "reviewedBaseSha",
+    "riskAssessment",
+    "threadId",
+    "workflowJobId"
+   ],
+   "approval": {}
+  }
+ ],
+ "customAgentRuns": [
+  {
+   "agentId": "95646711-0dc2-5eeb-ac14-199360fd2cfc",
+   "status": "ran",
+   "at": "2026-12-13T23:03:27.869Z"
+  }
+ ],
+ "workflow_jobs": [
+  [
+   "c4f66d19-a30f-42ef-8806-e80105ff16a1",
+   "2026-12-13 23:00:52.815279",
+   "git.pullrequest.created",
+   "250",
+   "0",
+   "47a07c82d7d39cd8338e47887c5dea18b1aa0d11"
+  ],
+  [
+   "4a96f89d-882e-4d5c-9099-00eeef0dcec9",
+   "2026-12-13 23:02:32.427296",
+   "git.pullrequest.updated",
+   "250",
+   "0",
+   "2f174ceb71eee9a11542093e8e32700741aac7a4"
+  ],
+  [
+   "3f6297dd-190e-4b67-ac5a-6359db467ae0",
+   "2026-12-13 23:02:32.441284",
+   "git.pullrequest.updated",
+   "",
+   "0",
+   ""
+  ],
+  [
+   "c8d572fc-0071-44a9-b09a-9198ece08b01",
+   "2026-12-13 23:03:32.685062",
+   "",
+   "",
+   "0"
+  ]
+ ],
+ "pr_comments": [
+  {
+   "path": "/qa2974/attendance-summary.ts",
+   "line": 1,
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![qa2974-label](https://img.shields.io/badge/qa2974--label-6366f1) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**QA2974-LABEL-MARKER owner header `// owner: attendance-team` is missing**\n\nWithout it, ownership of the attendance-team code is untraceable. Add the exact `// owner: attendance-team` line as the first line of the file, before the interface declaration.\n\n**Rule** (agent's instructions):\n> every TypeScript file under qa2974/ must start with the exact first line `// o"
+  }
+ ]
+}
