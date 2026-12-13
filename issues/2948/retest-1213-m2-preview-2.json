@@ -1,0 +1,150 @@
+{
+ "summary": {
+  "at": "12:41:01",
+  "status": 201,
+  "run_before": [
+   "2026-12-13 12:20:06.483467",
+   "7d8755c1174b8c84527a28fe54a57fca"
+  ],
+  "run_after": [
+   "2026-12-13 12:20:06.483467",
+   "7d8755c1174b8c84527a28fe54a57fca"
+  ],
+  "run_unchanged": true,
+  "policies": [
+   {
+    "id": "p1",
+    "status": "not-matched",
+    "reason": "author-mismatch",
+    "rationale": null,
+    "sha1": null,
+    "hasEvidenceKey": false
+   },
+   {
+    "id": "p2",
+    "status": "not-matched",
+    "reason": "author-mismatch",
+    "rationale": null,
+    "sha1": null,
+    "hasEvidenceKey": false
+   },
+   {
+    "id": "p3",
+    "status": "not-matched",
+    "reason": "instruction-mismatch",
+    "rationale": "The PR title does not start with the required exact prefix [docs].",
+    "sha1": "9cc064ea",
+    "hasEvidenceKey": true
+   },
+   {
+    "id": "p4",
+    "status": "not-matched",
+    "reason": "line-limit-exceeded",
+    "rationale": null,
+    "sha1": null,
+    "hasEvidenceKey": false
+   },
+   {
+    "id": "p5",
+    "status": "not-matched",
+    "reason": "excluded-file",
+    "rationale": null,
+    "sha1": null,
+    "hasEvidenceKey": false
+   },
+   {
+    "id": "p6",
+    "status": "unavailable",
+    "reason": "instruction-unavailable",
+    "rationale": "The PR provides no linked Jira ticket or its status, so the requirement that the linked ticket be Done cannot be verified.",
+    "sha1": "b2464180",
+    "hasEvidenceKey": true
+   },
+   {
+    "id": "p7",
+    "status": "disabled",
+    "reason": "disabled",
+    "rationale": null,
+    "sha1": null,
+    "hasEvidenceKey": false
+   }
+  ]
+ },
+ "response": {
+  "snapshot": {
+   "headSha": "1805d1ddcccab8bb3697e633bc07edbcc274e0e3",
+   "baseSha": "539b38ff5ae25c2f1f519f2f24601d0caae085a5"
+  },
+  "assumptions": {
+   "cleanReview": true,
+   "automaticApproval": true,
+   "draftPolicies": false
+  },
+  "decision": {
+   "kind": "out-of-scope",
+   "reason": "No approval policy matched.\n- `Docs title rule`: The eligibility instruction did not match.\n- `Tiny changes`: The changed-line limit was exceeded.\n- `No notes`: The PR changes an excluded file.\n- `Ticket gate`: The eligibility instruction could not be evaluated.\n2 other policies apply only to different PR authors.",
+   "policies": [
+    {
+     "policyId": "p1",
+     "policyName": "Team Alpha only",
+     "status": "not-matched",
+     "reason": "author-mismatch"
+    },
+    {
+     "policyId": "p2",
+     "policyName": "Team Beta only",
+     "status": "not-matched",
+     "reason": "author-mismatch"
+    },
+    {
+     "policyId": "p3",
+     "policyName": "Docs title rule",
+     "status": "not-matched",
+     "reason": "instruction-mismatch",
+     "rationale": "The PR title does not start with the required exact prefix [docs].",
+     "evidenceKey": "c75f5c79e8c51e14b63fe6885ab846d7eb9d06706d5530897fabb1f45f11fb80"
+    },
+    {
+     "policyId": "p4",
+     "policyName": "Tiny changes",
+     "status": "not-matched",
+     "reason": "line-limit-exceeded",
+     "detail": {
+      "changedLines": 21,
+      "maxChangedLines": 2
+     }
+    },
+    {
+     "policyId": "p5",
+     "policyName": "No notes",
+     "status": "not-matched",
+     "reason": "excluded-file",
+     "detail": {
+      "files": [
+       "qa2948/notes-1.md",
+       "qa2948/notes-2.md",
+       "qa2948/notes-3.md",
+       "qa2948/notes-4.md",
+       "qa2948/notes-5.md"
+      ],
+      "moreFiles": 2
+     }
+    },
+    {
+     "policyId": "p6",
+     "policyName": "Ticket gate",
+     "status": "unavailable",
+     "reason": "instruction-unavailable",
+     "rationale": "The PR provides no linked Jira ticket or its status, so the requirement that the linked ticket be Done cannot be verified.",
+     "evidenceKey": "d5716c1021df46c42d3ee80e453f153b4140bfad560445432c89d0a5cd38283c"
+    },
+    {
+     "policyId": "p7",
+     "policyName": "Old team (off)",
+     "status": "disabled",
+     "reason": "disabled"
+    }
+   ]
+  }
+ }
+}
