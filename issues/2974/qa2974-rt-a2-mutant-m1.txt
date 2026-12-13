@@ -1,0 +1,14 @@
+=== audit harness at merge 0c7ac87ab (helper unmodified)
+    QA2974-AUDIT {"status":403,"helperAgentLabels":[null,null],"labelGets":2,"getPullRequestCalls":2,"labelsUnavailable":true,"labelAgentSkip":"condition 1: label lookup unavailable","titleAgentSkip":null,"warn":[{"message":"Azure labels unavailable after retry. Skipping label-dependent agents.","metadata":{"prNumber":1,"repositoryId":"repo-1","providerUnavailable":false}}],"errors":[]}
+    QA2974-AUDIT {"status":404,"helperAgentLabels":[null,null],"labelGets":2,"getPullRequestCalls":2,"labelsUnavailable":true,"labelAgentSkip":"condition 1: label lookup unavailable","titleAgentSkip":null,"warn":[{"message":"Azure labels unavailable after retry. Skipping label-dependent agents.","metadata":{"prNumber":1,"repositoryId":"repo-1","providerUnavailable":false}}],"errors":[]}
+Tests:       2 passed, 2 total
+=== mutant m1 (4xx -> agentLabels: [])
+    QA2974-AUDIT {"status":403,"helperAgentLabels":[[]],"labelGets":1,"getPullRequestCalls":1,"labelsUnavailable":false,"tags":[],"labelAgentSkip":"condition 1: label is-one-of","titleAgentSkip":null,"warn":[],"errors":[]}
+    QA2974-AUDIT {"status":404,"helperAgentLabels":[[]],"labelGets":1,"getPullRequestCalls":1,"labelsUnavailable":false,"tags":[],"labelAgentSkip":"condition 1: label is-one-of","titleAgentSkip":null,"warn":[],"errors":[]}
+    - Expected  - 2
+    + Received  + 1
+      215 |             console.log('QA2974-AUDIT ' + JSON.stringify(out));
+    - Expected  - 2
+    + Received  + 1
+      215 |             console.log('QA2974-AUDIT ' + JSON.stringify(out));
+Tests:       2 failed, 2 total
