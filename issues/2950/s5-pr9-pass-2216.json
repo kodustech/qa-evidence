@@ -1,0 +1,170 @@
+{
+ "at": "2026-12-13T22:16:57Z",
+ "provider_reviews": [],
+ "decision_comment": [
+  {
+   "id": 7681320828,
+   "updated_at": "2026-12-13T22:16:03Z",
+   "body": "<!-- kodus-conditional-approval -->\n**Automatic approval held**\n\nKody's assessment:\n> The latest review did not complete."
+  }
+ ],
+ "head": "9a8d8e2",
+ "decision_api": {
+  "status": 200,
+  "seconds": 1.79,
+  "data": {
+   "executionId": "5a46b685-8777-4b20-ae65-b232ea2eb781",
+   "reviewedAt": "2026-12-13T22:06:05.164Z",
+   "policies": [
+    {
+     "id": "p1",
+     "name": "Team Alpha only",
+     "status": "not-matched",
+     "reason": "author-mismatch",
+     "reasonText": "The PR author did not match."
+    },
+    {
+     "id": "p2",
+     "name": "Team Beta only",
+     "status": "not-matched",
+     "reason": "author-mismatch",
+     "reasonText": "The PR author did not match."
+    },
+    {
+     "id": "p3",
+     "name": "Docs title rule",
+     "status": "not-matched",
+     "reason": "instruction-mismatch",
+     "reasonText": "The eligibility instruction did not match.",
+     "rationale": "The PR title does not start with the required exact prefix [docs]."
+    },
+    {
+     "id": "p4",
+     "name": "Tiny changes",
+     "status": "not-matched",
+     "reason": "line-limit-exceeded",
+     "reasonText": "The changed-line limit was exceeded.",
+     "detail": {
+      "changedLines": 7,
+      "maxChangedLines": 2
+     }
+    },
+    {
+     "id": "p5",
+     "name": "No notes",
+     "status": "not-matched",
+     "reason": "excluded-file",
+     "reasonText": "The PR changes an excluded file.",
+     "detail": {
+      "files": [
+       "qa2948/notes-1.md",
+       "qa2948/notes-2.md"
+      ]
+     }
+    },
+    {
+     "id": "p6",
+     "name": "Ticket gate",
+     "status": "unavailable",
+     "reason": "instruction-unavailable",
+     "reasonText": "The eligibility instruction could not be evaluated.",
+     "rationale": "The PR content does not identify a linked Jira ticket or provide its status, so the required Done status cannot be verified."
+    },
+    {
+     "id": "p7",
+     "name": "Old team (off)",
+     "status": "disabled",
+     "reason": "disabled",
+     "reasonText": "Disabled."
+    }
+   ],
+   "decision": {
+    "kind": "hold",
+    "reason": "The latest review did not complete."
+   },
+   "reviewedHeadSha": "9a8d8e29b2e5d5d8200ea037a33ea04a89e6fefa",
+   "risk": {
+    "status": "disabled"
+   },
+   "isLatestRun": true,
+   "reviewInProgress": false
+  }
+ },
+ "list": [
+  {
+   "prNumber": 9,
+   "repositoryName": "claude-1663-retry",
+   "approvalDecision": {
+    "kind": "hold",
+    "reason": "The latest review did not complete."
+   },
+   "prApprovalDecision": {
+    "kind": "hold",
+    "reason": "The latest review did not complete."
+   },
+   "status": "open",
+   "updatedAt": "2026-12-13T22:16:03.950Z",
+   "executionId": "5a46b685-8777-4b20-ae65-b232ea2eb781",
+   "automationExecution": {
+    "uuid": "5a46b685-8777-4b20-ae65-b232ea2eb781",
+    "status": "skipped",
+    "errorMessage": "No changed files in this pull request.",
+    "createdAt": "2026-12-13T22:13:03.926Z",
+    "updatedAt": "2026-12-13T22:16:03.063Z",
+    "origin": "command"
+   }
+  },
+  {
+   "prNumber": 9,
+   "repositoryName": "claude-1663-retry",
+   "approvalDecision": {
+    "kind": "out-of-scope",
+    "reason": "No approval policy matched.\n- `Docs title rule`: The eligibility instruction did not match.\n- `Tiny changes`: The changed-line limit was exceeded.\n- `No notes`: The PR changes an excluded file.\n- `Ticket gate`: The eligibility instruction could not be evaluated.\n2 other policies apply only to different PR authors."
+   },
+   "prApprovalDecision": {
+    "kind": "hold",
+    "reason": "The latest review did not complete."
+   },
+   "status": "open",
+   "updatedAt": "2026-12-13T22:16:03.950Z",
+   "executionId": "5da7cb3f-cad9-459e-840e-c744e7f74b3b",
+   "automationExecution": {
+    "uuid": "5da7cb3f-cad9-459e-840e-c744e7f74b3b",
+    "status": "success",
+    "errorMessage": null,
+    "createdAt": "2026-12-13T22:06:05.164Z",
+    "updatedAt": "2026-12-13T22:08:06.756Z",
+    "origin": "System"
+   }
+  }
+ ],
+ "runs": [
+  [
+   "5a46b685-8777-4b20-ae65-b232ea2eb781",
+   "skipped",
+   "2026-12-13 22:13:03.926164",
+   "2026-12-13 22:16:03.063274",
+   "",
+   "",
+   "",
+   "hold",
+   "The latest review did not complete.",
+   "2026-12-13T22:16:03.061Z",
+   "",
+   "No changed files in this pull request."
+  ],
+  [
+   "5da7cb3f-cad9-459e-840e-c744e7f74b3b",
+   "success",
+   "2026-12-13 22:06:05.164828",
+   "2026-12-13 22:08:06.75699",
+   "out-of-scope",
+   "",
+   "No approval policy matched. | - `Docs title rule`: The eligibility instruction did not match. | - `Tiny changes`: The changed-line limit was exceeded. | - `No notes`:",
+   "out-of-scope",
+   "No approval policy matched. | - `Docs title rule`: The eligibility instruction did not match. | - `Tiny changes`: The changed-line limit was exceeded. | - `No notes`:",
+   "2026-12-13T22:08:06.755Z",
+   "{\"sha\": \"9a8d8e29b2e5d5d8200ea037a33ea04a89e6fefa\"}"
+  ]
+ ]
+}
