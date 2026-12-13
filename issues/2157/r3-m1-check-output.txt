@@ -1,0 +1,69 @@
+# independent calculator vs harness (merge)
+r64a start harness 6f96c_0_26 new calc 6f96c_0_26 new OK
+r64a end harness 6f96c_0_30 new calc 6f96c_0_30 new OK
+r64b start harness b69b4_0_34 new calc b69b4_0_34 new OK
+r64b end harness b69b4_0_43 new calc b69b4_0_43 new OK
+r64c start harness f6e7a_0_15 new calc f6e7a_0_15 new OK
+r64c end harness f6e7a_0_18 new calc f6e7a_0_18 new OK
+r64e start harness 6aeac_0_23 new calc 6aeac_0_23 new OK
+r64e end harness 6aeac_0_31 new calc 6aeac_0_31 new OK
+r66a start harness f6e7a_0_16 new calc f6e7a_0_16 new OK
+r66a end harness f6e7a_0_18 new calc f6e7a_0_18 new OK
+r63a start harness 6f96c_0_26 new calc 6f96c_0_26 new OK
+r63a end harness 6f96c_0_28 new calc 6f96c_0_28 new OK
+r63b start harness 6aeac_0_19 new calc 6aeac_0_19 new OK
+r63b end harness 6aeac_0_26 new calc 6aeac_0_26 new OK
+s1 start harness 03ff_12_12 None calc 03ff_12_12 None OK
+s1 end harness 03ff_15_14 new calc 03ff_15_14 new OK
+s2 start harness 03ff_20_20 None calc 03ff_20_20 None OK
+s2 end harness 03ff_24_23 new calc 03ff_24_23 new OK
+s5 start harness 03ff_15_14 new calc 03ff_15_14 new OK
+s5 end harness 03ff_24_23 new calc 03ff_24_23 new OK
+s6 start harness b903ff_7_7 new calc b903ff_7_7 new OK
+s6 end harness 03ff_15_17 new calc 03ff_15_17 new OK
+s7 start harness 35c03b_4_3 new calc 35c03b_4_3 new OK
+s7 end harness 35c03b_4_5 new calc 35c03b_4_5 new OK
+s8 start harness d96cda_2_1 new calc d96cda_2_1 new OK
+s8 end harness d96cda_2_3 new calc d96cda_2_3 new OK
+s9 start harness cf6985_1_1 None calc cf6985_1_1 None OK
+s9 end harness cf6985_3_4 new calc cf6985_3_4 new OK
+s11 start harness 6f96c_0_21 new calc 6f96c_0_21 new OK
+s11 end harness 6f96c_0_35 new calc 6f96c_0_35 new OK
+s12 start harness 03ff_25_30 new calc 03ff_25_30 new OK
+s12 end harness 03ff_25_33 new calc 03ff_25_33 new OK
+agree 32/32
+
+# variants vs merge (only differing cases)
+parent differs on 16 cases:
+   r64a !64 report 26-30 | merge ('26..30', 30, '0_26..0_30') | parent ('26..30', 30, None)
+   r64b !64 bulk-reassign 34-43 | merge ('34..43', 43, '0_34..0_43') | parent ('34..43', 43, None)
+   r64c !64 at-risk 15-18 | merge ('15..18', 18, '0_15..0_18') | parent ('15..18', 18, None)
+   r64e !64 notifier swallowed failure 23-31 | merge ('23..31', 31, '0_23..0_31') | parent ('23..31', 31, None)
+   r66a !66 at-risk 16-18 | merge ('16..18', 18, '0_16..0_18') | parent ('16..18', 18, None)
+   r63a !63 report 26-28 (round 1) | merge ('26..28', 28, '0_26..0_28') | parent ('26..28', 28, None)
+   r63b !63 notifier 19-26 (round 1) | merge ('19..26', 26, '0_19..0_26') | parent ('19..26', 26, None)
+   s1 context start 12 + added end 14, deleted line before 14 | merge ('12..14', 14, '12_12..15_14') | parent ('12..14', 14, None)
+   s2 context start 20 + added end 23, deleted line before 23 | merge ('20..23', 23, '20_20..24_23') | parent ('20..23', 23, None)
+   s5 range across two hunks 14..23 (gap 18-19 not in diff) | merge ('14..23', 23, '15_14..24_23') | parent ('14..23', 23, None)
+   s6 two hunks, synthetic full_B 7..17 | merge ('7..17', 17, '7_7..15_17') | parent ('7..17', 17, None)
+   s7 no-newline marker inside hunk, range 3-5 | merge ('3..5', 5, '4_3..4_5') | parent ('3..5', 5, None)
+   s8 header without counts @@ -1 +1,3 @@, range 1-3 | merge ('1..3', 3, '2_1..2_3') | parent ('1..3', 3, None)
+   s9 renamed file (new path), context start 1 + added end 4 after | merge ('1..4', 4, '1_1..3_4') | parent ('1..4', 4, None)
+   s11 15 lines 21-35 | merge ('21..35', 35, '0_21..0_35') | parent ('21..35', 35, None)
+   s12 INCREMENTAL: anchor on A..B patch, range on base..B patch, 3 | merge ('30..33', 33, '25_30..25_33') | parent ('30..33', 33, None)
+mA1 differs on 3 cases:
+   s12 INCREMENTAL: anchor on A..B patch, range on base..B patch, 3 | merge ('30..33', 33, '25_30..25_33') | mA1 ('30..33', 33, '28_30..28_33')
+   s13 INCREMENTAL without full diff (fetch failed -> undefined) | merge ('30..33', 33, None) | mA1 ('30..33', 33, '28_30..28_33')
+   s14 revert: line added in incremental but context in full (end 4 | merge ('2..4', 4, None) | mA1 ('2..4', 4, '2_2..4_4')
+mA2 differs on 1 cases:
+   s14 revert: line added in incremental but context in full (end 4 | merge ('2..4', 4, None) | mA2 ('2..4', 4, '2_2..4_4')
+mA3 differs on 1 cases:
+   s17 head mismatch (push during review) | merge ('26..30', 30, None) | mA3 ('26..30', 30, '0_26..0_30')
+mB2 differs on 7 cases:
+   s1 context start 12 + added end 14, deleted line before 14 | merge ('12..14', 14, '12_12..15_14') | mB2 ('12..14', 14, '12_12..14_14')
+   s2 context start 20 + added end 23, deleted line before 23 | merge ('20..23', 23, '20_20..24_23') | mB2 ('20..23', 23, '20_20..23_23')
+   s5 range across two hunks 14..23 (gap 18-19 not in diff) | merge ('14..23', 23, '15_14..24_23') | mB2 ('14..23', 23, '14_14..23_23')
+   s6 two hunks, synthetic full_B 7..17 | merge ('7..17', 17, '7_7..15_17') | mB2 ('7..17', 17, '7_7..14_17')
+   s7 no-newline marker inside hunk, range 3-5 | merge ('3..5', 5, '4_3..4_5') | mB2 ('3..5', 5, '3_3..3_5')
+   s8 header without counts @@ -1 +1,3 @@, range 1-3 | merge ('1..3', 3, '2_1..2_3') | mB2 ('1..3', 3, '1_1..1_3')
+   s9 renamed file (new path), context start 1 + added end 4 after | merge ('1..4', 4, '1_1..3_4') | mB2 ('1..4', 4, '1_1..2_4')
