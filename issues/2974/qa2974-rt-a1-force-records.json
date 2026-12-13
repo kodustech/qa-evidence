@@ -1,0 +1,80 @@
+{
+ "executions": [
+  {
+   "uuid": "9be407b1-4841-4dcd-a52b-7df3d815c6da",
+   "status": "success",
+   "origin": "command-force",
+   "createdAt": "2026-12-13 23:05:38.015778",
+   "updatedAt": "2026-12-13 23:06:45.24426",
+   "errorMessage": "",
+   "customAgentRiskSkips": [
+    {
+     "id": "95646711-0dc2-5eeb-ac14-199360fd2cfc",
+     "reason": "condition 1: label is-one-of"
+    }
+   ],
+   "dataExecutionKeys": [
+    "automaticReviewStatus",
+    "codeManagementEvent",
+    "commentId",
+    "correlationId",
+    "customAgentRiskSkips",
+    "heavy",
+    "lastAnalyzedCommit",
+    "noteId",
+    "organizationAndTeamData",
+    "platformType",
+    "providerHost",
+    "pullRequestNumber",
+    "repositoryId",
+    "reviewMode",
+    "reviewRoutingReason",
+    "reviewWarnings",
+    "reviewedBaseBranch",
+    "reviewedBaseSha",
+    "riskAssessment",
+    "threadId",
+    "workflowJobId"
+   ],
+   "approval": {}
+  }
+ ],
+ "customAgentRuns": [
+  {
+   "agentId": "56a51e00-c7ad-5b4e-8ddb-9861b21f41f7",
+   "status": "ran",
+   "at": "2026-12-13T23:06:43.627Z"
+  }
+ ],
+ "workflow_jobs": [
+  [
+   "8616bb43-0c14-4cb2-a420-90be4b1d9d61",
+   "2026-12-13 23:05:36.453708",
+   "@kody start-review --force",
+   "0"
+  ],
+  [
+   "cec6314b-0d88-4ab9-acfb-003e7c3ca324",
+   "2026-12-13 23:06:45.305756",
+   "",
+   "0"
+  ]
+ ],
+ "pr_comments": [
+  {
+   "path": "/qa2974/attendance-summary.ts",
+   "line": 1,
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![qa2974-label](https://img.shields.io/badge/qa2974--label-6366f1) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**QA2974-LABEL-MARKER owner header `// owner: attendance-team` is missing**\n\nWithout it, ownership of the attendance-team code is untraceable. Add the exact `// owner: a"
+  },
+  {
+   "path": "/qa2974/attendance-summary.ts",
+   "line": 8,
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**weeklyAverage counts no-attendance days as 0%, skewing the average**\n\nA record with no attendance data is scored as 0%, so a weekend or holiday drags the weekly figure down even though i"
+  },
+  {
+   "path": "/qa2974/attendance-summary.ts",
+   "line": 3,
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![qa2974-hotfix](https://img.shields.io/badge/qa2974--hotfix-0ea5e9) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**QA2974-HOTFIX-MARKER: attendanceRate is exported without an @since JSDoc**\n\nThe documented-API contract for qa2974/ cannot be met without the tag. Add a JSDoc block "
+  }
+ ]
+}
