@@ -1,0 +1,11 @@
+R2 2026-12-13T22:18:02.855737Z PR 249
+executions before: 1
+GET labels before: [{"id": "c5fb1ae4-ea60-4f80-a736-7ac0aee36509", "name": "bug", "active": true, "url": "https://dev.azure.com/kodus/_apis/git/repositories/72cb04d0-2e4d-4306-b514-5071fb24177a/pullRequests/249/labels/c5fb1ae4-ea60-4f80-a736-7ac0aee36509"}]
+DELETE bug: 200
+POST hotfix: 200 {"id": "b0174424-ed73-444c-9191-33a728104235", "name": "hotfix", "active": true, "url": "https://dev.azure.com/kodus/_apis/git/repositories/72cb04d0-2e4d-4306-b514-5071fb24177a/pullRequests/249/labels/b0174424-ed73-444c-9191-33a728104235"}
+GET labels after: 200 {"count": 1, "value": [{"id": "b0174424-ed73-444c-9191-33a728104235", "name": "hotfix", "active": true, "url": "https://dev.azure.com/kodus/_apis/git/repositories/72cb04d0-2e4d-4306-b514-5071fb24177a/pullRequests/249/labels/b0174424-ed73-444c-9191-33a728104235"}]}
+GET PR: labels key present: False | labels = null | title = Attendance export
+executions after label change, checked 22:18:33: 1
+executions at 22:18:44 (>60 s after the label change): 1
+R3 PATCH title 22:18:47 200 QAT-404 Attendance export
+executions 45 s after title PATCH: 1
