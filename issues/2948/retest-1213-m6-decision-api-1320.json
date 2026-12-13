@@ -1,0 +1,105 @@
+{
+ "status": 200,
+ "seconds": 2.59,
+ "data": {
+  "executionId": "b0193e8f-3510-440b-86ba-85d2014f2e08",
+  "reviewedAt": "2026-12-13T12:17:47.987Z",
+  "policies": [
+   {
+    "id": "p1",
+    "name": "Team Alpha only",
+    "status": "not-matched",
+    "reason": "author-mismatch",
+    "reasonText": "The PR author did not match."
+   },
+   {
+    "id": "p2",
+    "name": "Team Beta only",
+    "status": "not-matched",
+    "reason": "author-mismatch",
+    "reasonText": "The PR author did not match."
+   },
+   {
+    "id": "p3",
+    "name": "Docs title rule",
+    "status": "matched",
+    "reason": "matched",
+    "reasonText": "Matched.",
+    "rationale": "The PR title begins with the exact required prefix [docs]."
+   },
+   {
+    "id": "p4",
+    "name": "Tiny changes",
+    "status": "not-matched",
+    "reason": "line-limit-exceeded",
+    "reasonText": "The changed-line limit was exceeded.",
+    "detail": {
+     "changedLines": 21,
+     "maxChangedLines": 2
+    }
+   },
+   {
+    "id": "p5",
+    "name": "No notes",
+    "status": "not-matched",
+    "reason": "excluded-file",
+    "reasonText": "The PR changes an excluded file.",
+    "detail": {
+     "files": [
+      "qa2948/notes-1.md",
+      "qa2948/notes-2.md",
+      "qa2948/notes-3.md",
+      "qa2948/notes-4.md",
+      "qa2948/notes-5.md"
+     ],
+     "moreFiles": 2
+    }
+   },
+   {
+    "id": "p6",
+    "name": "Ticket gate",
+    "status": "not-evaluated",
+    "reason": "earlier-policy-matched",
+    "reasonText": "An earlier policy matched."
+   },
+   {
+    "id": "p7",
+    "name": "Old team (off)",
+    "status": "disabled",
+    "reason": "disabled",
+    "reasonText": "Disabled."
+   }
+  ],
+  "decision": {
+   "kind": "approve",
+   "reason": "Approved by policy `Docs title rule`.",
+   "matchedPolicy": {
+    "id": "p3",
+    "name": "Docs title rule"
+   }
+  },
+  "risk": {
+   "status": "disabled"
+  },
+  "reviewedHeadSha": "1805d1ddcccab8bb3697e633bc07edbcc274e0e3",
+  "isLatestRun": true,
+  "reviewInProgress": false
+ },
+ "list": [
+  {
+   "prNumber": 7,
+   "repositoryName": "claude-1663-retry",
+   "approvalDecision": {
+    "kind": "approve",
+    "reason": "Approved by policy `Docs title rule`.",
+    "matchedPolicy": {
+     "id": "p3",
+     "name": "Docs title rule"
+    }
+   },
+   "status": "open",
+   "updatedAt": "2026-12-13T13:16:09.168Z",
+   "executionId": "b0193e8f-3510-440b-86ba-85d2014f2e08"
+  }
+ ]
+}
