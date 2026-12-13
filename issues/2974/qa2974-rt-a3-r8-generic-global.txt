@@ -1,0 +1,7 @@
+audit R8 2026-12-13T23:07:34.069803Z jr-claude-azure generic route /parameters/create-or-update, global level
+before: row md5 26f124e95fea093c350c52b1268aa90e | global configs = {"kodyRulesGeneratorEnabled": false}
+[generic] prConditions: [] -> 201 {"data": true, "statusCode": 201, "type": "Boolean"}
+   global customAgents now: [["qa2974-global-empty", []]]
+[generic] valid list -> 201 {"data": true, "statusCode": 201, "type": "Boolean"}
+   global customAgents now: [["qa2974-global-valid", [{"field": "label", "values": ["Bug", "hotfix"], "operator": "is-one-of"}, {"field": "title", "values": ["QAT-"], "operator": "starts-with"}]]]
+   repo claude-athena agents unchanged: ['qa2974-label', 'qa2974-hotfix']
