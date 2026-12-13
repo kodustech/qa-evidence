@@ -1,0 +1,235 @@
+{
+ "at": "2026-12-13T23:08:31Z",
+ "provider_reviews": [
+  {
+   "id": 6322783268,
+   "user": "sartorijr",
+   "state": "APPROVED",
+   "commit": "4aff933",
+   "at": "2026-12-13T23:04:06Z"
+  }
+ ],
+ "decision_comment": [
+  {
+   "id": 7682167492,
+   "updated_at": "2026-12-13T23:04:07Z",
+   "body": "<!-- kodus-conditional-approval -->\n**Automatic approval completed**\n\nKody's assessment:\n> Approved by policy `Docs title rule`."
+  }
+ ],
+ "head": "3f430cc",
+ "decision_api": {
+  "status": 200,
+  "seconds": 1.74,
+  "data": {
+   "executionId": "cab013db-5a4c-4e69-b704-5dccc7ebedc2",
+   "reviewedAt": "2026-12-13T23:06:09.839Z",
+   "policies": [
+    {
+     "id": "p1",
+     "name": "Team Alpha only",
+     "status": "not-matched",
+     "reason": "author-mismatch",
+     "reasonText": "The PR author did not match."
+    },
+    {
+     "id": "p2",
+     "name": "Team Beta only",
+     "status": "not-matched",
+     "reason": "author-mismatch",
+     "reasonText": "The PR author did not match."
+    },
+    {
+     "id": "p3",
+     "name": "Docs title rule",
+     "status": "matched",
+     "reason": "matched",
+     "reasonText": "Matched.",
+     "rationale": "The PR title starts with the exact required prefix [docs]."
+    },
+    {
+     "id": "p4",
+     "name": "Tiny changes",
+     "status": "not-matched",
+     "reason": "line-limit-exceeded",
+     "reasonText": "The changed-line limit was exceeded.",
+     "detail": {
+      "changedLines": 8,
+      "maxChangedLines": 2
+     }
+    },
+    {
+     "id": "p5",
+     "name": "No notes",
+     "status": "not-matched",
+     "reason": "excluded-file",
+     "reasonText": "The PR changes an excluded file.",
+     "detail": {
+      "files": [
+       "qa2948/notes-1.md",
+       "qa2948/notes-2.md"
+      ]
+     }
+    },
+    {
+     "id": "p6",
+     "name": "Ticket gate",
+     "status": "not-evaluated",
+     "reason": "earlier-policy-matched",
+     "reasonText": "An earlier policy matched."
+    },
+    {
+     "id": "p7",
+     "name": "Old team (off)",
+     "status": "disabled",
+     "reason": "disabled",
+     "reasonText": "Disabled."
+    }
+   ],
+   "decision": {
+    "kind": "approve",
+    "reason": "The PR already has an approval, so Kody did not approve again.",
+    "matchedPolicy": {
+     "id": "p3",
+     "name": "Docs title rule"
+    }
+   },
+   "risk": {
+    "status": "disabled"
+   },
+   "reviewedHeadSha": "4df5275aaa85ea4b5378044853556c212318cbc6",
+   "isLatestRun": true,
+   "reviewInProgress": true
+  }
+ },
+ "list": [
+  {
+   "prNumber": 10,
+   "repositoryName": "claude-1663-retry",
+   "approvalDecision": null,
+   "prApprovalDecision": {
+    "kind": "approve",
+    "reason": "The PR already has an approval, so Kody did not approve again.",
+    "matchedPolicy": {
+     "id": "p3",
+     "name": "Docs title rule"
+    }
+   },
+   "status": "open",
+   "updatedAt": "2026-12-13T23:08:37.090Z",
+   "executionId": "deac9bd1-1e33-41b9-8d53-48e17d43ed3d",
+   "automationExecution": {
+    "uuid": "deac9bd1-1e33-41b9-8d53-48e17d43ed3d",
+    "status": "in_progress",
+    "errorMessage": null,
+    "createdAt": "2026-12-13T23:08:06.046Z",
+    "updatedAt": "2026-12-13T23:08:36.234Z",
+    "origin": "System"
+   }
+  },
+  {
+   "prNumber": 10,
+   "repositoryName": "claude-1663-retry",
+   "approvalDecision": {
+    "kind": "approve",
+    "reason": "The PR already has an approval, so Kody did not approve again.",
+    "matchedPolicy": {
+     "id": "p3",
+     "name": "Docs title rule"
+    }
+   },
+   "prApprovalDecision": {
+    "kind": "approve",
+    "reason": "The PR already has an approval, so Kody did not approve again.",
+    "matchedPolicy": {
+     "id": "p3",
+     "name": "Docs title rule"
+    }
+   },
+   "status": "open",
+   "updatedAt": "2026-12-13T23:08:37.090Z",
+   "executionId": "cab013db-5a4c-4e69-b704-5dccc7ebedc2",
+   "automationExecution": {
+    "uuid": "cab013db-5a4c-4e69-b704-5dccc7ebedc2",
+    "status": "success",
+    "errorMessage": null,
+    "createdAt": "2026-12-13T23:06:09.839Z",
+    "updatedAt": "2026-12-13T23:06:43.213Z",
+    "origin": "System"
+   }
+  },
+  {
+   "prNumber": 10,
+   "repositoryName": "claude-1663-retry",
+   "approvalDecision": {
+    "kind": "approve",
+    "reason": "Approved by policy `Docs title rule`.",
+    "matchedPolicy": {
+     "id": "p3",
+     "name": "Docs title rule"
+    }
+   },
+   "prApprovalDecision": {
+    "kind": "approve",
+    "reason": "The PR already has an approval, so Kody did not approve again.",
+    "matchedPolicy": {
+     "id": "p3",
+     "name": "Docs title rule"
+    }
+   },
+   "status": "open",
+   "updatedAt": "2026-12-13T23:08:37.090Z",
+   "executionId": "895914b7-ae0d-4f91-a0b7-9fdb7ee7ed1e",
+   "automationExecution": {
+    "uuid": "895914b7-ae0d-4f91-a0b7-9fdb7ee7ed1e",
+    "status": "success",
+    "errorMessage": null,
+    "createdAt": "2026-12-13T23:00:23.993Z",
+    "updatedAt": "2026-12-13T23:04:07.547Z",
+    "origin": "System"
+   }
+  }
+ ],
+ "runs": [
+  [
+   "deac9bd1-1e33-41b9-8d53-48e17d43ed3d",
+   "success",
+   "2026-12-13 23:08:06.046179",
+   "2026-12-13 23:08:39.853361",
+   "out-of-scope",
+   "",
+   "No approval policy matched. | - `Docs title rule`: The PR changes files outside the included paths. | - `Tiny changes`: The changed-line limit was exceeded. | - `No n",
+   "",
+   "",
+   "",
+   "{\"sha\": \"3f430ccb36a81e2c6db8614d05e86264e66cc89e\"}",
+   ""
+  ],
+  [
+   "cab013db-5a4c-4e69-b704-5dccc7ebedc2",
+   "success",
+   "2026-12-13 23:06:09.839171",
+   "2026-12-13 23:06:43.213121",
+   "hold",
+   "true",
+   "The PR already has an approval, so Kody did not approve again.",
+   "",
+   "",
+   "",
+   "{\"sha\": \"4df5275aaa85ea4b5378044853556c212318cbc6\"}",
+   ""
+  ],
+  [
+   "895914b7-ae0d-4f91-a0b7-9fdb7ee7ed1e",
+   "success",
+   "2026-12-13 23:00:23.993941",
+   "2026-12-13 23:04:07.547049",
+   "out-of-scope",
+   "",
+   "No approval policy matched. | - `Docs title rule`: The eligibility instruction did not match. | - `Tiny changes`: The changed-line limit was exceeded. | - `No notes`:",
+   "approve",
+   "Approved by policy `Docs title rule`.",
+   "2026-12-13T23:04:07.545Z",
+   "{\"sha\": \"4aff93374d5f0d96bf324392202bd162d384d15f\"}"
+  ]
+ ]
+}
