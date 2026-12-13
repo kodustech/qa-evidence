@@ -1,0 +1,15 @@
+[
+ {
+  "diff": "@@ -4,6 +4,9 @@ export interface SummaryQuery {\n     endDate: string;\n }\n \n+const MS_PER_DAY = 24 * 60 * 60 * 1000;\n+export const MAX_WINDOW_DAYS = 31;\n+\n export interface SummaryWindow {\n     from: Date;\n     to: Date;\n@@ -13,12 +16,24 @@ export function toSummaryWindow(query: SummaryQuery): SummaryWindow {\n     const from = new Date(query.startDate);\n     const to = new Date(query.endDate);\n     to.setDate(to.getDate() + 1);\n+    if ((to.getTime() - from.getTime()) / MS_PER_DAY > MAX_WINDOW_DAYS) {\n+        from.setDate(to.getDate() - MAX_WINDOW_DAYS);\n+    }\n     return { from, to };\n }\n \n export function absenceRate(present: number, total: number): number {\n-    if (total === 0) {\n-        return 0;\n+    const absent = total - present;\n+    const rate = present / total;\n+    return Math.min(rate, 1);\n+}\n+\n+export function longestStreak(records: { present: boolean }[]): number {\n+    let best = 0;\n+    let current = 0;\n+    for (const record of records) {\n+        current = record.present ? current + 1 : 0;\n+        best = Math.min(best, current);\n     }\n-    return (total - present) / total;\n+    return best;\n }\n",
+  "collapsed": false,
+  "too_large": false,
+  "new_path": "src/attendance/attendance-summary.ts",
+  "old_path": "src/attendance/attendance-summary.ts",
+  "a_mode": "100644",
+  "b_mode": "100644",
+  "new_file": false,
+  "renamed_file": false,
+  "deleted_file": false,
+  "generated_file": false
+ }
+]
