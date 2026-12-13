@@ -12,4 +12,4 @@ Config: P3 "Docs title rule" (qa2948/**, title instruction) + P6 "Ticket gate" (
 | 12:52:47 | 12:32:07 | 12:32:07 | out-of-scope | not-matched/unavailable | 9cc064ea | 522a7e58 | eb842899 | 87cbaeab | b88c6c21 | f470e0f74b | 13:30:11 | p6@12:52:04/out 72 |
 | 12:56:53 | 12:32:07 | 12:32:07 | out-of-scope | not-matched/unavailable | 9cc064ea | 522a7e58 | eb842899 | 87cbaeab | b88c6c21 | f470e0f74b | 13:30:11 | p6@12:56:04/out 99 |
 
-First cron pass 12:32 wrote the recheck once; the next 6 passes: 1 P6 span each (output tokens 72-101, so the answers differ), 0 P3 spans (the P3 key is stable on Forgejo data), no write (updatedAt, decidedAt, md5 constant). Comments: no 64-hex string and no justification text (`m11-fj35-comments.json`).
+First cron pass 12:32 wrote the recheck once; the next 6 passes: 1 P6 span each, 0 P3 spans (the P3 key is stable on Forgejo data), no write (updatedAt, decidedAt, md5 constant). Comments: no 64-hex string and no justification text (`m11-fj35-comments.json`).
