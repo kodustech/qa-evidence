@@ -1,0 +1,20 @@
+[
+ {
+  "user": "<kody/integration user>",
+  "path": null,
+  "line": null,
+  "body": "## Code Review Completed! \ud83d\udd25\n\nThe code review was successfully completed based on your current configurations.\n\n\n\n<details>\n<summary>Kody Guide: Usage and Configuration</summary>\n\n<details>\n<summary>Interacting with Kody</summary>\n\n- **Request a Review:** Ask Kody to review your PR manually by adding a comment with the `@kody start-review` command at the root of your PR.\n\n- **Validate Business Logi"
+ },
+ {
+  "user": "<kody/integration user>",
+  "path": "/qa2974/attendance-export.ts",
+  "line": 5,
+  "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Security](https://img.shields.io/badge/Security-D50000) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**CSV export does not quote or escape fields, enabling formula injection**\n\nA comma or newline in `studentId` or `date` breaks the column layout, and a value starting with `=`, `"
+ },
+ {
+  "user": "<kody/integration user>",
+  "path": "/qa2974/attendance-export.ts",
+  "line": 9,
+  "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**presentRate returns NaN for empty attendance rows**\n\nAn export with no attendance rows yields `NaN` instead of a defined rate. Return 0 when `rows.length` is 0 before dividing.\n\n<details"
+ }
+]
