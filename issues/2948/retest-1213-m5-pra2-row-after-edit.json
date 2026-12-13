@@ -1,0 +1,83 @@
+{
+ "approvalRecheck": {
+  "kind": "out-of-scope",
+  "reason": "No approval policy matched.\n- `Docs title rule`: The eligibility instruction did not match.\n- `Tiny changes`: The changed-line limit was exceeded.\n- `No notes`: The PR changes an excluded file.\n- `Ticket gate`: The eligibility instruction could not be evaluated.\n2 other policies apply only to different PR authors.",
+  "policies": [
+   {
+    "reason": "author-mismatch",
+    "status": "not-matched",
+    "policyId": "p1",
+    "policyName": "Team Alpha only"
+   },
+   {
+    "reason": "author-mismatch",
+    "status": "not-matched",
+    "policyId": "p2",
+    "policyName": "Team Beta only"
+   },
+   {
+    "reason": "instruction-mismatch",
+    "status": "not-matched",
+    "policyId": "p3",
+    "rationale": "The PR title does not start with the exact required prefix [docs].",
+    "policyName": "Docs title rule",
+    "evidenceKey": "9eb688eb2867d3a736fd511fe0b10905bbb29e3faffff8b02d638418359eb848"
+   },
+   {
+    "detail": {
+     "changedLines": 21,
+     "maxChangedLines": 2
+    },
+    "reason": "line-limit-exceeded",
+    "status": "not-matched",
+    "policyId": "p4",
+    "policyName": "Tiny changes"
+   },
+   {
+    "detail": {
+     "files": [
+      "qa2948/notes-1.md",
+      "qa2948/notes-2.md",
+      "qa2948/notes-3.md",
+      "qa2948/notes-4.md",
+      "qa2948/notes-5.md"
+     ],
+     "moreFiles": 2
+    },
+    "reason": "excluded-file",
+    "status": "not-matched",
+    "policyId": "p5",
+    "policyName": "No notes"
+   },
+   {
+    "reason": "instruction-unavailable",
+    "status": "unavailable",
+    "policyId": "p6",
+    "rationale": "The PR evidence does not identify a linked Linear issue or provide its status, so the Done-status requirement cannot be verified.",
+    "policyName": "Ticket gate",
+    "evidenceKey": "293bc6afdb3f9dd62fe8d353c2eab101860debded053b43cfaf75249bb257422"
+   },
+   {
+    "reason": "disabled",
+    "status": "disabled",
+    "policyId": "p7",
+    "policyName": "Old team (off)"
+   }
+  ],
+  "decidedAt": "2026-12-13T13:04:06.057Z",
+  "reviewedBaseSha": "539b38ff5ae25c2f1f519f2f24601d0caae085a5",
+  "reviewedHeadSha": "1805d1ddcccab8bb3697e633bc07edbcc274e0e3",
+  "reviewedMetadataKey": "53aca4c132adeffa8c33d23964ef3c458008b3e9e678b787c0c2f4674e21a498"
+ },
+ "eligibility_keys": {
+  "293bc6af": {
+   "status": "unavailable",
+   "rationale": "The PR evidence does not identify a linked Linear issue or provide its status, so the Done-status requirement cannot be verified."
+  },
+  "9eb688eb": {
+   "status": "ineligible",
+   "rationale": "The PR title does not start with the exact required prefix [docs]."
+  }
+ },
+ "updatedAt": "2026-12-13 13:04:06.057841"
+}
