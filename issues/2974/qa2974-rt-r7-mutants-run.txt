@@ -1,0 +1,18 @@
+=== m1 helper 4xx -> agentLabels: []
+Test Suites: 6 passed, 6 total
+Tests:       337 passed, 337 total
+=== m2 drop labelsUnavailable guard in prConditionHolds
+Test Suites: 6 passed, 6 total
+Tests:       337 passed, 337 total
+=== m3 readAzureLabels returns [] after retries
+Test Suites: 1 failed, 5 passed, 6 total
+Tests:       2 failed, 335 passed, 337 total
+=== m4 CLI prepareAgentForSave drops prConditions
+   × sets, keeps and clears pull-request conditions (#2974) 3ms
+     × disable preserves the conditions of other agents at the same level (#2974) 0ms
+     × update preserves the conditions of other agents at the same level (#2974) 0ms
+ Test Files  1 failed (1)
+      Tests  3 failed | 23 passed (26)
+ FAIL  src/services/__tests__/custom-agents.service.test.ts > sets, keeps and clears pull-request conditions (#2974)
+ FAIL  src/services/__tests__/custom-agents.service.test.ts > customAgentsService > disable preserves the conditions of other agents at the same level (#2974)
+ FAIL  src/services/__tests__/custom-agents.service.test.ts > customAgentsService > update preserves the conditions of other agents at the same level (#2974)
