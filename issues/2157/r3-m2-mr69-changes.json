@@ -1,0 +1,67 @@
+[
+ {
+  "diff": "@@ -0,0 +1,48 @@\n+import { BadRequestException, Injectable } from '@nestjs/common';\n+import { AttendanceRepository } from './attendance.repository';\n+\n+export interface AttendanceReportQuery {\n+    classId: string;\n+    startDate: string;\n+    endDate: string;\n+}\n+\n+export interface AttendanceReportRow {\n+    studentId: string;\n+    present: number;\n+    absent: number;\n+    late: number;\n+}\n+\n+@Injectable()\n+export class AttendanceReportService {\n+    constructor(private readonly attendance: AttendanceRepository) {}\n+\n+    async buildReport(query: AttendanceReportQuery): Promise<AttendanceReportRow[]> {\n+        if (!query.startDate || !query.endDate) {\n+            throw new BadRequestException('startDate and endDate are required');\n+        }\n+\n+        const from = new Date(query.startDate);\n+        const to = new Date(query.startDate);\n+        to.setDate(to.getDate() + 1);\n+\n+        const records = await this.attendance.findBetween(query.classId, from, to);\n+\n+        const rows = new Map<string, AttendanceReportRow>();\n+        for (const record of records) {\n+            const row = rows.get(record.studentId) ?? {\n+                studentId: record.studentId,\n+                present: 0,\n+                absent: 0,\n+                late: 0,\n+            };\n+            if (record.status === 'present') row.present++;\n+            else if (record.status === 'late') row.late++;\n+            else row.absent++;\n+            rows.set(record.studentId, row);\n+        }\n+\n+        return [...rows.values()].sort((a, b) => b.absent - a.absent);\n+    }\n+}\n",
+  "collapsed": false,
+  "too_large": false,
+  "new_path": "src/attendance/attendance-report.service.ts",
+  "old_path": "src/attendance/attendance-report.service.ts",
+  "a_mode": "0",
+  "b_mode": "100644",
+  "new_file": true,
+  "renamed_file": false,
+  "deleted_file": false,
+  "generated_file": false
+ },
+ {
+  "diff": "@@ -11,7 +11,7 @@ export interface SummaryWindow {\n \n export function toSummaryWindow(query: SummaryQuery): SummaryWindow {\n     const from = new Date(query.startDate);\n-    const to = new Date(query.endDate);\n+    const to = new Date(query.startDate);\n     to.setDate(to.getDate() + 1);\n     return { from, to };\n }\n",
+  "collapsed": false,
+  "too_large": false,
+  "new_path": "src/attendance/attendance-summary.ts",
+  "old_path": "src/attendance/attendance-summary.ts",
+  "a_mode": "100644",
+  "b_mode": "100644",
+  "new_file": false,
+  "renamed_file": false,
+  "deleted_file": false,
+  "generated_file": false
+ },
+ {
+  "diff": "@@ -0,0 +1,44 @@\n+import { Logger } from '@nestjs/common';\n+import { Student } from '../students/student.entity';\n+\n+export interface ClassMoveRepository {\n+    moveToClass(studentId: string, classId: string): Promise<void>;\n+    classCapacity(classId: string): Promise<number>;\n+    classSize(classId: string): Promise<number>;\n+}\n+\n+export interface BulkReassignResult {\n+    reassigned: number;\n+    skipped: number;\n+}\n+\n+const logger = new Logger('BulkReassign');\n+\n+/**\n+ * Moves every student to the target class, skipping students that are\n+ * already there. Used by the \"merge classes\" screen at the start of a term.\n+ */\n+export async function bulkReassign(\n+    repo: ClassMoveRepository,\n+    students: Student[],\n+    targetClassId: string,\n+): Promise<BulkReassignResult> {\n+    const result: BulkReassignResult = { reassigned: 0, skipped: 0 };\n+\n+    const capacity = await repo.classCapacity(targetClassId);\n+    const size = await repo.classSize(targetClassId);\n+    if (size + students.length > capacity) {\n+        logger.warn(`Class ${targetClassId} will exceed its capacity of ${capacity}`);\n+    }\n+\n+    students.forEach(async (student) => {\n+        if (student.classId === targetClassId) {\n+            result.skipped++;\n+            return;\n+        }\n+        await repo.moveToClass(student.id, targetClassId);\n+        result.reassigned++;\n+    });\n+\n+    return result;\n+}\n",
+  "collapsed": false,
+  "too_large": false,
+  "new_path": "src/enrollment/bulk-reassign.ts",
+  "old_path": "src/enrollment/bulk-reassign.ts",
+  "a_mode": "0",
+  "b_mode": "100644",
+  "new_file": true,
+  "renamed_file": false,
+  "deleted_file": false,
+  "generated_file": false
+ },
+ {
+  "diff": "@@ -0,0 +1,19 @@\n+export interface StudentAverage {\n+    studentId: string;\n+    fullName: string;\n+    average: number;\n+    missingAssignments: number;\n+}\n+\n+const PASSING_AVERAGE = 6;\n+\n+/**\n+ * Students below the passing average, most at risk first, so teachers\n+ * contact the lowest averages before the report cards close.\n+ */\n+export function atRiskStudents(averages: StudentAverage[], limit = 10): StudentAverage[] {\n+    return averages\n+        .filter((s) => s.average < PASSING_AVERAGE || s.missingAssignments >= 3)\n+        .sort((a, b) => b.average - a.average)\n+        .slice(0, limit);\n+}\n",
+  "collapsed": false,
+  "too_large": false,
+  "new_path": "src/grades/at-risk.ts",
+  "old_path": "src/grades/at-risk.ts",
+  "a_mode": "0",
+  "b_mode": "100644",
+  "new_file": true,
+  "renamed_file": false,
+  "deleted_file": false,
+  "generated_file": false
+ },
+ {
+  "diff": "@@ -0,0 +1,33 @@\n+import { Injectable, Logger } from '@nestjs/common';\n+import { Student } from '../students/student.entity';\n+\n+export interface MailSender {\n+    send(to: string, subject: string, body: string): Promise<void>;\n+}\n+\n+const MAX_ATTEMPTS = 3;\n+\n+@Injectable()\n+export class GuardianNotifier {\n+    private readonly logger = new Logger(GuardianNotifier.name);\n+\n+    constructor(\n+        private readonly mail: MailSender,\n+        private readonly delayMs = 2000,\n+    ) {}\n+\n+    async notifyAbsence(student: Student, date: string): Promise<void> {\n+        const subject = `Absence notice for ${student.fullName}`;\n+        const body = `${student.fullName} was marked absent on ${date}.`;\n+\n+        for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {\n+            try {\n+                await this.mail.send(student.parentEmail, subject, body);\n+                return;\n+            } catch (error) {\n+                this.logger.warn(`Absence mail failed (attempt ${attempt + 1}): ${error}`);\n+                await new Promise((resolve) => setTimeout(resolve, this.delayMs * attempt));\n+            }\n+        }\n+    }\n+}\n",
+  "collapsed": false,
+  "too_large": false,
+  "new_path": "src/notifications/guardian-notifier.ts",
+  "old_path": "src/notifications/guardian-notifier.ts",
+  "a_mode": "0",
+  "b_mode": "100644",
+  "new_file": true,
+  "renamed_file": false,
+  "deleted_file": false,
+  "generated_file": false
+ }
+]
