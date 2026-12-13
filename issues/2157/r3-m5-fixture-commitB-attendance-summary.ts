@@ -1,0 +1,49 @@
+export interface SummaryQuery {
+    classId: string;
+    startDate: string;
+    endDate: string;
+}
+
+const MS_PER_DAY = 24 * 60 * 60 * 1000;
+export const MAX_WINDOW_DAYS = 31;
+
+export interface SummaryWindow {
+    from: Date;
+    to: Date;
+}
+
+export function toSummaryWindow(query: SummaryQuery): SummaryWindow {
+    const from = new Date(query.startDate);
+    const to = new Date(query.endDate);
+    to.setDate(to.getDate() + 1);
+    if ((to.getTime() - from.getTime()) / MS_PER_DAY > MAX_WINDOW_DAYS) {
+        from.setDate(to.getDate() - MAX_WINDOW_DAYS);
+    }
+    return { from, to };
+}
+
+export function absenceRate(present: number, total: number): number {
+    const absent = total - present;
+    const rate = present / total;
+    return Math.min(rate, 1);
+}
+
+export function longestStreak(records: { present: boolean }[]): number {
+    let best = 0;
+    let current = 0;
+    for (const record of records) {
+        current = record.present ? current + 1 : 0;
+        best = Math.min(best, current);
+    }
+    return best;
+}
+
+export function lateArrivals(records: { minutesLate: number }[], graceMinutes: number): number {
+    let late = 0;
+    for (const record of records) {
+        if (record.minutesLate >= -graceMinutes) {
+            late++;
+        }
+    }
+    return late;
+}
