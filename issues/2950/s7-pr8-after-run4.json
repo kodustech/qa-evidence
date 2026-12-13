@@ -1,0 +1,281 @@
+{
+ "at": "2026-12-13T22:40:41Z",
+ "provider_reviews": [
+  {
+   "id": 6322485946,
+   "user": "sartorijr",
+   "state": "DISMISSED",
+   "commit": "8b3645d",
+   "at": "2026-12-13T22:06:30Z"
+  },
+  {
+   "id": 6322556345,
+   "user": "sartorijr",
+   "state": "DISMISSED",
+   "commit": "afa61ad",
+   "at": "2026-12-13T22:20:05Z"
+  },
+  {
+   "id": 6322636418,
+   "user": "sartorijr",
+   "state": "APPROVED",
+   "commit": "afa61ad",
+   "at": "2026-12-13T22:36:04Z"
+  }
+ ],
+ "decision_comment": [
+  {
+   "id": 7681319445,
+   "updated_at": "2026-12-13T22:40:37Z",
+   "body": "<!-- kodus-conditional-approval -->\n**Automatic approval held**\n\nKody's assessment:\n> No approval policy matched.\n> - `Docs title rule`: The PR changes files outside the included paths.\n> - `Tiny changes`: The changed-line limit was exceeded.\n> - `No notes`: The PR changes an excluded file.\n> - `Ticket gate`: The eligibility instruction could not be evaluated.\n> 2 other policies apply only to different PR authors."
+  }
+ ],
+ "head": "484f670",
+ "decision_api": {
+  "status": 200,
+  "seconds": 1.49,
+  "data": {
+   "executionId": "124c3b3f-e8ac-4c04-885b-5562589c6f4e",
+   "reviewedAt": "2026-12-13T22:40:11.123Z",
+   "policies": [
+    {
+     "id": "p1",
+     "name": "Team Alpha only",
+     "status": "not-matched",
+     "reason": "author-mismatch",
+     "reasonText": "The PR author did not match."
+    },
+    {
+     "id": "p2",
+     "name": "Team Beta only",
+     "status": "not-matched",
+     "reason": "author-mismatch",
+     "reasonText": "The PR author did not match."
+    },
+    {
+     "id": "p3",
+     "name": "Docs title rule",
+     "status": "not-matched",
+     "reason": "outside-included-files",
+     "reasonText": "The PR changes files outside the included paths.",
+     "detail": {
+      "files": [
+       "src/other.md"
+      ]
+     }
+    },
+    {
+     "id": "p4",
+     "name": "Tiny changes",
+     "status": "not-matched",
+     "reason": "line-limit-exceeded",
+     "reasonText": "The changed-line limit was exceeded.",
+     "detail": {
+      "changedLines": 12,
+      "maxChangedLines": 2
+     }
+    },
+    {
+     "id": "p5",
+     "name": "No notes",
+     "status": "not-matched",
+     "reason": "excluded-file",
+     "reasonText": "The PR changes an excluded file.",
+     "detail": {
+      "files": [
+       "qa2948/notes-9.md"
+      ]
+     }
+    },
+    {
+     "id": "p6",
+     "name": "Ticket gate",
+     "status": "unavailable",
+     "reason": "instruction-unavailable",
+     "reasonText": "The eligibility instruction could not be evaluated.",
+     "rationale": "The PR evidence does not identify a linked Jira ticket or provide its status, so the Done requirement cannot be verified."
+    },
+    {
+     "id": "p7",
+     "name": "Old team (off)",
+     "status": "disabled",
+     "reason": "disabled",
+     "reasonText": "Disabled."
+    }
+   ],
+   "decision": {
+    "kind": "out-of-scope",
+    "reason": "No approval policy matched.\n- `Docs title rule`: The PR changes files outside the included paths.\n- `Tiny changes`: The changed-line limit was exceeded.\n- `No notes`: The PR changes an excluded file.\n- `Ticket gate`: The eligibility instruction could not be evaluated.\n2 other policies apply only to different PR authors."
+   },
+   "risk": {
+    "status": "disabled"
+   },
+   "reviewedHeadSha": "484f670df771df095452039cc5855c2e9ebd937a",
+   "isLatestRun": true,
+   "reviewInProgress": false
+  }
+ },
+ "list": [
+  {
+   "prNumber": 8,
+   "repositoryName": "claude-1663-retry",
+   "approvalDecision": {
+    "kind": "out-of-scope",
+    "reason": "No approval policy matched.\n- `Docs title rule`: The PR changes files outside the included paths.\n- `Tiny changes`: The changed-line limit was exceeded.\n- `No notes`: The PR changes an excluded file.\n- `Ticket gate`: The eligibility instruction could not be evaluated.\n2 other policies apply only to different PR authors."
+   },
+   "prApprovalDecision": {
+    "kind": "out-of-scope",
+    "reason": "No approval policy matched.\n- `Docs title rule`: The PR changes files outside the included paths.\n- `Tiny changes`: The changed-line limit was exceeded.\n- `No notes`: The PR changes an excluded file.\n- `Ticket gate`: The eligibility instruction could not be evaluated.\n2 other policies apply only to different PR authors."
+   },
+   "status": "open",
+   "updatedAt": "2026-12-13T22:40:38.232Z",
+   "executionId": "124c3b3f-e8ac-4c04-885b-5562589c6f4e",
+   "automationExecution": {
+    "uuid": "124c3b3f-e8ac-4c04-885b-5562589c6f4e",
+    "status": "success",
+    "errorMessage": null,
+    "createdAt": "2026-12-13T22:40:11.123Z",
+    "updatedAt": "2026-12-13T22:40:40.969Z",
+    "origin": "System"
+   }
+  },
+  {
+   "prNumber": 8,
+   "repositoryName": "claude-1663-retry",
+   "approvalDecision": {
+    "kind": "approve",
+    "reason": "The PR already has an approval, so Kody did not approve again.",
+    "matchedPolicy": {
+     "id": "p3",
+     "name": "Docs title rule"
+    }
+   },
+   "prApprovalDecision": {
+    "kind": "out-of-scope",
+    "reason": "No approval policy matched.\n- `Docs title rule`: The PR changes files outside the included paths.\n- `Tiny changes`: The changed-line limit was exceeded.\n- `No notes`: The PR changes an excluded file.\n- `Ticket gate`: The eligibility instruction could not be evaluated.\n2 other policies apply only to different PR authors."
+   },
+   "status": "open",
+   "updatedAt": "2026-12-13T22:40:38.232Z",
+   "executionId": "a1d58338-8480-4447-b260-540a6ac4e3c4",
+   "automationExecution": {
+    "uuid": "a1d58338-8480-4447-b260-540a6ac4e3c4",
+    "status": "success",
+    "errorMessage": null,
+    "createdAt": "2026-12-13T22:38:08.955Z",
+    "updatedAt": "2026-12-13T22:38:52.630Z",
+    "origin": "System"
+   }
+  },
+  {
+   "prNumber": 8,
+   "repositoryName": "claude-1663-retry",
+   "approvalDecision": {
+    "kind": "approve",
+    "reason": "Approved by policy `Docs title rule`.",
+    "matchedPolicy": {
+     "id": "p3",
+     "name": "Docs title rule"
+    }
+   },
+   "prApprovalDecision": {
+    "kind": "out-of-scope",
+    "reason": "No approval policy matched.\n- `Docs title rule`: The PR changes files outside the included paths.\n- `Tiny changes`: The changed-line limit was exceeded.\n- `No notes`: The PR changes an excluded file.\n- `Ticket gate`: The eligibility instruction could not be evaluated.\n2 other policies apply only to different PR authors."
+   },
+   "status": "open",
+   "updatedAt": "2026-12-13T22:40:38.232Z",
+   "executionId": "334e7603-c671-4f7a-8696-f15c8d419840",
+   "automationExecution": {
+    "uuid": "334e7603-c671-4f7a-8696-f15c8d419840",
+    "status": "success",
+    "errorMessage": null,
+    "createdAt": "2026-12-13T22:07:37.677Z",
+    "updatedAt": "2026-12-13T22:20:05.989Z",
+    "origin": "System"
+   }
+  },
+  {
+   "prNumber": 8,
+   "repositoryName": "claude-1663-retry",
+   "approvalDecision": {
+    "kind": "approve",
+    "reason": "Approved by policy `Docs title rule`.",
+    "matchedPolicy": {
+     "id": "p3",
+     "name": "Docs title rule"
+    }
+   },
+   "prApprovalDecision": {
+    "kind": "out-of-scope",
+    "reason": "No approval policy matched.\n- `Docs title rule`: The PR changes files outside the included paths.\n- `Tiny changes`: The changed-line limit was exceeded.\n- `No notes`: The PR changes an excluded file.\n- `Ticket gate`: The eligibility instruction could not be evaluated.\n2 other policies apply only to different PR authors."
+   },
+   "status": "open",
+   "updatedAt": "2026-12-13T22:40:38.232Z",
+   "executionId": "efbacdf8-5125-4b72-b343-ac9eb127ffbd",
+   "automationExecution": {
+    "uuid": "efbacdf8-5125-4b72-b343-ac9eb127ffbd",
+    "status": "success",
+    "errorMessage": null,
+    "createdAt": "2026-12-13T22:05:57.648Z",
+    "updatedAt": "2026-12-13T22:06:35.470Z",
+    "origin": "System"
+   }
+  }
+ ],
+ "runs": [
+  [
+   "124c3b3f-e8ac-4c04-885b-5562589c6f4e",
+   "success",
+   "2026-12-13 22:40:11.123053",
+   "2026-12-13 22:40:40.969647",
+   "out-of-scope",
+   "",
+   "No approval policy matched. | - `Docs title rule`: The PR changes files outside the included paths. | - `Tiny changes`: The changed-line limit was exceeded. | - `No n",
+   "",
+   "",
+   "",
+   "{\"sha\": \"484f670df771df095452039cc5855c2e9ebd937a\"}",
+   ""
+  ],
+  [
+   "a1d58338-8480-4447-b260-540a6ac4e3c4",
+   "success",
+   "2026-12-13 22:38:08.955082",
+   "2026-12-13 22:38:52.630047",
+   "hold",
+   "true",
+   "The PR already has an approval, so Kody did not approve again.",
+   "",
+   "",
+   "",
+   "{\"sha\": \"715d936bd3c5fc2ac23e660cf751f8f7df1da41d\"}",
+   ""
+  ],
+  [
+   "334e7603-c671-4f7a-8696-f15c8d419840",
+   "success",
+   "2026-12-13 22:07:37.677461",
+   "2026-12-13 22:20:05.989135",
+   "hold",
+   "true",
+   "The PR already has an approval, so Kody did not approve again.",
+   "approve",
+   "Approved by policy `Docs title rule`.",
+   "2026-12-13T22:20:05.987Z",
+   "{\"sha\": \"afa61ad8c98efcf9940adec580eeb11ae3c79929\"}",
+   ""
+  ],
+  [
+   "efbacdf8-5125-4b72-b343-ac9eb127ffbd",
+   "success",
+   "2026-12-13 22:05:57.648751",
+   "2026-12-13 22:06:35.470229",
+   "approve",
+   "",
+   "Approved by policy `Docs title rule`.",
+   "",
+   "",
+   "",
+   "{\"sha\": \"8b3645dbac53522ccb98904fe8b69e88bc4307d0\"}"
+  ]
+ ]
+}
