@@ -14,6 +14,6 @@ Review 12:17:47-12:20:06; stage called P3+P6 at 12:18:26/28; first cron pass 12:
 | 12:44:49 | 12:20:06 | 12:20:06 | out-of-scope | not-matched/unavailable | 9cc064ea | c31e3ee7 | c75f5c79 | d5716c10 | 4cc1fd20 | 7d8755c117 | 12:18:31 | p6@12:44:04/out 104 |
 | 12:48:51 | 12:20:06 | 12:20:06 | out-of-scope | not-matched/unavailable | 9cc064ea | c31e3ee7 | c75f5c79 | d5716c10 | 4cc1fd20 | 7d8755c117 | 12:18:31 | p6@12:48:03/out 97 |
 
-Reword proof (eligibility spans keep no output text): approval-preview on the same PR at 12:29:06 and 12:41:01 returned P6 texts 80954f33 and b2464180, both different from the stored c31e3ee7; the run row (updatedAt + md5 of dataExecution) was byte-identical before and after each call (`m2-preview-1.json`, `m2-preview-2.json`). Output tokens of the 7 cron P6 calls: 99, 93, 160, 90, 83, 104, 97.
+Reword proof (eligibility spans keep no output text): approval-preview on the same PR at 12:29:06 and 12:41:01 returned P6 texts 80954f33 and b2464180, both different from the stored c31e3ee7; the run row (updatedAt + md5 of dataExecution) was byte-identical before and after each call (`m2-preview-1.json`, `m2-preview-2.json`).
 
 12-12 baseline (first parent of this fix, PR-A #3): 2 recheck rewrites in 4 passes, run updatedAt moved on every pass.
