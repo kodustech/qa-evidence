@@ -1,0 +1,17 @@
+team automations: 1; PR page: 30 PRs, 1 repos, 30 numbers
+Unique  (cost=24.19..24.24 rows=1 width=109) (actual time=0.656..0.661 rows=10 loops=1)
+  Buffers: shared hit=243
+  ->  Incremental Sort  (cost=24.19..24.23 rows=2 width=109) (actual time=0.655..0.657 rows=11 loops=1)
+        Sort Key: "pullRequestNumber", "createdAt" DESC, uuid DESC
+        Presorted Key: "pullRequestNumber"
+        Full-sort Groups: 1  Sort Method: quicksort  Average Memory: 33kB  Peak Memory: 33kB
+        Buffers: shared hit=243
+        ->  Index Scan using "IDX_automation_exec_team_pr_cover" on automation_execution  (cost=0.49..24.18 rows=1 width=109) (actual time=0.368..0.606 rows=11 loops=1)
+              Index Cond: ((team_automation_id = '7b72c25f-6b38-4081-8ae2-0e94dc8ce15b'::uuid) AND (("repositoryId")::text = '930932849'::text))
+              Filter: ((status <> ALL ('{pending,in_progress}'::automation_execution_status_enum[])) AND ("pullRequestNumber" = ANY ('{424,476,477,478,479,480,481,482,483,484,485,486,487,488,489,490,491,492,493,494,495,496,497,498,499,500,501,502,503,504}'::integer[])) AND ((jsonb_typeof(("dataExecution" -> 'approvalRecheck'::text)) = 'object'::text) OR (jsonb_typeof(("dataExecution" -> 'approvalDecision'::text)) = 'object'::text)))
+              Rows Removed by Filter: 224
+              Buffers: shared hit=234
+Planning:
+  Buffers: shared hit=351
+Planning Time: 1.168 ms
+Execution Time: 0.706 ms
