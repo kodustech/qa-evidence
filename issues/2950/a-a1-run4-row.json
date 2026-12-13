@@ -1,0 +1,88 @@
+{
+ "approvalDecision": {
+  "kind": "hold",
+  "reason": "The PR already has an approval, so Kody did not approve again.",
+  "policies": [
+   {
+    "reason": "author-mismatch",
+    "status": "not-matched",
+    "policyId": "p1",
+    "policyName": "Team Alpha only"
+   },
+   {
+    "reason": "author-mismatch",
+    "status": "not-matched",
+    "policyId": "p2",
+    "policyName": "Team Beta only"
+   },
+   {
+    "reason": "matched",
+    "status": "matched",
+    "policyId": "p3",
+    "rationale": "The PR title begins with the exact required prefix “[docs]”. This satisfies the team eligibility instruction.",
+    "policyName": "Docs title rule",
+    "evidenceKey": "c79b90055232fbb01304e96c7cda5425ed72383e77dd2c92bcd051e314788e7d"
+   },
+   {
+    "detail": {
+     "changedLines": 9,
+     "maxChangedLines": 2
+    },
+    "reason": "line-limit-exceeded",
+    "status": "not-matched",
+    "policyId": "p4",
+    "policyName": "Tiny changes"
+   },
+   {
+    "detail": {
+     "files": [
+      "qa2948/notes-1.md",
+      "qa2948/notes-2.md"
+     ]
+    },
+    "reason": "excluded-file",
+    "status": "not-matched",
+    "policyId": "p5",
+    "policyName": "No notes"
+   },
+   {
+    "reason": "earlier-policy-matched",
+    "status": "not-evaluated",
+    "policyId": "p6",
+    "policyName": "Ticket gate"
+   },
+   {
+    "reason": "disabled",
+    "status": "disabled",
+    "policyId": "p7",
+    "policyName": "Old team (off)"
+   }
+  ],
+  "matchedPolicy": {
+   "id": "p3",
+   "name": "Docs title rule"
+  },
+  "reviewedBaseSha": "539b38ff5ae25c2f1f519f2f24601d0caae085a5",
+  "reviewedHeadSha": "3bb4ef67989ed9fc05d5316c1603735da88cd9a2",
+  "reviewedMetadataKey": "17698de68b9476fc6ef7f7a9373732918244af704babca5dc8912d23f230cd3f"
+ },
+ "approvalPolicyEligibility": {
+  "c79b90055232fbb01304e96c7cda5425ed72383e77dd2c92bcd051e314788e7d": {
+   "key": "c79b90055232fbb01304e96c7cda5425ed72383e77dd2c92bcd051e314788e7d",
+   "status": "eligible",
+   "rationale": "The PR title begins with the exact required prefix “[docs]”. This satisfies the team eligibility instruction."
+  }
+ },
+ "approvalReviewSummary": {
+  "complete": true,
+  "prFindings": 0,
+  "lineFindings": 0,
+  "lineCommentIds": []
+ },
+ "approvalRecheck": null,
+ "riskAssessment": {
+  "status": "disabled"
+ },
+ "_updatedAt": "2026-12-13 23:10:47.554676",
+ "_status": "success"
+}
