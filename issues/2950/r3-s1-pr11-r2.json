@@ -1,0 +1,195 @@
+{
+ "at": "2026-12-14T13:12:45Z",
+ "provider_reviews": [
+  {
+   "id": 6331140096,
+   "user": "sartorijr",
+   "state": "APPROVED",
+   "commit": "656326d",
+   "at": "2026-12-14T13:08:08Z"
+  }
+ ],
+ "decision_comment": [
+  {
+   "id": 7699927407,
+   "updated_at": "2026-12-14T13:08:11Z",
+   "body": "<!-- kodus-conditional-approval -->\n**Automatic approval completed**\n\nKody's assessment:\n> Approved by policy `Docs title rule`."
+  }
+ ],
+ "head": "234d8b8",
+ "decision_api": {
+  "status": 200,
+  "seconds": 1.67,
+  "data": {
+   "executionId": "1eb59c32-ed6f-4320-bb69-63636e895076",
+   "reviewedAt": "2026-12-14T13:10:27.348Z",
+   "policies": [
+    {
+     "id": "p1",
+     "name": "Team Alpha only",
+     "status": "not-matched",
+     "reason": "author-mismatch",
+     "reasonText": "The PR author did not match."
+    },
+    {
+     "id": "p2",
+     "name": "Team Beta only",
+     "status": "not-matched",
+     "reason": "author-mismatch",
+     "reasonText": "The PR author did not match."
+    },
+    {
+     "id": "p3",
+     "name": "Docs title rule",
+     "status": "matched",
+     "reason": "matched",
+     "reasonText": "Matched.",
+     "rationale": "The PR title begins with the exact required [docs] prefix."
+    },
+    {
+     "id": "p4",
+     "name": "Tiny changes",
+     "status": "not-matched",
+     "reason": "line-limit-exceeded",
+     "reasonText": "The changed-line limit was exceeded.",
+     "detail": {
+      "changedLines": 4,
+      "maxChangedLines": 2
+     }
+    },
+    {
+     "id": "p5",
+     "name": "No notes",
+     "status": "not-evaluated",
+     "reason": "earlier-policy-matched",
+     "reasonText": "An earlier policy matched."
+    },
+    {
+     "id": "p6",
+     "name": "Ticket gate",
+     "status": "not-evaluated",
+     "reason": "earlier-policy-matched",
+     "reasonText": "An earlier policy matched."
+    },
+    {
+     "id": "p7",
+     "name": "Old team (off)",
+     "status": "disabled",
+     "reason": "disabled",
+     "reasonText": "Disabled."
+    }
+   ],
+   "decision": {
+    "kind": "approve",
+    "reason": "The PR already has an approval, so Kody did not approve again.",
+    "matchedPolicy": {
+     "id": "p3",
+     "name": "Docs title rule"
+    }
+   },
+   "risk": {
+    "status": "disabled"
+   },
+   "reviewedHeadSha": "234d8b839e1ea8b944dd00852564199f50a5dd01",
+   "isLatestRun": true,
+   "reviewInProgress": false
+  }
+ },
+ "list": [
+  {
+   "prNumber": 11,
+   "repositoryName": "claude-1663-retry",
+   "approvalDecision": {
+    "kind": "approve",
+    "reason": "The PR already has an approval, so Kody did not approve again.",
+    "matchedPolicy": {
+     "id": "p3",
+     "name": "Docs title rule"
+    }
+   },
+   "prApprovalDecision": {
+    "kind": "approve",
+    "reason": "The PR already has an approval, so Kody did not approve again.",
+    "matchedPolicy": {
+     "id": "p3",
+     "name": "Docs title rule"
+    }
+   },
+   "status": "open",
+   "updatedAt": "2026-12-14T13:11:01.774Z",
+   "executionId": "1eb59c32-ed6f-4320-bb69-63636e895076",
+   "automationExecution": {
+    "uuid": "1eb59c32-ed6f-4320-bb69-63636e895076",
+    "status": "success",
+    "errorMessage": null,
+    "createdAt": "2026-12-14T13:10:27.348Z",
+    "updatedAt": "2026-12-14T13:11:09.260Z",
+    "origin": "System"
+   }
+  },
+  {
+   "prNumber": 11,
+   "repositoryName": "claude-1663-retry",
+   "approvalDecision": {
+    "kind": "approve",
+    "reason": "Approved by policy `Docs title rule`.",
+    "matchedPolicy": {
+     "id": "p3",
+     "name": "Docs title rule"
+    }
+   },
+   "prApprovalDecision": {
+    "kind": "approve",
+    "reason": "The PR already has an approval, so Kody did not approve again.",
+    "matchedPolicy": {
+     "id": "p3",
+     "name": "Docs title rule"
+    }
+   },
+   "status": "open",
+   "updatedAt": "2026-12-14T13:11:01.774Z",
+   "executionId": "0b06f1ae-db53-472e-8da8-a2494a8bd81f",
+   "automationExecution": {
+    "uuid": "0b06f1ae-db53-472e-8da8-a2494a8bd81f",
+    "status": "success",
+    "errorMessage": null,
+    "createdAt": "2026-12-14T13:07:28.138Z",
+    "updatedAt": "2026-12-14T13:08:13.607Z",
+    "origin": "System"
+   }
+  }
+ ],
+ "runs": [
+  [
+   "1eb59c32-ed6f-4320-bb69-63636e895076",
+   "success",
+   "2026-12-14 13:10:27.348597",
+   "2026-12-14 13:11:09.260956",
+   "hold",
+   "true",
+   "",
+   "",
+   "The PR already has an approval, so Kody did not approve again.",
+   "",
+   "",
+   "",
+   "{\"sha\": \"234d8b839e1ea8b944dd00852564199f50a5dd01\"}",
+   ""
+  ],
+  [
+   "0b06f1ae-db53-472e-8da8-a2494a8bd81f",
+   "success",
+   "2026-12-14 13:07:28.138962",
+   "2026-12-14 13:08:13.60706",
+   "approve",
+   "",
+   "",
+   "",
+   "Approved by policy `Docs title rule`.",
+   "",
+   "",
+   "",
+   "{\"sha\": \"656326d468405fe7613956a6ad898774fdf9336d\"}"
+  ]
+ ]
+}
