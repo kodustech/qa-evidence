@@ -1,0 +1,148 @@
+{
+ "at": "2026-12-14T13:09:56Z",
+ "provider_reviews": [
+  {
+   "id": 6331140096,
+   "user": "sartorijr",
+   "state": "APPROVED",
+   "commit": "656326d",
+   "at": "2026-12-14T13:08:08Z"
+  }
+ ],
+ "decision_comment": [
+  {
+   "id": 7699927407,
+   "updated_at": "2026-12-14T13:08:11Z",
+   "body": "<!-- kodus-conditional-approval -->\n**Automatic approval completed**\n\nKody's assessment:\n> Approved by policy `Docs title rule`."
+  }
+ ],
+ "head": "656326d",
+ "decision_api": {
+  "status": 200,
+  "seconds": 1.91,
+  "data": {
+   "executionId": "0b06f1ae-db53-472e-8da8-a2494a8bd81f",
+   "reviewedAt": "2026-12-14T13:07:28.138Z",
+   "policies": [
+    {
+     "id": "p1",
+     "name": "Team Alpha only",
+     "status": "not-matched",
+     "reason": "author-mismatch",
+     "reasonText": "The PR author did not match."
+    },
+    {
+     "id": "p2",
+     "name": "Team Beta only",
+     "status": "not-matched",
+     "reason": "author-mismatch",
+     "reasonText": "The PR author did not match."
+    },
+    {
+     "id": "p3",
+     "name": "Docs title rule",
+     "status": "matched",
+     "reason": "matched",
+     "reasonText": "Matched.",
+     "rationale": "The PR title starts with the exact required prefix [docs]."
+    },
+    {
+     "id": "p4",
+     "name": "Tiny changes",
+     "status": "not-matched",
+     "reason": "line-limit-exceeded",
+     "reasonText": "The changed-line limit was exceeded.",
+     "detail": {
+      "changedLines": 3,
+      "maxChangedLines": 2
+     }
+    },
+    {
+     "id": "p5",
+     "name": "No notes",
+     "status": "not-evaluated",
+     "reason": "earlier-policy-matched",
+     "reasonText": "An earlier policy matched."
+    },
+    {
+     "id": "p6",
+     "name": "Ticket gate",
+     "status": "not-evaluated",
+     "reason": "earlier-policy-matched",
+     "reasonText": "An earlier policy matched."
+    },
+    {
+     "id": "p7",
+     "name": "Old team (off)",
+     "status": "disabled",
+     "reason": "disabled",
+     "reasonText": "Disabled."
+    }
+   ],
+   "decision": {
+    "kind": "approve",
+    "reason": "Approved by policy `Docs title rule`.",
+    "matchedPolicy": {
+     "id": "p3",
+     "name": "Docs title rule"
+    }
+   },
+   "risk": {
+    "status": "disabled"
+   },
+   "reviewedHeadSha": "656326d468405fe7613956a6ad898774fdf9336d",
+   "isLatestRun": true,
+   "reviewInProgress": false
+  }
+ },
+ "list": [
+  {
+   "prNumber": 11,
+   "repositoryName": "claude-1663-retry",
+   "approvalDecision": {
+    "kind": "approve",
+    "reason": "Approved by policy `Docs title rule`.",
+    "matchedPolicy": {
+     "id": "p3",
+     "name": "Docs title rule"
+    }
+   },
+   "prApprovalDecision": {
+    "kind": "approve",
+    "reason": "Approved by policy `Docs title rule`.",
+    "matchedPolicy": {
+     "id": "p3",
+     "name": "Docs title rule"
+    }
+   },
+   "status": "open",
+   "updatedAt": "2026-12-14T13:08:11.861Z",
+   "executionId": "0b06f1ae-db53-472e-8da8-a2494a8bd81f",
+   "automationExecution": {
+    "uuid": "0b06f1ae-db53-472e-8da8-a2494a8bd81f",
+    "status": "success",
+    "errorMessage": null,
+    "createdAt": "2026-12-14T13:07:28.138Z",
+    "updatedAt": "2026-12-14T13:08:13.607Z",
+    "origin": "System"
+   }
+  }
+ ],
+ "runs": [
+  [
+   "0b06f1ae-db53-472e-8da8-a2494a8bd81f",
+   "success",
+   "2026-12-14 13:07:28.138962",
+   "2026-12-14 13:08:13.60706",
+   "approve",
+   "",
+   "",
+   "",
+   "Approved by policy `Docs title rule`.",
+   "",
+   "",
+   "",
+   "{\"sha\": \"656326d468405fe7613956a6ad898774fdf9336d\"}"
+  ]
+ ]
+}
