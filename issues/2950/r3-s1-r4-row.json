@@ -1,0 +1,88 @@
+{
+ "approvalDecision": {
+  "kind": "hold",
+  "reason": "The PR already has an approval, so Kody did not approve again.",
+  "policies": [
+   {
+    "reason": "author-mismatch",
+    "status": "not-matched",
+    "policyId": "p1",
+    "policyName": "Team Alpha only"
+   },
+   {
+    "reason": "author-mismatch",
+    "status": "not-matched",
+    "policyId": "p2",
+    "policyName": "Team Beta only"
+   },
+   {
+    "reason": "matched",
+    "status": "matched",
+    "policyId": "p3",
+    "rationale": "The PR title begins with the exact required prefix [docs].",
+    "policyName": "Docs title rule",
+    "evidenceKey": "3c79fb110e5242401362ff00069893c9f961c5c3f7e6f62df9c38610cd4f8dcd"
+   },
+   {
+    "detail": {
+     "changedLines": 8,
+     "maxChangedLines": 2
+    },
+    "reason": "line-limit-exceeded",
+    "status": "not-matched",
+    "policyId": "p4",
+    "policyName": "Tiny changes"
+   },
+   {
+    "detail": {
+     "files": [
+      "qa2948/notes-1.md"
+     ]
+    },
+    "reason": "excluded-file",
+    "status": "not-matched",
+    "policyId": "p5",
+    "policyName": "No notes"
+   },
+   {
+    "reason": "earlier-policy-matched",
+    "status": "not-evaluated",
+    "policyId": "p6",
+    "policyName": "Ticket gate"
+   },
+   {
+    "reason": "disabled",
+    "status": "disabled",
+    "policyId": "p7",
+    "policyName": "Old team (off)"
+   }
+  ],
+  "matchedPolicy": {
+   "id": "p3",
+   "name": "Docs title rule"
+  },
+  "alreadyApproved": true,
+  "reviewedBaseSha": "539b38ff5ae25c2f1f519f2f24601d0caae085a5",
+  "reviewedHeadSha": "2395f0f3851a48a30e47ee91b0851efb5a63099b",
+  "reviewedMetadataKey": "3ad176720210f535b896cd06a7a5266ac93945ffb0751b15189bacd4fb15c3b6"
+ },
+ "approvalPolicyEligibility": {
+  "3c79fb110e5242401362ff00069893c9f961c5c3f7e6f62df9c38610cd4f8dcd": {
+   "key": "3c79fb110e5242401362ff00069893c9f961c5c3f7e6f62df9c38610cd4f8dcd",
+   "status": "eligible",
+   "rationale": "The PR title begins with the exact required prefix [docs]."
+  }
+ },
+ "approvalReviewSummary": {
+  "complete": true,
+  "prFindings": 0,
+  "lineFindings": 0,
+  "lineCommentIds": []
+ },
+ "approvalRecheck": null,
+ "riskAssessment": {
+  "status": "disabled"
+ },
+ "_updatedAt": "2026-12-14 13:29:59.643711",
+ "_status": "success"
+}
