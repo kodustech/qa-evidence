@@ -1,0 +1,101 @@
+{
+ "at": "2026-12-14T13:39:35Z",
+ "provider_reviews": [],
+ "decision_comment": [
+  {
+   "id": 29855549,
+   "updated_at": "2026-12-14T14:39:11+01:00",
+   "body": "<!-- kodus-conditional-approval -->\n**Automatic approval held**\n\nKody's assessment:\n> No approval policy matched.\n> - `Docs title rule`: The PR changes files outside the included paths.\n> 2 other policies apply only to different PR authors."
+  }
+ ],
+ "head": "9cf01c5",
+ "decision_api": {
+  "status": 200,
+  "seconds": 2.06,
+  "data": {
+   "executionId": "61880d23-076e-438c-93f7-6e4196762f64",
+   "reviewedAt": "2026-12-14T13:38:21.039Z",
+   "policies": [
+    {
+     "id": "f1",
+     "name": "Team Alpha only",
+     "status": "not-matched",
+     "reason": "author-mismatch",
+     "reasonText": "The PR author did not match."
+    },
+    {
+     "id": "f2",
+     "name": "Team Beta only",
+     "status": "not-matched",
+     "reason": "author-mismatch",
+     "reasonText": "The PR author did not match."
+    },
+    {
+     "id": "f3",
+     "name": "Docs title rule",
+     "status": "not-matched",
+     "reason": "outside-included-files",
+     "reasonText": "The PR changes files outside the included paths.",
+     "detail": {
+      "files": [
+       "src/x.md"
+      ]
+     }
+    }
+   ],
+   "decision": {
+    "kind": "out-of-scope",
+    "reason": "No approval policy matched.\n- `Docs title rule`: The PR changes files outside the included paths.\n2 other policies apply only to different PR authors.",
+    "requiresHumanApproval": true
+   },
+   "risk": {
+    "status": "disabled"
+   },
+   "reviewedHeadSha": "9cf01c5fc649eb9a75ae9e6e3c18311ecc39996a",
+   "isLatestRun": true,
+   "reviewInProgress": false
+  }
+ },
+ "list": [
+  {
+   "prNumber": 37,
+   "repositoryName": "kodus/claude-athena",
+   "approvalDecision": {
+    "kind": "out-of-scope",
+    "reason": "No approval policy matched.\n- `Docs title rule`: The PR changes files outside the included paths.\n2 other policies apply only to different PR authors."
+   },
+   "prApprovalDecision": {
+    "kind": "out-of-scope",
+    "reason": "No approval policy matched.\n- `Docs title rule`: The PR changes files outside the included paths.\n2 other policies apply only to different PR authors."
+   },
+   "status": "open",
+   "updatedAt": "2026-12-14T13:39:12.063Z",
+   "executionId": "61880d23-076e-438c-93f7-6e4196762f64",
+   "automationExecution": {
+    "uuid": "61880d23-076e-438c-93f7-6e4196762f64",
+    "status": "success",
+    "errorMessage": null,
+    "createdAt": "2026-12-14T13:38:21.039Z",
+    "updatedAt": "2026-12-14T13:39:13.379Z",
+    "origin": "System"
+   }
+  }
+ ],
+ "runs": [
+  [
+   "61880d23-076e-438c-93f7-6e4196762f64",
+   "success",
+   "2026-12-14 13:38:21.039505",
+   "2026-12-14 13:39:13.379806",
+   "out-of-scope",
+   "",
+   "",
+   "",
+   "No approval policy matched. | - `Docs title rule`: The PR changes files outside the included paths. | 2 other policies apply only to different PR authors.",
+   "",
+   "",
+   "",
+   "{\"sha\": \"9cf01c5fc649eb9a75ae9e6e3c18311ecc39996a\"}"
+  ]
+ ]
+}
