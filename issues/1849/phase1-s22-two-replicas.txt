@@ -1,0 +1,78 @@
+
+== GITHUB two watchdog processes on the same 6 rows
+   row pr=220 status=in_progress created=2026-12-17 19:00:16.451922 updated=2026-12-17 18:44:19.905994 err="" checkRun={"id":1381,"headSha":"sha220","repository":{"name":"athena","owner":"acme"}}
+   row pr=221 status=in_progress created=2026-12-17 19:00:17.863859 updated=2026-12-17 18:44:19.908419 err="" checkRun={"id":1382,"headSha":"sha221","repository":{"name":"athena","owner":"acme"}}
+   row pr=222 status=in_progress created=2026-12-17 19:00:19.347555 updated=2026-12-17 18:44:19.910782 err="" checkRun={"id":1383,"headSha":"sha222","repository":{"name":"athena","owner":"acme"}}
+   row pr=230 status=success created=2026-12-17 19:00:20.860977 updated=2026-12-17 18:54:36.295251 err="" checkRun={"id":1384,"output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha230","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"}}
+   row pr=231 status=success created=2026-12-17 19:00:26.592983 updated=2026-12-17 18:54:36.297874 err="" checkRun={"id":1385,"output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha231","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"}}
+   row pr=232 status=success created=2026-12-17 19:00:31.630439 updated=2026-12-17 18:54:36.299839 err="" checkRun={"id":1386,"output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha232","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"}}
+   watchdog-1 {"at":"2026-12-17T19:00:37.372Z","tickStart":true,"pid":83967}
+   watchdog-1 {"at":"2026-12-17T19:00:37.380Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":false}
+   watchdog-1 {"at":"2026-12-17T19:00:37.380Z","tickEnd":true}
+   watchdog-1 log debug: Could not acquire distributed lock (already in use) {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog-2 {"at":"2026-12-17T19:00:37.364Z","tickStart":true,"pid":83983}
+   watchdog-2 {"at":"2026-12-17T19:00:37.370Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog-2 {"at":"2026-12-17T19:00:40.074Z","sweepSelected":3}
+   watchdog-2 {"at":"2026-12-17T19:00:43.073Z","tickEnd":true}
+   watchdog-2 log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog-2 log info: Reaped stale code review execution fdf1c245-462b-4770-a693-6b78a6a89f53 {"pullRequestNumber":220,"checkFinalized":"concluded"}
+   watchdog-2 log info: Reaped stale code review execution a368e5cb-dadd-4254-b5d2-167aa42dc848 {"pullRequestNumber":221,"checkFinalized":"concluded"}
+   watchdog-2 log info: Reaped stale code review execution 6c0d8c1b-41f3-437f-9119-cc7fa42fadd8 {"pullRequestNumber":222,"checkFinalized":"concluded"}
+   watchdog-2 log info: Concluded a review check left open {"checkRunId":1384,"pullRequestNumber":230,"status":"success","conclusion":"SUCCESS","source":"recorded","attempt":1}
+   watchdog-2 log info: Concluded a review check left open {"checkRunId":1385,"pullRequestNumber":231,"status":"success","conclusion":"SUCCESS","source":"recorded","attempt":1}
+   watchdog-2 log info: Concluded a review check left open {"checkRunId":1386,"pullRequestNumber":232,"status":"success","conclusion":"SUCCESS","source":"recorded","attempt":1}
+   watchdog-2 log info: Concluded 3 of 3 review checks left open {"found":3,"concluded":3,"alreadyClosed":0,"failed":0,"gaveUp":0}
+   watchdog-2 log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   ticks: 2026-12-17T19:00:37.372Z..2026-12-17T19:00:37.380Z and 2026-12-17T19:00:37.364Z..2026-12-17T19:00:43.073Z
+   OK   exactly one got the lock: false,true
+   posts per check {"1381":1,"1382":1,"1383":1,"1384":1,"1385":1,"1386":1}
+   OK   one post per row
+   platform {"at":"2026-12-17T19:00:38.056Z","arrived":"2026-12-17T19:00:37.755Z","writer":"watchdog-2","op":"update","check":1381,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T19:00:39.056Z","arrived":"2026-12-17T19:00:38.755Z","writer":"watchdog-2","op":"update","check":1382,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T19:00:40.054Z","arrived":"2026-12-17T19:00:39.754Z","writer":"watchdog-2","op":"update","check":1383,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T19:00:41.055Z","arrived":"2026-12-17T19:00:40.754Z","writer":"watchdog-2","op":"update","check":1384,"sent":"completed/success","before":"in_progress/-","after":"completed/success","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T19:00:42.053Z","arrived":"2026-12-17T19:00:41.754Z","writer":"watchdog-2","op":"update","check":1385,"sent":"completed/success","before":"in_progress/-","after":"completed/success","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T19:00:43.056Z","arrived":"2026-12-17T19:00:42.755Z","writer":"watchdog-2","op":"update","check":1386,"sent":"completed/success","before":"in_progress/-","after":"completed/success","title":"Code Review Complete"}
+
+== FORGEJO two watchdog processes on the same 6 rows
+   row pr=220 status=in_progress created=2026-12-17 19:00:44.394352 updated=2026-12-17 18:44:47.722646 err="" checkRun={"id":"sha:sha220","headSha":"sha220","repository":{"name":"athena","owner":"acme"}}
+   row pr=221 status=in_progress created=2026-12-17 19:00:45.844408 updated=2026-12-17 18:44:47.734231 err="" checkRun={"id":"sha:sha221","headSha":"sha221","repository":{"name":"athena","owner":"acme"}}
+   row pr=222 status=in_progress created=2026-12-17 19:00:47.205189 updated=2026-12-17 18:44:47.736753 err="" checkRun={"id":"sha:sha222","headSha":"sha222","repository":{"name":"athena","owner":"acme"}}
+   row pr=230 status=success created=2026-12-17 19:00:50.557669 updated=2026-12-17 18:55:08.156233 err="" checkRun={"id":"sha:sha230","output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha230","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"}}
+   row pr=231 status=success created=2026-12-17 19:00:57.463868 updated=2026-12-17 18:55:08.162595 err="" checkRun={"id":"sha:sha231","output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha231","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"}}
+   row pr=232 status=success created=2026-12-17 19:01:03.154291 updated=2026-12-17 18:55:08.165378 err="" checkRun={"id":"sha:sha232","output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha232","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"}}
+   watchdog-1 {"at":"2026-12-17T19:01:09.351Z","tickStart":true,"pid":87548}
+   watchdog-1 {"at":"2026-12-17T19:01:09.358Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog-1 {"at":"2026-12-17T19:01:11.316Z","sweepSelected":3}
+   watchdog-1 {"at":"2026-12-17T19:01:13.173Z","tickEnd":true}
+   watchdog-1 log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog-1 log info: Reaped stale code review execution 253e2881-5e0e-4728-ab47-74fa1fefb2c0 {"pullRequestNumber":220,"checkFinalized":"concluded"}
+   watchdog-1 log info: Reaped stale code review execution 7292f3e6-2e1b-40dc-9789-0e5cf952e0c4 {"pullRequestNumber":221,"checkFinalized":"concluded"}
+   watchdog-1 log info: Reaped stale code review execution 4c01897d-4f17-4011-9c69-aba9b8064194 {"pullRequestNumber":222,"checkFinalized":"concluded"}
+   watchdog-1 log info: Concluded a review check left open {"checkRunId":"sha:sha230","pullRequestNumber":230,"status":"success","conclusion":"SUCCESS","source":"recorded","attempt":1}
+   watchdog-1 log info: Concluded a review check left open {"checkRunId":"sha:sha231","pullRequestNumber":231,"status":"success","conclusion":"SUCCESS","source":"recorded","attempt":1}
+   watchdog-1 log info: Concluded a review check left open {"checkRunId":"sha:sha232","pullRequestNumber":232,"status":"success","conclusion":"SUCCESS","source":"recorded","attempt":1}
+   watchdog-1 log info: Concluded 3 of 3 review checks left open {"found":3,"concluded":3,"alreadyClosed":0,"failed":0,"gaveUp":0}
+   watchdog-1 log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog-2 {"at":"2026-12-17T19:01:09.374Z","tickStart":true,"pid":87566}
+   watchdog-2 {"at":"2026-12-17T19:01:09.382Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":false}
+   watchdog-2 {"at":"2026-12-17T19:01:09.383Z","tickEnd":true}
+   watchdog-2 log debug: Could not acquire distributed lock (already in use) {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   ticks: 2026-12-17T19:01:09.351Z..2026-12-17T19:01:13.173Z and 2026-12-17T19:01:09.374Z..2026-12-17T19:01:09.383Z
+   OK   exactly one got the lock: true,false
+   posts per check {"sha220":1,"sha221":1,"sha222":1,"sha230":1,"sha231":1,"sha232":1}
+   OK   one post per row
+   platform {"at":"2026-12-17T19:00:38.056Z","arrived":"2026-12-17T19:00:37.755Z","writer":"watchdog-2","op":"update","check":1381,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T19:00:39.056Z","arrived":"2026-12-17T19:00:38.755Z","writer":"watchdog-2","op":"update","check":1382,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T19:00:40.054Z","arrived":"2026-12-17T19:00:39.754Z","writer":"watchdog-2","op":"update","check":1383,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T19:00:41.055Z","arrived":"2026-12-17T19:00:40.754Z","writer":"watchdog-2","op":"update","check":1384,"sent":"completed/success","before":"in_progress/-","after":"completed/success","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T19:00:42.053Z","arrived":"2026-12-17T19:00:41.754Z","writer":"watchdog-2","op":"update","check":1385,"sent":"completed/success","before":"in_progress/-","after":"completed/success","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T19:00:43.056Z","arrived":"2026-12-17T19:00:42.755Z","writer":"watchdog-2","op":"update","check":1386,"sent":"completed/success","before":"in_progress/-","after":"completed/success","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T19:01:10.023Z","arrived":"2026-12-17T19:01:09.721Z","writer":"watchdog-1","op":"status","sha":"sha220","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T19:01:10.663Z","arrived":"2026-12-17T19:01:10.362Z","writer":"watchdog-1","op":"status","sha":"sha221","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T19:01:11.288Z","arrived":"2026-12-17T19:01:10.987Z","writer":"watchdog-1","op":"status","sha":"sha222","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T19:01:11.925Z","arrived":"2026-12-17T19:01:11.623Z","writer":"watchdog-1","op":"status","sha":"sha230","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T19:01:12.543Z","arrived":"2026-12-17T19:01:12.241Z","writer":"watchdog-1","op":"status","sha":"sha231","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T19:01:13.162Z","arrived":"2026-12-17T19:01:12.860Z","writer":"watchdog-1","op":"status","sha":"sha232","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+
+0 unexpected
