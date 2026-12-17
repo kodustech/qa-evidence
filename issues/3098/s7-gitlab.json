@@ -1,0 +1,190 @@
+[
+ {
+  "at": "2026-12-17T19:35:15Z",
+  "step": "MR 1 approvalDecision of the review",
+  "result": {
+   "kind": "approve",
+   "reason": "Approved by policy `Approvers team`.",
+   "policies": [
+    {
+     "reason": "labels-mismatch",
+     "status": "not-matched",
+     "policyId": "0d66f9ae-5230-4201-9f3b-7782a70a7464",
+     "policyName": "Docs label"
+    },
+    {
+     "reason": "matched",
+     "status": "matched",
+     "policyId": "ac07281f-d11d-4e77-9dd0-98c2062fb054",
+     "policyName": "Approvers team"
+    },
+    {
+     "reason": "disabled",
+     "status": "disabled",
+     "policyId": "9f5b7be6-8f70-4c89-bc5a-d6232b3db1b5",
+     "policyName": "Paused team"
+    }
+   ],
+   "matchedPolicy": {
+    "id": "ac07281f-d11d-4e77-9dd0-98c2062fb054",
+    "name": "Approvers team"
+   },
+   "reviewedBaseSha": "db7a670f6b68e353b3c1de6a1171ef4c852256e8",
+   "reviewedHeadSha": "59d5170b5b303ed4073363f47bb86afa84333375",
+   "reviewedMetadataKey": "3d7226ed98ae27db8b15227dd4cbdec422beef349ac107b7380e03240c8967d0"
+  }
+ },
+ {
+  "at": "2026-12-17T19:35:16Z",
+  "step": "GitLab approvals",
+  "result": {
+   "status": 200,
+   "approved_by": [
+    "sartorijr"
+   ],
+   "approved": true
+  }
+ },
+ {
+  "at": "2026-12-17T19:35:17Z",
+  "step": "MR notes",
+  "result": [
+   "<!-- kodus-conditional-approval -->\n**Automatic approval completed**\n\nKody's assessment:\n> Approved by policy `Approvers team`.",
+   "# Kody Review Complete\n**Great news!** 🎉\nNo issues were found that match your current review configurations.\n\nKeep up the excellent work! 🚀\n\n<details>\n<summary>Kody Guide: Usage and Configuration</summary>\n\n<details>\n<summary>Interacting with Kody</summary>\n\n- **Request a Review:** Ask Kody to review your PR manually by adding a comment with the `@kody start-review` command at the root of your PR.\n\n- **Validate Business Logic:** Ask Kody to validate your code against business rules by adding a c"
+  ]
+ },
+ {
+  "at": "2026-12-17T19:35:19Z",
+  "step": "save with T off",
+  "result": [
+   201,
+   "ok"
+  ]
+ },
+ {
+  "at": "2026-12-17T19:35:21Z",
+  "step": "stored",
+  "result": {
+   "approvalPolicies": [
+    {
+     "id": "0d66f9ae-5230-4201-9f3b-7782a70a7464",
+     "name": "Docs label",
+     "labels": [
+      "qa3098-ok"
+     ],
+     "enabled": true
+    },
+    {
+     "id": "ac07281f-d11d-4e77-9dd0-98c2062fb054",
+     "name": "Approvers team",
+     "enabled": false,
+     "authorTeams": [
+      "sartorijr14-group"
+     ]
+    },
+    {
+     "id": "9f5b7be6-8f70-4c89-bc5a-d6232b3db1b5",
+     "name": "Paused team",
+     "enabled": false,
+     "authorTeams": [
+      "sartorijr14-group"
+     ]
+    }
+   ],
+   "pullRequestApprovalActive": true
+  }
+ },
+ {
+  "at": "2026-12-17T19:35:22Z",
+  "step": "preview of the saved policies, no label",
+  "result": [
+   201,
+   {
+    "snapshot": {
+     "headSha": "59d5170b5b303ed4073363f47bb86afa84333375",
+     "baseSha": "db7a670f6b68e353b3c1de6a1171ef4c852256e8"
+    },
+    "assumptions": {
+     "cleanReview": true,
+     "automaticApproval": false,
+     "draftPolicies": false
+    },
+    "decision": {
+     "kind": "out-of-scope",
+     "reason": "No approval policy matched.\n- `Docs label`: Required labels did not match.",
+     "policies": [
+      {
+       "policyId": "0d66f9ae-5230-4201-9f3b-7782a70a7464",
+       "policyName": "Docs label",
+       "status": "not-matched",
+       "reason": "labels-mismatch"
+      },
+      {
+       "policyId": "ac07281f-d11d-4e77-9dd0-98c2062fb054",
+       "policyName": "Approvers team",
+       "status": "disabled",
+       "reason": "disabled"
+      },
+      {
+       "policyId": "9f5b7be6-8f70-4c89-bc5a-d6232b3db1b5",
+       "policyName": "Paused team",
+       "status": "disabled",
+       "reason": "disabled"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "at": "2026-12-17T19:35:23Z",
+  "step": "label added",
+  "result": 200
+ },
+ {
+  "at": "2026-12-17T19:35:25Z",
+  "step": "preview of the saved policies, with label",
+  "result": [
+   201,
+   {
+    "snapshot": {
+     "headSha": "59d5170b5b303ed4073363f47bb86afa84333375",
+     "baseSha": "db7a670f6b68e353b3c1de6a1171ef4c852256e8"
+    },
+    "assumptions": {
+     "cleanReview": true,
+     "automaticApproval": false,
+     "draftPolicies": false
+    },
+    "decision": {
+     "kind": "approve",
+     "reason": "Approved by policy `Docs label`.",
+     "matchedPolicy": {
+      "id": "0d66f9ae-5230-4201-9f3b-7782a70a7464",
+      "name": "Docs label"
+     },
+     "policies": [
+      {
+       "policyId": "0d66f9ae-5230-4201-9f3b-7782a70a7464",
+       "policyName": "Docs label",
+       "status": "matched",
+       "reason": "matched"
+      },
+      {
+       "policyId": "ac07281f-d11d-4e77-9dd0-98c2062fb054",
+       "policyName": "Approvers team",
+       "status": "disabled",
+       "reason": "disabled"
+      },
+      {
+       "policyId": "9f5b7be6-8f70-4c89-bc5a-d6232b3db1b5",
+       "policyName": "Paused team",
+       "status": "disabled",
+       "reason": "disabled"
+      }
+     ]
+    }
+   }
+  ]
+ }
+]
