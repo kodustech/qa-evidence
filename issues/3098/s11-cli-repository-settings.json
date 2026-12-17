@@ -1,0 +1,123 @@
+[
+ {
+  "at": "2026-12-17T19:38:52Z",
+  "step": "GET settings",
+  "result": [
+   200,
+   {
+    "reviewEnabled": true,
+    "autoApproveEnabled": true,
+    "requestChangesMinSeverity": "medium",
+    "ignoredFilePatterns": [
+     "yarn.lock",
+     "package-lock.json",
+     "package.json",
+     "... 1106 more"
+    ],
+    "baseBranchPatterns": [],
+    "ignoredTitlePatterns": [],
+    "sources": {
+     "reviewEnabled": {
+      "level": "default"
+     },
+     "autoApproveEnabled": {
+      "level": "global",
+      "overriddenLevel": "default"
+     },
+     "requestChangesMinSeverity": {
+      "level": "default"
+     },
+     "ignoredFilePatterns": {
+      "level": "default"
+     },
+     "baseBranchPatterns": {
+      "level": "default"
+     },
+     "ignoredTitlePatterns": {
+      "level": "default"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "at": "2026-12-17T19:38:57Z",
+  "step": "PATCH settings (ignoredTitlePatterns)",
+  "result": [
+   200,
+   {
+    "data": {
+     "reviewEnabled": true,
+     "autoApproveEnabled": true,
+     "requestChangesMinSeverity": "medium",
+     "ignoredFilePatterns": [
+      "yarn.lock",
+      "package-lock.json",
+      "package.json",
+      "... 1106 more"
+     ],
+     "baseBranchPatterns": [],
+     "ignoredTitlePatterns": [
+      "qa3098-skip"
+     ],
+     "sources": {
+      "reviewEnabled": {
+       "level": "default"
+      },
+      "autoApproveEnabled": {
+       "level": "global",
+       "overriddenLevel": "default"
+      },
+      "requestChangesMinSeverity": {
+       "level": "default"
+      },
+      "ignoredFilePatterns": {
+       "level": "default"
+      },
+      "baseBranchPatterns": {
+       "level": "default"
+      },
+      "ignoredTitlePatterns": {
+       "level": "default"
+      }
+     }
+    },
+    "statusCode": 200,
+    "type": "Object"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-17T19:38:58Z",
+  "step": "policies unchanged",
+  "result": true
+ },
+ {
+  "at": "2026-12-17T19:38:58Z",
+  "step": "stored",
+  "result": {
+   "approvalPolicies": [
+    {
+     "id": "l",
+     "name": "Docs label",
+     "labels": [
+      "qa3098-ok"
+     ],
+     "enabled": true
+    }
+   ]
+  }
+ },
+ {
+  "at": "2026-12-17T19:38:59Z",
+  "step": "stored title keywords",
+  "result": [
+   "qa3098-skip"
+  ]
+ },
+ {
+  "at": "2026-12-17T19:39:00Z",
+  "step": "key revoked",
+  "result": 200
+ }
+]
