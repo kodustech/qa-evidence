@@ -1,0 +1,86 @@
+# gitlab.spec.tsx (from the PR) + temporary probe spec, React development build, jsdom
+
+## Merge edb3294269
+PROBE {
+ "NODE_ENV": "test",
+ "before": {
+  "hasValueProp": true,
+  "type": "string",
+  "value": "",
+  "attr": ""
+ },
+ "after": {
+  "hasValueProp": true,
+  "type": "string",
+  "value": "https://gitlab.example.test",
+  "attr": "https://gitlab.example.test"
+ },
+ "cleared": {
+  "hasValueProp": true,
+  "type": "string",
+  "value": "",
+  "attr": ""
+ },
+ "errorsBeforeTyping": 0,
+ "nAfterTyping": 0,
+ "total": 0,
+ "errors": []
+}
+
+Test Suites: 2 passed, 2 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        8.341 s
+Ran all test suites matching modals/(gitlab|probe2937)\.spec.
+
+## Same worktree, only gitlab.tsx replaced by first parent b2a3573b49
+FAIL apps/web/src/app/(setup)/setup/connecting-git-tool/_components/modals/gitlab.spec.tsx
+  ● does not change the self-hosted URL input from uncontrolled to controlled
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected substring: not "changing an uncontrolled input to be controlled"
+    Received string:        "A component is changing an uncontrolled input to be controlled. This is likely caused by the value changing from undefined to a defined value, which should not happen. Decide between using a controlled or uncontrolled input element for the lifetime of the component. More info: https://react.dev/link/controlled-components"
+
+      54 |         .map((args) => args.map(String).join(" "))
+      55 |         .join("\n");
+    > 56 |     expect(logged).not.toContain(
+         |                        ^
+      57 |         "changing an uncontrolled input to be controlled",
+      58 |     );
+      59 |     consoleError.mockRestore();
+
+      at Object.toContain (apps/web/src/app/(setup)../../../../../../setup/connecting-git-tool/_components/modals/gitlab.spec.tsx:56:24)
+
+PROBE {
+ "NODE_ENV": "test",
+ "before": {
+  "hasValueProp": true,
+  "type": "undefined",
+  "attr": null
+ },
+ "after": {
+  "hasValueProp": true,
+  "type": "string",
+  "value": "https://gitlab.example.test",
+  "attr": "https://gitlab.example.test"
+ },
+ "cleared": {
+  "hasValueProp": true,
+  "type": "string",
+  "value": "",
+  "attr": ""
+ },
+ "errorsBeforeTyping": 0,
+ "nAfterTyping": 1,
+ "total": 1,
+ "errors": [
+  "A component is changing an uncontrolled input to be controlled. This is likely caused by the value changing from undefined to a defined value, which should not happen. Decide between using a controlled or uncontrolled input element for the lifetime of the component. More info: https://react.dev/link/controlled-components"
+ ]
+}
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 2 passed, 3 total
+Snapshots:   0 total
+Time:        5.559 s, estimated 6 s
+Ran all test suites matching modals/(gitlab|probe2937)\.spec.
