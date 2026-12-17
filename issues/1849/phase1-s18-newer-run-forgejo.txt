@@ -1,0 +1,244 @@
+
+== FORGEJO a same PR, same commit
+   row pr=180 status=in_progress created=2026-12-17 18:57:53.858605 updated=2026-12-17 18:51:54.239506 err="" checkRun={"id":"sha:sha-old","headSha":"sha-old","repository":{"name":"athena","owner":"acme"}}
+   watchdog {"at":"2026-12-17T18:57:56.623Z","tickStart":true,"pid":79362}
+   watchdog {"at":"2026-12-17T18:57:56.630Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T18:57:56.682Z","sweepSelected":0}
+   watchdog {"at":"2026-12-17T18:57:56.683Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution 69e46366-aa83-4291-8492-57e1296c1663 {"pullRequestNumber":180,"checkFinalized":"superseded"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   newer {"at":"2026-12-17T18:57:55.244Z","start":true,"pid":79328}
+   newer {"at":"2026-12-17T18:57:55.289Z","stage":"ValidateConfigStage"}
+   newer {"at":"2026-12-17T18:57:59.305Z","stage":"FetchChangedFilesStage"}
+   newer {"at":"2026-12-17T18:58:03.321Z","stage":"AgentReviewStage"}
+   newer {"at":"2026-12-17T18:58:07.366Z","done":"Automation executed successfully"}
+   OK   overlap: newer run 2026-12-17T18:57:55.244Z .. 2026-12-17T18:58:07.366Z spans tick 2026-12-17T18:57:56.623Z .. 2026-12-17T18:57:56.683Z
+   row pr=180 status=error created=2026-12-17 18:57:53.858605 updated=2026-12-17 18:57:56.663383 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":"sha:sha-old","output":{"title":"Code Review Interrupted","summary":"Code review interrupted — the review process stopped unexpectedly (e.g. service restart) and did not complete. Push a new commit or start a new review to retry."},"headSha":"sha-old","conclusion":"FAILURE","repository":{"name":"athena","owner":"acme"}}
+   row pr=180 status=success created=2026-12-17 18:57:55.261133 updated=2026-12-17 18:58:07.356535 err="" checkRun={"id":"sha:sha-old","output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha-old","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T18:58:07.350Z","concludedBy":"pipeline"}
+   old commit: success "Code Review Complete"   new commit: success "Code Review Complete"
+   OK   watchdog posted nothing while the newer run lived
+   OK   newer run's own result on its check
+   OK   old row ERROR, conclusion recorded, not concluded
+   later tick {"at":"2026-12-17T18:58:09.091Z","tickStart":true,"pid":80057}
+   later tick {"at":"2026-12-17T18:58:09.096Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   later tick {"at":"2026-12-17T18:58:09.107Z","sweepSelected":0}
+   later tick {"at":"2026-12-17T18:58:09.108Z","tickEnd":true}
+   later tick log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   later tick log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   OK   later tick posts nothing
+   final old: success "Code Review Complete"  new: success "Code Review Complete"
+   platform {"at":"2026-12-17T18:57:53.968Z","arrived":"2026-12-17T18:57:53.968Z","writer":"old","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:57:55.283Z","arrived":"2026-12-17T18:57:55.282Z","writer":"newer","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:07.347Z","arrived":"2026-12-17T18:58:07.347Z","writer":"newer","op":"status","sha":"sha-old","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+
+== FORGEJO b same PR, new commit
+   row pr=180 status=in_progress created=2026-12-17 18:58:10.428451 updated=2026-12-17 18:52:10.699789 err="" checkRun={"id":"sha:sha-old","headSha":"sha-old","repository":{"name":"athena","owner":"acme"}}
+   watchdog {"at":"2026-12-17T18:58:12.993Z","tickStart":true,"pid":80145}
+   watchdog {"at":"2026-12-17T18:58:12.998Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T18:58:13.030Z","sweepSelected":0}
+   watchdog {"at":"2026-12-17T18:58:13.031Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution 053844ff-78f3-432a-a9d0-d1bc378b10ef {"pullRequestNumber":180,"checkFinalized":"superseded"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   newer {"at":"2026-12-17T18:58:11.654Z","start":true,"pid":80120}
+   newer {"at":"2026-12-17T18:58:11.726Z","stage":"ValidateConfigStage"}
+   newer {"at":"2026-12-17T18:58:15.756Z","stage":"FetchChangedFilesStage"}
+   newer {"at":"2026-12-17T18:58:19.781Z","stage":"AgentReviewStage"}
+   newer {"at":"2026-12-17T18:58:23.839Z","done":"Automation executed successfully"}
+   OK   overlap: newer run 2026-12-17T18:58:11.654Z .. 2026-12-17T18:58:23.839Z spans tick 2026-12-17T18:58:12.993Z .. 2026-12-17T18:58:13.031Z
+   row pr=180 status=error created=2026-12-17 18:58:10.428451 updated=2026-12-17 18:58:13.020424 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":"sha:sha-old","output":{"title":"Code Review Interrupted","summary":"Code review interrupted — the review process stopped unexpectedly (e.g. service restart) and did not complete. Push a new commit or start a new review to retry."},"headSha":"sha-old","conclusion":"FAILURE","repository":{"name":"athena","owner":"acme"}}
+   row pr=180 status=success created=2026-12-17 18:58:11.683204 updated=2026-12-17 18:58:23.821084 err="" checkRun={"id":"sha:sha-new","output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha-new","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T18:58:23.813Z","concludedBy":"pipeline"}
+   old commit: pending "Code Review Starting"   new commit: success "Code Review Complete"
+   OK   watchdog posted nothing while the newer run lived
+   OK   newer run's own result on its check
+   OK   old row ERROR, conclusion recorded, not concluded
+   later tick {"at":"2026-12-17T18:58:25.690Z","tickStart":true,"pid":80342}
+   later tick {"at":"2026-12-17T18:58:25.695Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   later tick {"at":"2026-12-17T18:58:25.706Z","sweepSelected":1}
+   later tick {"at":"2026-12-17T18:58:25.726Z","tickEnd":true}
+   later tick log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   later tick log info: Concluded a review check left open {"checkRunId":"sha:sha-old","pullRequestNumber":180,"status":"error","conclusion":"FAILURE","source":"recorded","attempt":1}
+   later tick log info: Concluded 1 of 1 review checks left open {"found":1,"concluded":1,"alreadyClosed":0,"failed":0,"gaveUp":0}
+   later tick log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   OK   later tick concludes the old commit's own check
+   final old: failure "Code Review Interrupted"  new: success "Code Review Complete"
+   platform {"at":"2026-12-17T18:57:53.968Z","arrived":"2026-12-17T18:57:53.968Z","writer":"old","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:57:55.283Z","arrived":"2026-12-17T18:57:55.282Z","writer":"newer","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:07.347Z","arrived":"2026-12-17T18:58:07.347Z","writer":"newer","op":"status","sha":"sha-old","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:58:10.455Z","arrived":"2026-12-17T18:58:10.455Z","writer":"old","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:11.718Z","arrived":"2026-12-17T18:58:11.718Z","writer":"newer","op":"status","sha":"sha-new","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:23.810Z","arrived":"2026-12-17T18:58:23.809Z","writer":"newer","op":"status","sha":"sha-new","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:58:25.713Z","arrived":"2026-12-17T18:58:25.713Z","writer":"watchdog","op":"status","sha":"sha-old","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+
+== FORGEJO c another PR, same commit
+   row pr=180 status=in_progress created=2026-12-17 18:58:27.029661 updated=2026-12-17 18:52:27.299674 err="" checkRun={"id":"sha:sha-old","headSha":"sha-old","repository":{"name":"athena","owner":"acme"}}
+   watchdog {"at":"2026-12-17T18:58:29.544Z","tickStart":true,"pid":80691}
+   watchdog {"at":"2026-12-17T18:58:29.551Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T18:58:29.583Z","sweepSelected":0}
+   watchdog {"at":"2026-12-17T18:58:29.583Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution 2ac3d6f9-a706-4f85-a93e-1692e3522215 {"pullRequestNumber":180,"checkFinalized":"superseded"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   newer {"at":"2026-12-17T18:58:28.277Z","start":true,"pid":80657}
+   newer {"at":"2026-12-17T18:58:28.325Z","stage":"ValidateConfigStage"}
+   newer {"at":"2026-12-17T18:58:32.367Z","stage":"FetchChangedFilesStage"}
+   newer {"at":"2026-12-17T18:58:36.390Z","stage":"AgentReviewStage"}
+   newer {"at":"2026-12-17T18:58:40.449Z","done":"Automation executed successfully"}
+   OK   overlap: newer run 2026-12-17T18:58:28.277Z .. 2026-12-17T18:58:40.449Z spans tick 2026-12-17T18:58:29.544Z .. 2026-12-17T18:58:29.583Z
+   row pr=180 status=error created=2026-12-17 18:58:27.029661 updated=2026-12-17 18:58:29.570828 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":"sha:sha-old","output":{"title":"Code Review Interrupted","summary":"Code review interrupted — the review process stopped unexpectedly (e.g. service restart) and did not complete. Push a new commit or start a new review to retry."},"headSha":"sha-old","conclusion":"FAILURE","repository":{"name":"athena","owner":"acme"}}
+   row pr=181 status=success created=2026-12-17 18:58:28.293632 updated=2026-12-17 18:58:40.43767 err="" checkRun={"id":"sha:sha-old","output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha-old","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T18:58:40.430Z","concludedBy":"pipeline"}
+   old commit: success "Code Review Complete"   new commit: success "Code Review Complete"
+   OK   watchdog posted nothing while the newer run lived
+   OK   newer run's own result on its check
+   OK   old row ERROR, conclusion recorded, not concluded
+   later tick {"at":"2026-12-17T18:58:42.168Z","tickStart":true,"pid":80923}
+   later tick {"at":"2026-12-17T18:58:42.173Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   later tick {"at":"2026-12-17T18:58:42.183Z","sweepSelected":0}
+   later tick {"at":"2026-12-17T18:58:42.184Z","tickEnd":true}
+   later tick log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   later tick log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   OK   later tick posts nothing
+   final old: success "Code Review Complete"  new: success "Code Review Complete"
+   platform {"at":"2026-12-17T18:57:53.968Z","arrived":"2026-12-17T18:57:53.968Z","writer":"old","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:57:55.283Z","arrived":"2026-12-17T18:57:55.282Z","writer":"newer","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:07.347Z","arrived":"2026-12-17T18:58:07.347Z","writer":"newer","op":"status","sha":"sha-old","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:58:10.455Z","arrived":"2026-12-17T18:58:10.455Z","writer":"old","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:11.718Z","arrived":"2026-12-17T18:58:11.718Z","writer":"newer","op":"status","sha":"sha-new","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:23.810Z","arrived":"2026-12-17T18:58:23.809Z","writer":"newer","op":"status","sha":"sha-new","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:58:25.713Z","arrived":"2026-12-17T18:58:25.713Z","writer":"watchdog","op":"status","sha":"sha-old","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:58:27.053Z","arrived":"2026-12-17T18:58:27.053Z","writer":"old","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:28.317Z","arrived":"2026-12-17T18:58:28.317Z","writer":"newer","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:40.427Z","arrived":"2026-12-17T18:58:40.427Z","writer":"newer","op":"status","sha":"sha-old","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+
+== FORGEJO d newer run dead too
+   row pr=180 status=in_progress created=2026-12-17 18:58:43.410296 updated=2026-12-17 18:52:43.657682 err="" checkRun={"id":"sha:sha-old","headSha":"sha-old","repository":{"name":"athena","owner":"acme"}}
+   watchdog {"at":"2026-12-17T18:58:46.107Z","tickStart":true,"pid":80997}
+   watchdog {"at":"2026-12-17T18:58:46.114Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T18:58:46.167Z","sweepSelected":0}
+   watchdog {"at":"2026-12-17T18:58:46.167Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution 68d18ffc-a1d7-4600-8f36-925199b4816c {"pullRequestNumber":180,"checkFinalized":"concluded"}
+   watchdog log info: Reaped stale code review execution edc423b7-559e-4ad7-a7a3-b92cece83937 {"pullRequestNumber":180,"checkFinalized":"superseded"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   newer {"at":"2026-12-17T18:58:44.529Z","start":true,"pid":80980}
+   newer {"at":"2026-12-17T18:58:44.569Z","stage":"ValidateConfigStage"}
+   row pr=180 status=error created=2026-12-17 18:58:43.410296 updated=2026-12-17 18:58:46.160923 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":"sha:sha-old","output":{"title":"Code Review Interrupted","summary":"Code review interrupted — the review process stopped unexpectedly (e.g. service restart) and did not complete. Push a new commit or start a new review to retry."},"headSha":"sha-old","conclusion":"FAILURE","repository":{"name":"athena","owner":"acme"}}
+   row pr=180 status=error created=2026-12-17 18:58:44.544296 updated=2026-12-17 18:58:46.136005 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":"sha:sha-old","output":{"title":"Code Review Interrupted","summary":"Code review interrupted — the review process stopped unexpectedly (e.g. service restart) and did not complete. Push a new commit or start a new review to retry."},"headSha":"sha-old","conclusion":"FAILURE","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T18:58:46.156Z","concludedBy":"watchdog"}
+   old commit: failure "Code Review Interrupted"   new commit: failure "Code Review Interrupted"
+   OK   one conclusion in total: 1
+   OK   both rows ERROR
+   later tick {"at":"2026-12-17T18:58:47.429Z","tickStart":true,"pid":81105}
+   later tick {"at":"2026-12-17T18:58:47.435Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   later tick {"at":"2026-12-17T18:58:47.445Z","sweepSelected":0}
+   later tick {"at":"2026-12-17T18:58:47.445Z","tickEnd":true}
+   later tick log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   later tick log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   OK   later tick posts nothing
+   final old: failure "Code Review Interrupted"  new: failure "Code Review Interrupted"
+   platform {"at":"2026-12-17T18:57:53.968Z","arrived":"2026-12-17T18:57:53.968Z","writer":"old","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:57:55.283Z","arrived":"2026-12-17T18:57:55.282Z","writer":"newer","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:07.347Z","arrived":"2026-12-17T18:58:07.347Z","writer":"newer","op":"status","sha":"sha-old","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:58:10.455Z","arrived":"2026-12-17T18:58:10.455Z","writer":"old","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:11.718Z","arrived":"2026-12-17T18:58:11.718Z","writer":"newer","op":"status","sha":"sha-new","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:23.810Z","arrived":"2026-12-17T18:58:23.809Z","writer":"newer","op":"status","sha":"sha-new","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:58:25.713Z","arrived":"2026-12-17T18:58:25.713Z","writer":"watchdog","op":"status","sha":"sha-old","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:58:27.053Z","arrived":"2026-12-17T18:58:27.053Z","writer":"old","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:28.317Z","arrived":"2026-12-17T18:58:28.317Z","writer":"newer","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:40.427Z","arrived":"2026-12-17T18:58:40.427Z","writer":"newer","op":"status","sha":"sha-old","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:58:43.429Z","arrived":"2026-12-17T18:58:43.429Z","writer":"old","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:44.561Z","arrived":"2026-12-17T18:58:44.561Z","writer":"newer","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:46.156Z","arrived":"2026-12-17T18:58:46.156Z","writer":"watchdog","op":"status","sha":"sha-old","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+
+== FORGEJO e newer run already finished
+   row pr=180 status=in_progress created=2026-12-17 18:58:48.896337 updated=2026-12-17 18:52:49.182477 err="" checkRun={"id":"sha:sha-old","headSha":"sha-old","repository":{"name":"athena","owner":"acme"}}
+   watchdog {"at":"2026-12-17T18:58:52.334Z","tickStart":true,"pid":81208}
+   watchdog {"at":"2026-12-17T18:58:52.338Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T18:58:52.367Z","sweepSelected":0}
+   watchdog {"at":"2026-12-17T18:58:52.367Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution a4f0ab6c-7c5f-46ad-b66b-2815cae88cb8 {"pullRequestNumber":180,"checkFinalized":"superseded"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   newer {"at":"2026-12-17T18:58:50.030Z","start":true,"pid":81167}
+   newer {"at":"2026-12-17T18:58:50.083Z","stage":"ValidateConfigStage"}
+   newer {"at":"2026-12-17T18:58:50.418Z","stage":"FetchChangedFilesStage"}
+   newer {"at":"2026-12-17T18:58:50.730Z","stage":"AgentReviewStage"}
+   newer {"at":"2026-12-17T18:58:51.080Z","done":"Automation executed successfully"}
+   row pr=180 status=error created=2026-12-17 18:58:48.896337 updated=2026-12-17 18:58:52.35588 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":"sha:sha-old","output":{"title":"Code Review Interrupted","summary":"Code review interrupted — the review process stopped unexpectedly (e.g. service restart) and did not complete. Push a new commit or start a new review to retry."},"headSha":"sha-old","conclusion":"FAILURE","repository":{"name":"athena","owner":"acme"}}
+   row pr=180 status=success created=2026-12-17 18:58:50.046457 updated=2026-12-17 18:58:51.067024 err="" checkRun={"id":"sha:sha-old","output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha-old","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T18:58:51.056Z","concludedBy":"pipeline"}
+   old commit: success "Code Review Complete"   new commit: success "Code Review Complete"
+   OK   finished newer result untouched
+   OK   old row ERROR
+   later tick {"at":"2026-12-17T18:58:53.530Z","tickStart":true,"pid":81224}
+   later tick {"at":"2026-12-17T18:58:53.535Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   later tick {"at":"2026-12-17T18:58:53.573Z","sweepSelected":0}
+   later tick {"at":"2026-12-17T18:58:53.573Z","tickEnd":true}
+   later tick log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   later tick log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   OK   later tick posts nothing
+   final old: success "Code Review Complete"  new: success "Code Review Complete"
+   platform {"at":"2026-12-17T18:57:53.968Z","arrived":"2026-12-17T18:57:53.968Z","writer":"old","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:57:55.283Z","arrived":"2026-12-17T18:57:55.282Z","writer":"newer","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:07.347Z","arrived":"2026-12-17T18:58:07.347Z","writer":"newer","op":"status","sha":"sha-old","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:58:10.455Z","arrived":"2026-12-17T18:58:10.455Z","writer":"old","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:11.718Z","arrived":"2026-12-17T18:58:11.718Z","writer":"newer","op":"status","sha":"sha-new","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:23.810Z","arrived":"2026-12-17T18:58:23.809Z","writer":"newer","op":"status","sha":"sha-new","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:58:25.713Z","arrived":"2026-12-17T18:58:25.713Z","writer":"watchdog","op":"status","sha":"sha-old","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:58:27.053Z","arrived":"2026-12-17T18:58:27.053Z","writer":"old","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:28.317Z","arrived":"2026-12-17T18:58:28.317Z","writer":"newer","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:40.427Z","arrived":"2026-12-17T18:58:40.427Z","writer":"newer","op":"status","sha":"sha-old","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:58:43.429Z","arrived":"2026-12-17T18:58:43.429Z","writer":"old","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:44.561Z","arrived":"2026-12-17T18:58:44.561Z","writer":"newer","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:46.156Z","arrived":"2026-12-17T18:58:46.156Z","writer":"watchdog","op":"status","sha":"sha-old","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:58:48.918Z","arrived":"2026-12-17T18:58:48.918Z","writer":"old","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:50.075Z","arrived":"2026-12-17T18:58:50.075Z","writer":"newer","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:51.053Z","arrived":"2026-12-17T18:58:51.053Z","writer":"newer","op":"status","sha":"sha-old","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+
+== FORGEJO f old run finished with a refused conclusion, newer run live
+   row pr=180 status=error created=2026-12-17 18:58:55.061818 updated=2026-12-17 18:52:59.558603 err="Code review failed: provider returned 500" checkRun={"id":"sha:sha-old","output":{"title":"Code Review Failed","summary":"- provider returned 500"},"headSha":"sha-old","conclusion":"FAILURE","repository":{"name":"athena","owner":"acme"}}
+   watchdog {"at":"2026-12-17T18:59:01.731Z","tickStart":true,"pid":81644}
+   watchdog {"at":"2026-12-17T18:59:01.736Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T18:59:01.747Z","sweepSelected":0}
+   watchdog {"at":"2026-12-17T18:59:01.747Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   newer {"at":"2026-12-17T18:59:00.473Z","start":true,"pid":81605}
+   newer {"at":"2026-12-17T18:59:00.580Z","stage":"ValidateConfigStage"}
+   newer {"at":"2026-12-17T18:59:04.614Z","stage":"FetchChangedFilesStage"}
+   newer {"at":"2026-12-17T18:59:08.682Z","stage":"AgentReviewStage"}
+   newer {"at":"2026-12-17T18:59:12.730Z","done":"Automation executed successfully"}
+   OK   overlap: newer run 2026-12-17T18:59:00.473Z .. 2026-12-17T18:59:12.730Z spans tick 2026-12-17T18:59:01.731Z .. 2026-12-17T18:59:01.747Z
+   row pr=180 status=error created=2026-12-17 18:58:55.061818 updated=2026-12-17 18:52:59.558603 err="Code review failed: provider returned 500" checkRun={"id":"sha:sha-old","output":{"title":"Code Review Failed","summary":"- provider returned 500"},"headSha":"sha-old","conclusion":"FAILURE","repository":{"name":"athena","owner":"acme"}}
+   row pr=180 status=success created=2026-12-17 18:59:00.530891 updated=2026-12-17 18:59:12.719507 err="" checkRun={"id":"sha:sha-old","output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha-old","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T18:59:12.712Z","concludedBy":"pipeline"}
+   old commit: success "Code Review Complete"   new commit: success "Code Review Complete"
+   OK   watchdog posted nothing while the newer run lived
+   OK   newer run's own result on its check
+   later tick {"at":"2026-12-17T18:59:13.897Z","tickStart":true,"pid":81900}
+   later tick {"at":"2026-12-17T18:59:13.902Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   later tick {"at":"2026-12-17T18:59:13.910Z","sweepSelected":0}
+   later tick {"at":"2026-12-17T18:59:13.911Z","tickEnd":true}
+   later tick log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   later tick log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   OK   later tick posts nothing
+   final old: success "Code Review Complete"  new: success "Code Review Complete"
+   platform {"at":"2026-12-17T18:57:53.968Z","arrived":"2026-12-17T18:57:53.968Z","writer":"old","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:57:55.283Z","arrived":"2026-12-17T18:57:55.282Z","writer":"newer","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:07.347Z","arrived":"2026-12-17T18:58:07.347Z","writer":"newer","op":"status","sha":"sha-old","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:58:10.455Z","arrived":"2026-12-17T18:58:10.455Z","writer":"old","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:11.718Z","arrived":"2026-12-17T18:58:11.718Z","writer":"newer","op":"status","sha":"sha-new","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:23.810Z","arrived":"2026-12-17T18:58:23.809Z","writer":"newer","op":"status","sha":"sha-new","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:58:25.713Z","arrived":"2026-12-17T18:58:25.713Z","writer":"watchdog","op":"status","sha":"sha-old","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:58:27.053Z","arrived":"2026-12-17T18:58:27.053Z","writer":"old","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:28.317Z","arrived":"2026-12-17T18:58:28.317Z","writer":"newer","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:40.427Z","arrived":"2026-12-17T18:58:40.427Z","writer":"newer","op":"status","sha":"sha-old","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:58:43.429Z","arrived":"2026-12-17T18:58:43.429Z","writer":"old","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:44.561Z","arrived":"2026-12-17T18:58:44.561Z","writer":"newer","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:46.156Z","arrived":"2026-12-17T18:58:46.156Z","writer":"watchdog","op":"status","sha":"sha-old","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:58:48.918Z","arrived":"2026-12-17T18:58:48.918Z","writer":"old","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:50.075Z","arrived":"2026-12-17T18:58:50.075Z","writer":"newer","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:58:51.053Z","arrived":"2026-12-17T18:58:51.053Z","writer":"newer","op":"status","sha":"sha-old","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:58:55.084Z","arrived":"2026-12-17T18:58:55.084Z","writer":"old","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:00.570Z","arrived":"2026-12-17T18:59:00.570Z","writer":"newer","op":"status","sha":"sha-old","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:12.710Z","arrived":"2026-12-17T18:59:12.709Z","writer":"newer","op":"status","sha":"sha-old","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+
+0 unexpected
