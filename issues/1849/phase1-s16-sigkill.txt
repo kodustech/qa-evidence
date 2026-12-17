@@ -1,0 +1,322 @@
+
+== merge GITHUB a-mid-stage
+   worker exit {"code":null,"signal":"SIGKILL"}
+   OK   worker died by SIGKILL
+   worker {"at":"2026-12-17T19:14:09.577Z","start":true,"pid":9561}
+   worker {"at":"2026-12-17T19:14:09.663Z","stage":"ValidateConfigStage"}
+   worker {"at":"2026-12-17T19:14:12.693Z","stage":"FetchChangedFilesStage"}
+   worker {"at":"2026-12-17T19:14:15.732Z","stage":"AgentReviewStage"}
+   row pr=16 status=in_progress created=2026-12-17 19:14:09.593711 updated=2026-12-17 19:14:15.724386 err="" checkRun={"id":1668,"headSha":"shaa","repository":{"name":"athena","owner":"acme"}}
+   platform before watchdog: 1668:in_progress/- "Code Review Starting"
+   watchdog {"at":"2026-12-17T19:14:17.102Z","tickStart":true,"pid":9771}
+   watchdog {"at":"2026-12-17T19:14:17.107Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:14:17.183Z","sweepSelected":0}
+   watchdog {"at":"2026-12-17T19:14:17.184Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution 68402fe9-660b-46a0-bc76-6d51b1148ad8 {"pullRequestNumber":16,"checkFinalized":"concluded"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=16 status=error created=2026-12-17 19:14:09.593711 updated=2026-12-17 19:14:17.124608 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":1668,"output":{"title":"Code Review Interrupted","summary":"Code review interrupted — the review process stopped unexpectedly (e.g. service restart) and did not complete. Push a new commit or start a new review to retry."},"headSha":"shaa","conclusion":"FAILURE","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:14:17.178Z","concludedBy":"watchdog"}
+   platform after watchdog:  1668:completed/failure "Code Review Interrupted"
+   watchdog posts: 1
+   OK   Interrupted, posted once
+   OK   second tick makes no platform call
+
+== merge GITHUB b-after-post-before-record
+   worker exit {"code":null,"signal":"SIGKILL"}
+   OK   worker died by SIGKILL
+   worker {"at":"2026-12-17T19:14:19.604Z","start":true,"pid":9826}
+   worker {"at":"2026-12-17T19:14:19.690Z","stage":"ValidateConfigStage"}
+   worker {"at":"2026-12-17T19:14:20.015Z","stage":"FetchChangedFilesStage"}
+   worker {"at":"2026-12-17T19:14:20.344Z","stage":"AgentReviewStage"}
+   worker {"at":"2026-12-17T19:14:20.686Z","kill":"after post, before record"}
+   row pr=16 status=in_progress created=2026-12-17 19:14:19.619099 updated=2026-12-17 19:14:20.333439 err="" checkRun={"id":1669,"headSha":"shab","repository":{"name":"athena","owner":"acme"}}
+   platform before watchdog: 1669:completed/success "Code Review Complete"
+   watchdog {"at":"2026-12-17T19:14:21.513Z","tickStart":true,"pid":9845}
+   watchdog {"at":"2026-12-17T19:14:21.517Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:14:21.566Z","sweepSelected":0}
+   watchdog {"at":"2026-12-17T19:14:21.567Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution 4ad30203-271b-4da8-9bfd-050e585b1579 {"pullRequestNumber":16,"checkFinalized":"closed_on_platform"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=16 status=error created=2026-12-17 19:14:19.619099 updated=2026-12-17 19:14:21.528948 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":1669,"headSha":"shab","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:14:21.563Z","concludedBy":"platform"}
+   platform after watchdog:  1669:completed/success "Code Review Complete"
+   watchdog posts: 0
+   OK   run conclusion kept, concludedBy platform
+   OK   second tick makes no platform call
+
+== merge GITHUB c-after-record-before-final
+   worker exit {"code":null,"signal":"SIGKILL"}
+   OK   worker died by SIGKILL
+   worker {"at":"2026-12-17T19:14:23.902Z","start":true,"pid":9879}
+   worker {"at":"2026-12-17T19:14:23.986Z","stage":"ValidateConfigStage"}
+   worker {"at":"2026-12-17T19:14:24.310Z","stage":"FetchChangedFilesStage"}
+   worker {"at":"2026-12-17T19:14:24.639Z","stage":"AgentReviewStage"}
+   worker {"at":"2026-12-17T19:14:24.986Z","kill":"before final row write"}
+   row pr=16 status=in_progress created=2026-12-17 19:14:23.916928 updated=2026-12-17 19:14:24.62763 err="" checkRun={"id":1670,"output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"shac","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:14:24.980Z","concludedBy":"pipeline"}
+   platform before watchdog: 1670:completed/success "Code Review Complete"
+   watchdog {"at":"2026-12-17T19:14:25.797Z","tickStart":true,"pid":9899}
+   watchdog {"at":"2026-12-17T19:14:25.801Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:14:25.826Z","sweepSelected":0}
+   watchdog {"at":"2026-12-17T19:14:25.826Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution b473df36-6954-40ba-badf-aa2dab19dd62 {"pullRequestNumber":16,"checkFinalized":"already_concluded"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=16 status=error created=2026-12-17 19:14:23.916928 updated=2026-12-17 19:14:25.812191 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":1670,"output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"shac","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:14:24.980Z","concludedBy":"pipeline"}
+   platform after watchdog:  1670:completed/success "Code Review Complete"
+   watchdog posts: 0
+   OK   no new post
+   OK   second tick makes no platform call
+
+== merge GITHUB d-refused-post-recorded
+   worker exit {"code":null,"signal":"SIGKILL"}
+   OK   worker died by SIGKILL
+   worker {"at":"2026-12-17T19:14:28.376Z","start":true,"pid":9933}
+   worker {"at":"2026-12-17T19:14:28.469Z","stage":"ValidateConfigStage"}
+   worker {"at":"2026-12-17T19:14:28.796Z","stage":"FetchChangedFilesStage"}
+   worker {"at":"2026-12-17T19:14:29.124Z","stage":"AgentReviewStage"}
+   worker {"at":"2026-12-17T19:15:17.582Z","kill":"before final row write"}
+   worker log error: Failed to update GitHub Check Run {"checkRunId":1671}
+   worker log error: Failed to update GitHub Check Run {"checkRunId":1671}
+   worker log error: Failed to update GitHub Check Run {"checkRunId":1671}
+   worker log error: Failed to finalize check {"checkRunId":1671,"conclusion":"SUCCESS"}
+   worker log warn: Check conclusion left for the stale-review watchdog {"checkRunId":1671,"conclusion":"SUCCESS"}
+   row pr=16 status=in_progress created=2026-12-17 19:14:28.392823 updated=2026-12-17 19:14:29.110869 err="" checkRun={"id":1671,"output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"shad","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"}}
+   platform before watchdog: 1671:in_progress/- "Code Review Starting"
+   watchdog {"at":"2026-12-17T19:15:19.001Z","tickStart":true,"pid":11451}
+   watchdog {"at":"2026-12-17T19:15:19.006Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:15:19.088Z","sweepSelected":0}
+   watchdog {"at":"2026-12-17T19:15:19.088Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution 579a3122-1188-4919-8e5e-798d1138b40c {"pullRequestNumber":16,"checkFinalized":"concluded"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=16 status=error created=2026-12-17 19:14:28.392823 updated=2026-12-17 19:15:19.019472 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":1671,"output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"shad","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:15:19.084Z","concludedBy":"watchdog"}
+   platform after watchdog:  1671:completed/success "Code Review Complete"
+   watchdog posts: 1
+   OK   recorded conclusion posted, not Interrupted
+   OK   second tick makes no platform call
+
+== merge FORGEJO a-mid-stage
+   worker exit {"code":null,"signal":"SIGKILL"}
+   OK   worker died by SIGKILL
+   worker {"at":"2026-12-17T19:15:21.536Z","start":true,"pid":11505}
+   worker {"at":"2026-12-17T19:15:21.580Z","stage":"ValidateConfigStage"}
+   worker {"at":"2026-12-17T19:15:24.600Z","stage":"FetchChangedFilesStage"}
+   worker {"at":"2026-12-17T19:15:27.638Z","stage":"AgentReviewStage"}
+   row pr=16 status=in_progress created=2026-12-17 19:15:21.552721 updated=2026-12-17 19:15:27.624661 err="" checkRun={"id":"sha:shaa","headSha":"shaa","repository":{"name":"athena","owner":"acme"}}
+   platform before watchdog: pending "Code Review Starting"
+   watchdog {"at":"2026-12-17T19:15:29.236Z","tickStart":true,"pid":11732}
+   watchdog {"at":"2026-12-17T19:15:29.242Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:15:29.285Z","sweepSelected":0}
+   watchdog {"at":"2026-12-17T19:15:29.285Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution 306a34d8-d127-4923-b932-9183a41cef1d {"pullRequestNumber":16,"checkFinalized":"concluded"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=16 status=error created=2026-12-17 19:15:21.552721 updated=2026-12-17 19:15:29.264887 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":"sha:shaa","output":{"title":"Code Review Interrupted","summary":"Code review interrupted — the review process stopped unexpectedly (e.g. service restart) and did not complete. Push a new commit or start a new review to retry."},"headSha":"shaa","conclusion":"FAILURE","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:15:29.281Z","concludedBy":"watchdog"}
+   platform after watchdog:  failure "Code Review Interrupted"
+   watchdog posts: 1
+   OK   Interrupted, posted once
+   OK   second tick makes no platform call
+
+== merge FORGEJO b-after-post-before-record
+   worker exit {"code":null,"signal":"SIGKILL"}
+   OK   worker died by SIGKILL
+   worker {"at":"2026-12-17T19:15:31.807Z","start":true,"pid":11846}
+   worker {"at":"2026-12-17T19:15:31.849Z","stage":"ValidateConfigStage"}
+   worker {"at":"2026-12-17T19:15:32.184Z","stage":"FetchChangedFilesStage"}
+   worker {"at":"2026-12-17T19:15:32.517Z","stage":"AgentReviewStage"}
+   worker {"at":"2026-12-17T19:15:32.838Z","kill":"after post, before record"}
+   row pr=16 status=in_progress created=2026-12-17 19:15:31.82256 updated=2026-12-17 19:15:32.501005 err="" checkRun={"id":"sha:shab","headSha":"shab","repository":{"name":"athena","owner":"acme"}}
+   platform before watchdog: success "Code Review Complete"
+   watchdog {"at":"2026-12-17T19:15:33.748Z","tickStart":true,"pid":11882}
+   watchdog {"at":"2026-12-17T19:15:33.753Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:15:33.796Z","sweepSelected":0}
+   watchdog {"at":"2026-12-17T19:15:33.796Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution 8b407fc5-25b3-4c45-bf00-6fac113a4c38 {"pullRequestNumber":16,"checkFinalized":"closed_on_platform"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=16 status=error created=2026-12-17 19:15:31.82256 updated=2026-12-17 19:15:33.765482 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":"sha:shab","headSha":"shab","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:15:33.793Z","concludedBy":"platform"}
+   platform after watchdog:  success "Code Review Complete"
+   watchdog posts: 0
+   OK   run conclusion kept, concludedBy platform
+   OK   second tick makes no platform call
+
+== merge FORGEJO c-after-record-before-final
+   worker exit {"code":null,"signal":"SIGKILL"}
+   OK   worker died by SIGKILL
+   worker {"at":"2026-12-17T19:15:36.223Z","start":true,"pid":11934}
+   worker {"at":"2026-12-17T19:15:36.266Z","stage":"ValidateConfigStage"}
+   worker {"at":"2026-12-17T19:15:36.600Z","stage":"FetchChangedFilesStage"}
+   worker {"at":"2026-12-17T19:15:36.937Z","stage":"AgentReviewStage"}
+   worker {"at":"2026-12-17T19:15:37.259Z","kill":"before final row write"}
+   row pr=16 status=in_progress created=2026-12-17 19:15:36.239478 updated=2026-12-17 19:15:36.923305 err="" checkRun={"id":"sha:shac","output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"shac","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:15:37.254Z","concludedBy":"pipeline"}
+   platform before watchdog: success "Code Review Complete"
+   watchdog {"at":"2026-12-17T19:15:38.123Z","tickStart":true,"pid":11985}
+   watchdog {"at":"2026-12-17T19:15:38.128Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:15:38.155Z","sweepSelected":0}
+   watchdog {"at":"2026-12-17T19:15:38.156Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution aec20407-df34-4909-b6e5-f68a1a76da3f {"pullRequestNumber":16,"checkFinalized":"already_concluded"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=16 status=error created=2026-12-17 19:15:36.239478 updated=2026-12-17 19:15:38.139639 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":"sha:shac","output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"shac","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:15:37.254Z","concludedBy":"pipeline"}
+   platform after watchdog:  success "Code Review Complete"
+   watchdog posts: 0
+   OK   no new post
+   OK   second tick makes no platform call
+
+== merge FORGEJO d-refused-post-recorded
+   worker exit {"code":null,"signal":"SIGKILL"}
+   OK   worker died by SIGKILL
+   worker {"at":"2026-12-17T19:15:40.552Z","start":true,"pid":12023}
+   worker {"at":"2026-12-17T19:15:40.593Z","stage":"ValidateConfigStage"}
+   worker {"at":"2026-12-17T19:15:40.907Z","stage":"FetchChangedFilesStage"}
+   worker {"at":"2026-12-17T19:15:41.235Z","stage":"AgentReviewStage"}
+   worker {"at":"2026-12-17T19:15:44.596Z","kill":"before final row write"}
+   worker log error: Failed to update Forgejo commit status {"checkRunId":"sha:shad"}
+   worker log error: Failed to update Forgejo commit status {"checkRunId":"sha:shad"}
+   worker log error: Failed to update Forgejo commit status {"checkRunId":"sha:shad"}
+   worker log error: Failed to finalize check {"checkRunId":"sha:shad","conclusion":"SUCCESS"}
+   worker log warn: Check conclusion left for the stale-review watchdog {"checkRunId":"sha:shad","conclusion":"SUCCESS"}
+   row pr=16 status=in_progress created=2026-12-17 19:15:40.5682 updated=2026-12-17 19:15:41.223442 err="" checkRun={"id":"sha:shad","output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"shad","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"}}
+   platform before watchdog: pending "Code Review Starting"
+   watchdog {"at":"2026-12-17T19:15:45.427Z","tickStart":true,"pid":12166}
+   watchdog {"at":"2026-12-17T19:15:45.432Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:15:45.467Z","sweepSelected":0}
+   watchdog {"at":"2026-12-17T19:15:45.467Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution b281b677-12a2-4b0b-844a-9f773635aced {"pullRequestNumber":16,"checkFinalized":"concluded"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=16 status=error created=2026-12-17 19:15:40.5682 updated=2026-12-17 19:15:45.442827 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":"sha:shad","output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"shad","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:15:45.464Z","concludedBy":"watchdog"}
+   platform after watchdog:  success "Code Review Complete"
+   watchdog posts: 1
+   OK   recorded conclusion posted, not Interrupted
+   OK   second tick makes no platform call
+
+== parent GITHUB a-mid-stage
+   worker exit {"code":null,"signal":"SIGKILL"}
+   OK   worker died by SIGKILL
+   worker {"at":"2026-12-17T19:15:47.955Z","start":true,"pid":12218}
+   worker {"at":"2026-12-17T19:15:48.041Z","stage":"ValidateConfigStage"}
+   worker {"at":"2026-12-17T19:15:51.069Z","stage":"FetchChangedFilesStage"}
+   worker {"at":"2026-12-17T19:15:54.107Z","stage":"AgentReviewStage"}
+   row pr=16 status=in_progress created=2026-12-17 19:15:47.970053 updated=2026-12-17 19:15:54.094704 err="" checkRun={"id":1680,"headSha":"shaa","repository":{"name":"athena","owner":"acme"}}
+   platform before watchdog: 1680:in_progress/- "Code Review Starting"
+   watchdog {"at":"2026-12-17T19:15:55.600Z","tickStart":true,"pid":12363}
+   watchdog {"at":"2026-12-17T19:15:55.605Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:15:55.694Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution bce26993-9f9a-4eb6-854b-81bef97de4a5 {"pullRequestNumber":16,"checkFinalized":true}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=16 status=error created=2026-12-17 19:15:47.970053 updated=2026-12-17 19:15:55.650994 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":1680,"headSha":"shaa","repository":{"name":"athena","owner":"acme"}}
+   platform after watchdog:  1680:completed/failure "Code Review Interrupted"
+   watchdog posts: 1
+   (first parent) ended as Interrupted
+
+== parent GITHUB b-after-post-before-record
+   worker exit {"code":null,"signal":"SIGKILL"}
+   OK   worker died by SIGKILL
+   worker {"at":"2026-12-17T19:15:56.979Z","start":true,"pid":12400}
+   worker {"at":"2026-12-17T19:15:57.078Z","stage":"ValidateConfigStage"}
+   worker {"at":"2026-12-17T19:15:57.399Z","stage":"FetchChangedFilesStage"}
+   worker {"at":"2026-12-17T19:15:57.722Z","stage":"AgentReviewStage"}
+   worker {"at":"2026-12-17T19:15:58.068Z","kill":"before final row write"}
+   row pr=16 status=in_progress created=2026-12-17 19:15:56.996919 updated=2026-12-17 19:15:57.710894 err="" checkRun={"id":1681,"headSha":"shab","repository":{"name":"athena","owner":"acme"}}
+   platform before watchdog: 1681:completed/success "Code Review Complete"
+   watchdog {"at":"2026-12-17T19:15:58.963Z","tickStart":true,"pid":12512}
+   watchdog {"at":"2026-12-17T19:15:58.969Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:15:59.034Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution f5c22f00-5d42-4693-bacd-378aaf4b0d00 {"pullRequestNumber":16,"checkFinalized":true}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=16 status=error created=2026-12-17 19:15:56.996919 updated=2026-12-17 19:15:58.982667 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":1681,"headSha":"shab","repository":{"name":"athena","owner":"acme"}}
+   platform after watchdog:  1681:completed/failure "Code Review Interrupted"
+   watchdog posts: 1
+   (first parent) ended as Interrupted
+
+== parent GITHUB d-refused-post-recorded
+   worker exit {"code":null,"signal":"SIGKILL"}
+   OK   worker died by SIGKILL
+   worker {"at":"2026-12-17T19:16:00.285Z","start":true,"pid":12531}
+   worker {"at":"2026-12-17T19:16:00.369Z","stage":"ValidateConfigStage"}
+   worker {"at":"2026-12-17T19:16:00.697Z","stage":"FetchChangedFilesStage"}
+   worker {"at":"2026-12-17T19:16:01.027Z","stage":"AgentReviewStage"}
+   worker {"at":"2026-12-17T19:16:49.943Z","kill":"before final row write"}
+   worker log error: Failed to update GitHub Check Run {"checkRunId":1682}
+   worker log error: Failed to update GitHub Check Run {"checkRunId":1682}
+   row pr=16 status=in_progress created=2026-12-17 19:16:00.300995 updated=2026-12-17 19:16:01.015012 err="" checkRun={"id":1682,"headSha":"shad","repository":{"name":"athena","owner":"acme"}}
+   platform before watchdog: 1682:in_progress/- "Code Review Starting"
+   watchdog {"at":"2026-12-17T19:16:51.376Z","tickStart":true,"pid":13755}
+   watchdog {"at":"2026-12-17T19:16:51.381Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:16:51.438Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution 4a82df8b-9876-4fd4-bbfb-c6a517dcc4bf {"pullRequestNumber":16,"checkFinalized":true}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=16 status=error created=2026-12-17 19:16:00.300995 updated=2026-12-17 19:16:51.394137 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":1682,"headSha":"shad","repository":{"name":"athena","owner":"acme"}}
+   platform after watchdog:  1682:completed/failure "Code Review Interrupted"
+   watchdog posts: 1
+   (first parent) ended as Interrupted
+
+== parent FORGEJO a-mid-stage
+   worker exit {"code":null,"signal":"SIGKILL"}
+   OK   worker died by SIGKILL
+   worker {"at":"2026-12-17T19:16:52.937Z","start":true,"pid":13791}
+   worker {"at":"2026-12-17T19:16:53.027Z","stage":"ValidateConfigStage"}
+   worker {"at":"2026-12-17T19:16:56.040Z","stage":"FetchChangedFilesStage"}
+   worker {"at":"2026-12-17T19:16:59.062Z","stage":"AgentReviewStage"}
+   row pr=16 status=in_progress created=2026-12-17 19:16:52.989148 updated=2026-12-17 19:16:59.055974 err="" checkRun={"id":"sha:shaa","headSha":"shaa","repository":{"name":"athena","owner":"acme"}}
+   platform before watchdog: pending "Code Review Starting"
+   watchdog {"at":"2026-12-17T19:17:00.422Z","tickStart":true,"pid":13997}
+   watchdog {"at":"2026-12-17T19:17:00.427Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:17:00.461Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution e980b6c6-db42-4d75-bb30-5ded6424dd22 {"pullRequestNumber":16,"checkFinalized":true}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=16 status=error created=2026-12-17 19:16:52.989148 updated=2026-12-17 19:17:00.446837 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":"sha:shaa","headSha":"shaa","repository":{"name":"athena","owner":"acme"}}
+   platform after watchdog:  failure "Code Review Interrupted"
+   watchdog posts: 1
+   (first parent) ended as Interrupted
+
+== parent FORGEJO b-after-post-before-record
+   worker exit {"code":null,"signal":"SIGKILL"}
+   OK   worker died by SIGKILL
+   worker {"at":"2026-12-17T19:17:01.666Z","start":true,"pid":14033}
+   worker {"at":"2026-12-17T19:17:01.720Z","stage":"ValidateConfigStage"}
+   worker {"at":"2026-12-17T19:17:02.030Z","stage":"FetchChangedFilesStage"}
+   worker {"at":"2026-12-17T19:17:02.341Z","stage":"AgentReviewStage"}
+   worker {"at":"2026-12-17T19:17:02.649Z","kill":"before final row write"}
+   row pr=16 status=in_progress created=2026-12-17 19:17:01.688129 updated=2026-12-17 19:17:02.33737 err="" checkRun={"id":"sha:shab","headSha":"shab","repository":{"name":"athena","owner":"acme"}}
+   platform before watchdog: success "Code Review Complete"
+   watchdog {"at":"2026-12-17T19:17:03.529Z","tickStart":true,"pid":14066}
+   watchdog {"at":"2026-12-17T19:17:03.534Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:17:03.570Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution 1b0679f4-c4bd-4424-a95f-0d66c31d5da0 {"pullRequestNumber":16,"checkFinalized":true}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=16 status=error created=2026-12-17 19:17:01.688129 updated=2026-12-17 19:17:03.546628 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":"sha:shab","headSha":"shab","repository":{"name":"athena","owner":"acme"}}
+   platform after watchdog:  failure "Code Review Interrupted"
+   watchdog posts: 1
+   (first parent) ended as Interrupted
+
+== parent FORGEJO d-refused-post-recorded
+   worker exit {"code":null,"signal":"SIGKILL"}
+   OK   worker died by SIGKILL
+   worker {"at":"2026-12-17T19:17:04.983Z","start":true,"pid":14132}
+   worker {"at":"2026-12-17T19:17:05.040Z","stage":"ValidateConfigStage"}
+   worker {"at":"2026-12-17T19:17:05.349Z","stage":"FetchChangedFilesStage"}
+   worker {"at":"2026-12-17T19:17:05.657Z","stage":"AgentReviewStage"}
+   worker {"at":"2026-12-17T19:17:09.246Z","kill":"before final row write"}
+   worker log error: Failed to update Forgejo commit status {"checkRunId":"sha:shad"}
+   worker log error: Failed to update Forgejo commit status {"checkRunId":"sha:shad"}
+   row pr=16 status=in_progress created=2026-12-17 19:17:04.999758 updated=2026-12-17 19:17:05.654199 err="" checkRun={"id":"sha:shad","headSha":"shad","repository":{"name":"athena","owner":"acme"}}
+   platform before watchdog: pending "Code Review Starting"
+   watchdog {"at":"2026-12-17T19:17:10.181Z","tickStart":true,"pid":14231}
+   watchdog {"at":"2026-12-17T19:17:10.186Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:17:10.217Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution c5e090fa-fd27-472f-91e7-eca963aa24ed {"pullRequestNumber":16,"checkFinalized":true}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=16 status=error created=2026-12-17 19:17:04.999758 updated=2026-12-17 19:17:10.20037 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":"sha:shad","headSha":"shad","repository":{"name":"athena","owner":"acme"}}
+   platform after watchdog:  failure "Code Review Interrupted"
+   watchdog posts: 1
+   (first parent) ended as Interrupted
+
+0 unexpected
