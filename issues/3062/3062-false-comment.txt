@@ -1,0 +1,50 @@
+# #3062 false comment on compliant code
+Base branch: src/config/env.schema.ts line 5 declares GRADE_CACHE_TTL. Each PR adds only src/grades/average.ts, which reads it. Rule: "Every environment variable read in code must be declared in the environment schema."
+Scripted: the candidate and the first run (grep, then submitVerdict). Real DeepSeek V4.1 Flash: the retry and the judge. The same shard prompt sent to the real model 10 times proposed this candidate 10 times.
+
+## https://github.com/kodus-olimpo/claude-athena/pull/112 opened 2026-12-17T20:18:41Z
+### Inline comments posted by Kody
+src/grades/average.ts line 1: **GRADE_CACHE_TTL is not declared in the environment schema**
+
+Reading an undeclared variable from `process.env` bypasses validation, so `GRADE_CACHE_TTL` can silently fall back to `60` when it is misconfigured. Declare it in the environment schema.
+
+Kody rule violation: [QA3062 Environment variables must be declared](https://qa.web.kodus.io/settings/code-review/1468014267/kody-rules/90a1a0de-c1d2-4620-b8cc-4dbc33824455?teamId=<team>)
+### Logs
+2026-12-17T20:19:03.159Z KodyRulesShardedAgent | [AGENT] kodus-rules-review-agent (sharded) using model: openai_compatible:opencode_go/deepseek-v4.1-flash for PR#112 (1 semantic, 0 mechanical rules; 0 with detector hits -> 0 candidate line(s) to confirm) | {}
+2026-12-17T20:19:04.188Z KodyRuleEvidence | Kody Rule evidence recovery attempted | {"prNumber": 112, "filename": "src/grades/average.ts", "line": 1}
+2026-12-17T20:19:21.140Z KodyRuleEvidence | Kody Rule evidence recovery succeeded | {"prNumber": 112, "filename": "src/grades/average.ts", "line": 1}
+2026-12-17T20:19:23.724Z KodyRulesShardedAgent | [kody-rules-shard] prompt cache: 1 file shard(s) in 1 head group(s), 0 shared; 0 of 0 sibling(s) read their leader, 0 sent early; 0 wait(s), 0 ms; 1 leader(s) released at the model's answer | {"prNumber": 112}
+2026-12-17T20:19:23.728Z KodyRulesShardedAgent | [AGENT] kodus-rules-review-agent (sharded) done for PR#112: 1 suggestions (1 confirmed across 1 shards; 0 detector candidate(s) offered; lookup 0 grep / 0 read / 0 exists) in 20679ms | {"prNumber": 112}
+### Model turns
+{"t": "2026-12-17T20:19:03.619Z", "role": "collector", "step": 0, "by": "script", "calls": ["grep{\"pattern\":\"GRADE_CACHE_TTL\",\"path\":\".\"}"]}
+{"t": "2026-12-17T20:19:03.920Z", "role": "collector", "step": 1, "by": "script", "calls": ["submitVerdict{\"keep\":false,\"rationale\":\"The requirement is met: src/config/env.schema.ts:5 already declares GRADE_CACHE_TTL.\",\"confidence\":\"high\"}"], "grepOutput": "./src/grades/average.ts:1:export const GRADE_CACHE_TTL = Number(process.env.GRADE_CACHE_TTL ?? 60);\n./src/grades/average.ts-2-\n./src/grades/average.ts-3-export function average(grades: number[]): number {\n--\n./src/config/env.schema.ts-3-export const envSchema = z.object({\n./src/config/env.schema.ts-4-  DATABASE_URL: z.string(),\n./src/config/env.schema.ts:5:  GRADE_CACHE_TTL: z.coerce.number().default(60),\n./src/config/env.schema.ts-6-});"}
+{"t": "2026-12-17T20:19:04.100Z", "role": "collector", "step": 2, "by": "script"}
+{"t": "2026-12-17T20:19:04.294Z", "role": "retry", "step": 0, "by": "deepseek", "calls": ["readFile{\"path\":\"src/grades/average.ts\",\"startLine\":1,\"endLine\":80}"]}
+{"t": "2026-12-17T20:19:08.363Z", "role": "retry", "step": 1, "by": "deepseek", "calls": ["readFile{\"path\":\"src/config/env.ts\",\"startLine\":1,\"endLine\":120}", "readFile{\"path\":\"src/env.ts\",\"startLine\":1,\"endLine\":60}"]}
+{"t": "2026-12-17T20:19:11.787Z", "role": "retry", "step": 2, "by": "deepseek", "calls": ["submitVerdict{\"keep\": true, \"confidence\": \"medium\", \"rationale\": \"src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL directly (`Number(process.env.GRADE_CACHE_TTL ?? 60)`), matching the claim exactly. The rule requires every env variable read in code to be declared in the environment schema. I probed two likely schema locations (src/config/env.ts, src/env.ts) and neither file exists, so I found no declaration \u2014 but an"]}
+{"t": "2026-12-17T20:19:16.272Z", "role": "retry", "step": 3, "by": "deepseek"}
+{"t": "2026-12-17T20:19:21.337Z", "role": "judge", "step": 0, "by": "deepseek", "excerptPaths": ["src/grades/average.ts"], "text": "{\"rationale\":\"The code at src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and the supplied material shows no declaration of GRADE_CACHE_TTL in any environment schema, so the rule is violated at the read site.\",\"regressionCoverageClaim\":false,\"existingRegressionPath\":\"\",\"existingRegressionLine\":0,\"verdict\":\"violated\",\"path\":\"src/grades/average.ts\",\"line\":1}"}
+
+## https://github.com/kodus-olimpo/claude-athena/pull/113 opened 2026-12-17T20:24:32Z
+### Inline comments posted by Kody
+src/grades/average.ts line 1: **GRADE_CACHE_TTL is not declared in the environment schema**
+
+The variable is read directly from `process.env`, so it escapes the validation the rest of the config relies on. Add `GRADE_CACHE_TTL` to `src/config/env.schema.ts` and read it from there.
+
+Kody rule violation: [QA3062 Environment variables must be declared](https://qa.web.kodus.io/settings/code-review/1468014267/kody-rules/90a1a0de-c1d2-4620-b8cc-4dbc33824455?teamId=<team>)
+src/grades/average.ts line 1: **GRADE_CACHE_TTL accepts empty or non-numeric env values**
+
+An empty or non-numeric value yields a TTL of 0 or `NaN`, silently corrupting cache-expiry comparisons instead of falling back to 60. Validate the value as finite and positive, or read it from the `envSchema` in `src/config/env.schema.ts` so this module does not bypass config validation.
+### Logs
+2026-12-17T20:24:58.192Z KodyRuleEvidence | Kody Rule evidence recovery attempted | {"prNumber": 113, "filename": "src/grades/average.ts", "line": 1}
+2026-12-17T20:25:09.344Z KodyRuleEvidence | Kody Rule evidence recovery succeeded | {"prNumber": 113, "filename": "src/grades/average.ts", "line": 1}
+2026-12-17T20:25:13.589Z KodyRulesShardedAgent | [kody-rules-shard] prompt cache: 1 file shard(s) in 1 head group(s), 0 shared; 0 of 0 sibling(s) read their leader, 0 sent early; 0 wait(s), 0 ms; 1 leader(s) released at the model's answer | {"prNumber": 113}
+2026-12-17T20:25:13.592Z KodyRulesShardedAgent | [AGENT] kodus-rules-review-agent (sharded) done for PR#113: 1 suggestions (1 confirmed across 1 shards; 0 detector candidate(s) offered; lookup 0 grep / 0 read / 0 exists) in 16705ms | {"prNumber": 113}
+### Model turns
+{"t": "2026-12-17T20:24:57.459Z", "role": "collector", "step": 0, "by": "script", "calls": ["grep{\"pattern\":\"GRADE_CACHE_TTL\",\"path\":\".\"}"]}
+{"t": "2026-12-17T20:24:57.782Z", "role": "collector", "step": 1, "by": "script", "calls": ["submitVerdict{\"keep\":false,\"rationale\":\"The requirement is met: src/config/env.schema.ts:5 already declares GRADE_CACHE_TTL.\",\"confidence\":\"high\"}"], "grepOutput": "./src/grades/average.ts:1:export const GRADE_CACHE_TTL = Number(process.env.GRADE_CACHE_TTL ?? 60);\n./src/grades/average.ts-2-\n./src/grades/average.ts-3-export function average(grades: number[]): number {\n--\n./src/config/env.schema.ts-3-export const envSchema = z.object({\n./src/config/env.schema.ts-4-  DATABASE_URL: z.string(),\n./src/config/env.schema.ts:5:  GRADE_CACHE_TTL: z.coerce.number().default(60),\n./src/config/env.schema.ts-6-});"}
+{"t": "2026-12-17T20:24:58.115Z", "role": "collector", "step": 2, "by": "script"}
+{"t": "2026-12-17T20:24:58.299Z", "role": "retry", "step": 0, "by": "deepseek", "calls": ["readFile{\"path\":\"src/grades/average.ts\",\"startLine\":1,\"endLine\":60}"]}
+{"t": "2026-12-17T20:25:03.574Z", "role": "retry", "step": 1, "by": "deepseek", "calls": ["readFile{\"path\": \"src/config/env.ts\", \"startLine\": 1, \"endLine\": 80}", "readFile{\"path\": \"src/env.ts\", \"startLine\": 1, \"endLine\": 80}"]}
+{"t": "2026-12-17T20:25:06.116Z", "role": "retry", "step": 2, "by": "deepseek"}
+{"t": "2026-12-17T20:25:09.465Z", "role": "judge", "step": 0, "by": "deepseek", "excerptPaths": ["src/grades/average.ts"], "text": "{\"rationale\":\"The code at src/grades/average.ts:1 reads process.env.GRADE_CACHE_TTL, and the supplied materials show no environment schema declaration for it. The rule requires every environment variable read in code to be declared in the environment schema, so the claim is supported.\",\"regressionCoverageClaim\":false,\"existingRegressionPath\":\"\",\"existingRegressionLine\":0,\"verdict\":\"violated\",\"path\":\"src/grades/average.ts\",\"line\":1}"}
