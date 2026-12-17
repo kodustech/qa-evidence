@@ -1,0 +1,220 @@
+[
+ {
+  "at": "2026-12-17T19:26:40Z",
+  "step": "PR",
+  "result": [
+   3,
+   "https://github.com/kodus-olimpo/claude-2106-single/pull/3"
+  ]
+ },
+ {
+  "at": "2026-12-17T19:26:44Z",
+  "step": "saved policies in use",
+  "result": {
+   "approvalPolicies": [
+    {
+     "id": "874c8dc4-2bb0-4407-9ee3-f090d74e7198",
+     "name": "Docs label",
+     "labels": [
+      "qa3098-ok"
+     ],
+     "enabled": true
+    },
+    {
+     "id": "fa93f54e-ef28-42d2-817d-47e496544313",
+     "name": "Approvers team",
+     "enabled": true,
+     "authorTeams": [
+      "qa3098-approvers"
+     ]
+    },
+    {
+     "id": "d92e6e4c-2be6-4497-b900-d3e1a4336aa2",
+     "name": "Paused team",
+     "enabled": false,
+     "authorTeams": [
+      "qa3098-approvers"
+     ]
+    }
+   ],
+   "pullRequestApprovalActive": true
+  }
+ },
+ {
+  "at": "2026-12-17T19:26:47Z",
+  "step": "preview of the saved L+T+D, no label",
+  "result": [
+   201,
+   {
+    "snapshot": {
+     "headSha": "e303c6c070db0e0f20279180cec77c5cbb923382",
+     "baseSha": "4b43bcca8c429c01aa480b3637add5fa5bd11c7b"
+    },
+    "assumptions": {
+     "cleanReview": true,
+     "automaticApproval": false,
+     "draftPolicies": false
+    },
+    "decision": {
+     "kind": "out-of-scope",
+     "reason": "No approval policy matched.\n- `Docs label`: Required labels did not match.\n- `Approvers team`: Team membership could not be verified.",
+     "policies": [
+      {
+       "policyId": "874c8dc4-2bb0-4407-9ee3-f090d74e7198",
+       "policyName": "Docs label",
+       "status": "not-matched",
+       "reason": "labels-mismatch"
+      },
+      {
+       "policyId": "fa93f54e-ef28-42d2-817d-47e496544313",
+       "policyName": "Approvers team",
+       "status": "unavailable",
+       "reason": "author-unavailable"
+      },
+      {
+       "policyId": "d92e6e4c-2be6-4497-b900-d3e1a4336aa2",
+       "policyName": "Paused team",
+       "status": "disabled",
+       "reason": "disabled"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "at": "2026-12-17T19:26:49Z",
+  "step": "label added",
+  "result": 200
+ },
+ {
+  "at": "2026-12-17T19:26:51Z",
+  "step": "preview of the saved L+T+D, with label",
+  "result": [
+   201,
+   {
+    "snapshot": {
+     "headSha": "e303c6c070db0e0f20279180cec77c5cbb923382",
+     "baseSha": "4b43bcca8c429c01aa480b3637add5fa5bd11c7b"
+    },
+    "assumptions": {
+     "cleanReview": true,
+     "automaticApproval": false,
+     "draftPolicies": false
+    },
+    "decision": {
+     "kind": "approve",
+     "reason": "Approved by policy `Docs label`.",
+     "matchedPolicy": {
+      "id": "874c8dc4-2bb0-4407-9ee3-f090d74e7198",
+      "name": "Docs label"
+     },
+     "policies": [
+      {
+       "policyId": "874c8dc4-2bb0-4407-9ee3-f090d74e7198",
+       "policyName": "Docs label",
+       "status": "matched",
+       "reason": "matched"
+      },
+      {
+       "policyId": "fa93f54e-ef28-42d2-817d-47e496544313",
+       "policyName": "Approvers team",
+       "status": "unavailable",
+       "reason": "author-unavailable"
+      },
+      {
+       "policyId": "d92e6e4c-2be6-4497-b900-d3e1a4336aa2",
+       "policyName": "Paused team",
+       "status": "disabled",
+       "reason": "disabled"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "at": "2026-12-17T19:26:53Z",
+  "step": "save only T on",
+  "result": [
+   201,
+   "ok"
+  ]
+ },
+ {
+  "at": "2026-12-17T19:26:54Z",
+  "step": "preview saved T (team does not exist: the token cannot create one)",
+  "result": [
+   201,
+   {
+    "snapshot": {
+     "headSha": "e303c6c070db0e0f20279180cec77c5cbb923382",
+     "baseSha": "4b43bcca8c429c01aa480b3637add5fa5bd11c7b"
+    },
+    "assumptions": {
+     "cleanReview": true,
+     "automaticApproval": false,
+     "draftPolicies": false
+    },
+    "decision": {
+     "kind": "out-of-scope",
+     "reason": "No approval policy matched.\n- `Approvers team`: Team membership could not be verified.",
+     "policies": [
+      {
+       "policyId": "fa93f54e-ef28-42d2-817d-47e496544313",
+       "policyName": "Approvers team",
+       "status": "unavailable",
+       "reason": "author-unavailable"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "at": "2026-12-17T19:26:55Z",
+  "step": "save only D",
+  "result": [
+   201,
+   "ok"
+  ]
+ },
+ {
+  "at": "2026-12-17T19:26:56Z",
+  "step": "preview saved D",
+  "result": [
+   201,
+   {
+    "snapshot": {
+     "headSha": "e303c6c070db0e0f20279180cec77c5cbb923382",
+     "baseSha": "4b43bcca8c429c01aa480b3637add5fa5bd11c7b"
+    },
+    "assumptions": {
+     "cleanReview": true,
+     "automaticApproval": false,
+     "draftPolicies": false
+    },
+    "decision": {
+     "kind": "hold",
+     "reason": "No approval policies are enabled.",
+     "policies": [
+      {
+       "policyId": "d92e6e4c-2be6-4497-b900-d3e1a4336aa2",
+       "policyName": "Paused team",
+       "status": "disabled",
+       "reason": "disabled"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "at": "2026-12-17T19:26:57Z",
+  "step": "save L+T+D back",
+  "result": [
+   201,
+   "ok"
+  ]
+ }
+]
