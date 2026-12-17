@@ -1,0 +1,47 @@
+# 3062 harness, mutants of the fix: each must make its scenario fail
+
+== mutant a
+-            if (!readEvidence.length && lined) {
++            if (!readEvidence.length && lined && readEvidence.length) {
+FAIL H1 grep-only violation reaches the judge and is verified | got: no_excerpts
+FAIL H1 1 collector run, 1 retry run, 1 judge call | got: {"collector":1,"retry":0,"judge":0}
+FAIL H1 judge body holds the numbered excerpt | got: no judge call
+FAIL H1 logs attempted then succeeded | got: []
+
+== mutant b
+-                .filter(({ name }) => name !== 'grep' && name !== 'listDir'),
++                .filter(({ name }) => name !== 'listDir'),
+FAIL H3 retry offered only readFile and submitVerdict (none on its last step) | got: ["grep+readFile+submitVerdict","(none)"]
+FAIL H3 sandbox saw no grep during the retry | got: [{"op":"exec","args":["rg -n -C 2 -e 'SECRET' -- '.'"]},{"op":"grep","args":["SECRET",".",null]},{"op":"read","args":[".gitmodules",0,0]},{"op":"read","args":["../../etc/passwd",0,0]},{"op":"listDir","args":["../../etc",1]}]
+PASS H3 .env never read in the sandbox | got: no .env read
+PASS H3 nothing became an excerpt: no judge call, no_excerpts | got: no_excerpts
+PASS H3 secret and traversal answers equal to the first collector
+
+== mutant c
+-                        ownClock.timeoutSignal(collectionRemainingMs()),
++                        ownClock.timeoutSignal(90_000),
+FAIL H5a retry aborted at 90 s total, not 80+90 | got: {"abortMs":170116,"total":170115,"reason":"no_excerpts"}
+FAIL H5b 20 s named wait in the first run not counted: aborted at ~110-111 s | got: {"abortMs":190960,"reason":"no_excerpts"}
+FAIL H5c 20 s named wait in the retry not counted: aborted at ~110-111 s | got: {"reason":"no_excerpts"}
+FAIL H5e shard has 5 s: retry aborted at 5 s | got: {"abortMs":90081,"reason":"no_excerpts"}
+PASS H5d first run ended at 90 s: skipped/collection_deadline, no retry request | got: [["skipped"],"collection_deadline",{"collector":1,"retry":0,"judge":0}]
+
+== mutant d
+-                    services: { readEvidence: recovered },
++                    services: { readEvidence },
+PASS H7c 429 naming 20 s then OK: waits, recovers, verified | got: ["verified",20500]
+PASS H7a no_excerpts, no judge, log failed with a category | got: ["no_excerpts",["attempted","failed"],"UNKNOWN","requests=4","14130ms"]
+PASS H7b no_excerpts, no judge, log failed with a category | got: ["no_excerpts",["attempted","failed"],"UNKNOWN","requests=4","14120ms"]
+PASS H7d no_excerpts, no judge, log failed with a category | got: ["no_excerpts",["attempted","failed"],"UNKNOWN","requests=1","115ms"]
+FAIL H7e no_excerpts, no judge, log failed with a category | got: ["verified",["attempted","failed"],"UNKNOWN","requests=5","14146ms"]
+PASS H7f no_excerpts, no judge, log failed with a category | got: ["no_excerpts",["attempted","failed"],"UNKNOWN","requests=1","117ms"]
+FAIL H7e the good read happened and did not reach the judge
+PASS H7 the other candidate finished normally | got: verified
+PASS H7 provider text absent from every recovery log | got: 12 recovery logs searched
+
+== mutant e
+-                        stop,
+PASS H8a no model request after the abort, no judge, nothing published, settles within 2 s | got: {"after":0,"judge":0,"settleAfterAbortMs":2}
+PASS H8a log skipped, reason cancelled | got: ["skipped"]
+FAIL H8b no model request after the abort, no judge, nothing published, settles within 2 s | got: {"after":0,"judge":0,"settleAfterAbortMs":88989}
+FAIL H8c no model request after the abort, no judge, nothing published, settles within 2 s | got: {"after":2,"judge":0,"settleAfterAbortMs":519}
