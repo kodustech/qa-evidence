@@ -1,0 +1,60 @@
+Excerpt of the browser runs, no firewall bypass header. Times are UTC.
+2026-12-17T20:03:43.745Z no bypass header is set by this script
+first load Page 1 of 5 · 463 rows Prev Next
+    POST /api/proxy/api/user-log/code-review-settings/search 200 application/json body {"page":1,"limit":100}
+R1 search docs/* -> rows 5 ["User <email> changed code review c","User <email> changed code review c","User <email> changed code review c","User <email> changed code review c","User <email> changed code review c"] no pager error card 0
+    POST /api/proxy/api/user-log/code-review-settings/search 200 application/json body {"page":1,"limit":100,"search":"docs/*"}
+   requests 5 with the search text in the URL 0
+R1 search dist/** -> rows 5 ["User <email> changed code review c","User <email> changed code review c","User <email> changed code review c","User <email> changed code review c","User <email> changed code review c"] no pager error card 0
+    POST /api/proxy/api/user-log/code-review-settings/search 200 application/json body {"page":1,"limit":100,"search":"dist/**"}
+   requests 1 with the search text in the URL 0
+R1 search feature/* -> rows 5 ["User <email> changed code review c","User <email> changed code review c","User <email> changed code review c","User <email> changed code review c","User <email> changed code review c"] no pager error card 0
+    POST /api/proxy/api/user-log/code-review-settings/search 200 application/json body {"page":1,"limit":100,"search":"feature/*"}
+   requests 1 with the search text in the URL 0
+R1 search ../src -> rows 4 ["User <email> created \"Do not impor","User <email> created \"Do not impor","User <email> created \"Do not impor","User <email> created \"Do not impor"] no pager error card 0
+    POST /api/proxy/api/user-log/code-review-settings/search 200 application/json body {"page":1,"limit":100,"search":"../src"}
+   requests 1 with the search text in the URL 0
+R1 search src/** -> rows 1 ["[No results found.]"] no pager error card 0
+    POST /api/proxy/api/user-log/code-review-settings/search 200 application/json body {"page":1,"limit":100,"search":"src/**"}
+   requests 1 with the search text in the URL 0
+R1 search Avoid SELECT * in queries -> rows 1 ["[No results found.]"] no pager error card 0
+    POST /api/proxy/api/user-log/code-review-settings/search 200 application/json body {"page":1,"limit":100,"search":"Avoid SELECT * in queries"}
+   requests 1 with the search text in the URL 0
+R2 search sleep() notice ["A firewall blocked this request before it reached Kodus, usually because part of the text looks like a SQL injection. Rephrase that part, or contact support if it keeps happening."] Try again buttons 0 generic error 0 rows 0
+    POST /api/proxy/api/user-log/code-review-settings/search 403 text/html body {"page":1,"limit":100,"search":"sleep()"}
+    POST /api/proxy/api/user-log/code-review-settings/search 403 text/html body {"page":1,"limit":100,"search":"sleep()"}
+    POST /api/proxy/api/user-log/code-review-settings/search 403 text/html body {"page":1,"limit":100,"search":"sleep()"}
+R2 search union select notice ["A firewall blocked this request before it reached Kodus, usually because part of the text looks like a SQL injection. Rephrase that part, or contact support if it keeps happening."] Try again buttons 0 generic error 0 rows 0
+    POST /api/proxy/api/user-log/code-review-settings/search 403 text/html body {"page":1,"limit":100,"search":"union select"}
+    POST /api/proxy/api/user-log/code-review-settings/search 403 text/html body {"page":1,"limit":100,"search":"union select"}
+    POST /api/proxy/api/user-log/code-review-settings/search 403 text/html body {"page":1,"limit":100,"search":"union select"}
+R2 docs/* right after a blocked search: rows 5 notice 0
+    POST /api/proxy/api/user-log/code-review-settings/search 200 application/json body {"page":1,"limit":100,"search":"docs/*"}
+   cleared 100 Page 1 of 5 · 463 rows Prev Next
+owner Page 1 of 5 · 463 rows Prev Next
+R5 page 2 rows 100 Page 2 of 5 · 463 rows Prev Next [["POST",200,"{\"page\":2,\"limit\":100}"]]
+R5 page 3 rows 100 Page 3 of 5 · 463 rows Prev Next [["POST",200,"{\"page\":3,\"limit\":100}"]]
+R5 page 4 rows 100 Page 4 of 5 · 463 rows Prev Next [["POST",200,"{\"page\":4,\"limit\":100}"]]
+R5 page 5 rows 63 Page 5 of 5 · 463 rows Prev Next [["POST",200,"{\"page\":5,\"limit\":100}"]]
+R5 rows over all pages 463
+R5 Prev Page 4 of 5 · 463 rows Prev Next [["POST",200,"{\"page\":4,\"limit\":100}"]]
+R5 range from a later page 20/Sep/2026
+-
+25/Sep/2026 39 no pager [["POST",200,"{\"page\":1,\"limit\":100,\"startDate\":\"2026-09-20T03:00:00.000Z\",\"endDate\":\"2026-09-21T02:59:59.999Z\"}"],["POST",200,"{\"page\":1,\"limit\":100,\"startDate\":\"2026-09-20T03:00:00.000Z\",\"endDate\":\"2026-09-26T02:59:59.999Z\"}"]]
+R5 range + feature/* 4 no pager [["POST",200,"{\"page\":1,\"limit\":100,\"search\":\"feature/*\",\"startDate\":\"2026-09-20T03:00:00.000Z\",\"endDate\":\"2026-09-26T02:59:59.999Z\"}"]]
+R3 ghonly 100 Page 1 of 3 · 263 rows Prev Next
+  rows over all pages 263
+  search docs/* 3 no pager [["POST",200,"{\"page\":1,\"limit\":100,\"search\":\"docs/*\"}"]]
+  search ../src 2 no pager [["POST",200,"{\"page\":1,\"limit\":100,\"search\":\"../src\"}"]]
+  search OnlyInRepoB [No results found.] no pager [["POST",200,"{\"page\":1,\"limit\":100,\"search\":\"OnlyInRepoB\"}"]]
+  search Security 85 no pager [["POST",200,"{\"page\":1,\"limit\":100,\"search\":\"Security\"}"]]
+R4 member with no Git connection
+  search docs/* [No results found.] no pager [["POST",200,"{\"page\":1,\"limit\":100,\"search\":\"docs/*\"}"]]
+  search ../src [No results found.] no pager [["POST",200,"{\"page\":1,\"limit\":100,\"search\":\"../src\"}"]]
+  search OnlyInRepoB [No results found.] no pager [["POST",200,"{\"page\":1,\"limit\":100,\"search\":\"OnlyInRepoB\"}"]]
+  search Security [No results found.] no pager [["POST",200,"{\"page\":1,\"limit\":100,\"search\":\"Security\"}"]]
+R5 preset Today from Page 2 of 5 | Today | rows 20 no pager [["POST",200,"{\"page\":1,\"limit\":100,\"startDate\":\"2026-12-17T03:00:00.000Z\",\"endDate\":\"2026-12-18T02:59:59.999Z\"}"]]
+R5 preset Last week from Page 2 of 5 | Last week | rows 30 no pager [["POST",200,"{\"page\":1,\"limit\":100,\"startDate\":\"2026-12-10T03:00:00.000Z\",\"endDate\":\"2026-12-18T02:59:59.999Z\"}"]]
+R5 preset Last 2 weeks from Page 2 of 5 | Last 2 weeks | rows 63 no pager [["POST",200,"{\"page\":1,\"limit\":100,\"startDate\":\"2026-12-03T03:00:00.000Z\",\"endDate\":\"2026-12-18T02:59:59.999Z\"}"]]
+R5 preset Last month from Page 2 of 5 | Last month | rows 100 Page 1 of 2 · 141 rows Prev Next [["POST",200,"{\"page\":1,\"limit\":100,\"startDate\":\"2026-11-17T03:00:00.000Z\",\"endDate\":\"2026-12-18T02:59:59.999Z\"}"]]
+R5 preset Last 3 months from Page 2 of 5 | Last 3 months | rows 100 Page 1 of 5 · 456 rows Prev Next [["POST",200,"{\"page\":1,\"limit\":100,\"startDate\":\"2026-09-17T03:00:00.000Z\",\"endDate\":\"2026-12-18T02:59:59.999Z\"}"]]
