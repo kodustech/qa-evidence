@@ -1,0 +1,88 @@
+non-M4 rows 1099 changed 0
+M4 rows 368 changed 263
+42 ('amazon_bedrock', 'LOOP', ()) 
+      ('amazon_bedrock | MiniMax-M4 | unset | t-unset', {}, {})
+42 ('amazon_bedrock', 'STRUCT', ()) 
+      ('amazon_bedrock | MiniMax-M4 | unset | t-unset', {'toolConfig': {'tools': ['json'], 'toolChoice': {'any': {}}}}, {'toolConfig': {'tools': ['json'], 'toolChoice': {'any': {}}}})
+15 ('anthropic_compatible', 'LOOP', ()) 
+      ('anthropic_compatible | MiniMax-M4 | unset | t-unset', {'max_tokens': 4096}, {'max_tokens': 4096})
+9 ('anthropic_compatible', 'LOOP', ('output_config', 'temperature', 'thinking')) 
+      ('anthropic_compatible | MiniMax-M4 | low | t0.2', {'temperature': 0.2, 'max_tokens': 4096}, {'thinking': {'type': 'adaptive'}, 'output_config': {'effort': 'low'}, 'max_tokens': 4096})
+9 ('anthropic_compatible', 'LOOP', ('output_config', 'thinking')) 
+      ('anthropic_compatible | MiniMax-M4 | low | t-unset', {'max_tokens': 4096}, {'thinking': {'type': 'adaptive'}, 'output_config': {'effort': 'low'}, 'max_tokens': 4096})
+3 ('anthropic_compatible', 'LOOP', ('temperature',)) 
+      ('anthropic_compatible | MiniMax-M4 | unset | t0.2', {'temperature': 0.2, 'max_tokens': 4096}, {'max_tokens': 4096})
+3 ('anthropic_compatible', 'LOOP', ('temperature', 'thinking')) 
+      ('anthropic_compatible | MiniMax-M4 | none | t0.2', {'thinking': {'type': 'disabled'}, 'temperature': 0.2, 'max_tokens': 4096}, {'max_tokens': 4096})
+3 ('anthropic_compatible', 'LOOP', ('thinking',)) 
+      ('anthropic_compatible | MiniMax-M4 | none | t-unset', {'thinking': {'type': 'disabled'}, 'max_tokens': 4096}, {'max_tokens': 4096})
+3 ('anthropic_compatible', 'STRUCT', ('max_tokens', 'temperature', 'thinking', 'tool_choice', 'tools')) 
+      ('anthropic_compatible | MiniMax-M4 | custom-enabled-budget | t0.2', {'thinking': {'type': 'disabled'}, 'temperature': 0.2, 'tool_choice': {'type': 'any', 'disable_parallel_tool_use': True}, 'max_tokens': 4096, 'tools': ['json']}, {'thinking': {'type': 'enabled', 'budget_tokens': 20000}, 'max_tokens': 24096})
+3 ('anthropic_compatible', 'STRUCT', ('max_tokens', 'thinking', 'tool_choice', 'tools')) 
+      ('anthropic_compatible | MiniMax-M4 | custom-enabled-budget | t-unset', {'thinking': {'type': 'disabled'}, 'tool_choice': {'type': 'any', 'disable_parallel_tool_use': True}, 'max_tokens': 4096, 'tools': ['json']}, {'thinking': {'type': 'enabled', 'budget_tokens': 20000}, 'max_tokens': 24096})
+12 ('anthropic_compatible', 'STRUCT', ('output_config', 'temperature', 'thinking', 'tool_choice', 'tools')) 
+      ('anthropic_compatible | MiniMax-M4 | low | t0.2', {'thinking': {'type': 'disabled'}, 'temperature': 0.2, 'tool_choice': {'type': 'any', 'disable_parallel_tool_use': True}, 'max_tokens': 4096, 'tools': ['json']}, {'thinking': {'type': 'adaptive'}, 'output_config': {'effort': 'low'}, 'max_tokens': 4096})
+12 ('anthropic_compatible', 'STRUCT', ('output_config', 'thinking', 'tool_choice', 'tools')) 
+      ('anthropic_compatible | MiniMax-M4 | low | t-unset', {'thinking': {'type': 'disabled'}, 'tool_choice': {'type': 'any', 'disable_parallel_tool_use': True}, 'max_tokens': 4096, 'tools': ['json']}, {'thinking': {'type': 'adaptive'}, 'output_config': {'effort': 'low'}, 'max_tokens': 4096})
+6 ('anthropic_compatible', 'STRUCT', ('temperature', 'thinking', 'tool_choice', 'tools')) 
+      ('anthropic_compatible | MiniMax-M4 | unset | t0.2', {'thinking': {'type': 'disabled'}, 'temperature': 0.2, 'tool_choice': {'type': 'any', 'disable_parallel_tool_use': True}, 'max_tokens': 4096, 'tools': ['json']}, {'max_tokens': 4096})
+6 ('anthropic_compatible', 'STRUCT', ('thinking', 'tool_choice', 'tools')) 
+      ('anthropic_compatible | MiniMax-M4 | unset | t-unset', {'thinking': {'type': 'disabled'}, 'tool_choice': {'type': 'any', 'disable_parallel_tool_use': True}, 'max_tokens': 4096, 'tools': ['json']}, {'max_tokens': 4096})
+21 ('novita', 'LOOP', ()) 
+      ('novita | MiniMax-M4 | unset | t-unset', {}, {})
+21 ('novita', 'LOOP', ('temperature',)) 
+      ('novita | MiniMax-M4 | unset | t0.2', {'temperature': 0.2}, {})
+21 ('novita', 'STRUCT', ()) 
+      ('novita | MiniMax-M4 | unset | t-unset', {'response_format': {'type': 'json_object'}}, {'response_format': {'type': 'json_object'}})
+21 ('novita', 'STRUCT', ('temperature',)) 
+      ('novita | MiniMax-M4 | unset | t0.2', {'temperature': 0.2, 'response_format': {'type': 'json_object'}}, {'response_format': {'type': 'json_object'}})
+21 ('open_router', 'LOOP', ()) 
+      ('open_router | MiniMax-M4 | unset | t-unset', {'reasoning': {'effort': 'low'}}, {'reasoning': {'effort': 'low'}})
+21 ('open_router', 'LOOP', ('temperature',)) 
+      ('open_router | MiniMax-M4 | unset | t0.2', {'reasoning': {'effort': 'low'}, 'temperature': 0.2}, {'reasoning': {'effort': 'low'}})
+21 ('open_router', 'STRUCT', ()) 
+      ('open_router | MiniMax-M4 | unset | t-unset', {'response_format': {'type': 'json_object'}}, {'response_format': {'type': 'json_object'}})
+21 ('open_router', 'STRUCT', ('temperature',)) 
+      ('open_router | MiniMax-M4 | unset | t0.2', {'temperature': 0.2, 'response_format': {'type': 'json_object'}}, {'response_format': {'type': 'json_object'}})
+21 ('openai_compatible', 'LOOP', ()) 
+      ('openai_compatible | MiniMax-M4 | unset | t-unset', {}, {})
+21 ('openai_compatible', 'LOOP', ('temperature',)) 
+      ('openai_compatible | MiniMax-M4 | unset | t0.2', {'temperature': 0.2}, {})
+21 ('openai_compatible', 'STRUCT', ()) 
+      ('openai_compatible | MiniMax-M4 | unset | t-unset', {'response_format': {'type': 'json_object'}}, {'response_format': {'type': 'json_object'}})
+21 ('openai_compatible', 'STRUCT', ('temperature',)) 
+      ('openai_compatible | MiniMax-M4 | unset | t0.2', {'temperature': 0.2, 'response_format': {'type': 'json_object'}}, {'response_format': {'type': 'json_object'}})
+M4 rows with disabled: merge 0 [] parent anthropic_compatible 42
+cap | anthropic_compatible | MiniMax-M4 
+   P {"temperature":{"kind":"adjustable"},"supportsReasoning":false,"reasoningOptions":[],"reasoningOverrideExample":"{\n  \"thinking\": { \"type\": \"enabled\", \"budgetTokens\": 20000 }\n}"} 
+   M {"temperature":{"kind":"unsupported"},"supportsReasoning":true,"reasoningAlwaysOn":true,"reasoningOptions":["low","medium","high"],"reasoningOverrideExample":"{\n  \"thinking\": { \"type\": \"adaptive\" },\n  \"effort\": \"high\"\n}"}
+cap | openai_compatible | MiniMax-M4 
+   P {"temperature":{"kind":"adjustable"},"supportsReasoning":false,"reasoningOptions":[],"reasoningOverrideExample":"{\n  \"thinking\": { \"type\": \"enabled\" }\n}"} 
+   M {"temperature":{"kind":"unsupported"},"supportsReasoning":false,"reasoningAlwaysOn":true,"reasoningOptions":[],"reasoningOverrideExample":"{\n  \"thinking\": { \"type\": \"enabled\" }\n}"}
+cap | open_router | MiniMax-M4 
+   P {"temperature":{"kind":"adjustable"},"supportsReasoning":true,"reasoningOptions":["low","medium","high"],"reasoningOverrideExample":"{\n  \"reasoning\": { \"effort\": \"high\" },\n  \"ignore\": [\"deepinfra\"]\n}"} 
+   M {"temperature":{"kind":"unsupported"},"supportsReasoning":true,"reasoningOptions":["low","medium","high"],"reasoningOverrideExample":"{\n  \"reasoning\": { \"effort\": \"high\" },\n  \"ignore\": [\"deepinfra\"]\n}"}
+cap | novita | MiniMax-M4 
+   P {"temperature":{"kind":"adjustable"},"supportsReasoning":false,"reasoningOptions":[],"reasoningOverrideExample":"{\n  \"thinking\": { \"type\": \"enabled\" }\n}"} 
+   M {"temperature":{"kind":"unsupported"},"supportsReasoning":false,"reasoningOptions":[],"reasoningOverrideExample":"{\n  \"thinking\": { \"type\": \"enabled\" }\n}"}
+cap | amazon_bedrock | MiniMax-M4 
+   P {"temperature":{"kind":"adjustable"},"supportsReasoning":false,"reasoningOptions":[]} 
+   M {"temperature":{"kind":"adjustable"},"supportsReasoning":false,"reasoningAlwaysOn":true,"reasoningOptions":[]}
+cap | anthropic | MiniMax-M4 
+   P {"temperature":{"kind":"unsupported"},"supportsReasoning":false,"reasoningOptions":[],"reasoningOverrideExample":"{\n  \"thinking\": { \"type\": \"adaptive\" },\n  \"effort\": \"high\"\n}"} 
+   M {"temperature":{"kind":"unsupported"},"supportsReasoning":true,"reasoningAlwaysOn":true,"reasoningOptions":["low","medium","high"],"reasoningOverrideExample":"{\n  \"thinking\": { \"type\": \"adaptive\" },\n  \"effort\": \"high\"\n}"}
+S11 | anthropic_compatible | MiniMax-M4 | finder/verify (slot.reasoningEffort, unset) 
+   P {"anthropic":{"thinking":{"type":"disabled"}}} 
+   M {}
+S11 | anthropic_compatible | MiniMax-M4 | repeat-check (REPEAT_CHECK_EFFORT low) 
+   P {} 
+   M {"anthropic":{"thinking":{"type":"adaptive"},"effort":"low"}}
+S11 | anthropic_compatible | MiniMax-M4 | security-scan (?? high) 
+   P {} 
+   M {"anthropic":{"thinking":{"type":"adaptive"},"effort":"high"}}
+S11 | anthropic_compatible | MiniMax-M4 | kody-rule-evidence (none) 
+   P {"anthropic":{"thinking":{"type":"disabled"}}} 
+   M {}
+S11 | anthropic_compatible | MiniMax-M4 | rejected-reasoning-field retry (none) 
+   P {"anthropic":{"thinking":{"type":"disabled"}}} 
+   M {}
