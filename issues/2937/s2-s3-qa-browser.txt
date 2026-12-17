@@ -1,0 +1,26 @@
+# qa.web.kodus.io, web dbfaa360b3, Chrome
+2026-12-17T17:51:14.284Z url "https://qa.web.kodus.io/setup/marketing-survey"
+2026-12-17T17:51:20.652Z url "https://qa.web.kodus.io/setup/connecting-git-tool"
+2026-12-17T17:51:23.500Z S2 probe before typing {"hasValueProp":true,"type":"string","value":"","attr":""}
+2026-12-17T17:51:23.510Z S2 autofocus true
+2026-12-17T17:51:24.961Z S2 typed {"value":"https://gitlab.example.test","focusLost":0,"mismatched":0,"probe":{"hasValueProp":true,"type":"string","value":"https://gitlab.example.test","attr":"https://gitlab.example.test"}}
+2026-12-17T17:51:25.412Z S2 cleared {"value":"","placeholderShown":true,"probe":{"hasValueProp":true,"type":"string","value":"","attr":""}}
+2026-12-17T17:51:26.965Z S2 off {"inputs":0}
+2026-12-17T17:51:27.429Z S2 on again {"value":"https://gitlab.example.test","probe":{"hasValueProp":true,"type":"string","value":"https://gitlab.example.test","attr":"https://gitlab.example.test"}}
+2026-12-17T17:51:28.088Z console.error "Failed to load resource: the server responded with a status of 400 ()"
+2026-12-17T17:51:28.092Z POST {"path":"/api/proxy/api/code-management/auth-integration","body":{"code":"","integrationType":"GITLAB","organizationAndTeamData":{"teamId":"<redacted>"},"authMode":"token","token":"<redacted len 20>","host":"https://codeberg.org","username":"","email":"","orgName":""},"status":400,"response":"{\"statusCode\":400,\"timestamp\":\"2026-12-17T17:51:28.011Z\",\"path\":\"/code-management/auth-integration\",\"error\":\"Bad Request\",\"message\":\"GitLab could not find what the connection points at (404). Check the host, the organization and the installation.\"}"}
+2026-12-17T17:51:30.599Z S3a after {"modalOpen":true,"tokenKept":true,"url":"https://codeberg.org","page":"/setup/connecting-git-tool","saveEnabled":false,"dialog":"Gitlab Personal Access Token Reviews will be posted from the token owner's account: 42 const result = await fetchData(); JR **** Consider adding error handling here to prevent unhandled promise rejections. GitLab could not find what the connection points at (404). Check the host, the organization and the installation. Self-hosted Gitlab URL Questions about configuring the access token? Check our documentation Cancel Validate and save"}
+2026-12-17T17:51:32.796Z S3b reopened {"token":0,"urlFieldShown":0}
+2026-12-17T17:51:35.396Z POST {"path":"/api/proxy/api/code-management/auth-integration","body":{"code":"","integrationType":"GITLAB","organizationAndTeamData":{"teamId":"<redacted>"},"authMode":"token","token":"<redacted len 61>","host":"","username":"","email":"","orgName":""},"status":201,"response":"{\"data\":{\"success\":true,\"status\":\"SUCCESS\",\"integrationId\":\"<redacted>\"},\"statusCode\":201,\"type\":\"Object\"}"}
+2026-12-17T17:51:43.572Z S3b page "https://qa.web.kodus.io/setup/choosing-repositories"
+
+# second session: retry after refusal (X1), URL hidden by turning Self-hosted off (X2)
+2026-12-17T17:53:32.602Z url "https://qa.web.kodus.io/setup/connecting-git-tool"
+2026-12-17T17:53:34.895Z POST {"host":"https://codeberg.org","integrationType":"GITLAB","authMode":"token","token":"<redacted>","status":400,"response":"{\"statusCode\":400,\"timestamp\":\"2026-12-17T17:53:34.809Z\",\"path\":\"/code-management/auth-integration\",\"error\":\"Bad Request\",\"message\":\"GitLab could not find what the connection points at (404). Check the host, the organization and the installation.\"}"}
+2026-12-17T17:53:36.390Z X1 after refusal {"saveEnabled":false}
+2026-12-17T17:53:37.210Z X1 after editing URL {"saveEnabled":true}
+2026-12-17T17:53:38.032Z X1 after editing token {"saveEnabled":true}
+2026-12-17T17:53:38.869Z X2 self-hosted off {"urlShown":0}
+2026-12-17T17:53:39.229Z POST {"host":"https://codeberg.org/","integrationType":"GITLAB","authMode":"token","token":"<redacted>","status":400,"response":"{\"statusCode\":400,\"timestamp\":\"2026-12-17T17:53:39.151Z\",\"path\":\"/code-management/auth-integration\",\"error\":\"Bad Request\",\"message\":\"GitLab could not find what the connection points at (404). Check the host, the organization and the installation.\"}"}
+
+# integration record after S3b: platform GITLAB, status true, authMode token, host ''
