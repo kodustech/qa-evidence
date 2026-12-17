@@ -1,0 +1,71 @@
+first row with a recorded conclusion: 2026-12-17 00:01:08.568542
+counts (platform, status, rows before 14d, rows after, after with checkRun, after concluded, after open)
+   ['AZURE_REPOS', 'success', '142', '8', '0', '0', '0']
+   ['AZURE_REPOS', 'partial_error', '1', '0', '0', '0', '0']
+   ['AZURE_REPOS', 'skipped', '43', '3', '0', '0', '0']
+   ['BITBUCKET', 'success', '129', '8', '0', '0', '0']
+   ['BITBUCKET', 'error', '10', '0', '0', '0', '0']
+   ['BITBUCKET', 'partial_error', '21', '0', '0', '0', '0']
+   ['BITBUCKET', 'skipped', '43', '2', '0', '0', '0']
+   ['FORGEJO', 'success', '8', '0', '0', '0', '0']
+   ['FORGEJO', 'skipped', '2', '1', '1', '1', '0']
+   ['GITHUB', 'success', '373', '26', '13', '13', '0']
+   ['GITHUB', 'error', '47', '2', '0', '0', '0']
+   ['GITHUB', 'partial_error', '1', '0', '0', '0', '0']
+   ['GITHUB', 'skipped', '463', '13', '4', '4', '0']
+   ['GITLAB', 'success', '174', '12', '0', '0', '0']
+   ['GITLAB', 'error', '15', '1', '0', '0', '0']
+   ['GITLAB', 'partial_error', '1', '0', '0', '0', '0']
+   ['GITLAB', 'skipped', '290', '18', '0', '0', '0']
+keys: share of rows holding each key, before -> after (only keys that differ in presence)
+   AZURE_REPOS/partial_error: no rows after
+   AZURE_REPOS/skipped: core {'platformType': '43/43 -> 3/3', 'organizationAndTeamData': '43/43 -> 3/3', 'lastAnalyzedCommit': '0/43 -> 0/3', 'reviewMode': '0/43 -> 0/3'}
+      only before: ['customAgentRiskSkips 1/43', 'orphanedBaseCommit 3/43', 'riskAssessment 1/43']
+      only after: []
+   AZURE_REPOS/success: core {'platformType': '142/142 -> 8/8', 'organizationAndTeamData': '142/142 -> 8/8', 'lastAnalyzedCommit': '142/142 -> 8/8', 'reviewMode': '142/142 -> 8/8'}
+      only before: ['pendingHumanReview 1/142', 'customAgentRiskSkips 5/142', 'orphanedBaseCommit 1/142']
+      only after: []
+   BITBUCKET/error: no rows after
+   BITBUCKET/partial_error: no rows after
+   BITBUCKET/skipped: core {'platformType': '43/43 -> 2/2', 'organizationAndTeamData': '43/43 -> 2/2', 'lastAnalyzedCommit': '0/43 -> 0/2', 'reviewMode': '0/43 -> 0/2'}
+      only before: ['orphanedBaseCommit 4/43']
+      only after: []
+   BITBUCKET/success: core {'platformType': '129/129 -> 8/8', 'organizationAndTeamData': '129/129 -> 8/8', 'lastAnalyzedCommit': '129/129 -> 8/8', 'reviewMode': '129/129 -> 8/8'}
+      only before: ['approvalDecision 1/129', 'approvalPolicyEligibility 1/129', 'orphanedBaseCommit 1/129', 'approvalRecheck 1/129', 'approvalReviewSummary 1/129']
+      only after: []
+   FORGEJO/skipped: core {'platformType': '2/2 -> 1/1', 'organizationAndTeamData': '2/2 -> 1/1', 'lastAnalyzedCommit': '0/2 -> 0/1', 'reviewMode': '0/2 -> 0/1'}
+      only before: ['approvalRecheck 2/2']
+      only after: ['checkRun 1/1']
+   FORGEJO/success: no rows after
+   GITHUB/error: core {'platformType': '47/47 -> 2/2', 'organizationAndTeamData': '47/47 -> 2/2', 'lastAnalyzedCommit': '47/47 -> 2/2', 'reviewMode': '47/47 -> 2/2'}
+      only before: ['reviewWarnings 1/47']
+      only after: []
+   GITHUB/partial_error: no rows after
+   GITHUB/skipped: core {'platformType': '463/463 -> 13/13', 'organizationAndTeamData': '463/463 -> 13/13', 'lastAnalyzedCommit': '0/463 -> 0/13', 'reviewMode': '0/463 -> 0/13'}
+      only before: ['reviewApprovalBlocked 2/463', 'approvalRecheck 3/463', 'humanReview 1/463', 'businessLogicValidatedAt 1/463', 'riskAssessment 1/463', 'customAgentRiskSkips 1/463', 'orphanedBaseCommit 7/463']
+      only after: ['checkRun 4/13']
+   GITHUB/success: core {'platformType': '373/373 -> 26/26', 'organizationAndTeamData': '373/373 -> 26/26', 'lastAnalyzedCommit': '373/373 -> 26/26', 'reviewMode': '373/373 -> 26/26'}
+      only before: ['pendingHumanReview 5/373', 'orphanedBaseCommit 3/373', 'approvalRisk 2/373', 'businessLogicValidatedAt 28/373', 'customAgentRiskSkips 5/373']
+      only after: ['checkRun 13/26']
+   GITLAB/error: core {'platformType': '15/15 -> 1/1', 'organizationAndTeamData': '15/15 -> 1/1', 'lastAnalyzedCommit': '2/15 -> 0/1', 'reviewMode': '2/15 -> 0/1'}
+      only before: ['automaticReviewStatus 2/15', 'reviewWarnings 1/15', 'reviewedBaseSha 2/15', 'heavy 2/15', 'reviewMode 2/15', 'lastAnalyzedCommit 2/15', 'reviewedBaseBranch 2/15', 'reviewRoutingReason 2/15']
+      only after: []
+   GITLAB/partial_error: no rows after
+   GITLAB/skipped: core {'platformType': '290/290 -> 18/18', 'organizationAndTeamData': '290/290 -> 18/18', 'lastAnalyzedCommit': '0/290 -> 0/18', 'reviewMode': '0/290 -> 0/18'}
+      only before: ['orphanedBaseCommit 6/290', 'businessLogicValidatedAt 1/290']
+      only after: []
+   GITLAB/success: core {'platformType': '174/174 -> 12/12', 'organizationAndTeamData': '174/174 -> 12/12', 'lastAnalyzedCommit': '174/174 -> 12/12', 'reviewMode': '174/174 -> 12/12'}
+      only before: ['reviewWarnings 13/174', 'customAgentRiskSkips 3/174', 'orphanedBaseCommit 2/174', 'pendingHumanReview 1/174', 'businessLogicValidatedAt 1/174']
+      only after: []
+checkRun on providers with no check surface, after: [['0']]
+in_progress rows quiet for more than 20 min: [['0']]
+
+--- QA logs since the change went live
+  gap AutomationExecutionRepository 2026-12-17 12:00:00 mongosh timed out after 80s (filter by organization id and a timestamp window)
+AutomationExecutionRepository INCOMPLETE {"error Failed to find automation executions": 12}
+StaleReviewWatchdogCronProvider complete {}
+AutomationExecutionRepository 12:00-16:00Z complete {"error Failed to find automation executions": 3}
+  gap CodeReviewPipelineObserver 2026-12-17 00:00:00 mongosh timed out after 70s (filter by organization id and a
+CodeReviewPipelineObserver 0:00-20:00Z INCOMPLETE {}
+PipelineChecksService 0:00-20:00Z complete {}
+find errors: [{"_id": {"e": "invalid input syntax for type uuid: \"[REDACTED]\"", "h": "00:08"}, "n": 3}, {"_id": {"e": "invalid input syntax for type uuid: \"[REDACTED]\"", "h": "01:07"}, "n": 3}]
