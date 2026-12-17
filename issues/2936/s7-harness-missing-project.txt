@@ -1,0 +1,39 @@
+=== parent
+-- claude-artemis listed without project
+PR requests:
+   /10484f24-1450-4c34-9975-1cbef6a6c473/_apis/git/repositories/72cb04d0-2e4d-4306-b514-5071fb24177a/pullrequests
+logs:
+   {"level":"error","message":"Error to get pull requests by repository","repositoryId":"66a32634-abc6-4a3c-a411-6fdb7b1c18c7","error":"TypeError: Cannot read properties of undefined (reading 'project')"}
+   {"level":"error","message":"Error to get pull requests by repository","repositoryId":"a506d1ae-5de1-44fe-ac65-b34e68e566c4","error":"TypeError: Cannot read properties of undefined (reading 'project')"}
+   {"level":"warn","message":"Failed to fetch PRs for a repository while building the reviewer list","repositoryId":"66a32634-abc6-4a3c-a411-6fdb7b1c18c7"}
+   {"level":"warn","message":"Failed to fetch PRs for a repository while building the reviewer list","repositoryId":"a506d1ae-5de1-44fe-ac65-b34e68e566c4"}
+PR authors returned: none | total 7
+-- claude-artemis listed under another project id
+PR requests:
+   /10484f24-1450-4c34-9975-1cbef6a6c473/_apis/git/repositories/72cb04d0-2e4d-4306-b514-5071fb24177a/pullrequests
+logs:
+   {"level":"error","message":"Error to get pull requests by repository","repositoryId":"66a32634-abc6-4a3c-a411-6fdb7b1c18c7","error":"TypeError: Cannot read properties of undefined (reading 'project')"}
+   {"level":"error","message":"Error to get pull requests by repository","repositoryId":"a506d1ae-5de1-44fe-ac65-b34e68e566c4","error":"TypeError: Cannot read properties of undefined (reading 'project')"}
+   {"level":"warn","message":"Failed to fetch PRs for a repository while building the reviewer list","repositoryId":"66a32634-abc6-4a3c-a411-6fdb7b1c18c7"}
+   {"level":"warn","message":"Failed to fetch PRs for a repository while building the reviewer list","repositoryId":"a506d1ae-5de1-44fe-ac65-b34e68e566c4"}
+PR authors returned: none | total 7
+
+=== merge
+-- claude-artemis listed without project
+PR requests:
+   /10484f24-1450-4c34-9975-1cbef6a6c473/_apis/git/repositories/72cb04d0-2e4d-4306-b514-5071fb24177a/pullrequests
+   /10484f24-1450-4c34-9975-1cbef6a6c473/_apis/git/repositories/66a32634-abc6-4a3c-a411-6fdb7b1c18c7/pullrequests
+logs:
+   {"level":"error","message":"No project to read pull requests from","reason":"missing_project","repositoryId":"a506d1ae-5de1-44fe-ac65-b34e68e566c4"}
+   {"level":"warn","message":"Failed to fetch PRs for a repository while building the reviewer list","repositoryId":"a506d1ae-5de1-44fe-ac65-b34e68e566c4"}
+PR authors returned: f9487644-9b9d-6659-96db-37dfde9f6430 | total 8
+-- claude-artemis listed under another project id
+PR requests:
+   /10484f24-1450-4c34-9975-1cbef6a6c473/_apis/git/repositories/72cb04d0-2e4d-4306-b514-5071fb24177a/pullrequests
+   /10484f24-1450-4c34-9975-1cbef6a6c473/_apis/git/repositories/66a32634-abc6-4a3c-a411-6fdb7b1c18c7/pullrequests
+   /11111111-2222-3333-4444-555555555555/_apis/git/repositories/a506d1ae-5de1-44fe-ac65-b34e68e566c4/pullrequests
+logs:
+   {"level":"error","message":"Error to get pull requests by repository","repositoryId":"a506d1ae-5de1-44fe-ac65-b34e68e566c4","error":"AxiosError: Request failed with status code 404"}
+   {"level":"warn","message":"Failed to fetch PRs for a repository while building the reviewer list","repositoryId":"a506d1ae-5de1-44fe-ac65-b34e68e566c4"}
+PR authors returned: f9487644-9b9d-6659-96db-37dfde9f6430 | total 8
+
