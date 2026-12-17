@@ -1,0 +1,231 @@
+######## s19-forgejo-partial-25rows-300ms-finish-run1.txt
+== FORGEJO: 25 finished rows left open by an outage, platform 300 ms per call, last row's old run ended partial; newer run on its commit starts during the sweep and will finish
+   target row as the real worker left it:
+   row pr=190 status=partial_error created=2026-12-17 19:04:23.659363 updated=2026-12-17 19:04:27.532271 err="" checkRun={"id":"sha:sha-target","output":{"title":"Code Review Completed with Warnings","summary":"- summary stage failed"},"headSha":"sha-target","conclusion":"NEUTRAL","repository":{"name":"athena","owner":"acme"}}
+   sweep selected 25 rows at 2026-12-17T19:04:28.882Z
+   newer run started 2026-12-17T19:04:29.818Z, first stage 2026-12-17T19:04:30.201Z
+   sweep ended 2026-12-17T19:04:44.356Z
+   newer row createdAt 2026-12-17 19:04:29.852341, status in_progress, check sha:sha-target (old row's check: sha:sha-target)
+   watchdog post on that check: {"at":"2026-12-17T19:04:44.341Z","arrived":"2026-12-17T19:04:44.040Z","writer":"watchdog","op":"status","sha":"sha-target","state":"success","context":"Kodus Code Review","title":"Code Review Completed with Warnings"}
+   check right after the sweep: success "Code Review Completed with Warnings"
+   BAD  the running review's check was not concluded by the sweep
+   newer run done 2026-12-17T19:05:30.828Z
+   row pr=190 status=partial_error created=2026-12-17 19:04:23.659363 updated=2026-12-17 18:58:28.005239 err="" checkRun={"id":"sha:sha-target","output":{"title":"Code Review Completed with Warnings","summary":"- summary stage failed"},"headSha":"sha-target","conclusion":"NEUTRAL","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:04:44.342Z","concludedBy":"watchdog"}
+   row pr=190 status=success created=2026-12-17 19:04:29.852341 updated=2026-12-17 19:05:30.817807 err="" checkRun={"id":"sha:sha-target","output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha-target","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:05:30.812Z","concludedBy":"pipeline"}
+   check at the end: success "Code Review Complete"
+   every write on the target check since the sweep began:
+     {"at":"2026-12-17T19:04:30.172Z","arrived":"2026-12-17T19:04:29.872Z","writer":"newer-run","op":"status","sha":"sha-target","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+     {"at":"2026-12-17T19:04:44.341Z","arrived":"2026-12-17T19:04:44.040Z","writer":"watchdog","op":"status","sha":"sha-target","state":"success","context":"Kodus Code Review","title":"Code Review Completed with Warnings"}
+     {"at":"2026-12-17T19:05:30.810Z","arrived":"2026-12-17T19:05:30.509Z","writer":"newer-run","op":"status","sha":"sha-target","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+>> wrong from 2026-12-17T19:04:44.341Z until 2026-12-17T19:05:30.810Z = 46.5 s (success)
+>> window in which a new review is exposed (sweep select -> that post): 15.5 s for row 25 of 25
+
+1 unexpected
+
+######## s19-forgejo-partial-25rows-300ms-finish.txt
+== FORGEJO: 25 finished rows left open by an outage, platform 300 ms per call, last row's old run ended partial; newer run on its commit starts during the sweep and will finish
+   target row as the real worker left it:
+   row pr=190 status=partial_error created=2026-12-17 19:12:59.888766 updated=2026-12-17 19:13:04.166806 err="" checkRun={"id":"sha:sha-target","output":{"title":"Code Review Completed with Warnings","summary":"- summary stage failed"},"headSha":"sha-target","conclusion":"NEUTRAL","repository":{"name":"athena","owner":"acme"}}
+   sweep selected 25 rows at 2026-12-17T19:13:05.650Z
+   newer run started 2026-12-17T19:13:06.644Z, first stage 2026-12-17T19:13:07.066Z
+   sweep ended 2026-12-17T19:13:21.059Z
+   newer row createdAt 2026-12-17 19:13:06.691617, status in_progress, check sha:sha-target (old row's check: sha:sha-target)
+   watchdog post on that check: {"at":"2026-12-17T19:13:21.053Z","arrived":"2026-12-17T19:13:20.753Z","writer":"watchdog","op":"status","sha":"sha-target","state":"success","context":"Kodus Code Review","title":"Code Review Completed with Warnings"}
+   check right after the sweep: success "Code Review Completed with Warnings"
+   BAD  the running review's check was not concluded by the sweep
+   newer run done 2026-12-17T19:14:07.631Z
+   row pr=190 status=partial_error created=2026-12-17 19:12:59.888766 updated=2026-12-17 19:07:04.578878 err="" checkRun={"id":"sha:sha-target","output":{"title":"Code Review Completed with Warnings","summary":"- summary stage failed"},"headSha":"sha-target","conclusion":"NEUTRAL","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:13:21.054Z","concludedBy":"watchdog"}
+   row pr=190 status=success created=2026-12-17 19:13:06.691617 updated=2026-12-17 19:14:07.614075 err="" checkRun={"id":"sha:sha-target","output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha-target","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:14:07.599Z","concludedBy":"pipeline"}
+   check at the end: success "Code Review Complete"
+   every write on the target check since the sweep began:
+     {"at":"2026-12-17T19:13:07.042Z","arrived":"2026-12-17T19:13:06.741Z","writer":"newer-run","op":"status","sha":"sha-target","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+     {"at":"2026-12-17T19:13:21.053Z","arrived":"2026-12-17T19:13:20.753Z","writer":"watchdog","op":"status","sha":"sha-target","state":"success","context":"Kodus Code Review","title":"Code Review Completed with Warnings"}
+     {"at":"2026-12-17T19:14:07.594Z","arrived":"2026-12-17T19:14:07.292Z","writer":"newer-run","op":"status","sha":"sha-target","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+>> wrong from 2026-12-17T19:13:21.053Z until 2026-12-17T19:14:07.594Z = 46.5 s (success)
+>> window in which a new review is exposed (sweep select -> that post): 15.4 s for row 25 of 25
+
+1 unexpected
+
+######## s19-forgejo-quota-25rows-300ms-finish.txt
+== FORGEJO: 25 finished rows left open by an outage, platform 300 ms per call, last row's old run ended quota; newer run on its commit starts during the sweep and will finish
+   target row as the real worker left it:
+   row pr=190 status=error created=2026-12-17 19:05:32.894786 updated=2026-12-17 19:05:36.902532 err="Code review failed: Insufficient balance" checkRun={"id":"sha:sha-target","output":{"title":"Code Review Failed","summary":"- Insufficient balance"},"headSha":"sha-target","conclusion":"FAILURE","repository":{"name":"athena","owner":"acme"}}
+   sweep selected 25 rows at 2026-12-17T19:05:38.137Z
+   newer run started 2026-12-17T19:05:39.028Z, first stage 2026-12-17T19:05:39.377Z
+   sweep ended 2026-12-17T19:05:53.589Z
+   newer row createdAt 2026-12-17 19:05:39.046863, status in_progress, check sha:sha-target (old row's check: sha:sha-target)
+   watchdog post on that check: {"at":"2026-12-17T19:05:53.572Z","arrived":"2026-12-17T19:05:53.271Z","writer":"watchdog","op":"status","sha":"sha-target","state":"failure","context":"Kodus Code Review","title":"Code Review Failed"}
+   check right after the sweep: failure "Code Review Failed"
+   BAD  the running review's check was not concluded by the sweep
+   newer run done 2026-12-17T19:06:39.992Z
+   row pr=190 status=error created=2026-12-17 19:05:32.894786 updated=2026-12-17 18:59:37.30164 err="Code review failed: Insufficient balance" checkRun={"id":"sha:sha-target","output":{"title":"Code Review Failed","summary":"- Insufficient balance"},"headSha":"sha-target","conclusion":"FAILURE","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:05:53.574Z","concludedBy":"watchdog"}
+   row pr=190 status=success created=2026-12-17 19:05:39.046863 updated=2026-12-17 19:06:39.985352 err="" checkRun={"id":"sha:sha-target","output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha-target","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:06:39.980Z","concludedBy":"pipeline"}
+   check at the end: success "Code Review Complete"
+   every write on the target check since the sweep began:
+     {"at":"2026-12-17T19:05:39.368Z","arrived":"2026-12-17T19:05:39.067Z","writer":"newer-run","op":"status","sha":"sha-target","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+     {"at":"2026-12-17T19:05:53.572Z","arrived":"2026-12-17T19:05:53.271Z","writer":"watchdog","op":"status","sha":"sha-target","state":"failure","context":"Kodus Code Review","title":"Code Review Failed"}
+     {"at":"2026-12-17T19:06:39.977Z","arrived":"2026-12-17T19:06:39.675Z","writer":"newer-run","op":"status","sha":"sha-target","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+>> wrong from 2026-12-17T19:05:53.572Z until 2026-12-17T19:06:39.977Z = 46.4 s (success)
+>> window in which a new review is exposed (sweep select -> that post): 15.4 s for row 25 of 25
+
+1 unexpected
+
+######## s19-github-partial-1rows-300ms-finish.txt
+== GITHUB: 1 finished rows left open by an outage, platform 300 ms per call, last row's old run ended partial; newer run on its commit starts during the sweep and will finish
+   target row as the real worker left it:
+   row pr=190 status=partial_error created=2026-12-17 19:10:39.561496 updated=2026-12-17 19:10:43.827476 err="" checkRun={"id":1589,"output":{"title":"Code Review Completed with Warnings","summary":"- summary stage failed"},"headSha":"sha-target","conclusion":"NEUTRAL","repository":{"name":"athena","owner":"acme"}}
+   sweep selected 1 rows at 2026-12-17T19:10:45.109Z
+   newer run started 2026-12-17T19:10:46.064Z, first stage 2026-12-17T19:10:46.784Z
+   sweep ended 2026-12-17T19:10:45.776Z
+   newer row createdAt 2026-12-17 19:10:46.081551, status in_progress, check 1590 (old row's check: 1589)
+   the sweep posted before the newer run took the check; the newer run opened its own: {"at":"2026-12-17T19:10:45.760Z","arrived":"2026-12-17T19:10:45.458Z","writer":"watchdog","op":"update","check":1589,"sent":"completed/neutral","before":"in_progress/-","after":"completed/neutral","title":"Code Review Completed with Warnings"}
+   watchdog post on that check: null
+   check right after the sweep: 1589:completed/neutral "Code Review Completed with Warnings",1590:in_progress/- "Code Review Starting"
+   OK   the running review's check was not concluded by the sweep
+   newer run done 2026-12-17T19:11:47.411Z
+   row pr=190 status=partial_error created=2026-12-17 19:10:39.561496 updated=2026-12-17 19:04:44.158638 err="" checkRun={"id":1589,"output":{"title":"Code Review Completed with Warnings","summary":"- summary stage failed"},"headSha":"sha-target","conclusion":"NEUTRAL","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:10:45.766Z","concludedBy":"watchdog"}
+   row pr=190 status=success created=2026-12-17 19:10:46.081551 updated=2026-12-17 19:11:47.403699 err="" checkRun={"id":1590,"output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha-target","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:11:47.396Z","concludedBy":"pipeline"}
+   check at the end: 1589:completed/neutral "Code Review Completed with Warnings",1590:completed/success "Code Review Complete"
+   every write on the target check since the sweep began:
+     {"at":"2026-12-17T19:10:45.760Z","arrived":"2026-12-17T19:10:45.458Z","writer":"watchdog","op":"update","check":1589,"sent":"completed/neutral","before":"in_progress/-","after":"completed/neutral","title":"Code Review Completed with Warnings"}
+     {"at":"2026-12-17T19:10:46.766Z","arrived":"2026-12-17T19:10:46.464Z","writer":"newer-run","op":"create","check":1590,"sha":"sha-target","status":"in_progress","title":"Code Review Starting"}
+
+0 unexpected
+
+######## s19-github-partial-25rows-300ms-die.txt
+== GITHUB: 25 finished rows left open by an outage, platform 300 ms per call, last row's old run ended partial; newer run on its commit starts during the sweep and will die
+   target row as the real worker left it:
+   row pr=190 status=partial_error created=2026-12-17 19:06:41.860574 updated=2026-12-17 19:06:45.700877 err="" checkRun={"id":1553,"output":{"title":"Code Review Completed with Warnings","summary":"- summary stage failed"},"headSha":"sha-target","conclusion":"NEUTRAL","repository":{"name":"athena","owner":"acme"}}
+   sweep selected 25 rows at 2026-12-17T19:06:46.941Z
+   newer run started 2026-12-17T19:06:47.828Z, first stage 2026-12-17T19:06:48.541Z
+   sweep ended 2026-12-17T19:07:11.611Z
+   newer row createdAt 2026-12-17 19:06:47.844885, status in_progress, check 1553 (old row's check: 1553)
+   watchdog post on that check: {"at":"2026-12-17T19:07:11.589Z","arrived":"2026-12-17T19:07:11.288Z","writer":"watchdog","op":"update","check":1553,"sent":"completed/neutral","before":"in_progress/-","after":"completed/neutral","title":"Code Review Completed with Warnings"}
+   check right after the sweep: 1553:completed/neutral "Code Review Completed with Warnings"
+   BAD  the running review's check was not concluded by the sweep
+   newer run killed 2026-12-17T19:07:14.982Z
+   next tick {"at":"2026-12-17T19:07:16.318Z","tickStart":true,"pid":99012}
+   next tick {"at":"2026-12-17T19:07:16.323Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   next tick {"at":"2026-12-17T19:07:16.377Z","sweepSelected":0}
+   next tick {"at":"2026-12-17T19:07:16.378Z","tickEnd":true}
+   next tick log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   next tick log info: Reaped stale code review execution 05573c81-aee1-4d70-8286-bba3876d0ea6 {"pullRequestNumber":190,"checkFinalized":"closed_on_platform"}
+   next tick log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=190 status=partial_error created=2026-12-17 19:06:41.860574 updated=2026-12-17 19:00:46.144313 err="" checkRun={"id":1553,"output":{"title":"Code Review Completed with Warnings","summary":"- summary stage failed"},"headSha":"sha-target","conclusion":"NEUTRAL","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:07:11.595Z","concludedBy":"watchdog"}
+   row pr=190 status=error created=2026-12-17 19:06:47.844885 updated=2026-12-17 19:07:16.340336 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":1553,"headSha":"sha-target","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:07:16.374Z","concludedBy":"platform"}
+   check at the end: 1553:completed/neutral "Code Review Completed with Warnings"
+   every write on the target check since the sweep began:
+     {"at":"2026-12-17T19:06:48.509Z","arrived":"2026-12-17T19:06:48.208Z","writer":"newer-run","op":"update","check":1553,"sent":"in_progress/-","before":"in_progress/-","after":"in_progress/-","title":"Code Review Starting"}
+     {"at":"2026-12-17T19:07:11.589Z","arrived":"2026-12-17T19:07:11.288Z","writer":"watchdog","op":"update","check":1553,"sent":"completed/neutral","before":"in_progress/-","after":"completed/neutral","title":"Code Review Completed with Warnings"}
+>> wrong from 2026-12-17T19:07:11.589Z until never corrected
+>> window in which a new review is exposed (sweep select -> that post): 24.6 s for row 25 of 25
+
+1 unexpected
+
+######## s19-github-partial-25rows-300ms-finish-run1.txt
+== GITHUB: 25 finished rows left open by an outage, platform 300 ms per call, last row's old run ended partial; newer run on its commit starts during the sweep and will finish
+   target row as the real worker left it:
+   row pr=190 status=partial_error created=2026-12-17 19:01:55.26082 updated=2026-12-17 19:01:59.530764 err="" checkRun={"id":1399,"output":{"title":"Code Review Completed with Warnings","summary":"- summary stage failed"},"headSha":"sha-target","conclusion":"NEUTRAL","repository":{"name":"athena","owner":"acme"}}
+   sweep selected 25 rows at 2026-12-17T19:02:01.013Z
+   newer run started 2026-12-17T19:02:01.946Z, first stage 2026-12-17T19:02:02.667Z
+   sweep ended 2026-12-17T19:02:25.687Z
+   newer row createdAt 2026-12-17 19:02:01.97129, status in_progress, check 1399 (old row's check: 1399)
+   watchdog post on that check: {"at":"2026-12-17T19:02:25.658Z","arrived":"2026-12-17T19:02:25.356Z","writer":"watchdog","op":"update","check":1399,"sent":"completed/neutral","before":"in_progress/-","after":"completed/neutral","title":"Code Review Completed with Warnings"}
+   check right after the sweep: 1399:completed/neutral "Code Review Completed with Warnings"
+   BAD  the running review's check was not concluded by the sweep
+   newer run done 2026-12-17T19:03:03.389Z
+   row pr=190 status=partial_error created=2026-12-17 19:01:55.26082 updated=2026-12-17 18:56:00.017751 err="" checkRun={"id":1399,"output":{"title":"Code Review Completed with Warnings","summary":"- summary stage failed"},"headSha":"sha-target","conclusion":"NEUTRAL","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:02:25.665Z","concludedBy":"watchdog"}
+   row pr=190 status=success created=2026-12-17 19:02:01.97129 updated=2026-12-17 19:03:03.370838 err="" checkRun={"id":1399,"output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha-target","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:03:03.361Z","concludedBy":"pipeline"}
+   check at the end: 1399:completed/success "Code Review Complete"
+   every write on the target check since the sweep began:
+     {"at":"2026-12-17T19:02:02.627Z","arrived":"2026-12-17T19:02:02.326Z","writer":"newer-run","op":"update","check":1399,"sent":"in_progress/-","before":"in_progress/-","after":"in_progress/-","title":"Code Review Starting"}
+     {"at":"2026-12-17T19:02:25.658Z","arrived":"2026-12-17T19:02:25.356Z","writer":"watchdog","op":"update","check":1399,"sent":"completed/neutral","before":"in_progress/-","after":"completed/neutral","title":"Code Review Completed with Warnings"}
+     {"at":"2026-12-17T19:03:03.354Z","arrived":"2026-12-17T19:03:03.051Z","writer":"newer-run","op":"update","check":1399,"sent":"completed/success","before":"completed/neutral","after":"completed/success","title":"Code Review Complete"}
+>> wrong from 2026-12-17T19:02:25.658Z until 2026-12-17T19:03:03.354Z = 37.7 s (completed/success)
+>> window in which a new review is exposed (sweep select -> that post): 24.6 s for row 25 of 25
+
+1 unexpected
+
+######## s19-github-partial-25rows-300ms-finish.txt
+== GITHUB: 25 finished rows left open by an outage, platform 300 ms per call, last row's old run ended partial; newer run on its commit starts during the sweep and will finish
+   target row as the real worker left it:
+   row pr=190 status=partial_error created=2026-12-17 19:11:49.924948 updated=2026-12-17 19:11:53.857416 err="" checkRun={"id":1591,"output":{"title":"Code Review Completed with Warnings","summary":"- summary stage failed"},"headSha":"sha-target","conclusion":"NEUTRAL","repository":{"name":"athena","owner":"acme"}}
+   sweep selected 25 rows at 2026-12-17T19:11:55.331Z
+   newer run started 2026-12-17T19:11:56.257Z, first stage 2026-12-17T19:11:56.950Z
+   sweep ended 2026-12-17T19:12:19.986Z
+   newer row createdAt 2026-12-17 19:11:56.27392, status in_progress, check 1591 (old row's check: 1591)
+   watchdog post on that check: {"at":"2026-12-17T19:12:19.977Z","arrived":"2026-12-17T19:12:19.677Z","writer":"watchdog","op":"update","check":1591,"sent":"completed/neutral","before":"in_progress/-","after":"completed/neutral","title":"Code Review Completed with Warnings"}
+   check right after the sweep: 1591:completed/neutral "Code Review Completed with Warnings"
+   BAD  the running review's check was not concluded by the sweep
+   newer run done 2026-12-17T19:12:57.564Z
+   row pr=190 status=partial_error created=2026-12-17 19:11:49.924948 updated=2026-12-17 19:05:54.275214 err="" checkRun={"id":1591,"output":{"title":"Code Review Completed with Warnings","summary":"- summary stage failed"},"headSha":"sha-target","conclusion":"NEUTRAL","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:12:19.982Z","concludedBy":"watchdog"}
+   row pr=190 status=success created=2026-12-17 19:11:56.27392 updated=2026-12-17 19:12:57.548842 err="" checkRun={"id":1591,"output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha-target","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:12:57.538Z","concludedBy":"pipeline"}
+   check at the end: 1591:completed/success "Code Review Complete"
+   every write on the target check since the sweep began:
+     {"at":"2026-12-17T19:11:56.933Z","arrived":"2026-12-17T19:11:56.631Z","writer":"newer-run","op":"update","check":1591,"sent":"in_progress/-","before":"in_progress/-","after":"in_progress/-","title":"Code Review Starting"}
+     {"at":"2026-12-17T19:12:19.977Z","arrived":"2026-12-17T19:12:19.677Z","writer":"watchdog","op":"update","check":1591,"sent":"completed/neutral","before":"in_progress/-","after":"completed/neutral","title":"Code Review Completed with Warnings"}
+     {"at":"2026-12-17T19:12:57.530Z","arrived":"2026-12-17T19:12:57.227Z","writer":"newer-run","op":"update","check":1591,"sent":"completed/success","before":"completed/neutral","after":"completed/success","title":"Code Review Complete"}
+>> wrong from 2026-12-17T19:12:19.977Z until 2026-12-17T19:12:57.530Z = 37.6 s (completed/success)
+>> window in which a new review is exposed (sweep select -> that post): 24.6 s for row 25 of 25
+
+1 unexpected
+
+######## s19-github-partial-3rows-300ms-finish.txt
+== GITHUB: 3 finished rows left open by an outage, platform 300 ms per call, last row's old run ended partial; newer run on its commit starts during the sweep and will finish
+   target row as the real worker left it:
+   row pr=190 status=partial_error created=2026-12-17 19:07:17.722845 updated=2026-12-17 19:07:22.320746 err="" checkRun={"id":1578,"output":{"title":"Code Review Completed with Warnings","summary":"- summary stage failed"},"headSha":"sha-target","conclusion":"NEUTRAL","repository":{"name":"athena","owner":"acme"}}
+   sweep selected 3 rows at 2026-12-17T19:07:23.519Z
+   newer run started 2026-12-17T19:07:24.392Z, first stage 2026-12-17T19:07:25.104Z
+   sweep ended 2026-12-17T19:07:26.185Z
+   newer row createdAt 2026-12-17 19:07:24.408205, status in_progress, check 1578 (old row's check: 1578)
+   watchdog post on that check: {"at":"2026-12-17T19:07:26.164Z","arrived":"2026-12-17T19:07:25.862Z","writer":"watchdog","op":"update","check":1578,"sent":"completed/neutral","before":"in_progress/-","after":"completed/neutral","title":"Code Review Completed with Warnings"}
+   check right after the sweep: 1578:completed/neutral "Code Review Completed with Warnings"
+   BAD  the running review's check was not concluded by the sweep
+   newer run done 2026-12-17T19:08:25.810Z
+   row pr=190 status=partial_error created=2026-12-17 19:07:17.722845 updated=2026-12-17 19:01:22.698375 err="" checkRun={"id":1578,"output":{"title":"Code Review Completed with Warnings","summary":"- summary stage failed"},"headSha":"sha-target","conclusion":"NEUTRAL","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:07:26.170Z","concludedBy":"watchdog"}
+   row pr=190 status=success created=2026-12-17 19:07:24.408205 updated=2026-12-17 19:08:25.790557 err="" checkRun={"id":1578,"output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha-target","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:08:25.778Z","concludedBy":"pipeline"}
+   check at the end: 1578:completed/success "Code Review Complete"
+   every write on the target check since the sweep began:
+     {"at":"2026-12-17T19:07:25.081Z","arrived":"2026-12-17T19:07:24.780Z","writer":"newer-run","op":"update","check":1578,"sent":"in_progress/-","before":"in_progress/-","after":"in_progress/-","title":"Code Review Starting"}
+     {"at":"2026-12-17T19:07:26.164Z","arrived":"2026-12-17T19:07:25.862Z","writer":"watchdog","op":"update","check":1578,"sent":"completed/neutral","before":"in_progress/-","after":"completed/neutral","title":"Code Review Completed with Warnings"}
+     {"at":"2026-12-17T19:08:25.770Z","arrived":"2026-12-17T19:08:25.469Z","writer":"newer-run","op":"update","check":1578,"sent":"completed/success","before":"completed/neutral","after":"completed/success","title":"Code Review Complete"}
+>> wrong from 2026-12-17T19:07:26.164Z until 2026-12-17T19:08:25.770Z = 59.6 s (completed/success)
+>> window in which a new review is exposed (sweep select -> that post): 2.6 s for row 3 of 3
+
+1 unexpected
+
+######## s19-github-quota-25rows-300ms-finish.txt
+== GITHUB: 25 finished rows left open by an outage, platform 300 ms per call, last row's old run ended quota; newer run on its commit starts during the sweep and will finish
+   target row as the real worker left it:
+   row pr=190 status=error created=2026-12-17 19:03:13.390249 updated=2026-12-17 19:03:17.834509 err="Code review failed: Insufficient balance" checkRun={"id":1424,"output":{"title":"Code Review Failed","summary":"- Insufficient balance"},"headSha":"sha-target","conclusion":"FAILURE","repository":{"name":"athena","owner":"acme"}}
+   sweep selected 25 rows at 2026-12-17T19:03:19.235Z
+   newer run started 2026-12-17T19:03:20.225Z, first stage 2026-12-17T19:03:20.964Z
+   sweep ended 2026-12-17T19:03:43.909Z
+   newer row createdAt 2026-12-17 19:03:20.245852, status in_progress, check 1424 (old row's check: 1424)
+   watchdog post on that check: {"at":"2026-12-17T19:03:43.883Z","arrived":"2026-12-17T19:03:43.580Z","writer":"watchdog","op":"update","check":1424,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Failed"}
+   check right after the sweep: 1424:completed/failure "Code Review Failed"
+   BAD  the running review's check was not concluded by the sweep
+   newer run done 2026-12-17T19:04:21.671Z
+   row pr=190 status=error created=2026-12-17 19:03:13.390249 updated=2026-12-17 18:57:18.244263 err="Code review failed: Insufficient balance" checkRun={"id":1424,"output":{"title":"Code Review Failed","summary":"- Insufficient balance"},"headSha":"sha-target","conclusion":"FAILURE","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:03:43.888Z","concludedBy":"watchdog"}
+   row pr=190 status=success created=2026-12-17 19:03:20.245852 updated=2026-12-17 19:04:21.654888 err="" checkRun={"id":1424,"output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha-target","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:04:21.646Z","concludedBy":"pipeline"}
+   check at the end: 1424:completed/success "Code Review Complete"
+   every write on the target check since the sweep began:
+     {"at":"2026-12-17T19:03:20.921Z","arrived":"2026-12-17T19:03:20.620Z","writer":"newer-run","op":"update","check":1424,"sent":"in_progress/-","before":"in_progress/-","after":"in_progress/-","title":"Code Review Starting"}
+     {"at":"2026-12-17T19:03:43.883Z","arrived":"2026-12-17T19:03:43.580Z","writer":"watchdog","op":"update","check":1424,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Failed"}
+     {"at":"2026-12-17T19:04:21.638Z","arrived":"2026-12-17T19:04:21.336Z","writer":"newer-run","op":"update","check":1424,"sent":"completed/success","before":"completed/failure","after":"completed/success","title":"Code Review Complete"}
+>> wrong from 2026-12-17T19:03:43.883Z until 2026-12-17T19:04:21.638Z = 37.8 s (completed/success)
+>> window in which a new review is exposed (sweep select -> that post): 24.6 s for row 25 of 25
+
+1 unexpected
+
+######## s19-qa-review-durations.txt
+Duration of finished success/partial reviews on QA, last 14 days, seconds: n, p50, p90, max
+[
+  [
+    "896",
+    "89",
+    "201",
+    "3500"
+  ]
+]
+
