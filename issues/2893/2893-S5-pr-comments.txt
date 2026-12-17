@@ -1,0 +1,97 @@
+None:None https://github.com/kodus-olimpo/claude-athena/pull/107#issuecomment-7815714216
+## Code Review Completed! 🔥
+
+The code review was successfully completed based on your current configurations.
+
+
+
+<details>
+<summary>Kody Guide: Usage and Configuration</summary>
+
+<details>
+<summary>Interacting with Kody</summary>
+
+- **Request a Review:** Ask Kody to review your PR manually by adding a comment with the `@kody start-review` command at the root of your PR.
+
+- **Validate Business Logic:** Ask Kody to validate your code against business rules by adding a comment with the `@kody -v business-logic` command.
+
+- **Provide Feedback:** Help Kody learn and improve by reacting to its comments with a 👍 for helpful suggestions or a 👎 if improvements are needed.
+
+</details>
+
+<details>
+<summ
+
+----
+qa2893/enrollment-fees.service.ts:21 https://github.com/kodus-olimpo/claude-athena/pull/107#discussion_r4966840226
+![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)
+
+
+**console.log used in EnrollmentFeesService instead of injected Logger**
+
+Calling `console.log` inside `EnrollmentFeesService` violates rule QA2893, which requires the injected `Logger`. Add a private readonly `logger` from `Logger` and replace the console call with `this.logger.log`.
+
+Kody rule violation: [QA2893 no console\.log in services](https://qa.web.kodus.io/settings/code-review/1468014267/kody-rules/96cb39cd-4104-48d1-88bf-9a87284b8219?teamId=8aecb3fa-b4e5-46e4-99e
+
+----
+qa2893/enrollment-fees.service.ts:20 https://github.com/kodus-olimpo/claude-athena/pull/107#discussion_r4966840877
+![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)
+
+
+**Off-by-one loop bound in totalForYear throws on undefined element**
+
+On the final iteration `enrollments[i]` is undefined, so reading `e.monthlyFee` throws a `TypeError` and `totalForYear` crashes for every input. Change the loop condition to `i < enrollments.length`.
+
+
+
+<details>
+<summary>Prompt for LLM</summary>
+
+````text
+File qa2893/enrollment-fees.service.ts, lines 16-20:
+
+Off-by-one loop bound in totalForYear throws on undefined element
+
+The loop condition `i <= enrollments.length
+
+----
+qa2893/enrollment-fees.service.ts:13 https://github.com/kodus-olimpo/claude-athena/pull/107#discussion_r4966841617
+![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)
+
+
+**siblingDiscount uses Math.max instead of capping at 30%**
+
+This yields a 30% discount for 0 siblings and unbounded discounts past 3, even negative fees at 10+ siblings. Use `Math.min` with `Math.max` at 0 so `siblingDiscount` gives 10% per sibling up to a 30% cap.
+
+
+
+<details>
+<summary>Prompt for LLM</summary>
+
+````text
+File qa2893/enrollment-fees.service.ts, lines 12-13:
+
+siblingDiscount uses Math.max instead of capping at 30%
+
+siblingDiscount uses Math.max(siblings * 0.1, 0.3) in
+
+----
+qa2893/enrollment-fees.service.ts:21 https://github.com/kodus-olimpo/claude-athena/pull/107#discussion_r4966842276
+![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Security](https://img.shields.io/badge/Security-D50000) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)
+
+
+**Student PII written to stdout via console.log**
+
+Writing `studentId` to stdout via `console.log` on every enrollment exposes student identifiers in application logs. Remove the debug log or use a structured logger that omits or hashes the identifier.
+
+
+
+<details>
+<summary>Prompt for LLM</summary>
+
+````text
+File qa2893/enrollment-fees.service.ts, line 21:
+
+Student PII written to stdout via console.log
+
+studentId (student PII) is written to stdout via console.log on every e
