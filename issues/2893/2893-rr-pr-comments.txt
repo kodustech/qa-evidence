@@ -1,0 +1,135 @@
+None:None https://github.com/kodus-olimpo/claude-athena/pull/108#issuecomment-7816715619
+## Code Review Completed! 🔥
+
+The code review was successfully completed based on your current configurations.
+
+
+
+<details>
+<summary>Kody Guide: Usage and Configuration</summary>
+
+<details>
+<summary>Interacting with Kody</summary>
+
+- **Request a Review:** Ask Kody to review your PR manually by adding a comment with the `@kody start-review` command at the root of your PR.
+
+- **Validate Business Logic:** Ask Kody to validate your code against business rules by adding a comment with the `@kody -v business-logic` command.
+
+- **Provide Feedback:** Help Kody learn and improve by reacting to its comments with a 👍 for helpful suggestions or a 👎 if improvements are needed.
+
+</details>
+
+<details>
+<summ
+----
+None:None https://github.com/kodus-olimpo/claude-athena/pull/108#issuecomment-7816839783
+## Code Review Completed! 🔥
+
+The code review was successfully completed based on your current configurations.
+
+
+
+<details>
+<summary>Kody Guide: Usage and Configuration</summary>
+
+<details>
+<summary>Interacting with Kody</summary>
+
+- **Request a Review:** Ask Kody to review your PR manually by adding a comment with the `@kody start-review` command at the root of your PR.
+
+- **Validate Business Logic:** Ask Kody to validate your code against business rules by adding a comment with the `@kody -v business-logic` command.
+
+- **Provide Feedback:** Help Kody learn and improve by reacting to its comments with a 👍 for helpful suggestions or a 👎 if improvements are needed.
+
+</details>
+
+<details>
+<summ
+----
+qa2893/enrollment-fees.service.ts:None https://github.com/kodus-olimpo/claude-athena/pull/108#discussion_r4967280624
+![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)
+
+
+**console.log call in qa2893 service violates logging rule**
+
+Calling `console.log` bypasses the injected `Logger` required by rule 1 under `qa2893/` and leaks student IDs and fee amounts to logs. Remove the call or inject `Logger` and use `this.logger.log` without sensitive fields.
+
+Kody rule violation: [QA2893 no console\.log in services](https://qa.web.kodus.io/settings/code-review/1468014267/kody-rules/ac268e0a-d6e0-4ad7-b014-fc8cc08d55ba?teamId=8aecb3fa-b4e5-46e4-99ea-
+----
+qa2893/enrollment-fees.service.ts:None https://github.com/kodus-olimpo/claude-athena/pull/108#discussion_r4967281314
+![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)
+
+
+**Loop overshoots array bounds, dereferencing undefined enrollment**
+
+The loop condition `i <= enrollments.length` runs one iteration past the array, so `enrollments[i]` is undefined and accessing `e.monthlyFee` throws a `TypeError` for every input, including empty arrays. Change the condition to `i < enrollments.length`.
+
+
+
+<details>
+<summary>Prompt for LLM</summary>
+
+````text
+File qa2893/enrollment-fees.service.ts, lines 18-20:
+
+Loop overshoots array bounds, dereferencing undefined enr
+----
+qa2893/enrollment-fees.service.ts:None https://github.com/kodus-olimpo/claude-athena/pull/108#discussion_r4967282003
+![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)
+
+
+**siblingDiscount uses Math.max, inverting the 30% cap**
+
+With 0 siblings, `siblingDiscount` awards 30% off, and beyond 3 siblings the discount keeps growing past the documented cap, producing incorrect fees. Use `Math.min(siblings * 0.1, 0.3)` to enforce the 10%-per-sibling, 30% cap.
+
+
+
+<details>
+<summary>Prompt for LLM</summary>
+
+````text
+File qa2893/enrollment-fees.service.ts, line 13:
+
+siblingDiscount uses Math.max, inverting the 30% cap
+
+siblingDiscount uses Math.max instead of 
+----
+qa2893/enrollment-fees.service.ts:None https://github.com/kodus-olimpo/claude-athena/pull/108#discussion_r4967282775
+![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Security](https://img.shields.io/badge/Security-D50000) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)
+
+
+**Remove console.log that leaks student IDs and fees**
+
+`console.log` writes each student's ID and fee to application logs, exposing personal and financial data and adding synchronous stdout I/O per enrollment. Remove it or use the project's structured logger without those fields.
+
+
+
+<details>
+<summary>Prompt for LLM</summary>
+
+````text
+File qa2893/enrollment-fees.service.ts, line 21:
+
+Remove console.log that leaks student IDs and fees
+
+`console.log('fee for', e.studentId, 
+----
+qa2893/enrollment-fees.service.ts:31 https://github.com/kodus-olimpo/claude-athena/pull/108#discussion_r4967337286
+![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)
+
+
+**Off-by-one loop pushes NaN installment**
+
+The final iteration reads `installments[installments.length]` as undefined, so `due` gains an extra NaN and downstream totals turn NaN. Change the loop condition to `i < installments.length`.
+
+
+
+<details>
+<summary>Prompt for LLM</summary>
+
+````text
+File qa2893/enrollment-fees.service.ts, lines 30-31:
+
+Off-by-one loop pushes NaN installment
+
+installment iterates with `i <= installments.length`, so the final iteration reads `installments[installm
