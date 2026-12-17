@@ -1,0 +1,18 @@
+=== QA #2937 Local Jest Harness: S4, S5, S6 ===
+Commit: edb3294269aa7838e04a9c97f7b1d7828c9f26ec
+PASS apps/web/src/app/(setup)/setup/connecting-git-tool/_components/modals/gitlab-qa-2937.spec.tsx
+  QA #2937 — S4: Interruption and mid-flight edit guard
+    ✓ S4a (control): displays 400 refusal error when selfhostUrl is NOT edited mid-flight (103 ms)
+    ✓ S4b: unlocks modal, suppresses stale 400 error when selfhostUrl changes mid-flight, and allows re-submit with updated URL (54 ms)
+  QA #2937 — S5: Toggle / clear / unmount / remount lifecycle
+    ✓ S5: keeps selfhostUrl controlled across ON -> type -> clear -> OFF (unmount) -> ON (remount) -> type -> OFF -> ON with 0 console.error calls (48 ms)
+  QA #2937 — S6: Input boundaries
+    ✓ S6a: Self-hosted ON with untouched empty selfhostUrl keeps button enabled and submits host: '' (36 ms)
+    ✓ S6b: 250-char unicode URL with port, path, trailing slash -> clear -> re-paste submits exact string with 0 warnings (33 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       5 passed, 5 total
+Snapshots:   0 total
+Time:        0.904 s
+Ran all test suites within paths "apps/web/src/app/(setup)/setup/connecting-git-tool/_components/modals/gitlab-qa-2937.spec.tsx".
+EXIT_CODE=0
