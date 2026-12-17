@@ -1,0 +1,88 @@
+[
+ {
+  "at": "2026-12-17T19:38:17Z",
+  "step": "version",
+  "result": {
+   "cmd": "kodus --version",
+   "exit": 0,
+   "out": "0.4.23\n0.4.23\n"
+  }
+ },
+ {
+  "at": "2026-12-17T19:38:19Z",
+  "step": "login",
+  "result": {
+   "cmd": "kodus auth login (credentials omitted)",
+   "exit": 0,
+   "out": "\n[deprecated] Email + password login is kept for CI scripts. For interactive use, run `kodus auth login` (without flags) to authenticate via the browser instead.\n- Logging in...\n✔ Logged in as ***\n"
+  }
+ },
+ {
+  "at": "2026-12-17T19:38:20Z",
+  "step": "approvals list (repository)",
+  "result": {
+   "cmd": "kodus config remote approvals list 1485979427",
+   "exit": 0,
+   "out": "Approval policies for claude-1663-retry set here\n  l · Docs label · enabled\n"
+  }
+ },
+ {
+  "at": "2026-12-17T19:38:22Z",
+  "step": "approvals list (global)",
+  "result": {
+   "cmd": "kodus config remote approvals list global --json",
+   "exit": 0,
+   "out": "{\n  \"scope\": {\n    \"level\": \"global\"\n  },\n  \"level\": \"global\",\n  \"policies\": [\n    {\n      \"id\": \"legacy-approval\",\n      \"name\": \"Existing approval policy\",\n      \"enabled\": true,\n      \"labels\": [],\n      \"authors\": [],\n      \"hasEligibilityInstruction\": false\n    },\n    {\n      \"id\": \"fb72756e-4a98-470d-ad10-5834613ae4ed\",\n      \"name\": \"Dependency bots\",\n      \"enabled\": true,\n      \"authors\": [\n        \"renovate[bot]\"\n      ],\n      \"hasEligibilityInstruction\": false\n    },\n    {\n      \"id\": \"b4def9fd-095b-44fe-9c87-aa47b5cda593\",\n      \"name\": \"Docs label\",\n      \"enabled\": true,\n      \"labels\": [\n        \"qa3098-ok\"\n      ],\n      \"hasEligibilityInstruction\": false\n    },\n    {\n      \"id\": \"f4019918-25c1-4a07-8ade-289817d402cd\",\n      \"name\": \"Paused team\",\n      \"enabled\": false,\n      \"authorTeams\": [\n        \"qa3098-approvers\"\n      ],\n      \"hasEligibilityInstruction\": false\n    }\n  ]\n}\n"
+  }
+ },
+ {
+  "at": "2026-12-17T19:38:24Z",
+  "step": "disable L",
+  "result": {
+   "cmd": "kodus config remote approvals disable 1485979427 l",
+   "exit": 0,
+   "out": "l disabled at claude-1663-retry.\n"
+  }
+ },
+ {
+  "at": "2026-12-17T19:38:28Z",
+  "step": "DB",
+  "result": {
+   "approvalPolicies": [
+    {
+     "id": "l",
+     "name": "Docs label",
+     "labels": [
+      "qa3098-ok"
+     ],
+     "enabled": false
+    }
+   ]
+  }
+ },
+ {
+  "at": "2026-12-17T19:38:29Z",
+  "step": "enable L",
+  "result": {
+   "cmd": "kodus config remote approvals enable 1485979427 l",
+   "exit": 0,
+   "out": "l enabled at claude-1663-retry.\n"
+  }
+ },
+ {
+  "at": "2026-12-17T19:38:30Z",
+  "step": "DB",
+  "result": {
+   "approvalPolicies": [
+    {
+     "id": "l",
+     "name": "Docs label",
+     "labels": [
+      "qa3098-ok"
+     ],
+     "enabled": true
+    }
+   ]
+  }
+ }
+]
