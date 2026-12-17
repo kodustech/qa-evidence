@@ -1,0 +1,12 @@
+2026-12-17T17:58:57Z | guard no key POST /e/v1/messages | HTTP 401
+2026-12-17T17:58:58Z | guard no key GET /e/v1/models | HTTP 401
+2026-12-17T17:58:58Z | guard wrong key POST /e/v1/messages | HTTP 401
+2026-12-17T17:58:59Z | guard wrong key GET /e/v1/models | HTTP 401
+2026-12-17T17:59:00Z | hand-made disabled | HTTP 400 | {"type": "error", "error": {"type": "invalid_request_error", "message": "model \"MiniMax-M4\" requires adaptive thinking; thinking.type=\"disabled\" (including reasoning.effort=none) is not allowed (2013)"}}
+2026-12-17T17:59:01Z | hand-made no thinking | HTTP 200 | {"id": "msg_qa1", "type": "message", "role": "assistant", "model": "MiniMax-M4", "content": [{"type": "text", "text": "OK"}], "stop_reason": "end_turn", "stop_sequence": null, "usage": {"input_tokens": 10, "output_tokens": 5}}
+2026-12-17T17:59:01Z | probe MiniMax-M4 unset | HTTP 201 | {"verifiedBy": "probe", "ok": true, "code": "ok", "latencyMs": 230}
+2026-12-17T17:59:04Z | probe MiniMax-M4 none | HTTP 201 | {"verifiedBy": "probe", "ok": true, "code": "ok", "latencyMs": 170}
+2026-12-17T17:59:06Z | probe MiniMax-M4 low | HTTP 201 | {"verifiedBy": "probe", "ok": true, "code": "ok", "latencyMs": 176}
+2026-12-17T17:59:09Z | probe MiniMax-M4 high | HTTP 201 | {"verifiedBy": "probe", "ok": true, "code": "ok", "latencyMs": 159}
+2026-12-17T17:59:11Z | probe MiniMax-M3.1-Flash high | HTTP 201 | {"verifiedBy": "probe", "ok": true, "code": "ok", "latencyMs": 165}
+2026-12-17T17:59:13Z | probe MiniMax-M3 unset | HTTP 201 | {"verifiedBy": "probe", "ok": true, "code": "ok", "latencyMs": 167}
