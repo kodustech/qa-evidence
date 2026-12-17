@@ -1,0 +1,366 @@
+// ======== platform.cjs
+// Fake Git platform: GitHub Checks API + Forgejo commit statuses. Every write is logged with the time and the writer.
+const http = require('http'), fs = require('fs');
+const LOG = process.env.PLATFORM_LOG;
+let checks = new Map(), statuses = [], nextId = 1000, mode = { kind: 'ok', delay: 0 };
+const iso = () => new Date().toISOString();
+const log = (o) => fs.appendFileSync(LOG, JSON.stringify({ at: iso(), ...o }) + '\n');
+http.createServer((req, res) => {
+  let body = ''; const arrived = iso();
+  req.on('data', (d) => (body += d)); req.on('end', async () => {
+    const u = new URL(req.url, 'http://x'), p = u.pathname, j = body ? JSON.parse(body) : {};
+    const send = (c, o) => { res.writeHead(c, { 'content-type': 'application/json' }); res.end(JSON.stringify(o)); };
+    if (p === '/_mode') { mode = { kind: 'ok', delay: 0, ...j }; log({ ctl: mode }); return send(200, mode); }
+    if (p === '/_reset') { checks = new Map(); statuses = []; mode = { kind: 'ok', delay: 0 }; return send(200, {}); }
+    if (p === '/_dump') return send(200, { checks: [...checks.values()], statuses });
+    if (p === '/_seed') { for (const s of j.statuses || []) statuses.push({ id: nextId++, created_at: iso(), ...s }); return send(200, {}); }
+    const writer = String(req.headers.authorization || '').replace(/^\S+\s+/, '');
+    if (mode.delay) await new Promise((r) => setTimeout(r, mode.delay));
+    const write = req.method !== 'GET';
+    if (mode.kind !== 'ok') { log({ arrived, writer, m: req.method, p, refused: mode.kind, state: j.state || j.status, conclusion: j.conclusion }); return send(Number(mode.kind), { message: 'injected ' + mode.kind }); }
+    let m;
+    if ((m = p.match(/^\/repos\/[^/]+\/([^/]+)\/commits\/([^/]+)\/check-runs$/))) {
+      const l = [...checks.values()].filter((c) => c.repo === m[1] && c.head_sha === m[2] && c.name === u.searchParams.get('check_name')).sort((a, b) => b.id - a.id);
+      return send(200, { total_count: l.length, check_runs: l.slice(0, 1) });
+    }
+    if ((m = p.match(/^\/repos\/[^/]+\/([^/]+)\/check-runs$/)) && write) {
+      const c = { id: nextId++, repo: m[1], ...j }; checks.set(c.id, c);
+      log({ arrived, writer, op: 'create', check: c.id, sha: j.head_sha, status: j.status, title: j.output?.title }); return send(201, c);
+    }
+    if ((m = p.match(/^\/repos\/[^/]+\/[^/]+\/check-runs\/(\d+)$/))) {
+      const c = checks.get(Number(m[1])); if (!c) return send(404, { message: 'Not Found' });
+      if (!write) { log({ arrived, writer, op: 'read', check: c.id, status: c.status }); return send(200, c); }
+      const before = c.status + '/' + (c.conclusion || '-');
+      // GitHub never reopens a completed run; a new conclusion does replace the old one.
+      if (j.conclusion) { c.status = 'completed'; c.conclusion = j.conclusion; c.completed_at = iso(); }
+      else if (c.status !== 'completed') c.status = j.status || c.status;
+      if (j.output) c.output = j.output;
+      log({ arrived, writer, op: 'update', check: c.id, sent: (j.status || '-') + '/' + (j.conclusion || '-'), before, after: c.status + '/' + (c.conclusion || '-'), title: j.output?.title });
+      return send(200, c);
+    }
+    if ((m = p.match(/^\/api\/v1\/repos\/[^/]+\/([^/]+)\/statuses\/([^/]+)$/)) && write) {
+      const s = { id: nextId++, repo: m[1], sha: m[2], status: j.state, context: j.context, description: j.description, created_at: iso(), writer }; statuses.push(s);
+      log({ arrived, writer, op: 'status', sha: m[2], state: j.state, context: j.context, title: j.description }); return send(201, s);
+    }
+    if ((m = p.match(/^\/api\/v1\/repos\/[^/]+\/([^/]+)\/commits\/([^/]+)\/status$/))) {
+      // Latest per context, newest first, paged: Codeberg's default page is 30, max 50.
+      const latest = new Map(); for (const s of statuses) if (s.sha === m[2] && s.repo === m[1]) latest.set(s.context, s);
+      const all = [...latest.values()].sort((a, b) => b.id - a.id);
+      const lim = Math.min(Number(u.searchParams.get('limit')) || 30, 50), pg = Number(u.searchParams.get('page')) || 1;
+      const page = all.slice((pg - 1) * lim, pg * lim);
+      log({ arrived, writer, op: 'read-status', sha: m[2], contexts: all.length, returned: page.length, kodyOnPage: page.some((s) => s.context === 'Kodus Code Review') });
+      return send(200, { state: 'pending', sha: m[2], total_count: all.length, statuses: page });
+    }
+    log({ arrived, writer, m: req.method, p, unhandled: true }); send(404, { message: 'no route' });
+  });
+}).listen(55850, '127.0.0.1', () => console.log('platform up'));
+// ======== boot.cjs
+// Runs a role against one source tree (merge or first parent), with the app's real classes.
+const path = require('path'), { createRequire } = require('module');
+const TREE = path.resolve(__dirname, '..', process.env.TREE === 'parent' ? 'parent' : 'wt');
+process.chdir(TREE);
+const treq = createRequire(path.join(TREE, 'package.json'));
+treq('ts-node').register({ transpileOnly: true, swc: true, project: path.join(TREE, 'tsconfig.json') });
+treq('tsconfig-paths').register({ baseUrl: TREE, paths: require(path.join(TREE, 'libs/../package.json')) && { '@libs/*': ['./libs/*'], '@apps/*': ['./apps/*/src'] } });
+treq('reflect-metadata');
+module.exports = { TREE, treq, lib: (p) => treq(path.join(TREE, p)) };
+// ======== wire.cjs
+const { treq, lib } = require('./boot.cjs');
+const URL_ = process.env.PLATFORM_URL, WRITER = process.env.WRITER || 'unknown';
+const { KodusDataSource } = lib('libs/core/infrastructure/database/typeorm/kodus-data-source.ts');
+const { ENTITIES } = lib('libs/core/infrastructure/database/typeorm/entities.ts');
+const { AutomationExecutionModel } = lib('libs/automation/infrastructure/adapters/repositories/schemas/automationExecution.model.ts');
+const { CodeReviewExecutionModel } = lib('libs/automation/infrastructure/adapters/repositories/schemas/codeReviewExecution.model.ts');
+const { AutomationExecutionRepository } = lib('libs/automation/infrastructure/adapters/repositories/automationExecution.repository.ts');
+const { AutomationExecutionService } = lib('libs/automation/infrastructure/adapters/services/automationExecution.service.ts');
+const CR = lib('libs/automation/infrastructure/adapters/repositories/codeReviewExecution.repository.ts');
+const CS = lib('libs/automation/infrastructure/adapters/services/codeReviewExecution.service.ts');
+const pick = (m, re) => Object.values(m).find((v) => typeof v === 'function' && re.test(v.name));
+const { PipelineChecksService } = lib('libs/core/infrastructure/pipeline/services/pipeline-checks.service.ts');
+const { ChecksAdapterFactory } = lib('libs/core/infrastructure/pipeline/services/checks-adapter.factory.ts');
+const { NullChecksAdapter } = lib('libs/core/infrastructure/pipeline/services/null-checks.adapter.ts');
+const { GithubChecksService } = lib('libs/platform/infrastructure/adapters/services/github/github-checks.service.ts');
+const { ForgejoChecksService } = lib('libs/platform/infrastructure/adapters/services/forgejo/forgejo-checks.service.ts');
+const { ForgejoService } = lib('libs/platform/infrastructure/adapters/services/forgejo.service.ts');
+const { DistributedLockService } = lib('libs/core/workflow/infrastructure/distributed-lock.service.ts');
+const { encrypt } = lib('libs/common/utils/crypto.ts');
+const { Octokit } = treq('@octokit/rest'), { retry } = treq('@octokit/plugin-retry'), { throttling } = treq('@octokit/plugin-throttling');
+const { EventEmitter2 } = treq('@nestjs/event-emitter');
+const noop = (name) => new Proxy({}, { get: (_t, k) => (k === 'then' ? undefined : async () => undefined) });
+
+async function wire() {
+  const ds = new KodusDataSource({ type: 'postgres', host: 'localhost', port: +process.env.API_PG_DB_PORT, username: 'kodusdev', password: 'kodusdev', database: 'kodus_db', entities: ENTITIES, synchronize: false, logging: false });
+  await ds.initialize();
+  const repo = new AutomationExecutionRepository(ds.getRepository(AutomationExecutionModel));
+  const stageLogs = new (pick(CS, /Service$/))(new (pick(CR, /Repository$/))(ds.getRepository(CodeReviewExecutionModel)));
+  const executions = new AutomationExecutionService(repo, stageLogs, new EventEmitter2());
+  // Same plugins and options as GithubService.instanceOctokit on the App path; only the base URL and token differ.
+  const My = Octokit.plugin(retry, throttling);
+  const octokit = new My({ auth: WRITER, baseUrl: URL_, request: { retries: 2 }, retry: { doNotRetry: [400, 401, 403, 404, 422, 451] }, throttle: { id: 'installation:1', onRateLimit: () => false, onSecondaryRateLimit: () => undefined }, log: { debug() {}, info() {}, warn() {}, error() {} } });
+  const github = new GithubChecksService({ getGithubAuthDetails: async () => ({ authMode: 'oauth', installationId: 1 }), getAuthenticatedOctokit: async () => octokit, getGithubAppId: () => 1 });
+  const fj = Object.create(ForgejoService.prototype);
+  fj.getAuthDetails = async () => ({ host: URL_, accessToken: encrypt(WRITER) });
+  const factory = new ChecksAdapterFactory(github, new ForgejoChecksService(fj), new NullChecksAdapter());
+  const locks = new DistributedLockService(ds);
+  return { ds, repo, executions, factory, locks, checks: new PipelineChecksService(factory), noop };
+}
+module.exports = { wire, lib, treq, noop };
+// ======== worker.cjs
+// One review worker process. OPTS: {platform, pr, sha, stageMs, outcome, killAt}
+const { wire, lib, noop } = require('./wire.cjs');
+const o = JSON.parse(process.env.OPTS), { IDS } = require('./ids.cjs');
+const say = (x) => process.stdout.write('@@' + JSON.stringify({ at: new Date().toISOString(), ...x }) + '\n');
+(async () => {
+  const w = await wire();
+  const { CodeReviewPipelineObserver } = lib('libs/code-review/infrastructure/observers/code-review-pipeline.observer.ts');
+  const { PipelineExecutor } = lib('libs/core/infrastructure/pipeline/services/pipeline-executor.service.ts');
+  const { CodeReviewHandlerService } = lib('libs/code-review/infrastructure/adapters/services/codeReviewHandlerService.service.ts');
+  const { AutomationCodeReviewService } = lib('libs/automation/infrastructure/adapters/services/processAutomation/strategies/automationCodeReview.ts');
+  const die = (where) => { say({ kill: where }); process.kill(process.pid, 'SIGKILL'); };
+  // Kill points sit on the boundary between two real calls; the calls themselves are untouched.
+  if (o.killAt === 'before-record') {
+    const f = w.executions.mergeCheckRun?.bind(w.executions);
+    if (f) w.executions.mergeCheckRun = (id, p) => (p.conclusion ? die('after post, before record') : f(id, p));
+  }
+  if (o.killAt === 'before-final' || (o.killAt === 'before-record' && !w.executions.mergeCheckRun)) {
+    const f = w.executions.updateCodeReview.bind(w.executions);
+    w.executions.updateCodeReview = (flt, d, ...r) => (d.status && d.status !== 'in_progress' ? die('before final row write') : f(flt, d, ...r));
+  }
+  const observer = new CodeReviewPipelineObserver(w.executions, w.checks);
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const stage = (stageName, fn) => ({ stageName, visibility: 'primary', label: stageName, execute: async (c) => { say({ stage: stageName }); await sleep(o.stageMs ?? 500); return fn ? fn(c) : c; } });
+  const add = (c, e) => ({ ...c, errors: [...c.errors, { stage: 'AgentReviewStage', substage: 'x', ...e }] });
+  const end = {
+    success: (c) => ({ ...c, lastAnalyzedCommit: { sha: o.sha }, approvalRisk: 'low' }),
+    partial: (c) => add({ ...c, lastAnalyzedCommit: { sha: o.sha } }, { severity: 'partial', error: new Error('summary stage failed') }),
+    error: (c) => add(c, { severity: 'critical', error: new Error('provider returned 500') }),
+    quota: (c) => add(c, { severity: 'critical', error: new Error('Insufficient balance'), metadata: { errorCategory: 'quota_exceeded', orgOwnedKey: true } }),
+    skipped: (c) => ({ ...c, statusInfo: { status: 'skipped', message: 'No changed files in this pull request.' } }),
+  }[o.outcome || 'success'];
+  const names = o.names || ['ValidateConfigStage', 'FetchChangedFilesStage', 'AgentReviewStage'];
+  const stages = names.map((n) => stage(n, n === 'AgentReviewStage' ? end : undefined));
+  const pipeline = { execute: (ctx) => new PipelineExecutor().execute(ctx, stages, 'CodeReviewPipeline', undefined, undefined, [observer]) };
+  const handler = new CodeReviewHandlerService({ getPipeline: () => pipeline }, noop(), noop(), noop(), noop(), noop(), noop());
+  const svc = new AutomationCodeReviewService(noop(), noop(), w.executions, { findOne: async () => ({ uuid: IDS.org, name: 'qa-1849' }) }, handler, w.locks, { execute: async () => undefined }, undefined);
+  say({ start: true, pid: process.pid });
+  const r = await svc.run({
+    organizationAndTeamData: { organizationId: IDS.org, teamId: IDS.team }, repository: { id: 'repo-1', name: 'athena', fullName: 'acme/athena' },
+    branch: 'feat/x', pullRequest: { number: o.pr, head: { sha: o.sha, ref: 'feat/x' }, base: { ref: 'main', sha: 'base' } },
+    platformType: o.platform, teamAutomationId: IDS.automation, origin: o.origin || 'automation', action: 'opened', codeManagementEvent: 'pull_request', correlationId: 'c-' + o.pr,
+  });
+  say({ done: r }); setTimeout(() => process.exit(0), 300);
+})().catch((e) => { console.error(e); process.exit(9); });
+// ======== watchdog.cjs
+const { wire, lib } = require('./wire.cjs');
+const say = (x) => process.stdout.write('@@' + JSON.stringify({ at: new Date().toISOString(), ...x }) + '\n');
+(async () => {
+  const w = await wire();
+  const { StaleReviewWatchdogCronProvider } = lib('apps/api/src/cron/staleReviewWatchdog.cron.ts');
+  const acq = w.locks.acquire.bind(w.locks);
+  w.locks.acquire = async (...a) => { const l = await acq(...a); say({ lock: a[0], got: !!l }); return l; };
+  if (w.executions.findUnconcludedChecks) { const f = w.executions.findUnconcludedChecks.bind(w.executions); w.executions.findUnconcludedChecks = async (x) => { const r = await f(x); say({ sweepSelected: r.length }); return r; }; }
+  say({ tickStart: true, pid: process.pid });
+  await new StaleReviewWatchdogCronProvider(w.executions, w.factory, w.locks).handleCron();
+  say({ tickEnd: true }); setTimeout(() => process.exit(0), 300);
+})().catch((e) => { console.error(e); process.exit(9); });
+// ======== lib.cjs
+const { spawn } = require('child_process'), path = require('path'), fs = require('fs'), { createRequire } = require('module');
+const { IDS } = require('./ids.cjs');
+const pg = createRequire(path.join(__dirname, '../wt/package.json'))('pg');
+const db = new pg.Pool({ host: 'localhost', port: 55849, user: 'kodusdev', password: 'kodusdev', database: 'kodus_db' });
+const q = async (s, a) => (await db.query(s, a)).rows;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let OUT, lines = [];
+const open = (name) => { OUT = path.join(__dirname, '../ev', name); fs.writeFileSync(OUT, ''); lines = []; fs.writeFileSync(process.env.PLATFORM_LOG, ''); };
+const note = (s) => { const l = typeof s === 'string' ? s : JSON.stringify(s); if (/^\s*(==|BAD|OK|--|>>)|unexpected/.test(l)) console.log(l.slice(0, 260)); fs.appendFileSync(OUT, l + '\n'); };
+const ctl = async (p, b) => (await fetch(process.env.PLATFORM_URL + p, { method: 'POST', body: JSON.stringify(b || {}) })).json();
+const mode = (kind, delay) => ctl('/_mode', { kind: kind || 'ok', delay: delay || 0 });
+const dump = () => ctl('/_dump');
+function run(role, writer, env = {}, tree = 'merge') {
+  const p = spawn('node', [path.join(__dirname, role + '.cjs')], { env: { ...process.env, API_NODE_ENV: "production", TREE: tree, WRITER: writer, ...env } });
+  const h = { p, events: [], logs: [], raw: '' };
+  let buf = '';
+  const eat = (d) => { h.raw += d; buf += d; let i; while ((i = buf.indexOf('\n')) >= 0) { const l = buf.slice(0, i); buf = buf.slice(i + 1); if (l.startsWith('@@')) h.events.push(JSON.parse(l.slice(2))); else try { h.logs.push(JSON.parse(l)); } catch {} } };
+  p.stdout.on('data', eat); p.stderr.on('data', eat);
+  h.exit = new Promise((r) => p.on('close', (code, signal) => r({ code, signal })));
+  h.until = async (f, ms = 60000) => { const t = Date.now(); while (Date.now() - t < ms) { const e = h.events.find(f); if (e) return e; if (p.exitCode !== null) break; await sleep(20); } throw new Error('until timeout ' + writer + '\n' + h.raw.slice(-3000)); };
+  return h;
+}
+const worker = (writer, opts, tree) => run('worker', writer, { OPTS: JSON.stringify(opts) }, tree);
+async function watchdog(writer = 'watchdog', tree) { const h = run('watchdog', writer, {}, tree); const x = await h.exit; if (x.code) throw new Error(h.raw.slice(-3000)); return h; }
+const wlog = (h, label) => { for (const e of h.events) note(`   ${label} ${JSON.stringify(e)}`); for (const l of h.logs) { const m = l.message || l.msg || ''; if (/reap|conclud|check already|giving up|left for the stale|lock|could not|fail/i.test(m)) note(`   ${label} log ${l.level}: ${m} ${JSON.stringify(slim(l.metadata || l))}`); } };
+const slim = (m) => Object.fromEntries(Object.entries(m).filter(([k]) => ['checkFinalized', 'conclusion', 'source', 'attempt', 'status', 'reason', 'pullRequestNumber', 'checkRunId', 'found', 'concluded', 'alreadyClosed', 'failed', 'gaveUp', 'result', 'key'].includes(k)));
+async function reset() {
+  await q('DELETE FROM code_review_execution'); await q('DELETE FROM automation_execution'); await ctl('/_reset');
+  await q(`INSERT INTO organizations (uuid,name) VALUES ($1,'qa-1849') ON CONFLICT DO NOTHING`, [IDS.org]);
+  await q(`INSERT INTO teams (uuid,name,organization_id) VALUES ($1,'qa-1849',$2) ON CONFLICT DO NOTHING`, [IDS.team, IDS.org]);
+  await q(`INSERT INTO team_automations (uuid,"teamUuid") VALUES ($1,$2) ON CONFLICT DO NOTHING`, [IDS.automation, IDS.team]);
+}
+const rows = (pr) => q(`SELECT uuid, "pullRequestNumber" pr, status, "errorMessage" err, "createdAt"::text created, "updatedAt"::text updated, "dataExecution"->'checkRun' cr, "dataExecution" de FROM automation_execution ${pr ? 'WHERE "pullRequestNumber"=' + pr : ''} ORDER BY "createdAt"`);
+const age = (uuid, min) => q(`UPDATE automation_execution SET "updatedAt" = (now() at time zone 'utc') - make_interval(mins => $2) WHERE uuid=$1`, [uuid, min]);
+const rowNote = (r) => note(`   row pr=${r.pr} status=${r.status} created=${r.created} updated=${r.updated} err=${JSON.stringify((r.err || '').slice(0, 60))} checkRun=${JSON.stringify(r.cr)}`);
+const plog = () => fs.readFileSync(process.env.PLATFORM_LOG, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse);
+const pnote = (f = () => true) => { for (const e of plog().filter(f)) note('   platform ' + JSON.stringify(e)); };
+let bad = 0;
+const check = (ok, what) => { if (!ok) bad++; note(`   ${ok ? 'OK  ' : 'BAD '} ${what}`); return ok; };
+const final = async (platform, sha) => { const d = await dump(); if (platform === 'GITHUB') return d.checks.filter((c) => c.head_sha === sha).map((c) => `${c.id}:${c.status}/${c.conclusion || '-'} "${c.output?.title}"`); const s = d.statuses.filter((x) => x.sha === sha && x.context === 'Kodus Code Review').pop(); return s ? [`${s.status} "${s.description}"`] : []; };
+module.exports = { q, sleep, open, note, mode, dump, ctl, worker, watchdog, run, wlog, reset, rows, age, rowNote, plog, pnote, check, final, IDS, end: async () => { note(`\n${bad} unexpected`); await db.end(); } };
+// ======== s16.cjs
+const L = require('./lib.cjs');
+(async () => { L.open('s16-sigkill.txt');
+ for (const tree of ['merge', 'parent']) for (const platform of ['GITHUB', 'FORGEJO']) {
+  for (const c of ['a-mid-stage', 'b-after-post-before-record', 'c-after-record-before-final', 'd-refused-post-recorded']) {
+   if (tree === 'parent' && c[0] === 'c') continue; // the first parent has no record step: b and c are the same moment
+   await L.reset(); const sha = 'sha' + c[0]; L.note(`\n== ${tree} ${platform} ${c}`);
+   const opts = { platform, pr: 16, sha, stageMs: c[0] === 'a' ? 3000 : 300 };
+   if (c[0] === 'b') opts.killAt = 'before-record'; if (c[0] === 'c' || c[0] === 'd') opts.killAt = 'before-final';
+   const w = L.worker('worker', opts, tree);
+   await w.until((e) => e.stage === 'AgentReviewStage');
+   if (c[0] === 'a') { await L.sleep(500); w.p.kill('SIGKILL'); }
+   if (c[0] === 'd') await L.mode('500');
+   const x = await w.exit; await L.mode('ok'); L.note(`   worker exit ${JSON.stringify(x)}`); L.check(x.signal === 'SIGKILL', 'worker died by SIGKILL');
+   L.wlog(w, 'worker'); let [r] = await L.rows(); L.rowNote(r); const before = await L.final(platform, sha); L.note('   platform before watchdog: ' + before);
+   await L.age(r.uuid, 16); const n = L.plog().length; const d = await L.watchdog('watchdog', tree); L.wlog(d, 'watchdog');
+   [r] = await L.rows(); L.rowNote(r); const after = await L.final(platform, sha); L.note('   platform after watchdog:  ' + after);
+   const posts = L.plog().slice(n).filter((e) => e.writer === 'watchdog' && (e.op === 'update' || e.op === 'status')); L.note(`   watchdog posts: ${posts.length}`);
+   const s = after.join();
+   if (tree === 'merge') { if (c[0] === 'a') L.check(/Interrupted/.test(s) && r.cr.concludedBy === 'watchdog' && posts.length === 1, 'Interrupted, posted once'); else if (c[0] === 'b') L.check(/Complete"/.test(s) && posts.length === 0 && r.cr.concludedBy === 'platform', 'run conclusion kept, concludedBy platform'); else if (c[0] === 'c') L.check(/Complete"/.test(s) && posts.length === 0, 'no new post'); else L.check(/Complete"/.test(s) && posts.length === 1 && r.cr.concludedBy === 'watchdog', 'recorded conclusion posted, not Interrupted');
+    const n2 = L.plog().length; await L.age(r.uuid, 16); await L.watchdog('watchdog', tree); L.check(L.plog().slice(n2).filter((e) => e.writer === 'watchdog').length === 0, 'second tick makes no platform call'); }
+   else L.note('   (first parent) ' + (/Interrupted/.test(s) ? 'ended as Interrupted' : 'ended as ' + s));
+  } }
+ await L.end(); })().catch((e) => { console.error(e); process.exit(1); });
+// ======== s17.cjs
+const L = require('./lib.cjs');
+(async () => { L.open('s17-outage.txt');
+ for (const tree of ['merge', 'parent']) for (const platform of ['GITHUB', 'FORGEJO']) {
+  await L.reset(); L.note(`\n== ${tree} ${platform}: platform answers 500 for 60 s around the end of the run`);
+  const w = L.worker('worker', { platform, pr: 17, sha: 'sha17', stageMs: 1500 }, tree);
+  await w.until((e) => e.stage === 'AgentReviewStage'); const t0 = Date.now(); await L.mode('500'); L.note('   outage start ' + new Date(t0).toISOString());
+  const x = await w.exit; L.note(`   worker exit ${JSON.stringify(x)} at ${new Date().toISOString()}`); L.wlog(w, 'worker');
+  await L.sleep(Math.max(0, 60000 - (Date.now() - t0))); await L.mode('ok'); L.note('   outage end ' + new Date().toISOString());
+  let [r] = await L.rows(); L.rowNote(r); L.note('   platform before watchdog: ' + (await L.final(platform, 'sha17')));
+  for (const k of [1, 2]) { await L.age(r.uuid, 6); const n = L.plog().length; const d = await L.watchdog('watchdog', tree); L.note(`   -- watchdog run ${k}`); L.wlog(d, 'watchdog'); const posts = L.plog().slice(n).filter((e) => e.writer === 'watchdog' && e.op !== 'read' && e.op !== 'read-status'); L.note(`   posts: ${posts.length}`); L.note('   platform: ' + (await L.final(platform, 'sha17'))); if (tree === 'merge') L.check(posts.length === (k === 1 ? 1 : 0), 'run ' + k + ' posts ' + (k === 1 ? 'once' : 'nothing')); else L.check(posts.length === 0, '(first parent) nothing recovers it'); }
+  [r] = await L.rows(); L.rowNote(r); const s = (await L.final(platform, 'sha17')).join();
+  if (tree === 'merge') L.check(/Complete"/.test(s) && r.de.lastAnalyzedCommit?.sha === 'sha17', 'recorded SUCCESS posted; lastAnalyzedCommit kept'); else L.check(/in_progress|pending/.test(s) && !r.cr, '(first parent) open for good, checkRun gone from the row');
+  L.pnote((e) => e.op !== 'read' && e.op !== 'read-status');
+ }
+ await L.end(); })().catch((e) => { console.error(e); process.exit(1); });
+// ======== s18.cjs
+const L = require('./lib.cjs'); const P = process.argv[2] || 'GITHUB';
+const dead = async (pr, sha, w = 'old') => { const h = L.worker(w, { platform: P, pr, sha, stageMs: 60000 }); await h.until((e) => e.stage === 'ValidateConfigStage'); await L.sleep(200); h.p.kill('SIGKILL'); await h.exit; const r = (await L.rows(pr)).pop(); await L.age(r.uuid, 6); return r; };
+const wd = (n) => L.plog().slice(n).filter((e) => e.writer === 'watchdog' && (e.op === 'update' || e.op === 'status'));
+const overlap = (d, b, what) => { const t0 = d.events.find((e) => e.tickStart).at, t1 = d.events.find((e) => e.tickEnd).at, s = b.events.find((e) => e.start).at, f = b.events.find((e) => e.done)?.at; L.check(s < t0 && f > t1, `${what}: newer run ${s} .. ${f} spans tick ${t0} .. ${t1}`); };
+const st = async (u) => (await L.rows()).find((r) => r.uuid === u);
+(async () => { L.open(`s18-newer-run-${P.toLowerCase()}.txt`);
+ for (const c of ['a same PR, same commit', 'b same PR, new commit', 'c another PR, same commit', 'd newer run dead too', 'e newer run already finished', 'f old run finished with a refused conclusion, newer run live']) {
+  const k = c[0]; await L.reset(); L.note(`\n== ${P} ${c}`); const sha1 = 'sha-old', sha2 = k === 'b' ? 'sha-new' : sha1, pr2 = k === 'c' ? 181 : 180;
+  let A;
+  if (k === 'f') { const h = L.worker('old', { platform: P, pr: 180, sha: sha1, stageMs: 300, outcome: 'error' }); await h.until((e) => e.stage === 'AgentReviewStage'); await L.mode('500'); await h.exit; await L.mode('ok'); A = (await L.rows())[0]; await L.age(A.uuid, 6); }
+  else A = await dead(180, sha1);
+  L.rowNote(await st(A.uuid)); const n = L.plog().length;
+  const B = L.worker('newer', { platform: P, pr: pr2, sha: sha2, stageMs: k === 'e' ? 300 : 4000 });
+  if (k === 'd') { await B.until((e) => e.stage === 'ValidateConfigStage'); await L.sleep(300); B.p.kill('SIGKILL'); await B.exit; }
+  else if (k === 'e') await B.exit;
+  else { await B.until((e) => e.stage === 'ValidateConfigStage'); await L.sleep(300); }
+  if (k !== 'f') await L.age(A.uuid, 16);
+  if (k === 'd') await L.age((await L.rows()).find((r) => r.uuid !== A.uuid).uuid, 17);
+  const d = await L.watchdog(); if ('abcf'.includes(k)) await B.exit; L.wlog(d, 'watchdog'); L.wlog(B, 'newer');
+  if ('abcf'.includes(k)) overlap(d, B, 'overlap');
+  for (const r of await L.rows()) L.rowNote(r);
+  const p1 = wd(n).length; const fin = async (s) => (await L.final(P, s)).join(' | ');
+  L.note(`   old commit: ${await fin(sha1)}   new commit: ${await fin(sha2)}`);
+  if ('abcf'.includes(k)) { L.check(p1 === 0, 'watchdog posted nothing while the newer run lived'); L.check(/Complete"/.test(await fin(sha2)), "newer run's own result on its check"); if (k !== 'f') L.check((await st(A.uuid)).status === 'error' && !(await st(A.uuid)).cr.concludedAt, 'old row ERROR, conclusion recorded, not concluded'); }
+  if (k === 'd') { L.check(p1 === 1, 'one conclusion in total: ' + p1); L.check((await L.rows()).every((r) => r.status === 'error'), 'both rows ERROR'); }
+  if (k === 'e') { L.check(p1 === 0 && /Complete"/.test(await fin(sha1)), 'finished newer result untouched'); L.check((await st(A.uuid)).status === 'error', 'old row ERROR'); }
+  // later tick, everything settled
+  for (const r of await L.rows()) await L.age(r.uuid, 6); const n2 = L.plog().length; const d2 = await L.watchdog(); L.wlog(d2, 'later tick'); const p2 = wd(n2).length;
+  if (k === 'b') L.check(p2 === 1 && /Interrupted/.test(await fin(sha1)), "later tick concludes the old commit's own check"); else L.check(p2 === 0, 'later tick posts nothing');
+  L.note(`   final old: ${await fin(sha1)}  new: ${await fin(sha2)}`); L.pnote((e) => e.op && !/read/.test(e.op));
+ }
+ await L.end(); })().catch((e) => { console.error(e); process.exit(1); });
+// ======== s19.cjs
+const L = require('./lib.cjs'), crypto = require('crypto');
+// argv: platform, outcome of the target old run, rows, delay ms, fate of the newer run (finish|die)
+const [P, outcome, N, delay, fate] = [process.argv[2], process.argv[3], +process.argv[4], +process.argv[5], process.argv[6] || 'finish'];
+const REAL = ['ValidatePrerequisitesStage', 'ValidateNewCommitsStage', 'ResolveConfigStage', 'ValidateConfigStage', 'FetchChangedFilesStage', 'CreateSandboxStage', 'AgentReviewStage', 'CreateFileCommentsStage', 'UpdateCommentsAndGenerateSummaryStage', 'RequestChangesOrApproveStage'];
+(async () => { L.open(`s19-${P.toLowerCase()}-${outcome}-${N}rows-${delay}ms-${fate}.txt`); await L.reset();
+  L.note(`== ${P}: ${N} finished rows left open by an outage, platform ${delay} ms per call, last row's old run ended ${outcome}; newer run on its commit starts during the sweep and will ${fate}`);
+  const w = L.worker('old-run', { platform: P, pr: 190, sha: 'sha-target', stageMs: 200, outcome }); await w.until((e) => e.stage === 'AgentReviewStage'); await L.mode(P === 'GITHUB' ? '404' : '500'); await w.exit; await L.mode('ok');
+  const [t] = await L.rows(); L.note('   target row as the real worker left it:'); L.rowNote(t);
+  for (let i = 1; i < N; i++) { const sha = 'sha-b' + i; let id = 'sha:' + sha;
+    if (P === 'GITHUB') id = (await (await fetch(process.env.PLATFORM_URL + '/repos/acme/athena/check-runs', { method: 'POST', headers: { authorization: 'token seed' }, body: JSON.stringify({ name: t.de.name || 'Kody Code Review', head_sha: sha, status: 'in_progress', output: { title: 'Code Review Starting' } }) })).json()).id;
+    else await L.ctl('/_seed', { statuses: [{ repo: 'athena', sha, status: 'pending', context: 'Kodus Code Review', description: 'Code Review Starting', writer: 'seed' }] });
+    await L.q(`INSERT INTO automation_execution (uuid,"createdAt","updatedAt",status,"errorMessage","dataExecution","pullRequestNumber","repositoryId",origin,team_automation_id) SELECT $1,"createdAt" - make_interval(secs => $2),"updatedAt",status,"errorMessage",jsonb_set(jsonb_set("dataExecution",'{checkRun,id}',$3::jsonb),'{checkRun,headSha}',$4::jsonb),$5,"repositoryId",origin,team_automation_id FROM automation_execution WHERE uuid=$6`, [crypto.randomUUID(), N - i, JSON.stringify(id), JSON.stringify(sha), 1900 + i, t.uuid]); }
+  for (const r of await L.rows()) await L.age(r.uuid, 6);
+  await L.mode('ok', delay); const n = L.plog().length;
+  const d = L.run('watchdog', 'watchdog'); const sel = await d.until((e) => 'sweepSelected' in e); L.note(`   sweep selected ${sel.sweepSelected} rows at ${sel.at}`);
+  const b = L.worker('newer-run', { platform: P, pr: 190, sha: 'sha-target', stageMs: 6000, outcome: 'success', names: REAL, origin: 'command' });
+  const st = await b.until((e) => e.stage); L.note('   newer run started ' + b.events[0].at + ', first stage ' + st.at);
+  await d.exit; const tick = d.events.find((e) => e.tickEnd).at; L.note('   sweep ended ' + tick);
+  const newer = (await L.rows(190)).pop(); L.note(`   newer row createdAt ${newer.created}, status ${newer.status}, check ${newer.cr?.id} (old row's check: ${t.cr.id})`);
+  const isT = (e) => String(e.check) === String(t.cr.id) || e.sha === 'sha-target';
+  const wpost = L.plog().slice(n).find((e) => e.writer === 'watchdog' && isT(e) && (e.op === 'update' || e.op === 'status'));
+  const took = L.plog().slice(n).find((e) => e.writer === 'newer-run' && isT(e) && (e.op === 'update' || e.op === 'status'));
+  const hit = wpost && took && took.at < wpost.at ? wpost : null; // only wrong when the newer run already held this check
+  if (wpost && !hit) L.note('   the sweep posted before the newer run took the check; the newer run opened its own: ' + JSON.stringify(wpost));
+  L.note('   watchdog post on that check: ' + JSON.stringify(hit || null)); L.note('   check right after the sweep: ' + (await L.final(P, 'sha-target')));
+  L.check(!hit, 'the running review\'s check was not concluded by the sweep');
+  if (fate === 'die') { await L.sleep(3000); b.p.kill('SIGKILL'); L.note('   newer run killed ' + new Date().toISOString()); await b.exit; await L.mode('ok'); await L.age(newer.uuid, 16); const d2 = await L.watchdog(); L.wlog(d2, 'next tick'); }
+  else { await b.exit; L.note('   newer run done ' + b.events.find((e) => e.done)?.at); }
+  await L.mode('ok'); for (const r of await L.rows(190)) L.rowNote(r); L.note('   check at the end: ' + (await L.final(P, 'sha-target')));
+  const posts = L.plog().slice(n).filter((e) => isT(e) && (e.op === 'update' || e.op === 'status' || e.op === 'create')); L.note('   every write on the target check since the sweep began:'); for (const e of posts) L.note('     ' + JSON.stringify(e));
+  if (hit) { const fix = posts.find((e) => e.at > hit.at && e.writer === 'newer-run' && (P === 'FORGEJO' || /\/\w/.test(e.sent.replace('/-', '')))); L.note(`>> wrong from ${hit.at} until ${fix ? fix.at + ' = ' + ((new Date(fix.at) - new Date(hit.at)) / 1000).toFixed(1) + ' s (' + (fix.state || fix.after) + ')' : 'never corrected'}`); L.note(`>> window in which a new review is exposed (sweep select -> that post): ${((new Date(hit.at) - new Date(sel.at)) / 1000).toFixed(1)} s for row ${N} of ${N}`); }
+  await L.end(); })().catch((e) => { console.error(e); process.exit(1); });
+// ======== s20.cjs
+const L = require('./lib.cjs');
+(async () => { L.open('s20-late-finisher.txt');
+ for (const tree of ['merge', 'parent']) for (const P of ['GITHUB', 'FORGEJO']) for (const outcome of ['success', 'error']) { await L.reset(); L.note(`\n== ${tree} ${P} frozen worker resumes, ends ${outcome}`);
+  const w = L.worker('worker', { platform: P, pr: 20, sha: 'sha20', stageMs: 1500, outcome }, tree); await w.until((e) => e.stage === 'FetchChangedFilesStage'); w.p.kill('SIGSTOP'); L.note('   SIGSTOP ' + new Date().toISOString());
+  let [r] = await L.rows(); await L.age(r.uuid, 16); const d = await L.watchdog('watchdog', tree); L.wlog(d, 'watchdog'); [r] = await L.rows(); L.rowNote(r); L.note('   check while frozen: ' + (await L.final(P, 'sha20')));
+  L.check(r.status === 'error' && /Interrupted/.test((await L.final(P, 'sha20')).join()), 'reaped as Interrupted while frozen');
+  w.p.kill('SIGCONT'); L.note('   SIGCONT ' + new Date().toISOString()); await w.exit; [r] = await L.rows(); L.rowNote(r); const f = (await L.final(P, 'sha20')).join(); L.note('   check at the end: ' + f);
+  L.check(outcome === 'success' ? r.status === 'success' && /Complete"/.test(f) : r.status === 'error' && /Failed"/.test(f), 'row and check agree on the run\'s own result'); L.note('   errorMessage at the end: ' + JSON.stringify(r.err));
+  await L.age(r.uuid, 6); const n = L.plog().length; await L.watchdog('watchdog', tree); L.check(!L.plog().slice(n).some((e) => e.writer === 'watchdog' && (e.op === 'update' || e.op === 'status')), 'later tick posts nothing'); L.pnote((e) => e.op && !/read/.test(e.op)); }
+ await L.end(); })().catch((e) => { console.error(e); process.exit(1); });
+// ======== s21.cjs
+const L = require('./lib.cjs'), assert = require('assert');
+(async () => { L.open('s21-stale-writer.txt');
+ for (const tree of ['merge', 'parent']) for (const P of ['GITHUB', 'FORGEJO']) { await L.reset(); L.note(`\n== ${tree} ${P}`);
+  const w = L.worker('worker', { platform: P, pr: 21, sha: 'sha21', stageMs: 900 }, tree); await w.until((e) => e.stage === 'AgentReviewStage'); await L.sleep(200);
+  const old = (await L.rows())[0].de; L.note('   copy read mid-run: ' + JSON.stringify(old)); await w.exit; let r = (await L.rows())[0]; const good = r.de; L.note('   row after the run: ' + JSON.stringify(good));
+  const upd = async (label, data) => { const h = L.run('stale-writer', 'stale', { OPTS: JSON.stringify({ uuid: r.uuid, data }) }, tree); await h.exit; r = (await L.rows())[0]; L.note(`   after ${label}: ` + JSON.stringify(r.de)); };
+  const eq = (a, b) => { try { assert.deepStrictEqual(a, b); return true; } catch { return false; } };
+  const approval = { ...good, ...(old.checkRun ? { checkRun: old.checkRun } : {}), riskAssessment: { status: 'assessed' }, approvalRisk: 'low' };
+  await upd('approval-cron style write from the old copy', { dataExecution: approval }); const { checkRun: c1, ...rest1 } = r.de, { checkRun: _c, ...want1 } = approval;
+  const okCheck = eq(c1, good.checkRun); L.note(`   checkRun intact: ${okCheck}; other keys as written: ${eq(rest1, want1)}`); if (tree === 'merge') { L.check(okCheck, 'checkRun intact after a stale full write'); L.check(eq(rest1, want1), 'all other keys exactly as written'); }
+  const { checkRun: _d, ...noCheck } = approval; await upd('write from a copy without checkRun', { dataExecution: noCheck }); if (tree === 'merge') L.check(eq(r.de.checkRun, good.checkRun), 'checkRun survives a copy that never had it');
+  const before = r.de; await upd('status-only write, no dataExecution', { status: 'success' }); L.check(eq(r.de, before), 'no dataExecution in the write: column untouched');
+  await L.age(r.uuid, 6); const n = L.plog().length; const d = await L.watchdog('watchdog', tree); L.wlog(d, 'watchdog'); L.check(!L.plog().slice(n).some((e) => e.writer === 'watchdog'), 'nothing for the sweep'); }
+ await L.end(); })().catch((e) => { console.error(e); process.exit(1); });
+// ======== s22.cjs
+const L = require('./lib.cjs');
+(async () => { L.open('s22-two-replicas.txt');
+ for (const P of ['GITHUB', 'FORGEJO']) { await L.reset(); L.note(`\n== ${P} two watchdog processes on the same 6 rows`);
+  await L.mode('500'); await L.mode('ok');
+  for (let i = 0; i < 3; i++) { const w = L.worker('worker', { platform: P, pr: 220 + i, sha: 'sha22' + i, stageMs: 200 }); await w.until((e) => e.stage === 'AgentReviewStage'); w.p.kill('SIGKILL'); await w.exit; }
+  const base = await L.rows(); for (const r of base) await L.age(r.uuid, 16);
+  for (let i = 0; i < 3; i++) { const w = L.worker('worker', { platform: P, pr: 230 + i, sha: 'sha23' + i, stageMs: 300 }); await w.until((e) => e.stage === 'AgentReviewStage'); if (P === 'FORGEJO') { await L.mode('500'); await w.exit; await L.mode('ok'); } else { await L.mode('404'); await w.exit; await L.mode('ok'); } }
+  for (const r of await L.rows()) if (r.pr >= 230) await L.age(r.uuid, 6); for (const r of await L.rows()) L.rowNote(r);
+  await L.mode('ok', 300); const n = L.plog().length; const ws = [1, 2].map((i) => L.run('watchdog', 'watchdog-' + i)); await Promise.all(ws.map((w) => w.exit)); ws.forEach((w, i) => L.wlog(w, 'watchdog-' + (i + 1))); await L.mode('ok');
+  const s = ws.map((w) => w.events.find((e) => e.tickStart).at), e = ws.map((w) => w.events.find((x) => x.tickEnd).at); L.note(`   ticks: ${s[0]}..${e[0]} and ${s[1]}..${e[1]}`);
+  const locks = ws.map((w) => w.events.find((x) => x.lock).got); L.check(locks.filter(Boolean).length === 1, 'exactly one got the lock: ' + locks);
+  const posts = L.plog().slice(n).filter((x) => x.op === 'update' || x.op === 'status'); const by = {}; for (const x of posts) { const k = x.check || x.sha; by[k] = (by[k] || 0) + 1; } L.note('   posts per check ' + JSON.stringify(by)); L.check(Object.keys(by).length === 6 && Object.values(by).every((v) => v === 1), 'one post per row'); L.pnote((x) => x.op && !/read/.test(x.op) && /watchdog/.test(x.writer)); }
+ await L.end(); })().catch((e) => { console.error(e); process.exit(1); });
+// ======== s23.cjs
+const L = require('./lib.cjs');
+(async () => { const T = process.argv[2] || 'merge'; L.open('s23-forgejo-paging-' + T + '.txt');
+ for (const [label, n] of [['10 other contexts (control)', 10], ['35 other contexts, newer than Kody', 35]]) for (const how of ['refused', 'dead']) { await L.reset(); L.note(`\n== FORGEJO ${label}, old run ${how}`);
+  const w = L.worker('worker', { platform: 'FORGEJO', pr: 23, sha: 'sha23', stageMs: 400, outcome: 'error' }, T); await w.until((e) => e.stage === 'AgentReviewStage'); if (how === 'refused') { await L.mode('500'); await w.exit; await L.mode('ok'); } else { w.p.kill('SIGKILL'); await w.exit; }
+  await L.ctl('/_seed', { statuses: Array.from({ length: n }, (_, i) => ({ repo: 'athena', sha: 'sha23', status: 'success', context: 'ci/job-' + i, description: 'ok', writer: 'ci' })) });
+  let [r] = await L.rows(); await L.age(r.uuid, how === 'dead' ? 16 : 6); const d = await L.watchdog('watchdog', T); L.wlog(d, 'watchdog'); [r] = await L.rows(); L.rowNote(r); const f = (await L.final('FORGEJO', 'sha23')).join(); L.note('   Kody status on the commit: ' + f); L.pnote((e) => e.op === 'read-status' || e.writer === 'watchdog');
+  L.check(!(r.cr?.concludedAt && /pending/.test(f)), 'not recorded as closed while the status is still pending');
+  await L.age(r.uuid, 6); const d2 = await L.watchdog('watchdog', T); L.check(!/pending/.test((await L.final('FORGEJO', 'sha23')).join()), 'status concluded by the next tick'); L.wlog(d2, 'next tick'); }
+ await L.end(); })().catch((e) => { console.error(e); process.exit(1); });
+// ======== stale-writer.cjs
+const { wire } = require('./wire.cjs'); const say = (x) => process.stdout.write('@@' + JSON.stringify({ at: new Date().toISOString(), ...x }) + '\n');
+(async () => { const w = await wire(); const o = JSON.parse(process.env.OPTS); const r = await w.executions.update({ uuid: o.uuid }, o.data); say({ updated: !!r }); setTimeout(() => process.exit(0), 200); })().catch((e) => { console.error(e); process.exit(9); });
