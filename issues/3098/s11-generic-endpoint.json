@@ -1,0 +1,78 @@
+[
+ {
+  "at": "2026-12-17T19:37:22Z",
+  "step": "POST /parameters/create-or-update with the label policy renamed",
+  "result": [
+   201,
+   "ok"
+  ]
+ },
+ {
+  "at": "2026-12-17T19:37:23Z",
+  "step": "stored",
+  "result": {
+   "md5": "859e4cfebe42a0c4b4f5ae03a0e2c8fa",
+   "version": "33",
+   "isSelected": true,
+   "approval": {
+    "approvalPolicies": [
+     {
+      "id": "legacy-approval",
+      "name": "Existing approval policy",
+      "labels": [],
+      "authors": [],
+      "enabled": true
+     },
+     {
+      "id": "fb72756e-4a98-470d-ad10-5834613ae4ed",
+      "name": "Dependency bots",
+      "authors": [
+       "renovate[bot]"
+      ],
+      "enabled": true
+     },
+     {
+      "id": "b4def9fd-095b-44fe-9c87-aa47b5cda593",
+      "name": "Docs label generic",
+      "labels": [
+       "qa3098-ok"
+      ],
+      "enabled": true
+     },
+     {
+      "id": "f4019918-25c1-4a07-8ade-289817d402cd",
+      "name": "Paused team",
+      "enabled": false,
+      "authorTeams": [
+       "qa3098-approvers"
+      ]
+     }
+    ],
+    "pullRequestApprovalActive": true
+   }
+  }
+ },
+ {
+  "at": "2026-12-17T19:37:23Z",
+  "step": "equal to what was sent",
+  "result": true
+ },
+ {
+  "at": "2026-12-17T19:37:25Z",
+  "step": "read back",
+  "result": [
+   "Existing approval policy",
+   "Dependency bots",
+   "Docs label generic",
+   "Paused team"
+  ]
+ },
+ {
+  "at": "2026-12-17T19:37:26Z",
+  "step": "restore the name",
+  "result": [
+   201,
+   "ok"
+  ]
+ }
+]
