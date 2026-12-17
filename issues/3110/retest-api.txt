@@ -1,0 +1,146 @@
+Excerpt. A1 and A2: GitHub repositories. B: GitLab repository. ghonly: member connected to GitHub only. none: member with no Git connection. Every POST is compared by id, order and total with the database and with the old GET.
+2026-12-17T19:56:13Z health 8398d59d45; org logs in DB: 463
+OK   R3 [ghonly] {}: POST 200 rows 263 total [263] pages [50, 50, 50, 50, 50, 13, 0] repository B rows 0 | DB expects 263 | GET same rows, order and total
+OK   R3 [ghonly] {'search': 'Security'}: POST 200 rows 85 total [85] pages [50, 35, 0] repository B rows 0 | DB expects 85 | GET same rows, order and total
+OK   R3 [ghonly] {'startDate': '2026-09-20T00:00:00.000Z', 'endDate': '2026-10-31T23:59:59.999Z'}: POST 200 rows 130 total [130] pages [50, 50, 30, 0] repository B rows 0 | DB expects 130 | GET same rows, order and total
+OK   R3 [ghonly] {'startDate': '2026-09-20T00:00:00.000Z', 'endDate': '2026-10-31T23:59:59.999Z', 'search': 'Security'}: POST 200 rows 37 total [37] pages [37, 0] repository B rows 0 | DB expects 37 | GET same rows, order and total
+OK   R3 [ghonly] {'search': 'OnlyInRepoB'}: POST 200 rows 0 total [0] pages [0] repository B rows 0 | DB expects 0 | GET same rows, order and total
+OK   R3 [ghonly] {'startDate': '2026-09-20T00:00:00.000Z', 'endDate': '2026-10-31T23:59:59.999Z', 'search': 'OnlyInRepoB'}: POST 200 rows 0 total [0] pages [0] repository B rows 0 | DB expects 0 | GET same rows, order and total
+OK   R3 [ghonly] {'search': 'docs/*'}: POST 200 rows 3 total [3] pages [3, 0] repository B rows 0 | DB expects 3 | GET refused by the firewall
+OK   R3 [ghonly] {'search': 'dist/**'}: POST 200 rows 3 total [3] pages [3, 0] repository B rows 0 | DB expects 3 | GET refused by the firewall
+OK   R3 [ghonly] {'search': 'feature/*'}: POST 200 rows 3 total [3] pages [3, 0] repository B rows 0 | DB expects 3 | GET refused by the firewall
+OK   R3 [ghonly] {'search': '../src'}: POST 200 rows 2 total [2] pages [2, 0] repository B rows 0 | DB expects 2 | GET refused by the firewall
+OK   R3 [ghonly] {'startDate': '2026-09-20T00:00:00.000Z', 'endDate': '2026-10-31T23:59:59.999Z', 'search': 'docs/*'}: POST 200 rows 2 total [2] pages [2, 0] repository B rows 0 | DB expects 2 | GET refused by the firewall
+OK   R4 [none] {'search': 'Security'}: POST 200 rows 0 total [0] pages [0] repository B rows 0 | DB expects 0 | GET same rows, order and total
+OK   R4 [none] {'startDate': '2026-09-20T00:00:00.000Z', 'endDate': '2026-10-31T23:59:59.999Z'}: POST 200 rows 0 total [0] pages [0] repository B rows 0 | DB expects 0 | GET same rows, order and total
+OK   R4 [none] {'startDate': '2026-09-20T00:00:00.000Z', 'endDate': '2026-10-31T23:59:59.999Z', 'search': 'Security'}: POST 200 rows 0 total [0] pages [0] repository B rows 0 | DB expects 0 | GET same rows, order and total
+OK   R4 [none] {'search': 'OnlyInRepoB'}: POST 200 rows 0 total [0] pages [0] repository B rows 0 | DB expects 0 | GET same rows, order and total
+OK   R4 [none] {'startDate': '2026-09-20T00:00:00.000Z', 'endDate': '2026-10-31T23:59:59.999Z', 'search': 'OnlyInRepoB'}: POST 200 rows 0 total [0] pages [0] repository B rows 0 | DB expects 0 | GET same rows, order and total
+OK   R4 [none] {'search': 'docs/*'}: POST 200 rows 0 total [0] pages [0] repository B rows 0 | DB expects 0 | GET refused by the firewall
+OK   R4 [none] {'search': 'dist/**'}: POST 200 rows 0 total [0] pages [0] repository B rows 0 | DB expects 0 | GET refused by the firewall
+OK   R4 [none] {'search': 'feature/*'}: POST 200 rows 0 total [0] pages [0] repository B rows 0 | DB expects 0 | GET refused by the firewall
+OK   R4 [none] {'search': '../src'}: POST 200 rows 0 total [0] pages [0] repository B rows 0 | DB expects 0 | GET refused by the firewall
+OK   R4 [none] {'startDate': '2026-09-20T00:00:00.000Z', 'endDate': '2026-10-31T23:59:59.999Z', 'search': 'docs/*'}: POST 200 rows 0 total [0] pages [0] repository B rows 0 | DB expects 0 | GET refused by the firewall
+OK   R3 baseline [both] {}: POST 200 rows 463 total [463] pages [50, 50, 50, 50, 50, 50, 50, 50, 50, 13, 0] | DB expects 463 | GET same rows, order and total
+OK   R3 baseline [both] {'search': 'Security'}: POST 200 rows 149 total [149] pages [50, 50, 49, 0] | DB expects 149 | GET same rows, order and total
+OK   R3 baseline [both] {'startDate': '2026-09-20T00:00:00.000Z', 'endDate': '2026-10-31T23:59:59.999Z'}: POST 200 rows 224 total [224] pages [50, 50, 50, 50, 24, 0] | DB expects 224 | GET same rows, order and total
+OK   R3 baseline [both] {'startDate': '2026-09-20T00:00:00.000Z', 'endDate': '2026-10-31T23:59:59.999Z', 'search': 'Security'}: POST 200 rows 67 total [67] pages [50, 17, 0] | DB expects 67 | GET same rows, order and total
+OK   R3 baseline [both] {'search': 'OnlyInRepoB'}: POST 200 rows 3 total [3] pages [3, 0] | DB expects 3 | GET same rows, order and total
+OK   R3 baseline [both] {'startDate': '2026-09-20T00:00:00.000Z', 'endDate': '2026-10-31T23:59:59.999Z', 'search': 'OnlyInRepoB'}: POST 200 rows 2 total [2] pages [2, 0] | DB expects 2 | GET same rows, order and total
+OK   R3 baseline [both] {'search': 'docs/*'}: POST 200 rows 5 total [5] pages [5, 0] | DB expects 5 | GET refused by the firewall
+OK   R3 baseline [both] {'search': 'dist/**'}: POST 200 rows 5 total [5] pages [5, 0] | DB expects 5 | GET refused by the firewall
+OK   R3 baseline [both] {'search': 'feature/*'}: POST 200 rows 5 total [5] pages [5, 0] | DB expects 5 | GET refused by the firewall
+OK   R3 baseline [both] {'search': '../src'}: POST 200 rows 4 total [4] pages [4, 0] | DB expects 4 | GET refused by the firewall
+OK   R3 baseline [both] {'startDate': '2026-09-20T00:00:00.000Z', 'endDate': '2026-10-31T23:59:59.999Z', 'search': 'docs/*'}: POST 200 rows 4 total [4] pages [4, 0] | DB expects 4 | GET refused by the firewall
+OK   R3 baseline [owner] {}: POST 200 rows 463 total [463] pages [50, 50, 50, 50, 50, 50, 50, 50, 50, 13, 0] | DB expects 463 | GET same rows, order and total
+OK   R3 baseline [owner] {'search': 'Security'}: POST 200 rows 149 total [149] pages [50, 50, 49, 0] | DB expects 149 | GET same rows, order and total
+OK   R3 baseline [owner] {'startDate': '2026-09-20T00:00:00.000Z', 'endDate': '2026-10-31T23:59:59.999Z'}: POST 200 rows 224 total [224] pages [50, 50, 50, 50, 24, 0] | DB expects 224 | GET same rows, order and total
+OK   R3 baseline [owner] {'startDate': '2026-09-20T00:00:00.000Z', 'endDate': '2026-10-31T23:59:59.999Z', 'search': 'Security'}: POST 200 rows 67 total [67] pages [50, 17, 0] | DB expects 67 | GET same rows, order and total
+OK   R3 baseline [owner] {'search': 'OnlyInRepoB'}: POST 200 rows 3 total [3] pages [3, 0] | DB expects 3 | GET same rows, order and total
+OK   R3 baseline [owner] {'startDate': '2026-09-20T00:00:00.000Z', 'endDate': '2026-10-31T23:59:59.999Z', 'search': 'OnlyInRepoB'}: POST 200 rows 2 total [2] pages [2, 0] | DB expects 2 | GET same rows, order and total
+OK   R3 baseline [owner] {'search': 'docs/*'}: POST 200 rows 5 total [5] pages [5, 0] | DB expects 5 | GET refused by the firewall
+OK   R3 baseline [owner] {'search': 'dist/**'}: POST 200 rows 5 total [5] pages [5, 0] | DB expects 5 | GET refused by the firewall
+OK   R3 baseline [owner] {'search': 'feature/*'}: POST 200 rows 5 total [5] pages [5, 0] | DB expects 5 | GET refused by the firewall
+OK   R3 baseline [owner] {'search': '../src'}: POST 200 rows 4 total [4] pages [4, 0] | DB expects 4 | GET refused by the firewall
+OK   R3 baseline [owner] {'startDate': '2026-09-20T00:00:00.000Z', 'endDate': '2026-10-31T23:59:59.999Z', 'search': 'docs/*'}: POST 200 rows 4 total [4] pages [4, 0] | DB expects 4 | GET refused by the firewall
+OK   repositoryId=A1 {} [owner]: POST 200 total 135 | DB 135 | GET 200
+OK   repositoryId=A1 {'search': 'Security'} [owner]: POST 200 total 43 | DB 43 | GET 200
+OK   repositoryId=A1 {'page': 2} [owner]: POST 200 total 135 | DB 135 | GET 200
+OK   repositoryId=A2 {} [owner]: POST 200 total 126 | DB 126 | GET 200
+OK   repositoryId=A2 {'search': 'Security'} [owner]: POST 200 total 42 | DB 42 | GET 200
+OK   repositoryId=A2 {'page': 2} [owner]: POST 200 total 126 | DB 126 | GET 200
+OK   repositoryId=B {} [owner]: POST 200 total 158 | DB 158 | GET 200
+OK   repositoryId=B {'search': 'Security'} [owner]: POST 200 total 52 | DB 52 | GET 200
+OK   repositoryId=B {'page': 2} [owner]: POST 200 total 158 | DB 158 | GET 200
+OK   repositoryId=999 {} [owner]: POST 200 total 0 | DB 0 | GET 200
+OK   repositoryId=999 {'search': 'Security'} [owner]: POST 200 total 0 | DB 0 | GET 200
+OK   repositoryId=999 {'page': 2} [owner]: POST 200 total 0 | DB 0 | GET 200
+OK   repositoryId=A1 {} [both]: POST 200 total 135 | DB 135 | GET 200
+OK   repositoryId=A1 {'search': 'Security'} [both]: POST 200 total 43 | DB 43 | GET 200
+OK   repositoryId=A1 {'page': 2} [both]: POST 200 total 135 | DB 135 | GET 200
+OK   repositoryId=A2 {} [both]: POST 200 total 126 | DB 126 | GET 200
+OK   repositoryId=A2 {'search': 'Security'} [both]: POST 200 total 42 | DB 42 | GET 200
+OK   repositoryId=A2 {'page': 2} [both]: POST 200 total 126 | DB 126 | GET 200
+OK   repositoryId=B {} [both]: POST 200 total 158 | DB 158 | GET 200
+OK   repositoryId=B {'search': 'Security'} [both]: POST 200 total 52 | DB 52 | GET 200
+OK   repositoryId=B {'page': 2} [both]: POST 200 total 158 | DB 158 | GET 200
+OK   repositoryId=999 {} [both]: POST 200 total 0 | DB 0 | GET 200
+OK   repositoryId=999 {'search': 'Security'} [both]: POST 200 total 0 | DB 0 | GET 200
+OK   repositoryId=999 {'page': 2} [both]: POST 200 total 0 | DB 0 | GET 200
+OK   repositoryId=A1 {} [ghonly]: POST 200 total 135 | DB 135 | GET 200
+OK   repositoryId=A1 {'search': 'Security'} [ghonly]: POST 200 total 43 | DB 43 | GET 200
+OK   repositoryId=A1 {'page': 2} [ghonly]: POST 200 total 135 | DB 135 | GET 200
+OK   repositoryId=A2 {} [ghonly]: POST 200 total 126 | DB 126 | GET 200
+OK   repositoryId=A2 {'search': 'Security'} [ghonly]: POST 200 total 42 | DB 42 | GET 200
+OK   repositoryId=A2 {'page': 2} [ghonly]: POST 200 total 126 | DB 126 | GET 200
+OK   repositoryId=B {} [ghonly]: POST 403 total None | DB 403 expected | GET 403
+OK   repositoryId=B {'search': 'Security'} [ghonly]: POST 403 total None | DB 403 expected | GET 403
+OK   repositoryId=B {'page': 2} [ghonly]: POST 403 total None | DB 403 expected | GET 403
+OK   repositoryId=999 {} [ghonly]: POST 403 total None | DB 403 expected | GET 403
+OK   repositoryId=999 {'search': 'Security'} [ghonly]: POST 403 total None | DB 403 expected | GET 403
+OK   repositoryId=999 {'page': 2} [ghonly]: POST 403 total None | DB 403 expected | GET 403
+OK   repositoryId=A1 {} [none]: POST 403 total None | DB 403 expected | GET 403
+OK   repositoryId=A1 {'search': 'Security'} [none]: POST 403 total None | DB 403 expected | GET 403
+OK   repositoryId=A1 {'page': 2} [none]: POST 403 total None | DB 403 expected | GET 403
+OK   repositoryId=A2 {} [none]: POST 403 total None | DB 403 expected | GET 403
+OK   repositoryId=A2 {'search': 'Security'} [none]: POST 403 total None | DB 403 expected | GET 403
+OK   repositoryId=A2 {'page': 2} [none]: POST 403 total None | DB 403 expected | GET 403
+OK   repositoryId=B {} [none]: POST 403 total None | DB 403 expected | GET 403
+OK   repositoryId=B {'search': 'Security'} [none]: POST 403 total None | DB 403 expected | GET 403
+OK   repositoryId=B {'page': 2} [none]: POST 403 total None | DB 403 expected | GET 403
+OK   repositoryId=999 {} [none]: POST 403 total None | DB 403 expected | GET 403
+OK   repositoryId=999 {'search': 'Security'} [none]: POST 403 total None | DB 403 expected | GET 403
+OK   repositoryId=999 {'page': 2} [none]: POST 403 total None | DB 403 expected | GET 403
+R7 literal text
+OK   R7 [owner] {'search': 'a.c'}: POST 200 rows 2 total [2] pages [2, 0] repository B rows 0 | DB expects 2 | GET same rows, order and total
+OK   R7 [owner] {'search': 'f(x)'}: POST 200 rows 2 total [2] pages [2, 0] | DB expects 2 | GET same rows, order and total
+OK   R7 [ghonly] {'search': 'f(x)'}: POST 200 rows 1 total [1] pages [1, 0] repository B rows 0 | DB expects 1 | GET same rows, order and total
+OK   R7 [owner] {'search': 'f('}: POST 200 rows 2 total [2] pages [2, 0] | DB expects 2 | GET same rows, order and total
+OK   R7 [owner] {'search': '('}: POST 200 rows 6 total [6] pages [6, 0] | DB expects 6 | GET same rows, order and total
+OK   R7 [ghonly] {'search': '('}: POST 200 rows 4 total [4] pages [4, 0] repository B rows 0 | DB expects 4 | GET same rows, order and total
+OK   R7 [owner] {'search': 'items[0]'}: POST 200 rows 1 total [1] pages [1, 0] repository B rows 0 | DB expects 1 | GET same rows, order and total
+OK   R7 [owner] {'search': '['}: POST 200 rows 2 total [2] pages [2, 0] repository B rows 0 | DB expects 2 | GET same rows, order and total
+OK   R7 [owner] {'search': 'C:\\temp\\logs'}: POST 200 rows 1 total [1] pages [1, 0] repository B rows 0 | DB expects 1 | GET same rows, order and total
+OK   R7 [owner] {'search': '\\'}: POST 200 rows 2 total [2] pages [2, 0] repository B rows 0 | DB expects 2 | GET same rows, order and total
+OK   R7 [ghonly] {'search': '\\'}: POST 200 rows 2 total [2] pages [2, 0] repository B rows 0 | DB expects 2 | GET same rows, order and total
+OK   R7 [owner] {'search': '.'}: POST 200 rows 463 total [463] pages [463, 0] | DB expects 463 | GET same rows, order and total
+OK   R7 [ghonly] {'search': '.'}: POST 200 rows 263 total [263] pages [263, 0] repository B rows 0 | DB expects 263 | GET same rows, order and total
+OK   R7 [owner] {'search': '.*'}: POST 200 rows 1 total [1] pages [1, 0] repository B rows 0 | DB expects 1 | GET same rows, order and total
+OK   R7 [owner] {'search': 'a*c'}: POST 200 rows 0 total [0] pages [0] repository B rows 0 | DB expects 0 | GET same rows, order and total
+OK   R7 [owner] {'search': '^'}: POST 200 rows 0 total [0] pages [0] repository B rows 0 | DB expects 0 | GET same rows, order and total
+OK   R7 [owner] {'search': '$'}: POST 200 rows 1 total [1] pages [1, 0] repository B rows 0 | DB expects 1 | GET same rows, order and total
+OK   R7 [owner] {'search': '|'}: POST 200 rows 0 total [0] pages [0] repository B rows 0 | DB expects 0 | GET same rows, order and total
+OK   R7 [owner] {'search': '?'}: POST 200 rows 1 total [1] pages [1, 0] repository B rows 0 | DB expects 1 | GET same rows, order and total
+OK   R7 [owner] {'search': '+'}: POST 200 rows 0 total [0] pages [0] repository B rows 0 | DB expects 0 | GET same rows, order and total
+OK   R7 [owner] {'search': '{1}'}: POST 200 rows 0 total [0] pages [0] repository B rows 0 | DB expects 0 | GET same rows, order and total
+OK   R7 [owner] {'search': '(a+)+$'}: POST 200 rows 0 total [0] pages [0] repository B rows 0 | DB expects 0 | GET same rows, order and total
+OK   R7 [owner] {'search': 'FEATURE/*'}: POST 200 rows 5 total [5] pages [5, 0] | DB expects 5 | GET refused by the firewall
+OK   R7 [owner] {'search': '(see docs). Every'}: POST 200 rows 1 total [1] pages [1, 0] repository B rows 0 | DB expects 1 | GET same rows, order and total
+OK   R7 [owner] {'search': 'zzz-none'}: POST 200 rows 0 total [0] pages [0] repository B rows 0 | DB expects 0 | GET same rows, order and total
+OK   R7 long [owner] {'search': 'Every enrollment handler validates the s...(300)'}: POST 200 rows 1 total [1] pages [1, 0] repository B rows 0 | DB expects 1 | GET same rows, order and total
+OK   R7 long [owner] {'search': 'Every enrollment handler validates the s...(700)'}: POST 200 rows 1 total [1] pages [1, 0] repository B rows 0 | DB expects 1 | GET same rows, order and total
+OK   R7 long [owner] {'search': 'every handler validates the year every h...(2970)'}: POST 200 rows 0 total [0] pages [0] repository B rows 0 | DB expects 0 | GET same rows, order and total
+OK   R7 long [owner] {'search': 'every handler validates the year every h...(19998)'}: POST 200 rows 0 total [0] pages [0] repository B rows 0 | DB expects 0 | GET DIFFERENT (414, 0, None)
+R5 invalid filters (POST, then GET)
+R5 {'page': 0}: POST 400 "page must not be less than 1" GET 400
+R5 {'page': -1}: POST 400 "page must not be less than 1" GET 400
+R5 {'page': 'abc'}: POST 400 "page must not be less than 1, page must be a number conforming to the specified constraints" GET 400
+R5 {'page': 1, 'limit': 0}: POST 400 "limit must not be less than 1" GET 400
+R5 {'page': 1, 'limit': 1001}: POST 400 "limit must not be greater than 1000" GET 400
+R5 {'action': 'bogus'}: POST 400 "action must be one of the following values: add, create, edit, delete, clone" GET 400
+R5 {'configLevel': 'bogus'}: POST 400 "configLevel must be one of the following values: main, global, repository, directory" GET 400
+R5 {'teamId': 'not-a-uuid'}: POST 400 "teamId must be a UUID" GET 400
+R5 {'organizationId': 'x'}: POST 400 "property organizationId should not exist" GET 400
+R5 {'search': {'$ne': 'x'}}: POST 200 total 0 rows 0 repository B rows 0 
+R5 {'search': ['a', 'b']}: POST 400 "search must be a string" 
+R5 {'search': 5}: POST 200 total 2 rows 2 repository B rows 0 GET 200
+R5 {'repositoryId': {'$ne': 'x'}}: POST 403 "User does not have permission to read on code_review_settings for repos: [object Object]" 
+R5 {'repositoryId': ['B']}: POST 400 "repositoryId must be a string" 
+R5 {'userEmail': {'$ne': 'x'}}: POST 200 total 0 rows 0 repository B rows 0 
+R5 {'userId': {'$ne': 'x'}}: POST 200 total 0 rows 0 repository B rows 0 
+R5 {'$or': [{}]}: POST 400 "property $or should not exist" 
+R5 {'page': '2', 'limit': '5'}: POST 200 total 263 rows 5 repository B rows 0 GET 200
+R5 {'page': 99999}: POST 200 total 263 rows 0 repository B rows 0 GET 200
+R5 {'search': ''}: POST 200 total 263 rows 100 repository B rows 0 GET 200
+no session: POST 401
+BAD count 0
