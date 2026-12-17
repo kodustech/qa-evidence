@@ -1,0 +1,107 @@
+# 3062 harness, first parent 06ead2fcda (kody-rule-evidence.ts from the parent, same tree). FAIL lines are the behaviour before the fix: no retry exists. H5a-c lines of this run used a stub that timed the first run out and say nothing.
+INFO H1 reason=no_excerpts ms=102 collectorReq=3 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e '<script setup|<template>' -- 'qa3062'),grep(<script setup|<template>:qa3062-undefined)
+FAIL H1 grep-only violation reaches the judge and is verified | got: no_excerpts
+FAIL H1 1 collector run, 1 retry run, 1 judge call | got: {"collector":1,"retry":0,"judge":0}
+FAIL H1 judge body holds the numbered excerpt | got: no judge call
+FAIL H1 logs attempted then succeeded | got: []
+INFO H2a reason=no_excerpts ms=24 collectorReq=3 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e '<script setup|<template>' -- 'qa3062'),grep(<script setup|<template>:qa3062-undefined)
+INFO H2c reason=no_excerpts ms=24 collectorReq=3 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e '<script setup|<template>' -- 'qa3062'),grep(<script setup|<template>:qa3062-undefined)
+INFO H2b reason=no_excerpts ms=25 collectorReq=3 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e '<script setup|<template>' -- 'qa3062'),grep(<script setup|<template>:qa3062-undefined)
+INFO H2d reason=no_excerpts ms=26 collectorReq=3 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e '<script setup|<template>' -- 'qa3062'),grep(<script setup|<template>:qa3062-undefined)
+INFO H2f reason=no_excerpts ms=26 collectorReq=3 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e '<script setup|<template>' -- 'qa3062'),grep(<script setup|<template>:qa3062-undefined)
+INFO H2e reason=no_excerpts ms=27 collectorReq=3 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e '<script setup|<template>' -- 'qa3062'),grep(<script setup|<template>:qa3062-undefined)
+FAIL H2a compliant file: satisfied | got: no_excerpts
+FAIL H2b insufficient_evidence | got: no_excerpts
+FAIL H2c line outside the excerpt: unsupported_citation | got: no_excerpts
+FAIL H2d PR title citation: verified_pr_metadata (never inline verified) | got: no_excerpts
+FAIL H2e retry refutes with a read line: refuted, no judge | got: ["no_excerpts",{"collector":1,"retry":0,"judge":0}]
+FAIL H2f file never read: unsupported_citation | got: no_excerpts
+INFO H3 reason=no_excerpts ms=11 collectorReq=3 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e '<script setup|<template>' -- 'qa3062'),grep(<script setup|<template>:qa3062-undefined)
+FAIL H3 retry offered only readFile and submitVerdict (none on its last step) | got: []
+FAIL H3 sandbox saw no grep during the retry | got: []
+PASS H3 .env never read in the sandbox | got: no .env read
+PASS H3 nothing became an excerpt: no judge call, no_excerpts | got: no_excerpts
+INFO H3first reason=no_excerpts ms=22 collectorReq=3 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=read(../../etc/passwd),listDir(../../etc:1-undefined)
+INFO H3 tool answers in the retry: []
+INFO H3 tool answers in the first collector: [".env is a secret file (credentials or keys); its content is not shown.","Error reading ../../etc/passwd: Path traversal using \"..\" is not allowed"]
+FAIL H3 secret and traversal answers equal to the first collector
+INFO H4d reason=no_excerpts ms=1 collectorReq=0 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=
+INFO H4b reason=insufficient_evidence ms=18 collectorReq=3 retryReq=0 judgeReq=1 otherReq=0 logs=[] sandbox=read(qa3062/Good.vue)
+INFO H4a reason=verified ms=19 collectorReq=3 retryReq=0 judgeReq=1 otherReq=0 logs=[] sandbox=read(qa3062/Bad.vue)
+INFO H4e reason=no_excerpts ms=21 collectorReq=3 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e '<script setup|<template>' -- 'qa3062'),grep(<script setup|<template>:qa3062-undefined)
+INFO H4f2 reason=no_excerpts ms=21 collectorReq=3 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e '<script setup|<template>' -- 'qa3062'),grep(<script setup|<template>:qa3062-undefined)
+INFO H4f1 reason=no_excerpts ms=22 collectorReq=3 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e '<script setup|<template>' -- 'qa3062'),grep(<script setup|<template>:qa3062-undefined)
+INFO H4g reason=no_excerpts ms=22 collectorReq=3 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e '<script setup|<template>' -- 'qa3062'),grep(<script setup|<template>:qa3062-undefined)
+INFO H4c reason=insufficient_evidence ms=24 collectorReq=3 retryReq=0 judgeReq=1 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e '<script setup|<template>' -- 'qa3062'),grep(<script setup|<template>:qa3062-undefined)
+PASS H4a first run read: no retry, verified | got: ["verified",{"collector":1,"retry":0,"judge":1}]
+PASS H4b first run read another file: no retry, judged | got: ["insufficient_evidence",{"collector":1,"retry":0,"judge":1}]
+PASS H4c PR-level candidate: no retry | got: ["insufficient_evidence",{"collector":1,"retry":0,"judge":1}]
+PASS H4d no sandbox: no model run, no retry, withheld | got: ["no_excerpts",{"collector":0,"retry":0,"judge":0}]
+FAIL H4e retry submits without reading: one retry, no_excerpts, no judge, "read no source" | got: ["no_excerpts",{"collector":1,"retry":0,"judge":0},[]]
+FAIL H4f1 missing path: one retry, no_excerpts, no judge, "read no source" | got: ["no_excerpts",{"collector":1,"retry":0,"judge":0},[]]
+FAIL H4f2 empty file: one retry, no_excerpts, no judge, "read no source" | got: ["no_excerpts",{"collector":1,"retry":0,"judge":0},[]]
+FAIL H4g retry that keeps reading stops at 4 model steps and is judged | got: ["no_excerpts",0,{"collector":1,"retry":0,"judge":0}]
+FAIL H4g last step has no tools | got: []
+INFO H5e reason=no_excerpts ms=12 collectorReq=3 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e '<script setup|<template>' -- 'qa3062'),grep(<script setup|<template>:qa3062-undefined)
+INFO H5a reason=threw: Kody Rule evidence retrieval failed ms=90011 collectorReq=3 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e 'script' -- 'qa3062'),grep(script:qa3062-undefined)
+INFO H5c reason=threw: Kody Rule evidence retrieval failed ms=90013 collectorReq=3 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e 'script' -- 'qa3062'),grep(script:qa3062-undefined)
+INFO H5b reason=threw: Kody Rule evidence retrieval failed ms=110127 collectorReq=4 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e 'script' -- 'qa3062'),grep(script:qa3062-undefined)
+FAIL H5a retry aborted at 90 s total, not 80+90 | got: {"total":90011,"reason":"threw: Kody Rule evidence retrieval failed"}
+FAIL H5b 20 s named wait in the first run not counted: aborted at ~110-111 s | got: {"reason":"threw: Kody Rule evidence retrieval failed"}
+FAIL H5c 20 s named wait in the retry not counted: aborted at ~110-111 s | got: {"reason":"threw: Kody Rule evidence retrieval failed"}
+FAIL H5e shard has 5 s: retry aborted at 5 s | got: {"reason":"no_excerpts"}
+INFO H5d reason=no_excerpts ms=90044 collectorReq=2 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e 'script' -- 'qa3062'),grep(script:qa3062-undefined)
+FAIL H5d first run ended at 90 s: skipped/collection_deadline, no retry request | got: [[],null,{"collector":1,"retry":0,"judge":0}]
+INFO H5d reason=no_excerpts
+INFO H7b reason=no_excerpts ms=19 collectorReq=3 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e '<script setup|<template>' -- 'qa3062'),grep(<script setup|<template>:qa3062-undefined)
+INFO H7a reason=no_excerpts ms=24 collectorReq=3 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e '<script setup|<template>' -- 'qa3062'),grep(<script setup|<template>:qa3062-undefined)
+INFO H7c reason=no_excerpts ms=25 collectorReq=3 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e '<script setup|<template>' -- 'qa3062'),grep(<script setup|<template>:qa3062-undefined)
+INFO H7e reason=no_excerpts ms=28 collectorReq=3 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e '<script setup|<template>' -- 'qa3062'),grep(<script setup|<template>:qa3062-undefined)
+INFO H7f reason=no_excerpts ms=28 collectorReq=3 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e '<script setup|<template>' -- 'qa3062'),grep(<script setup|<template>:qa3062-undefined)
+INFO H7d reason=no_excerpts ms=28 collectorReq=3 retryReq=0 judgeReq=0 otherReq=0 logs=[] sandbox=exec(rg -n -C 2 -e '<script setup|<template>' -- 'qa3062'),grep(<script setup|<template>:qa3062-undefined)
+INFO H7other reason=verified ms=29 collectorReq=3 retryReq=0 judgeReq=1 otherReq=0 logs=[] sandbox=read(qa3062/Bad.vue)
+FAIL H7c 429 naming 20 s then OK: waits, recovers, verified | got: ["no_excerpts",25]
+FAIL H7a no_excerpts, no judge, log failed with a category | got: ["no_excerpts",[],null,"requests=0","24ms"]
+FAIL H7b no_excerpts, no judge, log failed with a category | got: ["no_excerpts",[],null,"requests=0","19ms"]
+FAIL H7d no_excerpts, no judge, log failed with a category | got: ["no_excerpts",[],null,"requests=0","28ms"]
+FAIL H7e no_excerpts, no judge, log failed with a category | got: ["no_excerpts",[],null,"requests=0","28ms"]
+FAIL H7f no_excerpts, no judge, log failed with a category | got: ["no_excerpts",[],null,"requests=0","28ms"]
+FAIL H7e the good read happened and did not reach the judge
+PASS H7 the other candidate finished normally | got: verified
+FAIL H7 provider text absent from every recovery log | got: 0 recovery logs searched
+INFO H7 provider text in other components' logs: []
+INFO H6.40s CAND-slow-1 start=20ms end=48ms outcome=no_excerpts
+INFO H6.40s CAND-slow-2 start=20ms end=46ms outcome=no_excerpts
+INFO H6.40s CAND-slow-3 start=20ms end=34ms outcome=no_excerpts
+INFO H6.40s CAND-slow-4 start=20ms end=31ms outcome=no_excerpts
+INFO H6.40s CAND-slow-5 start=39ms end=52ms outcome=no_excerpts
+INFO H6.40s CAND-slow-6 start=44ms end=52ms outcome=no_excerpts
+INFO H6.40s CAND-slow-7 start=51ms end=57ms outcome=no_excerpts
+INFO H6.40s CAND-slow-8 start=52ms end=60ms outcome=no_excerpts
+INFO H6.40s CAND-good-1 start=56ms end=78ms outcome=published
+INFO H6.40s CAND-good-2 start=56ms end=80ms outcome=published
+INFO H6.40s CAND-good-3 start=61ms end=82ms outcome=published
+INFO H6.40s CAND-good-4 start=62ms end=83ms outcome=published
+INFO H6.40s total=84ms published=4 goodKept=4/4 evidence_deadline=0 peakParallel=4 warnings=[] error=
+PASS H6.40s at most 4 checks at once | got: 4
+PASS H6.40s the 4 good findings survive | got: ["published","published","published","published"]
+INFO H6.90s CAND-slow-1 start=7ms end=17ms outcome=no_excerpts
+INFO H6.90s CAND-slow-2 start=8ms end=19ms outcome=no_excerpts
+INFO H6.90s CAND-slow-3 start=8ms end=16ms outcome=no_excerpts
+INFO H6.90s CAND-slow-4 start=8ms end=19ms outcome=no_excerpts
+INFO H6.90s CAND-slow-5 start=18ms end=23ms outcome=no_excerpts
+INFO H6.90s CAND-slow-6 start=20ms end=26ms outcome=no_excerpts
+INFO H6.90s CAND-slow-7 start=21ms end=27ms outcome=no_excerpts
+INFO H6.90s CAND-slow-8 start=22ms end=27ms outcome=no_excerpts
+INFO H6.90s CAND-good-1 start=26ms end=44ms outcome=published
+INFO H6.90s CAND-good-2 start=28ms end=47ms outcome=published
+INFO H6.90s CAND-good-3 start=28ms end=48ms outcome=published
+INFO H6.90s CAND-good-4 start=29ms end=49ms outcome=published
+INFO H6.90s total=49ms published=4 goodKept=4/4 evidence_deadline=0 peakParallel=4 warnings=[] error=
+PASS H6.90s at most 4 checks at once | got: 4
+INFO H8a settled=19ms abortAt=19ms lastRequest=18ms requestsAfterAbort=0 logs=[] withheld=["no_excerpts"] suggestions=0 error=
+PASS H8a no model request after the abort, no judge, nothing published, settles within 2 s | got: {"after":0,"judge":0,"settleAfterAbortMs":0}
+FAIL H8a log skipped, reason cancelled | got: []
+FAIL H8b retry reached | got: []
+FAIL H8c retry reached | got: []
+FAIL H8d retry reached | got: []
