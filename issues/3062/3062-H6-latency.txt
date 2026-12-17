@@ -1,0 +1,47 @@
+# #3062 H6: how likely is a check that hangs to the 90 s cap
+
+## All code-review-kody-rule-verify runs on QA, 14 days up to 2026-12-17T19:15Z (observability_telemetry durations, ms)
+days 14
+opencode_go/deepseek-v4.1-flash               n=693 p50=10772 p90=19363 p95=22317 p99=27646 max=32265 >=45s=0 >=85s=0
+   not ok: 0
+claude-haiku-5-5                              n=53 p50=8391 p90=13036 p95=13317 p99=14809 max=14809 >=45s=0 >=85s=0
+   not ok: 0
+MiniMax-M4                                    n=2 p50=19206 p90=19206 p95=19206 p99=19206 max=19206 >=45s=0 >=85s=0
+   not ok: 0
+free                                          n=1 p50=54370 p90=54370 p95=54370 p99=54370 max=54370 >=45s=1 >=85s=0
+   not ok: 0
+?                                             n=1 p50=14683 p90=14683 p95=14683 p99=14683 max=14683 >=45s=0 >=85s=0
+   not ok: 1
+ALL                                           n=750 p50=10518 p90=19164 p95=21806 p99=27646 max=54370 >=45s=1 >=85s=0
+
+## Evidence runs of L1, L2, L3 (ms; runs under 4 s in L1/L2 are scripted)
+PR 109 19:00:23 code-review-kody-rule-verify 666 in=300 out=60 area=kody_rules route=kodyRulesReview prNumber=absent
+PR 109 19:00:23 code-review-kody-rule-verify 23831 in=6152 out=735 area=kody_rules route=kodyRulesReview prNumber=absent
+PR 109 19:00:24 code-review-kody-rule-verify 784 in=300 out=60 area=kody_rules route=kodyRulesReview prNumber=absent
+PR 109 19:00:25 code-review-kody-rule-verify 19042 in=4295 out=345 area=kody_rules route=kodyRulesReview prNumber=absent
+PR 109 19:00:28 code-review-kody-rule-verify 3370 in=300 out=60 area=kody_rules route=kodyRulesReview prNumber=absent
+PR 109 19:00:29 code-review-kody-rule-verify 2334 in=300 out=60 area=kody_rules route=kodyRulesReview prNumber=absent
+PR 109 19:00:32 code-review-kody-rule-verify 342 in=200 out=40 area=kody_rules route=kodyRulesReview prNumber=absent
+PR 109 19:00:32 code-review-kody-rule-evidence-verdict 2009 in=1486 out=109 area=kody_rules route=kodyRulesReview prNumber=yes
+PR 109 19:00:44 code-review-kody-rule-evidence-verdict 2374 in=2661 out=144 area=kody_rules route=kodyRulesReview prNumber=yes
+PR 109 19:00:47 code-review-kody-rule-evidence-verdict 3398 in=2609 out=125 area=kody_rules route=kodyRulesReview prNumber=yes
+PR 110 19:08:38 code-review-kody-rule-verify 675 in=300 out=60 area=kody_rules route=kodyRulesReview prNumber=absent
+PR 110 19:08:38 code-review-kody-rule-verify 12694 in=4296 out=632 area=kody_rules route=kodyRulesReview prNumber=absent
+PR 110 19:08:45 code-review-kody-rule-verify 627 in=300 out=60 area=kody_rules route=kodyRulesReview prNumber=absent
+PR 110 19:08:45 code-review-kody-rule-verify 14683 in=None out=None area=None route=None prNumber=absent
+PR 110 19:08:51 code-review-kody-rule-evidence-verdict 3934 in=1870 out=138 area=kody_rules route=kodyRulesReview prNumber=yes
+PR 111 19:34:35 code-review-kody-rule-verify 14922 in=7929 out=830 area=kody_rules route=kodyRulesReview prNumber=absent
+PR 111 19:34:40 code-review-kody-rule-verify 13119 in=11998 out=601 area=kody_rules route=kodyRulesReview prNumber=absent
+PR 111 19:34:43 code-review-kody-rule-verify 15691 in=17637 out=964 area=kody_rules route=kodyRulesReview prNumber=absent
+PR 111 19:34:50 code-review-kody-rule-evidence-verdict 3135 in=1595 out=112 area=kody_rules route=kodyRulesReview prNumber=yes
+PR 111 19:34:58 code-review-kody-rule-evidence-verdict 1703 in=1853 out=111 area=kody_rules route=kodyRulesReview prNumber=yes
+
+## X1 harness: the provider hangs for 8 candidates from their FIRST run, 4 good findings behind them
+merge: INFO X1 total=180094ms goodKept=0/4 goodLostReasons=["evidence_deadline","evidence_deadline","evidence_deadline","evidence_deadline"] slowReasons=["evidence_error","evidence_error","evidence_error","evidence_error","evidence_error","evidence_error","evidence_error","evidence_error"] retries=0 warnings=["KODY_RULES_PARTIAL:evidence_deadline","KODY_RULES_PARTIAL:judge_shard_failed"]
+parent: INFO X1 total=180086ms goodKept=0/4 goodLostReasons=["evidence_deadline","evidence_deadline","evidence_deadline","evidence_deadline"] slowReasons=["evidence_error","evidence_error","evidence_error","evidence_error","evidence_error","evidence_error","evidence_error","evidence_error"] retries=0 warnings=["KODY_RULES_PARTIAL:evidence_deadline","KODY_RULES_PARTIAL:judge_shard_failed"]
+
+## Withheld candidates on QA in the 3 days that could be read
+days read 3 failed 4 {'no_excerpts': 2, 'satisfied': 1, 'not_applicable': 2, 'unsupported_citation': 1, 'refuted': 2, 'insufficient_evidence': 1}
+no_excerpts per file and review-day: max 1 distribution {1: 2}
+
+The two no_excerpts are NoRead.vue (L1) and Err.vue (L2) of this run.
