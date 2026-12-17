@@ -1,0 +1,26 @@
+## same spec, trial.tsx from first parent 57141027bf
+FAIL apps/web/src/features/ee/subscription/@status/_components/trial.spec.tsx
+  ● Trial — ended trial page › tells a team whose trial ended that reviews continue on the free plan with their own key
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      Your Team trial has ended. Your workspace moves to the free plan, where reviews continue on your own AI key.
+    Received:
+      Your Team trial has ended. Upgrade to keep PR reviews running.
+
+      30 |
+      31 |         const summary = screen.getByTestId("summary");
+    > 32 |         expect(summary).toHaveTextContent(
+         |                         ^
+      33 |             "Your Team trial has ended. Your workspace moves to the free plan, where reviews continue on your own AI key.",
+      34 |         );
+      35 |         expect(summary).toHaveTextContent(
+
+      at Object.toHaveTextContent (apps/web/src/features/ee/subscription/@status/_components/trial.spec.tsx:32:25)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        0.411 s, estimated 1 s
+Ran all test suites within paths "apps/web/src/features/ee/subscription/@status/_components/trial.spec.tsx".
