@@ -1,0 +1,22 @@
+== merge 90c120d22c
+Test Suites: 2 passed, 2 total
+Tests:       15 passed, 15 total
+
+== specs of the merge, the two source files from the first parent 1fda70e8b3
+ M libs/code-review/application/use-cases/configuration/update-or-create-code-review-parameter-use-case.ts
+ M libs/organization/modules/parameters.module.ts
+FAIL libs/code-review/application/use-cases/configuration/__tests__/approval-policies-provider-save.spec.ts
+  ● approval policies with provider conditions (#3098) › a team with GitHub and GitLab connected › saves at repository gh-repo, resolving its connection from the repository
+  ● approval policies with provider conditions (#3098) › a team with GitHub and GitLab connected › saves at repository gl-repo, resolving its connection from the repository
+  ● approval policies with provider conditions (#3098) › a team with GitHub and GitLab connected › refuses at the global scope, where the connection is ambiguous
+    - Expected
+    + Received
+  ● approval policies with provider conditions (#3098) › a team with GitHub and GitLab connected › refuses labels at a repository its Bitbucket connection lists
+    Expected: "PR label conditions are unavailable on this provider."
+    Received: "Connect a code provider before adding label or team conditions."
+FAIL apps/api/src/controllers/__tests__/parameters.controller.wiring.spec.ts
+  ● UpdateOrCreateCodeReviewParameterUseCase wiring in the API graph › has one owner, and every consumer gets it with CodeManagementService
+    - Expected  - 0
+    + Received  + 1
+Test Suites: 2 failed, 2 total
+Tests:       5 failed, 10 passed, 15 total
