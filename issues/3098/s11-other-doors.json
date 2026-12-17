@@ -1,0 +1,143 @@
+[
+ {
+  "at": "2026-12-17T19:35:57Z",
+  "step": "(a) generic create-or-update",
+  "result": [
+   400,
+   "configValue.property configs should not exist, configValue.property repositories should not exist"
+  ]
+ },
+ {
+  "at": "2026-12-17T19:35:58Z",
+  "step": "(a) stored",
+  "result": {
+   "md5": "224cdea7c2b1294f083cce873fae5bd9",
+   "version": "32",
+   "isSelected": true,
+   "approval": {
+    "approvalPolicies": [
+     {
+      "id": "legacy-approval",
+      "name": "Existing approval policy",
+      "labels": [],
+      "authors": [],
+      "enabled": true
+     },
+     {
+      "id": "fb72756e-4a98-470d-ad10-5834613ae4ed",
+      "name": "Dependency bots",
+      "authors": [
+       "renovate[bot]"
+      ],
+      "enabled": true
+     },
+     {
+      "id": "b4def9fd-095b-44fe-9c87-aa47b5cda593",
+      "name": "Docs label",
+      "labels": [
+       "qa3098-ok"
+      ],
+      "enabled": true
+     },
+     {
+      "id": "f4019918-25c1-4a07-8ade-289817d402cd",
+      "name": "Paused team",
+      "enabled": false,
+      "authorTeams": [
+       "qa3098-approvers"
+      ]
+     }
+    ],
+    "pullRequestApprovalActive": true
+   }
+  }
+ },
+ {
+  "at": "2026-12-17T19:35:59Z",
+  "step": "(a) read back by the settings API",
+  "result": {
+   "value": [
+    {
+     "id": "legacy-approval",
+     "name": "Existing approval policy",
+     "enabled": true,
+     "labels": [],
+     "authors": []
+    },
+    {
+     "id": "fb72756e-4a98-470d-ad10-5834613ae4ed",
+     "name": "Dependency bots",
+     "enabled": true,
+     "authors": [
+      "renovate[bot]"
+     ]
+    },
+    {
+     "id": "b4def9fd-095b-44fe-9c87-aa47b5cda593",
+     "name": "Docs label",
+     "enabled": true,
+     "labels": [
+      "qa3098-ok"
+     ]
+    },
+    {
+     "id": "f4019918-25c1-4a07-8ade-289817d402cd",
+     "name": "Paused team",
+     "enabled": false,
+     "authorTeams": [
+      "qa3098-approvers"
+     ]
+    }
+   ],
+   "level": "global",
+   "overriddenValue": [
+    {
+     "id": "legacy-approval",
+     "name": "Existing approval policy",
+     "enabled": true,
+     "labels": [],
+     "authors": []
+    }
+   ],
+   "overriddenLevel": "default"
+  }
+ },
+ {
+  "at": "2026-12-17T19:36:00Z",
+  "step": "(b) L on a directory of the GitLab repository",
+  "result": [
+   201
+  ]
+ },
+ {
+  "at": "2026-12-17T19:36:02Z",
+  "step": "(b) stored directories",
+  "result": [
+   {
+    "id": "9606e8db-2ff2-4855-a58d-1577ab8b60ba",
+    "name": "qa3098",
+    "path": null,
+    "folders": [
+     {
+      "id": "b9e3bf04-3717-408d-b183-dd770badc45b",
+      "name": "qa3098",
+      "path": "qa3098"
+     }
+    ],
+    "isSelected": true,
+    "configs": {
+     "approvalPolicies": [
+      {
+       "id": "l",
+       "name": "Docs label",
+       "labels": [
+        "qa3098-ok"
+       ],
+       "enabled": true
+      }
+     ]
+    }
+   }
+  ]
+ }
+]
