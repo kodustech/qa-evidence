@@ -1,0 +1,36 @@
+# #3062 L2: https://github.com/kodus-olimpo/claude-athena/pull/110 opened 2026-12-17T19:07:55Z
+
+## Logs (observability_logs_ts)
+2026-12-17T19:08:31.167Z info KodyRulesShardedAgent | [AGENT] kodus-rules-review-agent (sharded) using model: openai_compatible:opencode_go/deepseek-v4.1-flash for PR#110 (1 semantic, 0 mechanical rules; 0 with detector hits -> 0 candidate line(s) to confirm) | {"orgTop": "unknown"}
+2026-12-17T19:08:38.789Z info KodyRuleEvidence | Kody Rule evidence recovery attempted | {"orgTop": "unknown", "prNumber": 110, "filename": "qa3062/Bad.vue", "line": 1, "ruleId": "c50561ed-3af6-496e-8065-1dfeb4c76066"}
+2026-12-17T19:08:45.736Z info KodyRuleEvidence | Kody Rule evidence recovery attempted | {"orgTop": "unknown", "prNumber": 110, "filename": "qa3062/Err.vue", "line": 1, "ruleId": "c50561ed-3af6-496e-8065-1dfeb4c76066"}
+2026-12-17T19:08:51.486Z info KodyRuleEvidence | Kody Rule evidence recovery succeeded | {"orgTop": "unknown", "prNumber": 110, "filename": "qa3062/Bad.vue", "line": 1, "ruleId": "c50561ed-3af6-496e-8065-1dfeb4c76066"}
+2026-12-17T19:09:00.425Z info KodyRuleEvidence | Kody Rule evidence recovery failed | {"orgTop": "unknown", "prNumber": 110, "filename": "qa3062/Err.vue", "line": 1, "ruleId": "c50561ed-3af6-496e-8065-1dfeb4c76066", "errorCategory": "UNKNOWN"}
+2026-12-17T19:09:00.426Z info KodyRulesShardedAgent | Kody Rule candidate withheld without verified evidence | {"orgTop": "<org>", "prNumber": 110, "filename": "qa3062/Err.vue", "line": 1, "ruleId": "c50561ed-3af6-496e-8065-1dfeb4c76066", "reason": "no_excerpts"}
+2026-12-17T19:09:00.427Z info KodyRulesShardedAgent | [kody-rules-shard] prompt cache: 2 file shard(s) in 1 head group(s), 1 shared; 0 of 1 sibling(s) read their leader, 1 sent early; 1 wait(s), 5000 ms; 1 leader(s) released at the model's answer | {"orgTop": "<org>", "prNumber": 110}
+2026-12-17T19:09:00.430Z info KodyRulesShardedAgent | [AGENT] kodus-rules-review-agent (sharded) done for PR#110: 1 suggestions (1 confirmed across 2 shards; 0 detector candidate(s) offered; lookup 0 grep / 0 read / 0 exists) in 29359ms | {"orgTop": "<org>", "prNumber": 110}
+
+## Inline comments posted by Kody
+qa3062/Bad.vue line 13: **Vue SFC block order puts template before script setup**
+
+This breaks the block order QA3062 requires (script, template, style). Move the `<script setup>` block above the `<template>` block so the file reads script first, then template, then the optional style block.
+
+Kody rule violation: [QA3062 Vue components: block order script, template, style](https://qa.web.kodus.io/settings/code-review/1468014267/kody-rules/c50561ed-3af6-496e-8065-1dfeb4c76066?teamId=<team>)
+
+## Model endpoint log (stub: scripted turns, or forwarded to DeepSeek V4.1 Flash)
+{"t": "2026-12-17T19:08:31.553Z", "role": "shard", "file": "Bad.vue", "step": 0, "by": "deepseek", "status": 200, "usage": {"in": 1631, "out": 409}, "ms": 6478}
+{"t": "2026-12-17T19:08:36.306Z", "role": "shard", "file": "Err.vue", "step": 0, "by": "deepseek", "status": 200, "usage": {"in": 1627, "out": 685}, "ms": 8719}
+{"t": "2026-12-17T19:08:38.211Z", "role": "collector", "file": "Bad.vue", "step": 0, "tools": ["grep", "readFile", "listDir", "submitVerdict"], "by": "script", "status": 200, "calls": ["grep{\"pattern\":\"<script setup|<template>|<style\",\"path\":\"qa3062/Bad.vue\"}"], "ms": 2}
+{"t": "2026-12-17T19:08:38.547Z", "role": "collector", "file": "Bad.vue", "step": 1, "tools": ["grep", "readFile", "listDir", "submitVerdict"], "by": "script", "status": 200, "calls": ["submitVerdict{\"keep\":true,\"rationale\":\"The search output shows the blocks; uncertain without the source.\",\"confidence\":\"medium\"}"], "ms": 5}
+{"t": "2026-12-17T19:08:38.715Z", "role": "collector", "file": "Bad.vue", "step": 2, "tools": ["grep", "readFile", "listDir", "submitVerdict"], "by": "script", "status": 200, "ms": 3}
+{"t": "2026-12-17T19:08:38.900Z", "role": "retry", "file": "Bad.vue", "step": 0, "tools": ["readFile", "submitVerdict"], "by": "deepseek", "status": 200, "calls": ["readFile{\"path\":\"qa3062/Bad.vue\",\"startLine\":1,\"endLine\":60}", "readFile{\"path\":\"qa3062/Err.vue\",\"startLine\":1,\"endLine\":60}"], "usage": {"in": 961, "out": 157}, "ms": 6086}
+{"t": "2026-12-17T19:08:45.217Z", "role": "collector", "file": "Err.vue", "step": 0, "tools": ["grep", "readFile", "listDir", "submitVerdict"], "by": "script", "status": 200, "calls": ["grep{\"pattern\":\"<script setup|<template>|<style\",\"path\":\"qa3062/Err.vue\"}"], "ms": 2}
+{"t": "2026-12-17T19:08:45.271Z", "role": "retry", "file": "Bad.vue", "step": 1, "tools": ["readFile", "submitVerdict"], "by": "deepseek", "status": 200, "calls": ["submitVerdict{\"confidence\": \"high\", \"keep\": true, \"rationale\": \"Read qa3062/Bad.vue: line 1-8 is <template>, line 10-13 is <script setup lang=\\\"ts\\\">, line 15-18 is <style s"], "usage": {"in": 1474, "out": 336}, "ms": 3501}
+{"t": "2026-12-17T19:08:45.488Z", "role": "collector", "file": "Err.vue", "step": 1, "tools": ["grep", "readFile", "listDir", "submitVerdict"], "by": "script", "status": 200, "calls": ["submitVerdict{\"keep\":true,\"rationale\":\"The search output shows the blocks; uncertain without the source.\",\"confidence\":\"medium\"}"], "ms": 4}
+{"t": "2026-12-17T19:08:45.662Z", "role": "collector", "file": "Err.vue", "step": 2, "tools": ["grep", "readFile", "listDir", "submitVerdict"], "by": "script", "status": 200, "ms": 4}
+{"t": "2026-12-17T19:08:45.834Z", "role": "retry", "file": "Err.vue", "step": 0, "tools": ["readFile", "submitVerdict"], "by": "script", "status": 500, "ms": 2}
+{"t": "2026-12-17T19:08:47.999Z", "role": "retry", "file": "Err.vue", "step": 0, "tools": ["readFile", "submitVerdict"], "by": "script", "status": 500, "ms": 1}
+{"t": "2026-12-17T19:08:48.948Z", "role": "retry", "file": "Bad.vue", "step": 2, "tools": ["readFile", "submitVerdict"], "by": "deepseek", "status": 200, "usage": {"in": 1861, "out": 139}, "ms": 2463}
+{"t": "2026-12-17T19:08:51.583Z", "role": "judge", "file": "Bad.vue", "step": 0, "by": "deepseek", "status": 200, "text": "{\"rationale\":\"QA3062 requires `<script setup lang=\\\"ts\\\">` first, then `<template>`, then optional `<style scoped lang=\\\"sass\\\">`. In qa3062/Bad.vue, `<template>` begins on line 1 and `<script setup lang=\\\"ts\\\">` begins on line 10, so the order is template before script and the rule is violated. qa3062/Err.vue has the same violation.\",\"regressionCoverageClaim\":false,\"existingRegressionPath\":\"\",\"existingRegressionLine\":0,\"verdict\":\"violated\",\"path\":\"qa3062/Bad.vue\",\"line\":1}", "usage": {"in": 1870, "out": 138}, "ms": 3769}
+{"t": "2026-12-17T19:08:52.167Z", "role": "retry", "file": "Err.vue", "step": 0, "tools": ["readFile", "submitVerdict"], "by": "script", "status": 500, "ms": 1}
+{"t": "2026-12-17T19:09:00.345Z", "role": "retry", "file": "Err.vue", "step": 0, "tools": ["readFile", "submitVerdict"], "by": "script", "status": 500, "ms": 2}
