@@ -1,0 +1,76 @@
+[
+ {
+  "at": "2026-12-17T19:07:18Z",
+  "step": "PR",
+  "result": 38
+ },
+ {
+  "at": "2026-12-17T19:07:22Z",
+  "step": "preview saved policies, no label",
+  "result": [
+   201,
+   {
+    "snapshot": {
+     "headSha": "c9b591e7ef9887231319e59e30bd84db4467479c",
+     "baseSha": "d0da611fc138548fcf75c20bf23ca2e75a00807e"
+    },
+    "assumptions": {
+     "cleanReview": true,
+     "automaticApproval": false,
+     "draftPolicies": false
+    },
+    "decision": {
+     "kind": "out-of-scope",
+     "reason": "No approval policy matched.\n- `Docs label`: Required labels did not match.",
+     "policies": [
+      {
+       "policyId": "l",
+       "policyName": "Docs label",
+       "status": "not-matched",
+       "reason": "labels-mismatch"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "at": "2026-12-17T19:07:26Z",
+  "step": "label added",
+  "result": 200
+ },
+ {
+  "at": "2026-12-17T19:07:28Z",
+  "step": "preview saved policies, with label",
+  "result": [
+   201,
+   {
+    "snapshot": {
+     "headSha": "c9b591e7ef9887231319e59e30bd84db4467479c",
+     "baseSha": "d0da611fc138548fcf75c20bf23ca2e75a00807e"
+    },
+    "assumptions": {
+     "cleanReview": true,
+     "automaticApproval": false,
+     "draftPolicies": false
+    },
+    "decision": {
+     "kind": "approve",
+     "reason": "Approved by policy `Docs label`.",
+     "matchedPolicy": {
+      "id": "l",
+      "name": "Docs label"
+     },
+     "policies": [
+      {
+       "policyId": "l",
+       "policyName": "Docs label",
+       "status": "matched",
+       "reason": "matched"
+      }
+     ]
+    }
+   }
+  ]
+ }
+]
