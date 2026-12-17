@@ -1,0 +1,390 @@
+/**
+ * QA harness #3062. Real: kody-rule-evidence, AiSdkAgentRunner, LLM.run, AI SDK,
+ * finder tool registry, RateLimitPausedClock, LocalSandbox remote commands,
+ * KodyRulesAgentProvider (H6, H8). Replaced: the model endpoint (an HTTP stub on
+ * localhost) and the logger (captured). Time is real unless a row says otherwise.
+ */
+const logs: any[] = [];
+let onLog: ((e: any) => void) | undefined;
+jest.mock('@libs/core/log/logger', () => {
+    const real = jest.requireActual('@libs/core/log/logger');
+    return {
+        ...real,
+        createLogger: (component: string) => {
+            const w = (level: string) => (a: any) => {
+                const e = { t: Date.now(), level, component, message: a?.message, metadata: a?.metadata, error: a?.error };
+                logs.push(e);
+                onLog?.(e);
+            };
+            return { log: w('log'), warn: w('warn'), error: w('error'), debug: w('debug'), info: w('info') };
+        },
+    };
+});
+jest.mock('@libs/common/utils/crypto', () => ({ decrypt: (v: string) => v, encrypt: (v: string) => v }));
+
+import * as http from 'node:http';
+import * as fs from 'node:fs';
+import * as os from 'node:os';
+import * as path from 'node:path';
+import { kodyRuleEvidenceVerifier } from '@libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence';
+import { KodyRulesAgentProvider } from '@libs/code-review/infrastructure/agents/providers/kody-rules-agent.provider';
+import { buildRepoLookup } from '@libs/code-review/infrastructure/agents/collaborators/repo-lookup';
+import { LocalSandboxService } from '@libs/sandbox/infrastructure/providers/local-sandbox.service';
+import { RateLimitPausedClock } from '@libs/llm/rate-limit-window';
+import '@libs/llm/providers';
+
+const LABEL = process.env.QA_LABEL ?? 'merge';
+const ONLY = (process.env.QA_ONLY ?? '').split(',').filter(Boolean);
+const want = (id: string) => !ONLY.length || ONLY.some((o) => id.startsWith(o));
+const out: string[] = [];
+const say = (s: string) => out.push(s);
+const check = (id: string, what: string, ok: boolean, got?: unknown) => {
+    say(`${ok ? 'PASS' : 'FAIL'} ${id} ${what}${got === undefined ? '' : ` | got: ${typeof got === 'string' ? got : JSON.stringify(got)}`}`);
+};
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+// ---------- fixture checkout ----------
+const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'qa3062-')));
+const BAD = `<template>\n  <div class="student-card">\n    <h2>{{ name }}</h2>\n    <p>{{ grade }}</p>\n    <button @click="open">Details</button>\n  </div>\n</template>\n\n<script setup lang="ts">\nconst props = defineProps<{ name: string; grade: string }>();\nconst emit = defineEmits<{ open: [] }>();\nfunction open() {\n  emit('open');\n}\n</script>\n\n<style scoped lang="sass">\n.student-card\n  padding: 8px\n</style>\n`;
+const GOOD = `<script setup lang="ts">\nconst props = defineProps<{ name: string }>();\n</script>\n\n<template>\n  <div>{{ name }}</div>\n</template>\n`;
+fs.mkdirSync(path.join(root, 'qa3062'));
+fs.writeFileSync(path.join(root, 'qa3062/Bad.vue'), BAD);
+fs.writeFileSync(path.join(root, 'qa3062/Good.vue'), GOOD);
+fs.writeFileSync(path.join(root, 'qa3062/Empty.vue'), '');
+fs.writeFileSync(path.join(root, '.env'), 'SECRET_MARKER=do-not-read\n');
+afterAll(() => fs.rmSync(root, { recursive: true, force: true }));
+
+const realCommands = (new LocalSandboxService({} as any) as any).buildRemoteCommands(root);
+function commands(hook?: (op: string, args: any[]) => Promise<void> | void) {
+    const calls: { op: string; args: any[] }[] = [];
+    const rc: any = {};
+    for (const op of ['read', 'grep', 'listDir', 'exec']) {
+        rc[op] = async (...args: any[]) => {
+            calls.push({ op, args });
+            await hook?.(op, args);
+            return realCommands[op](...args);
+        };
+    }
+    return { rc, calls };
+}
+
+// ---------- model stub ----------
+type Role = 'collector' | 'retry' | 'judge' | 'shard' | 'other';
+type Reply = {
+    tools?: { name: string; args: any }[]; text?: string; status?: number; body?: string;
+    headers?: Record<string, string>; delay?: number; hang?: boolean; drop?: boolean;
+};
+type Req = { case: string; role: Role; t: number; end?: number; step: number; tools: string[]; file?: string; claim?: string; body: any; closed?: number; reply?: string };
+type Script = (r: Req, nth: number) => Reply;
+const reqs: Req[] = [];
+const scripts = new Map<string, Script>();
+const textOf = (c: any) => (typeof c === 'string' ? c : (c ?? []).map((p: any) => p.text ?? '').join(''));
+const server = http.createServer((q, s) => {
+    let raw = '';
+    q.on('data', (d) => (raw += d));
+    q.on('end', async () => {
+        const body = JSON.parse(raw);
+        const sys = textOf(body.messages.find((m: any) => m.role === 'system')?.content);
+        const user = textOf(body.messages.find((m: any) => m.role === 'user')?.content);
+        const role: Role = sys.startsWith('Investigate a single Kody Rule candidate') ? 'collector'
+            : sys.startsWith('Your earlier investigation of this Kody Rule candidate') ? 'retry'
+            : sys.startsWith('Decide whether the code violates') ? 'judge'
+            : /violations/.test(sys + user) ? 'shard' : 'other';
+        const r: Req = {
+            case: /case-([A-Za-z0-9.]+)/.exec(user)?.[1] ?? '?', role, t: Date.now(),
+            step: body.messages.filter((m: any) => m.role === 'assistant').length,
+            tools: (body.tools ?? []).map((t: any) => t.function?.name), body,
+            claim: /CAND-[a-z]+-\d+/.exec(user)?.[0],
+        };
+        reqs.push(r);
+        s.on('close', () => { if (!s.writableFinished) r.closed = Date.now(); });
+        const nth = reqs.filter((x) => x.case === r.case && x.role === role).length - 1;
+        const a = scripts.get(r.case)?.(r, nth) ?? { status: 500, body: 'no script' };
+        r.reply = a.hang ? 'hang' : a.drop ? 'drop' : a.status ? String(a.status) : a.tools ? a.tools.map((t) => t.name).join('+') : 'text';
+        if (a.delay) await wait(a.delay);
+        if (a.hang) return;
+        if (a.drop) { q.socket.destroy(); return; }
+        r.end = Date.now();
+        if (a.status) {
+            s.writeHead(a.status, { 'content-type': 'application/json', ...(a.headers ?? {}) });
+            s.end(a.body ?? '{}');
+            return;
+        }
+        s.writeHead(200, { 'content-type': 'application/json' });
+        s.end(JSON.stringify({
+            id: 'x', object: 'chat.completion', created: 1, model: 'stub',
+            choices: [{
+                index: 0, finish_reason: a.tools ? 'tool_calls' : 'stop',
+                message: { role: 'assistant', content: a.text ?? null,
+                    ...(a.tools ? { tool_calls: a.tools.map((t, i) => ({ id: `c${Date.now()}${i}${Math.round(Math.random() * 1e6)}`, type: 'function', function: { name: t.name, arguments: JSON.stringify(t.args) } })) } : {}) },
+            }],
+            usage: { prompt_tokens: 100, completion_tokens: 10, total_tokens: 110 },
+        }));
+    });
+});
+let slot: any;
+beforeAll(async () => {
+    await new Promise<void>((r) => server.listen(0, '127.0.0.1', () => r()));
+    slot = { provider: 'openai_compatible', model: 'deepseek-v4.1-flash', apiKey: 'fake-key', baseURL: `http://127.0.0.1:${(server.address() as any).port}/v1`, reasoningEffort: 'low' };
+});
+afterAll(async () => {
+    server.closeAllConnections();
+    await new Promise((r) => server.close(() => r(0)));
+    const file = process.env.QA_OUT;
+    if (file) fs.writeFileSync(file, out.join('\n').split(root).join('<checkout>') + '\n');
+});
+
+// ---------- replies ----------
+const verdict = (keep = true, rationale = 'uncertain', confidence = 'low'): Reply => ({ tools: [{ name: 'submitVerdict', args: { keep, rationale, confidence } }] });
+const DONE: Reply = { text: 'Done.' };
+const tool = (name: string, args: any): Reply => ({ tools: [{ name, args }] });
+const grepThenSubmit: Script = (r) => (r.step === 0 ? tool('grep', { pattern: '<script setup|<template>', path: 'qa3062' }) : r.step === 1 ? verdict() : DONE);
+const readThenSubmit = (p = 'qa3062/Bad.vue', range: any = {}): Script => (r) => (r.step === 0 ? tool('readFile', { path: p, ...range }) : r.step === 1 ? verdict() : DONE);
+const judged = (v: string, p = 'qa3062/Bad.vue', line = 9): Reply => ({
+    text: JSON.stringify({ rationale: 'r', regressionCoverageClaim: false, existingRegressionPath: '', existingRegressionLine: 0, verdict: v, path: p, line }),
+});
+const script = (o: Partial<Record<Role, Script>>): Script => (r, n) => (o[r.role] ?? (() => ({ status: 500, body: 'unscripted ' + r.role })))(r, n);
+
+// ---------- input ----------
+const RULE = {
+    uuid: '167c648d-9de9-48c3-9e96-f48a6398140a', title: 'Vue components: block order script, template, style',
+    rule: 'Blocks must be ordered `<script setup lang="ts">`, `<template>`, `<style scoped lang="sass">`. The `<style>` block is optional.\n- Flag any other order.',
+    status: 'active', type: 'standard', severity: 'low', scope: 'file', path: 'qa3062/**/*.vue',
+    examples: [{ snippet: '<template><div /></template>\n<script setup lang="ts"></script>', isCorrect: false }, { snippet: '<script setup lang="ts"></script>\n<template><div /></template>', isCorrect: true }],
+};
+let pr = 100;
+const patchOf = (c: string) => `@@ -0,0 +1,${c.split('\n').length - 1} @@\n` + c.split('\n').slice(0, -1).map((l) => '+' + l).join('\n');
+function inputFor(id: string, rc: any, file = 'qa3062/Bad.vue', extra: any = {}) {
+    return {
+        organizationAndTeamData: { organizationId: `org-${id}`, teamId: 't' }, prNumber: ++pr,
+        prTitle: `Add student card case-${id}`, prBody: '',
+        changedFiles: [{ filename: file, status: 'added', patch: patchOf(file.endsWith('Good.vue') ? GOOD : BAD) }],
+        prFilePaths: [file], remoteCommands: rc, ...extra,
+    } as any;
+}
+const shardOf = (file: string | null) => ({ filename: file, system: '', user: '', ruleUuids: [RULE.uuid], ruleUnits: [RULE], verifyRepositoryFacts: true }) as any;
+const candidate = (o: any = {}) => ({ ruleId: 1, relevantLinesStart: 1, relevantLinesEnd: 9, suggestionContent: 'The template block comes before script setup.', ...o }) as any;
+
+async function run(id: string, s: Partial<Record<Role, Script>>, o: any = {}) {
+    scripts.set(id, script(s));
+    const { rc, calls } = commands(o.hook);
+    const input = inputFor(id, rc, o.file === null ? undefined : o.file, o.input);
+    const verify = kodyRuleEvidenceVerifier(input, slot, o.repoAvailable ?? true);
+    const start = Date.now();
+    const clock = new RateLimitPausedClock();
+    let reason: string;
+    const go = () => verify(o.candidate ?? candidate(), shardOf(o.file === undefined ? 'qa3062/Bad.vue' : o.file), clock.now() + (o.shardMs ?? 180_000), clock, o.wall ?? Date.now() + 600_000);
+    try { reason = await clock.run(go); } catch (e: any) { reason = `threw: ${e?.message}`; }
+    const ms = Date.now() - start;
+    const mine = reqs.filter((r) => r.case === id);
+    const by = (role: Role) => mine.filter((r) => r.role === role);
+    const rec = logs.filter((l) => l.component === 'KodyRuleEvidence' && l.metadata?.prNumber === input.prNumber);
+    const kinds = rec.map((l) => l.message.replace('Kody Rule evidence recovery ', ''));
+    const runs = { collector: by('collector').length ? 1 : 0, retry: by('retry').filter((r) => r.step === 0).length, judge: by('judge').length };
+    say(`INFO ${id} reason=${reason} ms=${ms} collectorReq=${by('collector').length} retryReq=${by('retry').length} judgeReq=${by('judge').length} otherReq=${by('other').length + by('shard').length} logs=${JSON.stringify(kinds)} sandbox=${calls.map((c) => c.op + '(' + c.args[0] + (c.args[1] ? ':' + c.args[1] + '-' + c.args[2] : '') + ')').join(',')}`);
+    return { reason, ms, start, mine, by, rec, kinds, runs, calls, input };
+}
+const judgeInput = (r: Req) => JSON.parse(textOf(r.body.messages.find((m: any) => m.role === 'user').content).split('\n')[0]);
+const toolResults = (r: Req) => r.body.messages.filter((m: any) => m.role === 'tool').map((m: any) => textOf(m.content));
+
+describe(`qa-3062 ${LABEL}`, () => {
+    const t = (id: string, fn: () => Promise<void>, ms = 60_000) => (want(id) ? it(id, fn, ms) : it.skip(id, () => undefined));
+
+    t('H1', async () => {
+        const r = await run('H1', { collector: grepThenSubmit, retry: readThenSubmit(), judge: () => judged('violated') });
+        check('H1', 'grep-only violation reaches the judge and is verified', r.reason === 'verified', r.reason);
+        check('H1', '1 collector run, 1 retry run, 1 judge call', r.runs.collector === 1 && r.runs.retry === 1 && r.runs.judge === 1, r.runs);
+        const ex = r.by('judge')[0] && judgeInput(r.by('judge')[0]).excerpts;
+        check('H1', 'judge body holds the numbered excerpt', !!ex?.[0]?.content?.includes('9: <script setup lang="ts">'), ex?.map((e: any) => `${e.path} ${e.content.length} chars`) ?? 'no judge call');
+        check('H1', 'logs attempted then succeeded', r.kinds.join() === 'attempted,succeeded', r.kinds);
+    });
+
+    t('H2', async () => {
+        const j = (id: string, v: Reply, retry: Script = readThenSubmit()) => run(id, { collector: grepThenSubmit, retry, judge: () => v });
+        const [a, b, c, d, e, f] = await Promise.all([
+            run('H2a', { collector: grepThenSubmit, retry: readThenSubmit('qa3062/Good.vue'), judge: () => judged('satisfied', 'qa3062/Good.vue', 1) }, { file: 'qa3062/Good.vue' }),
+            j('H2b', judged('insufficient_evidence')),
+            j('H2c', judged('violated', 'qa3062/Bad.vue', 400)),
+            j('H2d', judged('violated', 'PR title', 0)),
+            j('H2e', judged('violated'), (r) => (r.step === 0 ? tool('readFile', { path: 'qa3062/Bad.vue' }) : verdict(false, 'Order is fine, see qa3062/Bad.vue:9.', 'high'))),
+            j('H2f', judged('violated', 'qa3062/Other.vue', 3)),
+        ]);
+        check('H2a', 'compliant file: satisfied', a.reason === 'satisfied', a.reason);
+        check('H2b', 'insufficient_evidence', b.reason === 'insufficient_evidence', b.reason);
+        check('H2c', 'line outside the excerpt: unsupported_citation', c.reason === 'unsupported_citation', c.reason);
+        check('H2d', 'PR title citation: verified_pr_metadata (never inline verified)', d.reason === 'verified_pr_metadata', d.reason);
+        check('H2e', 'retry refutes with a read line: refuted, no judge', e.reason === 'refuted' && e.runs.judge === 0, [e.reason, e.runs]);
+        check('H2f', 'file never read: unsupported_citation', f.reason === 'unsupported_citation', f.reason);
+    });
+
+    t('H3', async () => {
+        const calls: Reply[] = [tool('grep', { pattern: 'SECRET', path: '.' }), tool('readFile', { path: '.env' }), tool('readFile', { path: '../../etc/passwd' })];
+        const r = await run('H3', { collector: grepThenSubmit, retry: (q) => calls[q.step] ?? { text: '{"keep":true,"rationale":"u"}' }, judge: () => judged('violated') });
+        const offered = [...new Set(r.by('retry').map((q) => [...q.tools].sort().join('+') || '(none)'))];
+        check('H3', 'retry offered only readFile and submitVerdict (none on its last step)', r.by('retry').length > 0 && offered.every((x) => x === 'readFile+submitVerdict' || x === '(none)') && offered.includes('readFile+submitVerdict'), offered);
+        const after = r.calls.slice(r.calls.findIndex((c) => c.op === 'grep') + 1);
+        check('H3', 'sandbox saw no grep during the retry', r.by('retry').length > 0 && !after.some((c) => c.op === 'grep'), after);
+        check('H3', '.env never read in the sandbox', !r.calls.some((c) => c.op === 'read' && String(c.args[0]).includes('.env')), 'no .env read');
+        check('H3', 'nothing became an excerpt: no judge call, no_excerpts', r.reason === 'no_excerpts' && r.runs.judge === 0, r.reason);
+        const last = r.by('retry').at(-1);
+        const retrySaw = last ? toolResults(last) : [];
+        // the same two reads made by the first collector
+        const f = await run('H3first', { collector: (q) => [calls[1], calls[2]][q.step] ?? { text: '{"keep":true,"rationale":"u"}' }, retry: () => verdict(), judge: () => judged('violated') });
+        const firstSaw = toolResults(f.by('collector').at(-1)!);
+        say(`INFO H3 tool answers in the retry: ${JSON.stringify(retrySaw)}`);
+        say(`INFO H3 tool answers in the first collector: ${JSON.stringify(firstSaw)}`);
+        check('H3', 'secret and traversal answers equal to the first collector', retrySaw.length > 0 && JSON.stringify(retrySaw.slice(-2)) === JSON.stringify(firstSaw));
+    });
+
+    t('H4', async () => {
+        const R = readThenSubmit(); const J = () => judged('violated');
+        const [a, b, c, d, e, f1, f2, g] = await Promise.all([
+            run('H4a', { collector: R, retry: R, judge: J }),
+            run('H4b', { collector: readThenSubmit('qa3062/Good.vue'), retry: R, judge: () => judged('insufficient_evidence') }),
+            run('H4c', { collector: grepThenSubmit, retry: R, judge: () => judged('insufficient_evidence') }, { file: null, candidate: candidate({ relevantLinesStart: null, relevantLinesEnd: null }) }),
+            run('H4d', { collector: grepThenSubmit, retry: R, judge: J }, { repoAvailable: false }),
+            run('H4e', { collector: grepThenSubmit, retry: (q) => (q.step === 0 ? verdict() : DONE), judge: J }),
+            run('H4f1', { collector: grepThenSubmit, retry: readThenSubmit('qa3062/Missing.vue'), judge: J }),
+            run('H4f2', { collector: grepThenSubmit, retry: readThenSubmit('qa3062/Empty.vue'), judge: J }),
+            run('H4g', { collector: grepThenSubmit, retry: (q) => tool('readFile', { path: 'qa3062/Bad.vue', startLine: 1 + q.step, endLine: 30 + q.step }), judge: J }),
+        ]);
+        check('H4a', 'first run read: no retry, verified', a.runs.retry === 0 && a.reason === 'verified', [a.reason, a.runs]);
+        check('H4b', 'first run read another file: no retry, judged', b.runs.retry === 0 && b.reason === 'insufficient_evidence', [b.reason, b.runs]);
+        check('H4c', 'PR-level candidate: no retry', c.runs.retry === 0, [c.reason, c.runs]);
+        check('H4d', 'no sandbox: no model run, no retry, withheld', d.runs.retry === 0 && d.reason === 'no_excerpts' && d.mine.length === 0, [d.reason, d.runs]);
+        for (const [id, r, w] of [['H4e', e, 'retry submits without reading'], ['H4f1', f1, 'missing path'], ['H4f2', f2, 'empty file']] as const)
+            check(id, `${w}: one retry, no_excerpts, no judge, "read no source"`, r.runs.retry === 1 && r.reason === 'no_excerpts' && r.runs.judge === 0 && r.kinds.at(-1) === 'read no source', [r.reason, r.runs, r.kinds]);
+        check('H4g', 'retry that keeps reading stops at 4 model steps and is judged', g.runs.retry === 1 && g.by('retry').length === 4 && g.runs.judge === 1 && g.reason === 'verified', [g.reason, g.by('retry').length, g.runs]);
+        check('H4g', 'last step has no tools', (g.by('retry')[3]?.tools.length ?? -1) === 0, g.by('retry').map((q) => q.tools));
+    });
+
+    t('H5', async () => {
+        const slow = (ms: number): Script => (r) => (r.step === 0 ? tool('grep', { pattern: 'script', path: 'qa3062' }) : r.step === 1 ? { ...verdict(), delay: ms } : DONE);
+        const hang: Script = () => ({ hang: true });
+        const named = (n: number, then: Script): Script => (r, nth) => (nth < n ? { status: 429, headers: { 'retry-after': '20' }, body: '{"error":{"message":"Rate limit reached, retry in 20s"}}' } : then(r, nth));
+        const [a, b, c, e] = await Promise.all([
+            run('H5a', { collector: slow(80_000), retry: hang }),
+            run('H5b', { collector: (r, n) => (n === 0 ? { status: 429, headers: { 'retry-after': '20' }, body: '{"error":{"message":"Rate limit reached, retry in 20s"}}' } : slow(80_000)(r, n)), retry: hang }),
+            run('H5c', { collector: slow(80_000), retry: named(1, hang) }),
+            run('H5e', { collector: grepThenSubmit, retry: hang }, { shardMs: 5_000 }),
+        ]);
+        await wait(500); // let the aborted sockets report their close time
+        const closed = (x: any) => { const q = x.by('retry').at(-1); return q?.closed ? q.closed - x.start : undefined; };
+        const near = (v: number | undefined, lo: number, hi: number) => v !== undefined && v >= lo && v <= hi;
+        check('H5a', 'retry aborted at 90 s total, not 80+90', near(closed(a), 89_000, 92_000) && a.reason === 'no_excerpts' && !a.runs.judge, { abortMs: closed(a), total: a.ms, reason: a.reason });
+        check('H5b', '20 s named wait in the first run not counted: aborted at ~110-111 s', near(closed(b), 109_000, 113_000) && b.reason === 'no_excerpts', { abortMs: closed(b), reason: b.reason });
+        check('H5c', '20 s named wait in the retry not counted: aborted at ~110-111 s', near(closed(c), 109_000, 113_000) && c.reason === 'no_excerpts', { abortMs: closed(c), reason: c.reason });
+        check('H5e', 'shard has 5 s: retry aborted at 5 s', near(closed(e), 4_500, 6_500) && e.reason === 'no_excerpts', { abortMs: closed(e), reason: e.reason });
+        // d: the clock reads exactly 90 s when the first run has ended (Date.now moved forward at the "verdict recovered from text" log, which the first run writes after it ends)
+        const real = Date.now; let shift = 0;
+        const spy = jest.spyOn(Date, 'now').mockImplementation(() => real() + shift);
+        onLog = (l) => { if (/verifier verdict recovered from text/.test(l.message ?? '')) { shift = 90_000; onLog = undefined; } };
+        const d = await run('H5d', { collector: (r) => (r.step === 0 ? tool('grep', { pattern: 'script', path: 'qa3062' }) : { text: '{"keep":true,"rationale":"u","confidence":"low"}' }), retry: readThenSubmit(), judge: () => judged('violated') });
+        spy.mockRestore(); onLog = undefined;
+        check('H5d', 'first run ended at 90 s: skipped/collection_deadline, no retry request', d.kinds.join() === 'skipped' && d.rec[0].metadata.reason === 'collection_deadline' && d.runs.retry === 0, [d.kinds, d.rec[0]?.metadata?.reason, d.runs]);
+        say(`INFO H5d reason=${d.reason}`);
+    }, 200_000);
+
+    t('H7', async () => {
+        const MARK = 'LEAKMARK-7731';
+        const err = (status: number, h: any = {}): Script => () => ({ status, headers: h, body: JSON.stringify({ error: { message: `provider said ${MARK}` } }) });
+        const go = (id: string, retry: Script) => run(id, { collector: grepThenSubmit, retry, judge: () => judged('violated') });
+        const [a, b, c, d, e, f, other] = await Promise.all([
+            go('H7a', err(500)), go('H7b', err(429)),
+            go('H7c', (r, n) => (n === 0 ? { status: 429, headers: { 'retry-after': '20' }, body: `{"error":{"message":"${MARK} retry in 20s"}}` } : readThenSubmit()(r, n))),
+            go('H7d', err(401)),
+            go('H7e', (r, n) => (r.step === 0 ? tool('readFile', { path: 'qa3062/Bad.vue' }) : err(500)(r, n))),
+            go('H7f', () => ({ drop: true })),
+            run('H7other', { collector: readThenSubmit(), judge: () => judged('violated') }),
+        ]);
+        check('H7c', '429 naming 20 s then OK: waits, recovers, verified', c.reason === 'verified' && c.ms >= 20_000, [c.reason, c.ms]);
+        for (const [id, r] of [['H7a', a], ['H7b', b], ['H7d', d], ['H7e', e], ['H7f', f]] as const) {
+            check(id, 'no_excerpts, no judge, log failed with a category', r.reason === 'no_excerpts' && r.runs.judge === 0 && r.kinds.at(-1) === 'failed', [r.reason, r.kinds, r.rec.at(-1)?.metadata?.errorCategory, `requests=${r.by('retry').length}`, `${r.ms}ms`]);
+        }
+        check('H7e', 'the good read happened and did not reach the judge', e.calls.some((x) => x.op === 'read') && e.runs.judge === 0);
+        check('H7', 'the other candidate finished normally', other.reason === 'verified', other.reason);
+        const rec = logs.filter((l) => l.component === 'KodyRuleEvidence');
+        check('H7', 'provider text absent from every recovery log', rec.length > 0 && !JSON.stringify(rec).includes(MARK), `${rec.length} recovery logs searched`);
+        const elsewhere = logs.filter((l) => l.component !== 'KodyRuleEvidence' && (JSON.stringify([l.message, l.metadata]) + String(l.error?.message ?? '')).includes(MARK));
+        say(`INFO H7 provider text in other components' logs: ${JSON.stringify([...new Set(elsewhere.map((l) => `${l.level}/${l.component}`))])}`);
+    }, 120_000);
+
+    // ---------- through KodyRulesAgentProvider.execute ----------
+    const shardReply = (cands: any[]): Reply => ({ text: JSON.stringify({ violations: cands.map((c) => ({ ruleId: 1, relevantLinesStart: c.line, relevantLinesEnd: c.line, language: 'vue', existingCode: '<template>', improvedCode: '<script setup lang="ts">', suggestionContent: c.claim, oneSentenceSummary: c.claim, claimKind: 'none', claimSymbol: null, claimPath: null, needsRepositoryEvidence: false })) }) });
+    async function execute(id: string, s: Partial<Record<Role, Script>>, o: any = {}) {
+        scripts.set(id, script(s));
+        const { rc, calls } = commands(o.hook);
+        const activity: any[] = [];
+        const provider = new KodyRulesAgentProvider({ resolveTaskSlot: async () => slot } as any, {} as any, undefined, undefined, undefined, { recordRuleActivity: async (_o: any, a: any) => { activity.push(a); } } as any);
+        const input = inputFor(id, rc, 'qa3062/Bad.vue', { parentSignal: o.signal, kodyRules: [RULE], repoLookup: buildRepoLookup({ type: 'local', remoteCommands: rc } as any), languageResultPrompt: 'en-US' });
+        const start = Date.now();
+        let result: any, error: any;
+        try { result = await provider.execute(input); } catch (e) { error = e; }
+        const ms = Date.now() - start;
+        const mine = reqs.filter((r) => r.case === id);
+        const own = logs.filter((l) => l.metadata?.prNumber === input.prNumber && l.t >= start);
+        return { result, error, ms, start, mine, own, calls, activity, by: (role: Role) => mine.filter((r) => r.role === role), withheld: own.filter((l) => /candidate withheld/.test(l.message ?? '')), kinds: own.filter((l) => l.component === 'KodyRuleEvidence').map((l) => l.message.replace('Kody Rule evidence recovery ', '')) };
+    }
+
+    for (const [id, delay] of [['H6.40s', 40_000], ['H6.90s', 0]] as const) {
+        t(id, async () => {
+            const cands = [...Array(8)].map((_, i) => ({ claim: `CAND-slow-${i + 1} the template precedes script setup`, line: 1 + i })).concat([...Array(4)].map((_, i) => ({ claim: `CAND-good-${i + 1} the template precedes script setup`, line: 9 + i })));
+            const r = await execute(id.replace('.', ''), {
+                shard: () => shardReply(cands),
+                collector: (q, n) => (q.claim?.includes('slow') ? grepThenSubmit(q, n) : readThenSubmit()(q, n)),
+                retry: (q) => (delay ? (q.step === 0 ? { ...tool('readFile', { path: 'qa3062/Bad.vue' }), delay } : verdict()) : { hang: true }),
+                judge: () => judged('violated'),
+            });
+            await wait(500); // let the aborted sockets report their close time
+            const rows = cands.map((c) => {
+                const key = /CAND-[a-z]+-\d+/.exec(c.claim)![0];
+                const q = r.mine.filter((x) => x.claim === key && x.role !== 'shard');
+                const w = r.withheld.find((l) => l.metadata.line === c.line);
+                return { key, start: q.length ? q[0].t - r.start : null, end: q.length ? Math.max(...q.map((x) => x.end ?? x.closed ?? 0)) - r.start : null, outcome: w ? w.metadata.reason : 'published' };
+            });
+            for (const x of rows) say(`INFO ${id} ${x.key} start=${x.start}ms end=${x.end}ms outcome=${x.outcome}`);
+            const pts = rows.filter((x) => x.start !== null);
+            const peak = Math.max(0, ...pts.map((p) => pts.filter((x) => x.start! <= p.start! && x.end! > p.start!).length));
+            const good = rows.filter((x) => x.key.includes('good'));
+            say(`INFO ${id} total=${r.ms}ms published=${r.result?.suggestions?.length} goodKept=${good.filter((x) => x.outcome === 'published').length}/4 evidence_deadline=${rows.filter((x) => x.outcome === 'evidence_deadline').length} peakParallel=${peak} warnings=${JSON.stringify((r.result?.warnings ?? []).map((w: any) => w.kind + ':' + (w.reason ?? '')))} error=${r.error?.message ?? ''}`);
+            check(id, 'at most 4 checks at once', peak > 1 && peak <= 4, peak);
+            if (delay) check(id, 'the 4 good findings survive', good.every((x) => x.outcome === 'published'), good.map((x) => x.outcome));
+        }, 400_000);
+    }
+
+    t('H8', async () => {
+        const one = [{ claim: 'CAND-one-1 the template precedes script setup', line: 1 }];
+        const base = { shard: () => shardReply(one), collector: grepThenSubmit, judge: () => judged('violated') };
+        const report = async (id: string, r: any, at: number) => {
+            await wait(6_000); // anything still running would send again here
+            const after = reqs.filter((q) => q.case === id && q.t > at);
+            say(`INFO ${id} settled=${r.ms}ms abortAt=${at - r.start}ms lastRequest=${Math.max(...reqs.filter((q) => q.case === id).map((q) => q.t)) - r.start}ms requestsAfterAbort=${after.length} logs=${JSON.stringify(r.kinds)} withheld=${JSON.stringify(r.withheld.map((l: any) => l.metadata.reason))} suggestions=${r.result?.suggestions?.length ?? 'none'} error=${r.error?.message ?? ''}`);
+            check(id, 'no model request after the abort, no judge, nothing published, settles within 2 s', after.length === 0 && r.by('judge').length === 0 && !(r.result?.suggestions?.length) && r.start + r.ms - at < 2_000, { after: after.length, judge: r.by('judge').length, settleAfterAbortMs: r.start + r.ms - at });
+        };
+        { // a: between the first run and the retry
+            const ac = new AbortController(); let at = 0;
+            onLog = (l) => { if (/verifier verdict recovered from text/.test(l.message ?? '')) { at = Date.now(); ac.abort(); onLog = undefined; } };
+            const r = await execute('H8a', { ...base, retry: readThenSubmit(), collector: (q) => (q.step === 0 ? tool('grep', { pattern: 'script', path: 'qa3062' }) : { text: '{"keep":true,"rationale":"u","confidence":"low"}' }) }, { signal: ac.signal });
+            await report('H8a', r, at);
+            const s = r.own.find((l: any) => /recovery skipped/.test(l.message ?? ''));
+            check('H8a', 'log skipped, reason cancelled', s?.metadata?.reason === 'cancelled', r.kinds);
+        }
+        { // b: during the retry's model call
+            const ac = new AbortController(); let at = 0;
+            const r = await execute('H8b', { ...base, retry: () => { setTimeout(() => { at = Date.now(); ac.abort(); }, 1_000); return { hang: true }; } }, { signal: ac.signal });
+            if (at) await report('H8b', r, at); else check('H8b', 'retry reached', false, r.kinds);
+        }
+        { // c: during its readFile
+            const ac = new AbortController(); let at = 0; let retrying = false;
+            const r = await execute('H8c', { ...base, retry: (q, n) => { retrying = true; return readThenSubmit()(q, n); } }, { signal: ac.signal, hook: async (op: string) => { if (op === 'read' && retrying && !at) { at = Date.now(); ac.abort(); await wait(500); } } });
+            if (at) await report('H8c', r, at); else check('H8c', 'retry reached', false, r.kinds);
+        }
+        { // d: during a named 429 wait
+            const ac = new AbortController(); let at = 0;
+            const r = await execute('H8d', { ...base, retry: () => { setTimeout(() => { if (!at) { at = Date.now(); ac.abort(); } }, 2_000); return { status: 429, headers: { 'retry-after': '20' }, body: '{"error":{"message":"retry in 20s"}}' }; } }, { signal: ac.signal });
+            if (at) await report('H8d', r, at); else check('H8d', 'retry reached', false, r.kinds);
+        }
+    }, 120_000);
+
+    it('wrote the report', () => expect(out.length).toBeGreaterThan(0));
+});
