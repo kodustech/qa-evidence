@@ -1,0 +1,259 @@
+
+== merge GITHUB: platform answers 500 for 60 s around the end of the run
+   outage start 2026-12-17T19:17:14.780Z
+   worker exit {"code":0,"signal":null} at 2026-12-17T19:18:05.305Z
+   worker {"at":"2026-12-17T19:17:11.640Z","start":true,"pid":14299}
+   worker {"at":"2026-12-17T19:17:11.729Z","stage":"ValidateConfigStage"}
+   worker {"at":"2026-12-17T19:17:13.255Z","stage":"FetchChangedFilesStage"}
+   worker {"at":"2026-12-17T19:17:14.768Z","stage":"AgentReviewStage"}
+   worker {"at":"2026-12-17T19:18:04.974Z","done":"Automation executed successfully"}
+   worker log error: Failed to update GitHub Check Run {"checkRunId":1690}
+   worker log error: Failed to update GitHub Check Run {"checkRunId":1690}
+   worker log error: Failed to update GitHub Check Run {"checkRunId":1690}
+   worker log error: Failed to finalize check {"checkRunId":1690,"conclusion":"SUCCESS"}
+   worker log warn: Check conclusion left for the stale-review watchdog {"checkRunId":1690,"conclusion":"SUCCESS"}
+   outage end 2026-12-17T19:18:14.785Z
+   row pr=17 status=success created=2026-12-17 19:17:11.661244 updated=2026-12-17 19:18:04.963316 err="" checkRun={"id":1690,"output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha17","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"}}
+   platform before watchdog: 1690:in_progress/- "Code Review Starting"
+   -- watchdog run 1
+   watchdog {"at":"2026-12-17T19:18:16.823Z","tickStart":true,"pid":16166}
+   watchdog {"at":"2026-12-17T19:18:16.830Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:18:16.842Z","sweepSelected":1}
+   watchdog {"at":"2026-12-17T19:18:16.897Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Concluded a review check left open {"checkRunId":1690,"pullRequestNumber":17,"status":"success","conclusion":"SUCCESS","source":"recorded","attempt":1}
+   watchdog log info: Concluded 1 of 1 review checks left open {"found":1,"concluded":1,"alreadyClosed":0,"failed":0,"gaveUp":0}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   posts: 1
+   platform: 1690:completed/success "Code Review Complete"
+   OK   run 1 posts once
+   -- watchdog run 2
+   watchdog {"at":"2026-12-17T19:18:18.095Z","tickStart":true,"pid":16273}
+   watchdog {"at":"2026-12-17T19:18:18.100Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:18:18.110Z","sweepSelected":0}
+   watchdog {"at":"2026-12-17T19:18:18.111Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   posts: 0
+   platform: 1690:completed/success "Code Review Complete"
+   OK   run 2 posts nothing
+   row pr=17 status=success created=2026-12-17 19:17:11.661244 updated=2026-12-17 19:12:17.211223 err="" checkRun={"id":1690,"output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha17","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:18:16.889Z","concludedBy":"watchdog"}
+   OK   recorded SUCCESS posted; lastAnalyzedCommit kept
+   platform {"at":"2026-12-17T19:17:11.717Z","arrived":"2026-12-17T19:17:11.717Z","writer":"worker","op":"create","check":1690,"sha":"sha17","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T19:17:14.781Z","ctl":{"kind":"500","delay":0}}
+   platform {"at":"2026-12-17T19:17:16.293Z","arrived":"2026-12-17T19:17:16.293Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:17.296Z","arrived":"2026-12-17T19:17:17.296Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:21.298Z","arrived":"2026-12-17T19:17:21.298Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:22.529Z","arrived":"2026-12-17T19:17:22.529Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:38.541Z","arrived":"2026-12-17T19:17:38.539Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:42.544Z","arrived":"2026-12-17T19:17:42.544Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:44.887Z","arrived":"2026-12-17T19:17:44.887Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:18:00.892Z","arrived":"2026-12-17T19:18:00.892Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:18:04.896Z","arrived":"2026-12-17T19:18:04.896Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:18:14.784Z","ctl":{"kind":"ok","delay":0}}
+   platform {"at":"2026-12-17T19:18:16.885Z","arrived":"2026-12-17T19:18:16.885Z","writer":"watchdog","op":"update","check":1690,"sent":"completed/success","before":"in_progress/-","after":"completed/success","title":"Code Review Complete"}
+
+== merge FORGEJO: platform answers 500 for 60 s around the end of the run
+   outage start 2026-12-17T19:18:22.680Z
+   worker exit {"code":0,"signal":null} at 2026-12-17T19:18:27.639Z
+   worker {"at":"2026-12-17T19:18:19.520Z","start":true,"pid":16290}
+   worker {"at":"2026-12-17T19:18:19.641Z","stage":"ValidateConfigStage"}
+   worker {"at":"2026-12-17T19:18:21.156Z","stage":"FetchChangedFilesStage"}
+   worker {"at":"2026-12-17T19:18:22.672Z","stage":"AgentReviewStage"}
+   worker {"at":"2026-12-17T19:18:27.322Z","done":"Automation executed successfully"}
+   worker log error: Failed to update Forgejo commit status {"checkRunId":"sha:sha17"}
+   worker log error: Failed to update Forgejo commit status {"checkRunId":"sha:sha17"}
+   worker log error: Failed to update Forgejo commit status {"checkRunId":"sha:sha17"}
+   worker log error: Failed to finalize check {"checkRunId":"sha:sha17","conclusion":"SUCCESS"}
+   worker log warn: Check conclusion left for the stale-review watchdog {"checkRunId":"sha:sha17","conclusion":"SUCCESS"}
+   outage end 2026-12-17T19:19:22.728Z
+   row pr=17 status=success created=2026-12-17 19:18:19.548635 updated=2026-12-17 19:18:27.317075 err="" checkRun={"id":"sha:sha17","output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha17","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"}}
+   platform before watchdog: pending "Code Review Starting"
+   -- watchdog run 1
+   watchdog {"at":"2026-12-17T19:19:24.313Z","tickStart":true,"pid":17549}
+   watchdog {"at":"2026-12-17T19:19:24.318Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:19:24.331Z","sweepSelected":1}
+   watchdog {"at":"2026-12-17T19:19:24.346Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Concluded a review check left open {"checkRunId":"sha:sha17","pullRequestNumber":17,"status":"success","conclusion":"SUCCESS","source":"recorded","attempt":1}
+   watchdog log info: Concluded 1 of 1 review checks left open {"found":1,"concluded":1,"alreadyClosed":0,"failed":0,"gaveUp":0}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   posts: 1
+   platform: success "Code Review Complete"
+   OK   run 1 posts once
+   -- watchdog run 2
+   watchdog {"at":"2026-12-17T19:19:25.618Z","tickStart":true,"pid":17580}
+   watchdog {"at":"2026-12-17T19:19:25.623Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:19:25.635Z","sweepSelected":0}
+   watchdog {"at":"2026-12-17T19:19:25.635Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   posts: 0
+   platform: success "Code Review Complete"
+   OK   run 2 posts nothing
+   row pr=17 status=success created=2026-12-17 19:18:19.548635 updated=2026-12-17 19:13:24.696022 err="" checkRun={"id":"sha:sha17","output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha17","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T19:19:24.339Z","concludedBy":"watchdog"}
+   OK   recorded SUCCESS posted; lastAnalyzedCommit kept
+   platform {"at":"2026-12-17T19:17:11.717Z","arrived":"2026-12-17T19:17:11.717Z","writer":"worker","op":"create","check":1690,"sha":"sha17","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T19:17:14.781Z","ctl":{"kind":"500","delay":0}}
+   platform {"at":"2026-12-17T19:17:16.293Z","arrived":"2026-12-17T19:17:16.293Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:17.296Z","arrived":"2026-12-17T19:17:17.296Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:21.298Z","arrived":"2026-12-17T19:17:21.298Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:22.529Z","arrived":"2026-12-17T19:17:22.529Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:38.541Z","arrived":"2026-12-17T19:17:38.539Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:42.544Z","arrived":"2026-12-17T19:17:42.544Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:44.887Z","arrived":"2026-12-17T19:17:44.887Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:18:00.892Z","arrived":"2026-12-17T19:18:00.892Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:18:04.896Z","arrived":"2026-12-17T19:18:04.896Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:18:14.784Z","ctl":{"kind":"ok","delay":0}}
+   platform {"at":"2026-12-17T19:18:16.885Z","arrived":"2026-12-17T19:18:16.885Z","writer":"watchdog","op":"update","check":1690,"sent":"completed/success","before":"in_progress/-","after":"completed/success","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T19:18:19.634Z","arrived":"2026-12-17T19:18:19.634Z","writer":"worker","op":"status","sha":"sha17","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T19:18:22.681Z","ctl":{"kind":"500","delay":0}}
+   platform {"at":"2026-12-17T19:18:24.186Z","arrived":"2026-12-17T19:18:24.186Z","writer":"worker","m":"POST","p":"/api/v1/repos/acme/athena/statuses/sha17","refused":"500","state":"success"}
+   platform {"at":"2026-12-17T19:18:25.443Z","arrived":"2026-12-17T19:18:25.443Z","writer":"worker","m":"POST","p":"/api/v1/repos/acme/athena/statuses/sha17","refused":"500","state":"success"}
+   platform {"at":"2026-12-17T19:18:27.303Z","arrived":"2026-12-17T19:18:27.303Z","writer":"worker","m":"POST","p":"/api/v1/repos/acme/athena/statuses/sha17","refused":"500","state":"success"}
+   platform {"at":"2026-12-17T19:19:22.723Z","ctl":{"kind":"ok","delay":0}}
+   platform {"at":"2026-12-17T19:19:24.338Z","arrived":"2026-12-17T19:19:24.338Z","writer":"watchdog","op":"status","sha":"sha17","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+
+== parent GITHUB: platform answers 500 for 60 s around the end of the run
+   outage start 2026-12-17T19:19:30.105Z
+   worker exit {"code":0,"signal":null} at 2026-12-17T19:20:20.082Z
+   worker {"at":"2026-12-17T19:19:26.932Z","start":true,"pid":17632}
+   worker {"at":"2026-12-17T19:19:27.022Z","stage":"ValidateConfigStage"}
+   worker {"at":"2026-12-17T19:19:28.558Z","stage":"FetchChangedFilesStage"}
+   worker {"at":"2026-12-17T19:19:30.085Z","stage":"AgentReviewStage"}
+   worker {"at":"2026-12-17T19:20:19.735Z","done":"Automation executed successfully"}
+   worker log error: Failed to update GitHub Check Run {"checkRunId":1693}
+   worker log error: Failed to update GitHub Check Run {"checkRunId":1693}
+   worker log error: Failed to update GitHub Check Run {"checkRunId":1693}
+   worker log error: Failed to finalize check {"checkRunId":1693,"conclusion":"SUCCESS"}
+   outage end 2026-12-17T19:20:30.111Z
+   row pr=17 status=success created=2026-12-17 19:19:26.948425 updated=2026-12-17 19:20:19.706475 err="" checkRun=null
+   platform before watchdog: 1693:in_progress/- "Code Review Starting"
+   -- watchdog run 1
+   watchdog {"at":"2026-12-17T19:20:32.068Z","tickStart":true,"pid":18916}
+   watchdog {"at":"2026-12-17T19:20:32.075Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:20:32.087Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   posts: 0
+   platform: 1693:in_progress/- "Code Review Starting"
+   OK   (first parent) nothing recovers it
+   -- watchdog run 2
+   watchdog {"at":"2026-12-17T19:20:33.216Z","tickStart":true,"pid":19033}
+   watchdog {"at":"2026-12-17T19:20:33.221Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:20:33.242Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   posts: 0
+   platform: 1693:in_progress/- "Code Review Starting"
+   OK   (first parent) nothing recovers it
+   row pr=17 status=success created=2026-12-17 19:19:26.948425 updated=2026-12-17 19:14:32.402515 err="" checkRun=null
+   OK   (first parent) open for good, checkRun gone from the row
+   platform {"at":"2026-12-17T19:17:11.717Z","arrived":"2026-12-17T19:17:11.717Z","writer":"worker","op":"create","check":1690,"sha":"sha17","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T19:17:14.781Z","ctl":{"kind":"500","delay":0}}
+   platform {"at":"2026-12-17T19:17:16.293Z","arrived":"2026-12-17T19:17:16.293Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:17.296Z","arrived":"2026-12-17T19:17:17.296Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:21.298Z","arrived":"2026-12-17T19:17:21.298Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:22.529Z","arrived":"2026-12-17T19:17:22.529Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:38.541Z","arrived":"2026-12-17T19:17:38.539Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:42.544Z","arrived":"2026-12-17T19:17:42.544Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:44.887Z","arrived":"2026-12-17T19:17:44.887Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:18:00.892Z","arrived":"2026-12-17T19:18:00.892Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:18:04.896Z","arrived":"2026-12-17T19:18:04.896Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:18:14.784Z","ctl":{"kind":"ok","delay":0}}
+   platform {"at":"2026-12-17T19:18:16.885Z","arrived":"2026-12-17T19:18:16.885Z","writer":"watchdog","op":"update","check":1690,"sent":"completed/success","before":"in_progress/-","after":"completed/success","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T19:18:19.634Z","arrived":"2026-12-17T19:18:19.634Z","writer":"worker","op":"status","sha":"sha17","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T19:18:22.681Z","ctl":{"kind":"500","delay":0}}
+   platform {"at":"2026-12-17T19:18:24.186Z","arrived":"2026-12-17T19:18:24.186Z","writer":"worker","m":"POST","p":"/api/v1/repos/acme/athena/statuses/sha17","refused":"500","state":"success"}
+   platform {"at":"2026-12-17T19:18:25.443Z","arrived":"2026-12-17T19:18:25.443Z","writer":"worker","m":"POST","p":"/api/v1/repos/acme/athena/statuses/sha17","refused":"500","state":"success"}
+   platform {"at":"2026-12-17T19:18:27.303Z","arrived":"2026-12-17T19:18:27.303Z","writer":"worker","m":"POST","p":"/api/v1/repos/acme/athena/statuses/sha17","refused":"500","state":"success"}
+   platform {"at":"2026-12-17T19:19:22.723Z","ctl":{"kind":"ok","delay":0}}
+   platform {"at":"2026-12-17T19:19:24.338Z","arrived":"2026-12-17T19:19:24.338Z","writer":"watchdog","op":"status","sha":"sha17","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T19:19:27.006Z","arrived":"2026-12-17T19:19:27.006Z","writer":"worker","op":"create","check":1693,"sha":"sha17","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T19:19:30.106Z","ctl":{"kind":"500","delay":0}}
+   platform {"at":"2026-12-17T19:19:31.634Z","arrived":"2026-12-17T19:19:31.633Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1693","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:19:32.642Z","arrived":"2026-12-17T19:19:32.641Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1693","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:19:36.649Z","arrived":"2026-12-17T19:19:36.649Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1693","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:19:37.533Z","arrived":"2026-12-17T19:19:37.533Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1693","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:19:53.541Z","arrived":"2026-12-17T19:19:53.541Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1693","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:19:57.556Z","arrived":"2026-12-17T19:19:57.555Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1693","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:19:59.578Z","arrived":"2026-12-17T19:19:59.577Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1693","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:20:15.592Z","arrived":"2026-12-17T19:20:15.592Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1693","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:20:19.608Z","arrived":"2026-12-17T19:20:19.608Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1693","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:20:30.110Z","ctl":{"kind":"ok","delay":0}}
+
+== parent FORGEJO: platform answers 500 for 60 s around the end of the run
+   outage start 2026-12-17T19:20:37.583Z
+   worker exit {"code":0,"signal":null} at 2026-12-17T19:20:42.417Z
+   worker {"at":"2026-12-17T19:20:34.483Z","start":true,"pid":19055}
+   worker {"at":"2026-12-17T19:20:34.530Z","stage":"ValidateConfigStage"}
+   worker {"at":"2026-12-17T19:20:36.053Z","stage":"FetchChangedFilesStage"}
+   worker {"at":"2026-12-17T19:20:37.574Z","stage":"AgentReviewStage"}
+   worker {"at":"2026-12-17T19:20:42.074Z","done":"Automation executed successfully"}
+   worker log error: Failed to update Forgejo commit status {"checkRunId":"sha:sha17"}
+   worker log error: Failed to update Forgejo commit status {"checkRunId":"sha:sha17"}
+   worker log error: Failed to update Forgejo commit status {"checkRunId":"sha:sha17"}
+   worker log error: Failed to finalize check {"checkRunId":"sha:sha17","conclusion":"SUCCESS"}
+   outage end 2026-12-17T19:21:37.592Z
+   row pr=17 status=success created=2026-12-17 19:20:34.499626 updated=2026-12-17 19:20:42.044962 err="" checkRun=null
+   platform before watchdog: pending "Code Review Starting"
+   -- watchdog run 1
+   watchdog {"at":"2026-12-17T19:21:39.190Z","tickStart":true,"pid":20180}
+   watchdog {"at":"2026-12-17T19:21:39.195Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:21:39.209Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   posts: 0
+   platform: pending "Code Review Starting"
+   OK   (first parent) nothing recovers it
+   -- watchdog run 2
+   watchdog {"at":"2026-12-17T19:21:40.507Z","tickStart":true,"pid":20218}
+   watchdog {"at":"2026-12-17T19:21:40.512Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:21:40.524Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   posts: 0
+   platform: pending "Code Review Starting"
+   OK   (first parent) nothing recovers it
+   row pr=17 status=success created=2026-12-17 19:20:34.499626 updated=2026-12-17 19:15:39.534958 err="" checkRun=null
+   OK   (first parent) open for good, checkRun gone from the row
+   platform {"at":"2026-12-17T19:17:11.717Z","arrived":"2026-12-17T19:17:11.717Z","writer":"worker","op":"create","check":1690,"sha":"sha17","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T19:17:14.781Z","ctl":{"kind":"500","delay":0}}
+   platform {"at":"2026-12-17T19:17:16.293Z","arrived":"2026-12-17T19:17:16.293Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:17.296Z","arrived":"2026-12-17T19:17:17.296Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:21.298Z","arrived":"2026-12-17T19:17:21.298Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:22.529Z","arrived":"2026-12-17T19:17:22.529Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:38.541Z","arrived":"2026-12-17T19:17:38.539Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:42.544Z","arrived":"2026-12-17T19:17:42.544Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:17:44.887Z","arrived":"2026-12-17T19:17:44.887Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:18:00.892Z","arrived":"2026-12-17T19:18:00.892Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:18:04.896Z","arrived":"2026-12-17T19:18:04.896Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1690","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:18:14.784Z","ctl":{"kind":"ok","delay":0}}
+   platform {"at":"2026-12-17T19:18:16.885Z","arrived":"2026-12-17T19:18:16.885Z","writer":"watchdog","op":"update","check":1690,"sent":"completed/success","before":"in_progress/-","after":"completed/success","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T19:18:19.634Z","arrived":"2026-12-17T19:18:19.634Z","writer":"worker","op":"status","sha":"sha17","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T19:18:22.681Z","ctl":{"kind":"500","delay":0}}
+   platform {"at":"2026-12-17T19:18:24.186Z","arrived":"2026-12-17T19:18:24.186Z","writer":"worker","m":"POST","p":"/api/v1/repos/acme/athena/statuses/sha17","refused":"500","state":"success"}
+   platform {"at":"2026-12-17T19:18:25.443Z","arrived":"2026-12-17T19:18:25.443Z","writer":"worker","m":"POST","p":"/api/v1/repos/acme/athena/statuses/sha17","refused":"500","state":"success"}
+   platform {"at":"2026-12-17T19:18:27.303Z","arrived":"2026-12-17T19:18:27.303Z","writer":"worker","m":"POST","p":"/api/v1/repos/acme/athena/statuses/sha17","refused":"500","state":"success"}
+   platform {"at":"2026-12-17T19:19:22.723Z","ctl":{"kind":"ok","delay":0}}
+   platform {"at":"2026-12-17T19:19:24.338Z","arrived":"2026-12-17T19:19:24.338Z","writer":"watchdog","op":"status","sha":"sha17","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T19:19:27.006Z","arrived":"2026-12-17T19:19:27.006Z","writer":"worker","op":"create","check":1693,"sha":"sha17","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T19:19:30.106Z","ctl":{"kind":"500","delay":0}}
+   platform {"at":"2026-12-17T19:19:31.634Z","arrived":"2026-12-17T19:19:31.633Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1693","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:19:32.642Z","arrived":"2026-12-17T19:19:32.641Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1693","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:19:36.649Z","arrived":"2026-12-17T19:19:36.649Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1693","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:19:37.533Z","arrived":"2026-12-17T19:19:37.533Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1693","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:19:53.541Z","arrived":"2026-12-17T19:19:53.541Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1693","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:19:57.556Z","arrived":"2026-12-17T19:19:57.555Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1693","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:19:59.578Z","arrived":"2026-12-17T19:19:59.577Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1693","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:20:15.592Z","arrived":"2026-12-17T19:20:15.592Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1693","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:20:19.608Z","arrived":"2026-12-17T19:20:19.608Z","writer":"worker","m":"PATCH","p":"/repos/acme/athena/check-runs/1693","refused":"500","state":"completed","conclusion":"success"}
+   platform {"at":"2026-12-17T19:20:30.110Z","ctl":{"kind":"ok","delay":0}}
+   platform {"at":"2026-12-17T19:20:34.521Z","arrived":"2026-12-17T19:20:34.521Z","writer":"worker","op":"status","sha":"sha17","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T19:20:37.584Z","ctl":{"kind":"500","delay":0}}
+   platform {"at":"2026-12-17T19:20:39.094Z","arrived":"2026-12-17T19:20:39.094Z","writer":"worker","m":"POST","p":"/api/v1/repos/acme/athena/statuses/sha17","refused":"500","state":"success"}
+   platform {"at":"2026-12-17T19:20:40.340Z","arrived":"2026-12-17T19:20:40.339Z","writer":"worker","m":"POST","p":"/api/v1/repos/acme/athena/statuses/sha17","refused":"500","state":"success"}
+   platform {"at":"2026-12-17T19:20:42.036Z","arrived":"2026-12-17T19:20:42.036Z","writer":"worker","m":"POST","p":"/api/v1/repos/acme/athena/statuses/sha17","refused":"500","state":"success"}
+   platform {"at":"2026-12-17T19:21:37.590Z","ctl":{"kind":"ok","delay":0}}
+
+0 unexpected
