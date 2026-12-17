@@ -1,0 +1,128 @@
+[
+ {
+  "at": "2026-12-17T19:10:27Z",
+  "step": "before",
+  "result": {
+   "md5": "7de91ede98c4ae243108203fe6dad6c3",
+   "version": "77",
+   "isSelected": true,
+   "approval": {}
+  }
+ },
+ {
+  "at": "2026-12-17T19:10:29Z",
+  "step": "save L",
+  "result": [
+   400,
+   "PR label conditions are unavailable on this provider."
+  ]
+ },
+ {
+  "at": "2026-12-17T19:10:30Z",
+  "step": "row unchanged",
+  "result": true
+ },
+ {
+  "at": "2026-12-17T19:10:30Z",
+  "step": "save T (Kodus QA Team) + automatic approval on, automatic review off",
+  "result": [
+   201,
+   "ok"
+  ]
+ },
+ {
+  "at": "2026-12-17T19:10:32Z",
+  "step": "stored",
+  "result": {
+   "md5": "7ad311024e730232b1f06a836a706242",
+   "version": "78",
+   "isSelected": true,
+   "approval": {
+    "approvalPolicies": [
+     {
+      "id": "t",
+      "name": "Approvers team",
+      "enabled": true,
+      "authorTeams": [
+       "Kodus QA Team"
+      ]
+     }
+    ],
+    "automatedReviewActive": false,
+    "pullRequestApprovalActive": true
+   }
+  }
+ },
+ {
+  "at": "2026-12-17T19:10:38Z",
+  "step": "PR",
+  "result": [
+   253,
+   "https://dev.azure.com/<org>/Kodus%20QA/_git/claude-athena/pullrequest/253"
+  ]
+ },
+ {
+  "at": "2026-12-17T19:10:40Z",
+  "step": "preview of the saved policies",
+  "result": [
+   201,
+   {
+    "snapshot": {
+     "headSha": "e9e73d59a0a99d972e9299e66e3b516b6e4d4ad5",
+     "baseSha": "5a5ad56715d4827ab57e12ba00c4d73c623bae27"
+    },
+    "assumptions": {
+     "cleanReview": true,
+     "automaticApproval": false,
+     "draftPolicies": false
+    },
+    "decision": {
+     "kind": "approve",
+     "reason": "Approved by policy `Approvers team`.",
+     "matchedPolicy": {
+      "id": "t",
+      "name": "Approvers team"
+     },
+     "policies": [
+      {
+       "policyId": "t",
+       "policyName": "Approvers team",
+       "status": "matched",
+       "reason": "matched"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "at": "2026-12-17T19:10:42Z",
+  "step": "preview, draft with a team that does not exist",
+  "result": [
+   201,
+   {
+    "snapshot": {
+     "headSha": "e9e73d59a0a99d972e9299e66e3b516b6e4d4ad5",
+     "baseSha": "5a5ad56715d4827ab57e12ba00c4d73c623bae27"
+    },
+    "assumptions": {
+     "cleanReview": true,
+     "automaticApproval": false,
+     "draftPolicies": true
+    },
+    "decision": {
+     "kind": "out-of-scope",
+     "reason": "No approval policy matched.\n- `Approvers team`: Team membership could not be verified.",
+     "policies": [
+      {
+       "policyId": "t",
+       "policyName": "Approvers team",
+       "status": "unavailable",
+       "reason": "author-unavailable"
+      }
+     ]
+    }
+   }
+  ]
+ }
+]
