@@ -1,0 +1,155 @@
+[
+ {
+  "at": "2026-12-17T19:39:39Z",
+  "step": "file for the GitLab repository",
+  "result": "approvalPolicies:\n  - id: l\n    name: Docs label synced\n    labels:\n      - qa3098-ok\n    enabled: true\nrunOnDraft: false\nautomatedReviewActive: false\npullRequestApprovalActive: true\n"
+ },
+ {
+  "at": "2026-12-17T19:39:43Z",
+  "step": "before",
+  "result": {
+   "md5": "1c32b5aa34d601f7d453450fd92cb759",
+   "version": "14",
+   "isSelected": true,
+   "approval": {
+    "approvalPolicies": [
+     {
+      "id": "0d66f9ae-5230-4201-9f3b-7782a70a7464",
+      "name": "Docs label",
+      "labels": [
+       "qa3098-ok"
+      ],
+      "enabled": true
+     },
+     {
+      "id": "ac07281f-d11d-4e77-9dd0-98c2062fb054",
+      "name": "Approvers team",
+      "enabled": false,
+      "authorTeams": [
+       "sartorijr14-group"
+      ]
+     },
+     {
+      "id": "9f5b7be6-8f70-4c89-bc5a-d6232b3db1b5",
+      "name": "Paused team",
+      "enabled": false,
+      "authorTeams": [
+       "sartorijr14-group"
+      ]
+     }
+    ],
+    "pullRequestApprovalActive": true
+   }
+  }
+ },
+ {
+  "at": "2026-12-17T19:39:45Z",
+  "step": "init (manual)",
+  "result": [
+   201,
+   {
+    "data": {
+     "success": true,
+     "message": "Centralized config initialized with manual method, skipping sync"
+    },
+    "statusCode": 201,
+    "type": "Object"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-17T19:39:47Z",
+  "step": "sync",
+  "result": [
+   201,
+   {
+    "data": {
+     "success": true,
+     "message": "Centralized config sync completed successfully"
+    },
+    "statusCode": 201,
+    "type": "Object"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-17T19:40:08Z",
+  "step": "stored at the repository",
+  "result": {
+   "runOnDraft": false,
+   "approvalPolicies": [
+    {
+     "id": "l",
+     "name": "Docs label synced",
+     "labels": [
+      "qa3098-ok"
+     ],
+     "enabled": true
+    }
+   ],
+   "pullRequestApprovalActive": true
+  }
+ },
+ {
+  "at": "2026-12-17T19:40:08Z",
+  "step": "stored directories",
+  "result": [
+   [
+    "qa3098",
+    {
+     "approvalPolicies": [
+      {
+       "id": "l",
+       "name": "Docs label",
+       "labels": [
+        "qa3098-ok"
+       ],
+       "enabled": true
+      }
+     ]
+    }
+   ],
+   [
+    "qa3098",
+    {
+     "approvalPolicies": [
+      {
+       "id": "l",
+       "name": "Docs label",
+       "labels": [
+        "qa3098-ok"
+       ],
+       "enabled": true
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ {
+  "at": "2026-12-17T19:40:08Z",
+  "step": "all levels",
+  "result": {
+   "global": [
+    {
+     "id": "a",
+     "name": "Bots",
+     "authors": [
+      "renovate[bot]"
+     ],
+     "enabled": true
+    }
+   ],
+   "github": [
+    "Docs label",
+    "Approvers team",
+    "Paused team"
+   ]
+  }
+ },
+ {
+  "at": "2026-12-17T19:40:34Z",
+  "step": "error/refused logs in the window",
+  "result": []
+ }
+]
