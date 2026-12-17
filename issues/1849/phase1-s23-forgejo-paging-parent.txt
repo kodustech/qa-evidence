@@ -1,0 +1,72 @@
+
+== FORGEJO 10 other contexts (control), old run refused
+   watchdog {"at":"2026-12-17T18:55:24.666Z","tickStart":true,"pid":75698}
+   watchdog {"at":"2026-12-17T18:55:24.674Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T18:55:24.685Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=23 status=error created=2026-12-17 18:55:18.27785 updated=2026-12-17 18:49:23.702157 err="Code review failed: provider returned 500" checkRun=null
+   Kody status on the commit: pending "Code Review Starting"
+   OK   not recorded as closed while the status is still pending
+   BAD  status concluded by the next tick
+   next tick {"at":"2026-12-17T18:55:26.002Z","tickStart":true,"pid":75732}
+   next tick {"at":"2026-12-17T18:55:26.007Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   next tick {"at":"2026-12-17T18:55:26.023Z","tickEnd":true}
+   next tick log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   next tick log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+
+== FORGEJO 10 other contexts (control), old run dead
+   watchdog {"at":"2026-12-17T18:55:29.134Z","tickStart":true,"pid":75780}
+   watchdog {"at":"2026-12-17T18:55:29.140Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T18:55:29.179Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution 60b2b294-473a-427e-b8c3-24867385d774 {"pullRequestNumber":23,"checkFinalized":true}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=23 status=error created=2026-12-17 18:55:27.334 updated=2026-12-17 18:55:29.162164 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":"sha:sha23","headSha":"sha23","repository":{"name":"athena","owner":"acme"}}
+   Kody status on the commit: failure "Code Review Interrupted"
+   platform {"at":"2026-12-17T18:55:29.176Z","arrived":"2026-12-17T18:55:29.176Z","writer":"watchdog","op":"status","sha":"sha23","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   OK   not recorded as closed while the status is still pending
+   OK   status concluded by the next tick
+   next tick {"at":"2026-12-17T18:55:30.718Z","tickStart":true,"pid":75797}
+   next tick {"at":"2026-12-17T18:55:30.724Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   next tick {"at":"2026-12-17T18:55:30.736Z","tickEnd":true}
+   next tick log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   next tick log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+
+== FORGEJO 35 other contexts, newer than Kody, old run refused
+   watchdog {"at":"2026-12-17T18:55:37.452Z","tickStart":true,"pid":75881}
+   watchdog {"at":"2026-12-17T18:55:37.458Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T18:55:37.467Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=23 status=error created=2026-12-17 18:55:31.999743 updated=2026-12-17 18:49:36.277185 err="Code review failed: provider returned 500" checkRun=null
+   Kody status on the commit: pending "Code Review Starting"
+   platform {"at":"2026-12-17T18:55:29.176Z","arrived":"2026-12-17T18:55:29.176Z","writer":"watchdog","op":"status","sha":"sha23","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   OK   not recorded as closed while the status is still pending
+   BAD  status concluded by the next tick
+   next tick {"at":"2026-12-17T18:55:38.578Z","tickStart":true,"pid":75983}
+   next tick {"at":"2026-12-17T18:55:38.583Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   next tick {"at":"2026-12-17T18:55:38.593Z","tickEnd":true}
+   next tick log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   next tick log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+
+== FORGEJO 35 other contexts, newer than Kody, old run dead
+   watchdog {"at":"2026-12-17T18:55:41.967Z","tickStart":true,"pid":76101}
+   watchdog {"at":"2026-12-17T18:55:41.972Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T18:55:42.009Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution 9495f8c4-553a-43f2-8628-4c4554b22ba0 {"pullRequestNumber":23,"checkFinalized":true}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=23 status=error created=2026-12-17 18:55:40.116364 updated=2026-12-17 18:55:41.990835 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":"sha:sha23","headSha":"sha23","repository":{"name":"athena","owner":"acme"}}
+   Kody status on the commit: failure "Code Review Interrupted"
+   platform {"at":"2026-12-17T18:55:29.176Z","arrived":"2026-12-17T18:55:29.176Z","writer":"watchdog","op":"status","sha":"sha23","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:55:42.002Z","arrived":"2026-12-17T18:55:42.002Z","writer":"watchdog","op":"status","sha":"sha23","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   OK   not recorded as closed while the status is still pending
+   OK   status concluded by the next tick
+   next tick {"at":"2026-12-17T18:55:43.209Z","tickStart":true,"pid":76119}
+   next tick {"at":"2026-12-17T18:55:43.214Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   next tick {"at":"2026-12-17T18:55:43.223Z","tickEnd":true}
+   next tick log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   next tick log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+
+2 unexpected
