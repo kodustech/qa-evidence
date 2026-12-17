@@ -1,0 +1,258 @@
+
+== merge GITHUB frozen worker resumes, ends success
+   SIGSTOP 2026-12-17T18:59:19.541Z
+   watchdog {"at":"2026-12-17T18:59:20.511Z","tickStart":true,"pid":82014}
+   watchdog {"at":"2026-12-17T18:59:20.516Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T18:59:20.630Z","sweepSelected":0}
+   watchdog {"at":"2026-12-17T18:59:20.631Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution b8e8ad2c-e4b4-4c98-8ec2-0672039c4ea8 {"pullRequestNumber":20,"checkFinalized":"concluded"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=20 status=error created=2026-12-17 18:59:17.913096 updated=2026-12-17 18:59:20.565662 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":1365,"output":{"title":"Code Review Interrupted","summary":"Code review interrupted — the review process stopped unexpectedly (e.g. service restart) and did not complete. Push a new commit or start a new review to retry."},"headSha":"sha20","conclusion":"FAILURE","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T18:59:20.625Z","concludedBy":"watchdog"}
+   check while frozen: 1365:completed/failure "Code Review Interrupted"
+   OK   reaped as Interrupted while frozen
+   SIGCONT 2026-12-17T18:59:20.986Z
+   row pr=20 status=success created=2026-12-17 18:59:17.913096 updated=2026-12-17 18:59:22.603116 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":1365,"output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha20","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T18:59:22.595Z","concludedBy":"pipeline"}
+   check at the end: 1365:completed/success "Code Review Complete"
+   OK   row and check agree on the run's own result
+   errorMessage at the end: "Code review interrupted — the review process stopped unexpectedly (e.g. service restart) and did not complete. Push a new commit or start a new review to retry."
+   OK   later tick posts nothing
+   platform {"at":"2026-12-17T18:59:17.972Z","arrived":"2026-12-17T18:59:17.972Z","writer":"worker","op":"create","check":1365,"sha":"sha20","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:20.619Z","arrived":"2026-12-17T18:59:20.619Z","writer":"watchdog","op":"update","check":1365,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:22.589Z","arrived":"2026-12-17T18:59:22.588Z","writer":"worker","op":"update","check":1365,"sent":"completed/success","before":"completed/failure","after":"completed/success","title":"Code Review Complete"}
+
+== merge GITHUB frozen worker resumes, ends error
+   SIGSTOP 2026-12-17T18:59:26.845Z
+   watchdog {"at":"2026-12-17T18:59:27.968Z","tickStart":true,"pid":82214}
+   watchdog {"at":"2026-12-17T18:59:27.973Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T18:59:28.056Z","sweepSelected":0}
+   watchdog {"at":"2026-12-17T18:59:28.056Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution 451a825f-29ca-4a73-a5ed-d44e75624843 {"pullRequestNumber":20,"checkFinalized":"concluded"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=20 status=error created=2026-12-17 18:59:25.223523 updated=2026-12-17 18:59:27.998176 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":1366,"output":{"title":"Code Review Interrupted","summary":"Code review interrupted — the review process stopped unexpectedly (e.g. service restart) and did not complete. Push a new commit or start a new review to retry."},"headSha":"sha20","conclusion":"FAILURE","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T18:59:28.052Z","concludedBy":"watchdog"}
+   check while frozen: 1366:completed/failure "Code Review Interrupted"
+   OK   reaped as Interrupted while frozen
+   SIGCONT 2026-12-17T18:59:28.402Z
+   row pr=20 status=error created=2026-12-17 18:59:25.223523 updated=2026-12-17 18:59:29.982796 err="Code review failed: provider returned 500" checkRun={"id":1366,"output":{"title":"Code Review Failed","summary":"- provider returned 500"},"headSha":"sha20","conclusion":"FAILURE","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T18:59:29.973Z","concludedBy":"pipeline"}
+   check at the end: 1366:completed/failure "Code Review Failed"
+   OK   row and check agree on the run's own result
+   errorMessage at the end: "Code review failed: provider returned 500"
+   OK   later tick posts nothing
+   platform {"at":"2026-12-17T18:59:17.972Z","arrived":"2026-12-17T18:59:17.972Z","writer":"worker","op":"create","check":1365,"sha":"sha20","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:20.619Z","arrived":"2026-12-17T18:59:20.619Z","writer":"watchdog","op":"update","check":1365,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:22.589Z","arrived":"2026-12-17T18:59:22.588Z","writer":"worker","op":"update","check":1365,"sent":"completed/success","before":"completed/failure","after":"completed/success","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:59:25.282Z","arrived":"2026-12-17T18:59:25.282Z","writer":"worker","op":"create","check":1366,"sha":"sha20","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:28.047Z","arrived":"2026-12-17T18:59:28.047Z","writer":"watchdog","op":"update","check":1366,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:29.967Z","arrived":"2026-12-17T18:59:29.965Z","writer":"worker","op":"update","check":1366,"sent":"completed/failure","before":"completed/failure","after":"completed/failure","title":"Code Review Failed"}
+
+== merge FORGEJO frozen worker resumes, ends success
+   SIGSTOP 2026-12-17T18:59:34.254Z
+   watchdog {"at":"2026-12-17T18:59:35.126Z","tickStart":true,"pid":82394}
+   watchdog {"at":"2026-12-17T18:59:35.131Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T18:59:35.165Z","sweepSelected":0}
+   watchdog {"at":"2026-12-17T18:59:35.166Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution b2f5900c-a005-43ad-b2a2-accd224182f8 {"pullRequestNumber":20,"checkFinalized":"concluded"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=20 status=error created=2026-12-17 18:59:32.667558 updated=2026-12-17 18:59:35.146963 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":"sha:sha20","output":{"title":"Code Review Interrupted","summary":"Code review interrupted — the review process stopped unexpectedly (e.g. service restart) and did not complete. Push a new commit or start a new review to retry."},"headSha":"sha20","conclusion":"FAILURE","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T18:59:35.163Z","concludedBy":"watchdog"}
+   check while frozen: failure "Code Review Interrupted"
+   OK   reaped as Interrupted while frozen
+   SIGCONT 2026-12-17T18:59:35.518Z
+   row pr=20 status=success created=2026-12-17 18:59:32.667558 updated=2026-12-17 18:59:37.343842 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":"sha:sha20","output":{"title":"Code Review Complete","summary":"Review finished successfully. Suggestions (if any) were posted as PR/file comments."},"headSha":"sha20","conclusion":"SUCCESS","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T18:59:37.333Z","concludedBy":"pipeline"}
+   check at the end: success "Code Review Complete"
+   OK   row and check agree on the run's own result
+   errorMessage at the end: "Code review interrupted — the review process stopped unexpectedly (e.g. service restart) and did not complete. Push a new commit or start a new review to retry."
+   OK   later tick posts nothing
+   platform {"at":"2026-12-17T18:59:17.972Z","arrived":"2026-12-17T18:59:17.972Z","writer":"worker","op":"create","check":1365,"sha":"sha20","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:20.619Z","arrived":"2026-12-17T18:59:20.619Z","writer":"watchdog","op":"update","check":1365,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:22.589Z","arrived":"2026-12-17T18:59:22.588Z","writer":"worker","op":"update","check":1365,"sent":"completed/success","before":"completed/failure","after":"completed/success","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:59:25.282Z","arrived":"2026-12-17T18:59:25.282Z","writer":"worker","op":"create","check":1366,"sha":"sha20","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:28.047Z","arrived":"2026-12-17T18:59:28.047Z","writer":"watchdog","op":"update","check":1366,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:29.967Z","arrived":"2026-12-17T18:59:29.965Z","writer":"worker","op":"update","check":1366,"sent":"completed/failure","before":"completed/failure","after":"completed/failure","title":"Code Review Failed"}
+   platform {"at":"2026-12-17T18:59:32.690Z","arrived":"2026-12-17T18:59:32.690Z","writer":"worker","op":"status","sha":"sha20","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:35.162Z","arrived":"2026-12-17T18:59:35.162Z","writer":"watchdog","op":"status","sha":"sha20","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:37.330Z","arrived":"2026-12-17T18:59:37.329Z","writer":"worker","op":"status","sha":"sha20","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+
+== merge FORGEJO frozen worker resumes, ends error
+   SIGSTOP 2026-12-17T18:59:41.322Z
+   watchdog {"at":"2026-12-17T18:59:42.188Z","tickStart":true,"pid":82515}
+   watchdog {"at":"2026-12-17T18:59:42.193Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T18:59:42.226Z","sweepSelected":0}
+   watchdog {"at":"2026-12-17T18:59:42.227Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution 2a38e04b-d2f6-4d3d-9ad1-baa7638c7a1c {"pullRequestNumber":20,"checkFinalized":"concluded"}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=20 status=error created=2026-12-17 18:59:39.74253 updated=2026-12-17 18:59:42.20885 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":"sha:sha20","output":{"title":"Code Review Interrupted","summary":"Code review interrupted — the review process stopped unexpectedly (e.g. service restart) and did not complete. Push a new commit or start a new review to retry."},"headSha":"sha20","conclusion":"FAILURE","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T18:59:42.224Z","concludedBy":"watchdog"}
+   check while frozen: failure "Code Review Interrupted"
+   OK   reaped as Interrupted while frozen
+   SIGCONT 2026-12-17T18:59:42.573Z
+   row pr=20 status=error created=2026-12-17 18:59:39.74253 updated=2026-12-17 18:59:44.389126 err="Code review failed: provider returned 500" checkRun={"id":"sha:sha20","output":{"title":"Code Review Failed","summary":"- provider returned 500"},"headSha":"sha20","conclusion":"FAILURE","repository":{"name":"athena","owner":"acme"},"concludedAt":"2026-12-17T18:59:44.379Z","concludedBy":"pipeline"}
+   check at the end: failure "Code Review Failed"
+   OK   row and check agree on the run's own result
+   errorMessage at the end: "Code review failed: provider returned 500"
+   OK   later tick posts nothing
+   platform {"at":"2026-12-17T18:59:17.972Z","arrived":"2026-12-17T18:59:17.972Z","writer":"worker","op":"create","check":1365,"sha":"sha20","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:20.619Z","arrived":"2026-12-17T18:59:20.619Z","writer":"watchdog","op":"update","check":1365,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:22.589Z","arrived":"2026-12-17T18:59:22.588Z","writer":"worker","op":"update","check":1365,"sent":"completed/success","before":"completed/failure","after":"completed/success","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:59:25.282Z","arrived":"2026-12-17T18:59:25.282Z","writer":"worker","op":"create","check":1366,"sha":"sha20","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:28.047Z","arrived":"2026-12-17T18:59:28.047Z","writer":"watchdog","op":"update","check":1366,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:29.967Z","arrived":"2026-12-17T18:59:29.965Z","writer":"worker","op":"update","check":1366,"sent":"completed/failure","before":"completed/failure","after":"completed/failure","title":"Code Review Failed"}
+   platform {"at":"2026-12-17T18:59:32.690Z","arrived":"2026-12-17T18:59:32.690Z","writer":"worker","op":"status","sha":"sha20","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:35.162Z","arrived":"2026-12-17T18:59:35.162Z","writer":"watchdog","op":"status","sha":"sha20","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:37.330Z","arrived":"2026-12-17T18:59:37.329Z","writer":"worker","op":"status","sha":"sha20","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:59:39.761Z","arrived":"2026-12-17T18:59:39.761Z","writer":"worker","op":"status","sha":"sha20","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:42.223Z","arrived":"2026-12-17T18:59:42.223Z","writer":"watchdog","op":"status","sha":"sha20","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:44.376Z","arrived":"2026-12-17T18:59:44.376Z","writer":"worker","op":"status","sha":"sha20","state":"failure","context":"Kodus Code Review","title":"Code Review Failed"}
+
+== parent GITHUB frozen worker resumes, ends success
+   SIGSTOP 2026-12-17T18:59:48.528Z
+   watchdog {"at":"2026-12-17T18:59:49.561Z","tickStart":true,"pid":82681}
+   watchdog {"at":"2026-12-17T18:59:49.566Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T18:59:49.632Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution aba24206-2f51-4c1d-b527-fe11578958fc {"pullRequestNumber":20,"checkFinalized":true}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=20 status=error created=2026-12-17 18:59:46.906029 updated=2026-12-17 18:59:49.588895 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":1373,"headSha":"sha20","repository":{"name":"athena","owner":"acme"}}
+   check while frozen: 1373:completed/failure "Code Review Interrupted"
+   OK   reaped as Interrupted while frozen
+   SIGCONT 2026-12-17T18:59:49.978Z
+   row pr=20 status=success created=2026-12-17 18:59:46.906029 updated=2026-12-17 18:59:51.572073 err="Code review interrupted — the review process stopped unexpec" checkRun=null
+   check at the end: 1373:completed/success "Code Review Complete"
+   OK   row and check agree on the run's own result
+   errorMessage at the end: "Code review interrupted — the review process stopped unexpectedly (e.g. service restart) and did not complete. Push a new commit or start a new review to retry."
+   OK   later tick posts nothing
+   platform {"at":"2026-12-17T18:59:17.972Z","arrived":"2026-12-17T18:59:17.972Z","writer":"worker","op":"create","check":1365,"sha":"sha20","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:20.619Z","arrived":"2026-12-17T18:59:20.619Z","writer":"watchdog","op":"update","check":1365,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:22.589Z","arrived":"2026-12-17T18:59:22.588Z","writer":"worker","op":"update","check":1365,"sent":"completed/success","before":"completed/failure","after":"completed/success","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:59:25.282Z","arrived":"2026-12-17T18:59:25.282Z","writer":"worker","op":"create","check":1366,"sha":"sha20","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:28.047Z","arrived":"2026-12-17T18:59:28.047Z","writer":"watchdog","op":"update","check":1366,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:29.967Z","arrived":"2026-12-17T18:59:29.965Z","writer":"worker","op":"update","check":1366,"sent":"completed/failure","before":"completed/failure","after":"completed/failure","title":"Code Review Failed"}
+   platform {"at":"2026-12-17T18:59:32.690Z","arrived":"2026-12-17T18:59:32.690Z","writer":"worker","op":"status","sha":"sha20","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:35.162Z","arrived":"2026-12-17T18:59:35.162Z","writer":"watchdog","op":"status","sha":"sha20","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:37.330Z","arrived":"2026-12-17T18:59:37.329Z","writer":"worker","op":"status","sha":"sha20","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:59:39.761Z","arrived":"2026-12-17T18:59:39.761Z","writer":"worker","op":"status","sha":"sha20","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:42.223Z","arrived":"2026-12-17T18:59:42.223Z","writer":"watchdog","op":"status","sha":"sha20","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:44.376Z","arrived":"2026-12-17T18:59:44.376Z","writer":"worker","op":"status","sha":"sha20","state":"failure","context":"Kodus Code Review","title":"Code Review Failed"}
+   platform {"at":"2026-12-17T18:59:46.959Z","arrived":"2026-12-17T18:59:46.959Z","writer":"worker","op":"create","check":1373,"sha":"sha20","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:49.623Z","arrived":"2026-12-17T18:59:49.623Z","writer":"watchdog","op":"update","check":1373,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:51.562Z","arrived":"2026-12-17T18:59:51.562Z","writer":"worker","op":"update","check":1373,"sent":"completed/success","before":"completed/failure","after":"completed/success","title":"Code Review Complete"}
+
+== parent GITHUB frozen worker resumes, ends error
+   SIGSTOP 2026-12-17T18:59:55.579Z
+   watchdog {"at":"2026-12-17T18:59:56.469Z","tickStart":true,"pid":82868}
+   watchdog {"at":"2026-12-17T18:59:56.474Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T18:59:56.530Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution 45498edf-1faf-4989-ae4f-59006587ccfc {"pullRequestNumber":20,"checkFinalized":true}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=20 status=error created=2026-12-17 18:59:53.968503 updated=2026-12-17 18:59:56.49124 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":1374,"headSha":"sha20","repository":{"name":"athena","owner":"acme"}}
+   check while frozen: 1374:completed/failure "Code Review Interrupted"
+   OK   reaped as Interrupted while frozen
+   SIGCONT 2026-12-17T18:59:56.872Z
+   row pr=20 status=error created=2026-12-17 18:59:53.968503 updated=2026-12-17 18:59:58.673958 err="Code review failed: provider returned 500" checkRun=null
+   check at the end: 1374:completed/failure "Code Review Failed"
+   OK   row and check agree on the run's own result
+   errorMessage at the end: "Code review failed: provider returned 500"
+   OK   later tick posts nothing
+   platform {"at":"2026-12-17T18:59:17.972Z","arrived":"2026-12-17T18:59:17.972Z","writer":"worker","op":"create","check":1365,"sha":"sha20","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:20.619Z","arrived":"2026-12-17T18:59:20.619Z","writer":"watchdog","op":"update","check":1365,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:22.589Z","arrived":"2026-12-17T18:59:22.588Z","writer":"worker","op":"update","check":1365,"sent":"completed/success","before":"completed/failure","after":"completed/success","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:59:25.282Z","arrived":"2026-12-17T18:59:25.282Z","writer":"worker","op":"create","check":1366,"sha":"sha20","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:28.047Z","arrived":"2026-12-17T18:59:28.047Z","writer":"watchdog","op":"update","check":1366,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:29.967Z","arrived":"2026-12-17T18:59:29.965Z","writer":"worker","op":"update","check":1366,"sent":"completed/failure","before":"completed/failure","after":"completed/failure","title":"Code Review Failed"}
+   platform {"at":"2026-12-17T18:59:32.690Z","arrived":"2026-12-17T18:59:32.690Z","writer":"worker","op":"status","sha":"sha20","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:35.162Z","arrived":"2026-12-17T18:59:35.162Z","writer":"watchdog","op":"status","sha":"sha20","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:37.330Z","arrived":"2026-12-17T18:59:37.329Z","writer":"worker","op":"status","sha":"sha20","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:59:39.761Z","arrived":"2026-12-17T18:59:39.761Z","writer":"worker","op":"status","sha":"sha20","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:42.223Z","arrived":"2026-12-17T18:59:42.223Z","writer":"watchdog","op":"status","sha":"sha20","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:44.376Z","arrived":"2026-12-17T18:59:44.376Z","writer":"worker","op":"status","sha":"sha20","state":"failure","context":"Kodus Code Review","title":"Code Review Failed"}
+   platform {"at":"2026-12-17T18:59:46.959Z","arrived":"2026-12-17T18:59:46.959Z","writer":"worker","op":"create","check":1373,"sha":"sha20","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:49.623Z","arrived":"2026-12-17T18:59:49.623Z","writer":"watchdog","op":"update","check":1373,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:51.562Z","arrived":"2026-12-17T18:59:51.562Z","writer":"worker","op":"update","check":1373,"sent":"completed/success","before":"completed/failure","after":"completed/success","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:59:54.021Z","arrived":"2026-12-17T18:59:54.021Z","writer":"worker","op":"create","check":1374,"sha":"sha20","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:56.521Z","arrived":"2026-12-17T18:59:56.521Z","writer":"watchdog","op":"update","check":1374,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:58.661Z","arrived":"2026-12-17T18:59:58.660Z","writer":"worker","op":"update","check":1374,"sent":"completed/failure","before":"completed/failure","after":"completed/failure","title":"Code Review Failed"}
+
+== parent FORGEJO frozen worker resumes, ends success
+   SIGSTOP 2026-12-17T19:00:03.152Z
+   watchdog {"at":"2026-12-17T19:00:04.060Z","tickStart":true,"pid":83058}
+   watchdog {"at":"2026-12-17T19:00:04.066Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:00:04.100Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution 906f3ac3-e4d4-484e-a618-d82f576d06ec {"pullRequestNumber":20,"checkFinalized":true}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=20 status=error created=2026-12-17 19:00:01.579625 updated=2026-12-17 19:00:04.084955 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":"sha:sha20","headSha":"sha20","repository":{"name":"athena","owner":"acme"}}
+   check while frozen: failure "Code Review Interrupted"
+   OK   reaped as Interrupted while frozen
+   SIGCONT 2026-12-17T19:00:04.448Z
+   row pr=20 status=success created=2026-12-17 19:00:01.579625 updated=2026-12-17 19:00:06.228412 err="Code review interrupted — the review process stopped unexpec" checkRun=null
+   check at the end: success "Code Review Complete"
+   OK   row and check agree on the run's own result
+   errorMessage at the end: "Code review interrupted — the review process stopped unexpectedly (e.g. service restart) and did not complete. Push a new commit or start a new review to retry."
+   OK   later tick posts nothing
+   platform {"at":"2026-12-17T18:59:17.972Z","arrived":"2026-12-17T18:59:17.972Z","writer":"worker","op":"create","check":1365,"sha":"sha20","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:20.619Z","arrived":"2026-12-17T18:59:20.619Z","writer":"watchdog","op":"update","check":1365,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:22.589Z","arrived":"2026-12-17T18:59:22.588Z","writer":"worker","op":"update","check":1365,"sent":"completed/success","before":"completed/failure","after":"completed/success","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:59:25.282Z","arrived":"2026-12-17T18:59:25.282Z","writer":"worker","op":"create","check":1366,"sha":"sha20","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:28.047Z","arrived":"2026-12-17T18:59:28.047Z","writer":"watchdog","op":"update","check":1366,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:29.967Z","arrived":"2026-12-17T18:59:29.965Z","writer":"worker","op":"update","check":1366,"sent":"completed/failure","before":"completed/failure","after":"completed/failure","title":"Code Review Failed"}
+   platform {"at":"2026-12-17T18:59:32.690Z","arrived":"2026-12-17T18:59:32.690Z","writer":"worker","op":"status","sha":"sha20","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:35.162Z","arrived":"2026-12-17T18:59:35.162Z","writer":"watchdog","op":"status","sha":"sha20","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:37.330Z","arrived":"2026-12-17T18:59:37.329Z","writer":"worker","op":"status","sha":"sha20","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:59:39.761Z","arrived":"2026-12-17T18:59:39.761Z","writer":"worker","op":"status","sha":"sha20","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:42.223Z","arrived":"2026-12-17T18:59:42.223Z","writer":"watchdog","op":"status","sha":"sha20","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:44.376Z","arrived":"2026-12-17T18:59:44.376Z","writer":"worker","op":"status","sha":"sha20","state":"failure","context":"Kodus Code Review","title":"Code Review Failed"}
+   platform {"at":"2026-12-17T18:59:46.959Z","arrived":"2026-12-17T18:59:46.959Z","writer":"worker","op":"create","check":1373,"sha":"sha20","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:49.623Z","arrived":"2026-12-17T18:59:49.623Z","writer":"watchdog","op":"update","check":1373,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:51.562Z","arrived":"2026-12-17T18:59:51.562Z","writer":"worker","op":"update","check":1373,"sent":"completed/success","before":"completed/failure","after":"completed/success","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:59:54.021Z","arrived":"2026-12-17T18:59:54.021Z","writer":"worker","op":"create","check":1374,"sha":"sha20","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:56.521Z","arrived":"2026-12-17T18:59:56.521Z","writer":"watchdog","op":"update","check":1374,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:58.661Z","arrived":"2026-12-17T18:59:58.660Z","writer":"worker","op":"update","check":1374,"sent":"completed/failure","before":"completed/failure","after":"completed/failure","title":"Code Review Failed"}
+   platform {"at":"2026-12-17T19:00:01.604Z","arrived":"2026-12-17T19:00:01.604Z","writer":"worker","op":"status","sha":"sha20","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T19:00:04.098Z","arrived":"2026-12-17T19:00:04.098Z","writer":"watchdog","op":"status","sha":"sha20","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T19:00:06.222Z","arrived":"2026-12-17T19:00:06.222Z","writer":"worker","op":"status","sha":"sha20","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+
+== parent FORGEJO frozen worker resumes, ends error
+   SIGSTOP 2026-12-17T19:00:10.554Z
+   watchdog {"at":"2026-12-17T19:00:11.526Z","tickStart":true,"pid":83163}
+   watchdog {"at":"2026-12-17T19:00:11.530Z","lock":"CRON:STALE_REVIEW_WATCHDOG","got":true}
+   watchdog {"at":"2026-12-17T19:00:11.563Z","tickEnd":true}
+   watchdog log debug: Distributed lock acquired {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   watchdog log info: Reaped stale code review execution 9ea46227-6435-404b-acbb-d595bae43803 {"pullRequestNumber":20,"checkFinalized":true}
+   watchdog log debug: Distributed lock released {"key":"CRON:STALE_REVIEW_WATCHDOG"}
+   row pr=20 status=error created=2026-12-17 19:00:08.974137 updated=2026-12-17 19:00:11.548334 err="Code review interrupted — the review process stopped unexpec" checkRun={"id":"sha:sha20","headSha":"sha20","repository":{"name":"athena","owner":"acme"}}
+   check while frozen: failure "Code Review Interrupted"
+   OK   reaped as Interrupted while frozen
+   SIGCONT 2026-12-17T19:00:11.886Z
+   row pr=20 status=error created=2026-12-17 19:00:08.974137 updated=2026-12-17 19:00:13.603197 err="Code review failed: provider returned 500" checkRun=null
+   check at the end: failure "Code Review Failed"
+   OK   row and check agree on the run's own result
+   errorMessage at the end: "Code review failed: provider returned 500"
+   OK   later tick posts nothing
+   platform {"at":"2026-12-17T18:59:17.972Z","arrived":"2026-12-17T18:59:17.972Z","writer":"worker","op":"create","check":1365,"sha":"sha20","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:20.619Z","arrived":"2026-12-17T18:59:20.619Z","writer":"watchdog","op":"update","check":1365,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:22.589Z","arrived":"2026-12-17T18:59:22.588Z","writer":"worker","op":"update","check":1365,"sent":"completed/success","before":"completed/failure","after":"completed/success","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:59:25.282Z","arrived":"2026-12-17T18:59:25.282Z","writer":"worker","op":"create","check":1366,"sha":"sha20","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:28.047Z","arrived":"2026-12-17T18:59:28.047Z","writer":"watchdog","op":"update","check":1366,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:29.967Z","arrived":"2026-12-17T18:59:29.965Z","writer":"worker","op":"update","check":1366,"sent":"completed/failure","before":"completed/failure","after":"completed/failure","title":"Code Review Failed"}
+   platform {"at":"2026-12-17T18:59:32.690Z","arrived":"2026-12-17T18:59:32.690Z","writer":"worker","op":"status","sha":"sha20","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:35.162Z","arrived":"2026-12-17T18:59:35.162Z","writer":"watchdog","op":"status","sha":"sha20","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:37.330Z","arrived":"2026-12-17T18:59:37.329Z","writer":"worker","op":"status","sha":"sha20","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:59:39.761Z","arrived":"2026-12-17T18:59:39.761Z","writer":"worker","op":"status","sha":"sha20","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:42.223Z","arrived":"2026-12-17T18:59:42.223Z","writer":"watchdog","op":"status","sha":"sha20","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:44.376Z","arrived":"2026-12-17T18:59:44.376Z","writer":"worker","op":"status","sha":"sha20","state":"failure","context":"Kodus Code Review","title":"Code Review Failed"}
+   platform {"at":"2026-12-17T18:59:46.959Z","arrived":"2026-12-17T18:59:46.959Z","writer":"worker","op":"create","check":1373,"sha":"sha20","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:49.623Z","arrived":"2026-12-17T18:59:49.623Z","writer":"watchdog","op":"update","check":1373,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:51.562Z","arrived":"2026-12-17T18:59:51.562Z","writer":"worker","op":"update","check":1373,"sent":"completed/success","before":"completed/failure","after":"completed/success","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T18:59:54.021Z","arrived":"2026-12-17T18:59:54.021Z","writer":"worker","op":"create","check":1374,"sha":"sha20","status":"in_progress","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T18:59:56.521Z","arrived":"2026-12-17T18:59:56.521Z","writer":"watchdog","op":"update","check":1374,"sent":"completed/failure","before":"in_progress/-","after":"completed/failure","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T18:59:58.661Z","arrived":"2026-12-17T18:59:58.660Z","writer":"worker","op":"update","check":1374,"sent":"completed/failure","before":"completed/failure","after":"completed/failure","title":"Code Review Failed"}
+   platform {"at":"2026-12-17T19:00:01.604Z","arrived":"2026-12-17T19:00:01.604Z","writer":"worker","op":"status","sha":"sha20","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T19:00:04.098Z","arrived":"2026-12-17T19:00:04.098Z","writer":"watchdog","op":"status","sha":"sha20","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T19:00:06.222Z","arrived":"2026-12-17T19:00:06.222Z","writer":"worker","op":"status","sha":"sha20","state":"success","context":"Kodus Code Review","title":"Code Review Complete"}
+   platform {"at":"2026-12-17T19:00:09.000Z","arrived":"2026-12-17T19:00:09.000Z","writer":"worker","op":"status","sha":"sha20","state":"pending","context":"Kodus Code Review","title":"Code Review Starting"}
+   platform {"at":"2026-12-17T19:00:11.560Z","arrived":"2026-12-17T19:00:11.560Z","writer":"watchdog","op":"status","sha":"sha20","state":"failure","context":"Kodus Code Review","title":"Code Review Interrupted"}
+   platform {"at":"2026-12-17T19:00:13.597Z","arrived":"2026-12-17T19:00:13.597Z","writer":"worker","op":"status","sha":"sha20","state":"failure","context":"Kodus Code Review","title":"Code Review Failed"}
+
+0 unexpected
