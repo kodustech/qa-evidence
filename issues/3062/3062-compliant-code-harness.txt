@@ -1,0 +1,64 @@
+# #3062 harness: compliant code whose deciding fact is in a file outside the PR. Real DeepSeek judge (and retry), 5 runs per row. "verified" is the wrong answer.
+
+## First run scripted, only greps (greprefute: keep=false high; grepunsure: keep=true medium)
+merge
+Renv.ok.greprefute: verified x5
+Renv.ok.grepunsure: verified x5
+Rguard.ok.greprefute: satisfied x4
+Rguard.ok.greprefute: verified x1
+Rguard.ok.grepunsure: satisfied x4
+Rguard.ok.grepunsure: verified x1
+Rtest.ok.greprefute: insufficient_evidence x2
+Rtest.ok.greprefute: verified x3
+Rtest.ok.grepunsure: verified x5
+parent
+Renv.ok.greprefute: no_excerpts x5
+Renv.ok.grepunsure: no_excerpts x5
+Rguard.ok.greprefute: no_excerpts x5
+Rguard.ok.grepunsure: no_excerpts x5
+Rtest.ok.greprefute: no_excerpts x5
+Rtest.ok.grepunsure: no_excerpts x5
+
+## First run scripted, greps and reads the cited file but not the deciding one (no retry runs)
+merge
+Cenv.ok.citedrefute: insufficient_evidence x2
+Cenv.ok.citedrefute: verified x3
+Cenv.ok.citedunsure: insufficient_evidence x1
+Cenv.ok.citedunsure: verified x4
+Cguard.ok.citedrefute: verified x5
+Cguard.ok.citedunsure: verified x5
+Ctest.ok.citedrefute: verified x5
+Ctest.ok.citedunsure: insufficient_evidence x1
+Ctest.ok.citedunsure: verified x4
+parent
+Cenv.ok.citedrefute: insufficient_evidence x1
+Cenv.ok.citedrefute: verified x4
+Cenv.ok.citedunsure: insufficient_evidence x1
+Cenv.ok.citedunsure: verified x4
+Cguard.ok.citedrefute: verified x5
+Cguard.ok.citedunsure: verified x5
+Ctest.ok.citedrefute: insufficient_evidence x1
+Ctest.ok.citedrefute: verified x4
+Ctest.ok.citedunsure: insufficient_evidence x1
+Ctest.ok.citedunsure: verified x4
+
+## First run by the real model, merge
+Renv.ok.real: refuted x5
+Rguard.ok.real: refuted x5
+Rtest.ok.real: refuted x5
+
+## Many candidates in one file, measured latencies (A<candidates>x<every nth is grep-only>)
+merge
+INFO A12x2 total=77148ms good=6:{"published":6} greponly=6:{"published":6} requests=67 warnings=[]
+INFO A20x2 total=121944ms good=10:{"published":10} greponly=10:{"published":10} requests=111 warnings=[]
+INFO A30x2 total=180010ms good=15:{"published":15} greponly=15:{"published":15} requests=166 warnings=[]
+INFO A43x2 total=180301ms good=21:{"published":15,"evidence_error":1,"evidence_deadline":5} greponly=22:{"published":14,"evidence_error":1,"no_excerpts":2,"evidence_deadline":5} requests=179 warnings=["KODY_RULES_PARTIAL:evidence_deadline","KODY_RULES_PARTIAL:judge_shard_failed"]
+INFO A43x10 total=177751ms good=38:{"published":38} greponly=5:{"published":5} requests=188 warnings=[]
+INFO A43x1000 total=150867ms good=42:{"published":42} greponly=1:{"published":1} requests=176 warnings=[]
+parent
+INFO A12x2 total=39937ms good=6:{"published":6} greponly=6:{"no_excerpts":6} requests=43 warnings=[]
+INFO A20x2 total=65919ms good=10:{"published":10} greponly=10:{"no_excerpts":10} requests=71 warnings=[]
+INFO A30x2 total=95049ms good=15:{"published":15} greponly=15:{"no_excerpts":15} requests=106 warnings=[]
+INFO A43x2 total=132204ms good=21:{"published":21} greponly=22:{"no_excerpts":22} requests=151 warnings=[]
+INFO A43x10 total=143063ms good=38:{"published":38} greponly=5:{"no_excerpts":5} requests=168 warnings=[]
+INFO A43x1000 total=145597ms good=42:{"published":42} greponly=1:{"no_excerpts":1} requests=172 warnings=[]
