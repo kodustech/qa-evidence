@@ -1,0 +1,25 @@
+# #3062 L3: https://github.com/kodus-olimpo/claude-athena/pull/111 opened 2026-12-17T19:17:01Z
+
+## Logs (observability_logs_ts)
+2026-12-17T19:34:33.279Z info KodyRulesShardedAgent | [AGENT] kodus-rules-review-agent (sharded) using model: openai_compatible:opencode_go/deepseek-v4.1-flash for PR#111 (3 semantic, 0 mechanical rules; 0 with detector hits -> 0 candidate line(s) to confirm) | {"orgTop": "unknown"}
+2026-12-17T19:34:53.652Z info KodyRulesShardedAgent | Kody Rule candidate withheld without verified evidence | {"orgTop": "<org>", "prNumber": 111, "filename": "qa3062/grades.controller.ts", "line": 7, "ruleId": "b62d629f-6dac-43ca-b616-4453b9403793", "reason": "refuted"}
+2026-12-17T19:35:00.595Z info KodyRulesShardedAgent | [kody-rules-shard] prompt cache: 4 file shard(s) in 3 head group(s), 1 shared; 1 of 1 sibling(s) read their leader, 0 sent early; 1 wait(s), 2163 ms; 3 leader(s) released at the model's answer | {"orgTop": "<org>", "prNumber": 111}
+2026-12-17T19:35:00.602Z info KodyRulesShardedAgent | [AGENT] kodus-rules-review-agent (sharded) done for PR#111: 2 suggestions (2 confirmed across 4 shards; 0 detector candidate(s) offered; lookup 0 grep / 0 read / 0 exists) in 27434ms | {"orgTop": "<org>", "prNumber": 111}
+
+## Inline comments posted by Kody
+qa3062/ParentCard.vue line 13: **Vue block order reversed: template precedes script**
+
+The required block order is script, template, style, so this arrangement is a violation. Move the `<script setup lang="ts">` block above the `<template>` block.
+
+Kody rule violation: [QA3062 Vue components: block order script, template, style](https://qa.web.kodus.io/settings/code-review/1468014267/kody-rules/c50561ed-3af6-496e-8065-1dfeb4c76066?teamId=<team>)
+qa3062/grades.controller.ts line 2: **Import references non-existent require-policy decorator module**
+
+No module exists at `../common/require-policy.decorator`, so the NestJS build and startup will fail with a module-not-found error. Point the import at the actual decorator location or add the missing module.
+qa3062/grades.controller.ts line 7: **RequirePolicy receives enum name instead of policy identifier**
+
+`Policy.ReadGrades` is defined as `'grades:read'` in `qa3062/policy.enum.ts`, so the literal name never matches the policy definition. Import `Policy` and pass `Policy.ReadGrades` so the authorization check evaluates the intended policy.
+qa3062/tuition.service.ts line 12: **Service uses console.log instead of injected Logger**
+
+Calling `console.log` directly bypasses the injected NestJS `Logger` and violates QA3062. Use `this.logger.log` with the logger already declared on line 5 so output goes through the framework logger.
+
+Kody rule violation: [QA3062 no console\.log in services](https://qa.web.kodus.io/settings/code-review/1468014267/kody-rules/099d5590-793c-4168-9871-2d4d7c36a0ba?teamId=<team>)
