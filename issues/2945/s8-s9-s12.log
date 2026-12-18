@@ -1,0 +1,24 @@
+2026-12-18T15:18:50.070Z SAVE-CLICK s8-1-waf-toast
+2026-12-18T15:18:50.714Z REROUTE slash POST /api/proxy/api/parameters/create-or-update-code-review/ -> 403 text/html <html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friend
+2026-12-18T15:18:50.717Z NET-BROWSER POST /api/proxy/api/parameters/create-or-update-code-review 403
+2026-12-18T15:18:50.719Z CONSOLE warning [blocked-before-api] refused before reaching the API {route: /parameters/create-or-update-code-review, method: POST}
+2026-12-18T15:18:50.874Z SERVER-ACTION /settings/code-review/global/approval payload= [{"route":"/parameters/create-or-update-code-review","method":"POST"}] hasCanary= false hasText= false hasUuid= false
+2026-12-18T15:18:50.970Z TOAST s8-1-waf-toast ["Notification A firewall blocked this request before it reached Kodus, usually because part of the text looks like a SQL injection. Rephrase that part, or contact support if it keeps happening."]
+2026-12-18T15:18:51.657Z shot s8-1-waf-toast /settings/code-review/global/approval
+2026-12-18T15:18:53.753Z S8 form keeps text: true
+2026-12-18T15:18:54.257Z SAVE-CLICK s8-2-saved-after
+2026-12-18T15:18:54.524Z NET-BROWSER POST /api/proxy/api/parameters/create-or-update-code-review 201
+2026-12-18T15:18:54.693Z TOAST s8-2-saved-after ["Notification Settings saved"]
+2026-12-18T15:18:55.384Z shot s8-2-saved-after /settings/code-review/global/approval
+2026-12-18T15:18:58.394Z SAVE-CLICK s12-1-waf-id-canary
+2026-12-18T15:18:58.718Z REROUTE id POST /api/proxy/api/parameters/create-or-update-code-review/0b6c3f7e-1111-4a2b-9c3d-123456789abc?x=canary2945 -> 403 text/html <html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friend
+2026-12-18T15:18:58.720Z NET-BROWSER POST /api/proxy/api/parameters/create-or-update-code-review 403
+2026-12-18T15:18:58.722Z CONSOLE warning [blocked-before-api] refused before reaching the API {route: /parameters/create-or-update-code-review, method: POST}
+2026-12-18T15:18:58.724Z SERVER-ACTION /settings/code-review/global/approval payload= [{"route":"/parameters/create-or-update-code-review","method":"POST"}] hasCanary= false hasText= false hasUuid= false
+2026-12-18T15:18:58.854Z TOAST s12-1-waf-id-canary ["Notification A firewall blocked this request before it reached Kodus, usually because part of the text looks like a SQL injection. Rephrase that part, or contact support if it keeps happening."]
+2026-12-18T15:18:59.558Z shot s12-1-waf-id-canary /settings/code-review/global/approval
+2026-12-18T15:19:00.061Z SAVE-CLICK s9-1-api-403
+2026-12-18T15:19:00.354Z REROUTE tenant POST /api/proxy/api/parameters/create-or-update-code-review -> 403 application/json {"statusCode":403,"timestamp":"2026-12-18T15:19:00.303Z","path":"/parameters/create-or-update-code-review","error":"Forbidden","message":"organizationId does no
+2026-12-18T15:19:00.358Z NET-BROWSER POST /api/proxy/api/parameters/create-or-update-code-review 403
+2026-12-18T15:19:00.517Z TOAST s9-1-api-403 ["Notification Could not save approval settings."]
+2026-12-18T15:19:01.204Z shot s9-1-api-403 /settings/code-review/global/approval
