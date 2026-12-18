@@ -1,0 +1,26 @@
+{
+ "backend": "5320f81461 (redeployed ~19:44Z, no change to the conversation, reply-thread, suggestion or forgejo files vs a083f72099)",
+ "notes": [
+  {
+   "id": 4524035532,
+   "at": "2026-12-18T18:57:37.858Z",
+   "resolved": false,
+   "resolved_by": null,
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Security](https://img.shields.io/badge/Security-D50000) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**SQL injection via string concatenation of classId and subject**\n\nQuotes or SQL fragments in `classId` or `subject` let a report page request inject arbitrary SQL. Replace the concatenation with parameter placeholders such as `$1`/`$2`.\n\n<details>\n<summary>Prompt for LLM</summary>\n\n````text\nFile qa2424/grade-report.service.ts, lines 27-32:\n\nSQL injection via string concatenation of classId and subject\n\nclassId and subject are concatenated directly into the SQL query passed to dataSource.query, so any quote or SQL fragment in either parameter (both are request inputs for the teacher's report page) allows arbitrary SQL injection. Use parameterized query placeholders (e.g. $1/$2) instead of string concatenation.\n````\n\n</details>\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;"
+  },
+  {
+   "id": 4524419549,
+   "at": "2026-12-18T19:46:24.444Z",
+   "resolved": false,
+   "resolved_by": null,
+   "body": "@kody se eu fizer push da correção, você resolve esta thread sozinho?"
+  },
+  {
+   "id": 4524421215,
+   "at": "2026-12-18T19:46:40.250Z",
+   "resolved": false,
+   "resolved_by": null,
+   "body": "Yes — that's how it works. After you push, the review re-runs and checks the threads of suggestions it verified as implemented, then resolves them on its own. So once the query in `qa2424/grade-report.service.ts` actually uses parameter placeholders (e.g. `$1`/`$2`) instead of concatenating `classId` and `subject`, this thread should close itself after the push is picked up.\n\nTwo practical notes:\n- The check is against what's at the current head, so the fix has to be in the pushed commit — `classId` and `subject` passed as query parameters, not interpolated into the SQL string.\n- If no review is kicked off on the push (depends on the review settings for this repo), leaving an `@kody` comment in the thread will make sure it gets picked up — but you generally don't need to.\n\n<!-- kody-codereview -->\n<!-- kody-conversation -->"
+  }
+ ]
+}
