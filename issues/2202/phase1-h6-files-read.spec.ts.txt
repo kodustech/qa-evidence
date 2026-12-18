@@ -1,0 +1,35 @@
+/** QA #2202 / H6 (S13, lead L4). The PR file list on a refused credential: real adapters, real hosts, made-up credential. */
+import { encrypt } from '@libs/common/utils/crypto';
+import { BitbucketCloudService } from '@libs/platform/infrastructure/adapters/services/bitbucket/bitbucket-cloud.service';
+import { AzureReposService } from '@libs/platform/infrastructure/adapters/services/azureRepos/azureRepos.service';
+import { AzureReposRequestHelper } from '@libs/platform/infrastructure/adapters/services/azureRepos/azure-repos-request-helper';
+import { ForgejoService } from '@libs/platform/infrastructure/adapters/services/forgejo.service';
+const MADE_UP = 'qa2202-made-up-token-not-a-credential';
+const orgTeam = { organizationId: 'qa2202-org', teamId: 'qa2202-team' };
+const quiet = (s: any) => Object.defineProperty(s, 'logger', { value: { log() {}, warn() {}, error() {}, debug() {} } });
+jest.setTimeout(60000);
+async function out(host: string, f: () => Promise<unknown>) {
+    let row: any = { sha: process.env.QA_SHA_LABEL, host };
+    try { const v = await f(); row.outcome = 'returned ' + (Array.isArray(v) ? `array(${v.length})` : String(v)); }
+    catch (e: any) { row.outcome = 'threw ' + e?.name; row.status = e?.status ?? e?.response?.status; }
+    console.log('H6ROW ' + JSON.stringify(row));
+}
+it('Bitbucket Cloud', async () => {
+    const s = quiet(Object.create(BitbucketCloudService.prototype));
+    s.getAuthDetails = async () => ({ email: 'qa2202@example.invalid', appPassword: encrypt(MADE_UP) });
+    s.findOneByOrganizationAndTeamDataAndConfigKey = async () => [{ id: '6b5a3f8e-1c1d-4d3f-9a55-2202aaaa0001', workspaceId: '6b5a3f8e-1c1d-4d3f-9a55-2202aaaa0002' }];
+    s.getWorkspaceFromRepository = async () => '6b5a3f8e-1c1d-4d3f-9a55-2202aaaa0002';
+    await out('Bitbucket Cloud', () => s.getFilesByPullRequestId({ organizationAndTeamData: orgTeam, repository: { id: '6b5a3f8e-1c1d-4d3f-9a55-2202aaaa0001', name: 'claude-2202' }, prNumber: 1 }));
+});
+it('Azure Repos', async () => {
+    const s = quiet(Object.create(AzureReposService.prototype));
+    Object.defineProperty(s, 'azureReposRequestHelper', { value: quiet(Object.create(AzureReposRequestHelper.prototype)) });
+    s.getAuthDetails = async () => ({ orgName: process.env.QA_AZ_ORG, token: encrypt(MADE_UP) });
+    s.getProjectIdFromRepository = async () => '00000000-2202-0000-0000-000000000001';
+    await out('Azure Repos', () => s.getFilesByPullRequestId({ organizationAndTeamData: orgTeam, repository: { id: '00000000-2202-0000-0000-000000000002', name: 'claude-2202' }, prNumber: 1 }));
+});
+it('Forgejo', async () => {
+    const s = quiet(Object.create(ForgejoService.prototype));
+    s.getAuthDetails = async () => ({ host: 'https://codeberg.org', accessToken: encrypt(MADE_UP) });
+    await out('Forgejo', () => s.getFilesByPullRequestId({ organizationAndTeamData: orgTeam, repository: { id: '1', name: 'forgejo/forgejo' }, prNumber: 1 }));
+});
