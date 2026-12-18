@@ -1,0 +1,31 @@
+### s14-merge-run1.txt
+    QA3022 {"case":"produce","version":"merge","lines":2,"hasId":[true,true],"timestampType":["string","string"]}
+    QA3022 {"case":"a-first-parent-wal","version":"merge","buffered":2,"docs":2,"distinctIds":2,"timestampTypes":["Date","Date"],"remainingCriticalBuffer":0,"warns":[]}
+    QA3022 {"case":"b-replay-committed","version":"merge","afterFirst":1,"afterReplay":1,"distinctTokens":[1107],"remainingCriticalBuffer":0,"dlqLines":0,"warns":[]}
+    QA3022 {"case":"c-non-iso-line","version":"merge","buffered":2,"docs":2,"distinctIds":2,"timestampTypes":["Date","Date"],"remainingCriticalBuffer":0,"warns":[{"level":"warn","message":"Failed to parse WAL line — skipping"}]}
+Tests:       4 passed, 4 total
+
+### s14-merge-run2.txt
+    QA3022 {"case":"produce","version":"merge","lines":2,"hasId":[true,true],"timestampType":["string","string"]}
+    QA3022 {"case":"a-first-parent-wal","version":"merge","buffered":2,"docs":2,"distinctIds":2,"timestampTypes":["Date","Date"],"remainingCriticalBuffer":0,"warns":[]}
+    QA3022 {"case":"b-replay-committed","version":"merge","afterFirst":1,"afterReplay":1,"distinctTokens":[1107],"remainingCriticalBuffer":0,"dlqLines":0,"warns":[]}
+    QA3022 {"case":"c-non-iso-line","version":"merge","buffered":2,"docs":2,"distinctIds":2,"timestampTypes":["Date","Date"],"remainingCriticalBuffer":0,"warns":[{"level":"warn","message":"Failed to parse WAL line — skipping"}]}
+Tests:       4 passed, 4 total
+
+### s14-fp-run1.txt
+    QA3022 {"case":"produce","version":"first-parent","lines":2,"hasId":[false,false],"timestampType":["string","string"]}
+    QA3022 {"case":"a-first-parent-wal","version":"first-parent","buffered":2,"docs":2,"distinctIds":2,"timestampTypes":["string","string"],"remainingCriticalBuffer":0,"warns":[]}
+    QA3022 {"case":"b-replay-committed","version":"first-parent","afterFirst":1,"afterReplay":2,"distinctTokens":[1107,1107],"remainingCriticalBuffer":0,"dlqLines":0,"warns":[]}
+    QA3022 {"case":"c-non-iso-line","version":"first-parent","buffered":3,"docs":3,"distinctIds":3,"timestampTypes":["string","string","string"],"remainingCriticalBuffer":0,"warns":[]}
+Tests:       4 passed, 4 total
+
+### s14-fp-run2.txt
+    QA3022 {"case":"produce","version":"first-parent","lines":2,"hasId":[false,false],"timestampType":["string","string"]}
+    QA3022 {"case":"a-first-parent-wal","version":"first-parent","buffered":2,"docs":2,"distinctIds":2,"timestampTypes":["string","string"],"remainingCriticalBuffer":0,"warns":[]}
+    QA3022 {"case":"b-replay-committed","version":"first-parent","afterFirst":1,"afterReplay":2,"distinctTokens":[1107,1107],"remainingCriticalBuffer":0,"dlqLines":0,"warns":[]}
+    QA3022 {"case":"c-non-iso-line","version":"first-parent","buffered":3,"docs":3,"distinctIds":3,"timestampTypes":["string","string","string"],"remainingCriticalBuffer":0,"warns":[]}
+Tests:       4 passed, 4 total
+
+### s14-mutant.txt
+Tests:       1 failed, 3 passed, 4 total
+
