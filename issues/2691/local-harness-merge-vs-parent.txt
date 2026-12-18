@@ -1,0 +1,59 @@
+# Local harness, PR #3064: merge b34047898d vs first parent e0a3207290 (and a mutant that always signs with the HTML form)
+Real code: ValidatePrerequisitesStage, PermissionValidationService, LicenseService (axios), reply-thread, implicit-reply, marker readers. Stubbed: the billing HTTP server (local) and the git provider post.
+
+license unavailable (billing 500)    BITBUCKET    merge: chip=True html=False isKodyComment=True hasReviewMarker=False gate=passes | parent: chip=False html=True isKodyComment=False hasReviewMarker=True gate=not_kody_thread | same text=True authored True->True | OK | mutant caught
+license unavailable (billing 500)    GITHUB       byte-identical=True sha=c8b97f1a50f64a9f readers unchanged=True gate=passes | OK
+license unavailable (billing 500)    GITLAB       byte-identical=True sha=c8b97f1a50f64a9f readers unchanged=True gate=n/a | OK
+license unavailable (billing 500)    AZURE_REPOS  byte-identical=True sha=c8b97f1a50f64a9f readers unchanged=True gate=n/a | OK
+license unavailable (billing 500)    FORGEJO      byte-identical=True sha=c8b97f1a50f64a9f readers unchanged=True gate=n/a | OK
+trial credits used up                BITBUCKET    merge: chip=True html=False isKodyComment=True hasReviewMarker=False gate=passes | parent: chip=False html=True isKodyComment=False hasReviewMarker=True gate=not_kody_thread | same text=True authored True->True | OK | mutant caught
+trial credits used up                GITHUB       byte-identical=True sha=28f1aa12eaa37f4a readers unchanged=True gate=passes | OK
+trial credits used up                GITLAB       byte-identical=True sha=28f1aa12eaa37f4a readers unchanged=True gate=n/a | OK
+trial credits used up                AZURE_REPOS  byte-identical=True sha=28f1aa12eaa37f4a readers unchanged=True gate=n/a | OK
+trial credits used up                FORGEJO      byte-identical=True sha=28f1aa12eaa37f4a readers unchanged=True gate=n/a | OK
+trial ended                          BITBUCKET    merge: chip=True html=False isKodyComment=True hasReviewMarker=False gate=passes | parent: chip=False html=True isKodyComment=False hasReviewMarker=True gate=not_kody_thread | same text=True authored True->True | OK | mutant caught
+trial ended                          GITHUB       byte-identical=True sha=bdf07be0bc89ce0a readers unchanged=True gate=passes | OK
+trial ended                          GITLAB       byte-identical=True sha=bdf07be0bc89ce0a readers unchanged=True gate=n/a | OK
+trial ended                          AZURE_REPOS  byte-identical=True sha=bdf07be0bc89ce0a readers unchanged=True gate=n/a | OK
+trial ended                          FORGEJO      byte-identical=True sha=bdf07be0bc89ce0a readers unchanged=True gate=n/a | OK
+BYOK required                        BITBUCKET    merge: chip=True html=False isKodyComment=True hasReviewMarker=False gate=passes | parent: chip=False html=True isKodyComment=False hasReviewMarker=True gate=not_kody_thread | same text=True authored True->True | OK | mutant caught
+BYOK required                        GITHUB       byte-identical=True sha=73d0992de88f8d32 readers unchanged=True gate=passes | OK
+BYOK required                        GITLAB       byte-identical=True sha=73d0992de88f8d32 readers unchanged=True gate=n/a | OK
+BYOK required                        AZURE_REPOS  byte-identical=True sha=73d0992de88f8d32 readers unchanged=True gate=n/a | OK
+BYOK required                        FORGEJO      byte-identical=True sha=73d0992de88f8d32 readers unchanged=True gate=n/a | OK
+Kodus credits used up                BITBUCKET    merge: chip=True html=False isKodyComment=True hasReviewMarker=False gate=passes | parent: chip=False html=True isKodyComment=False hasReviewMarker=True gate=not_kody_thread | same text=True authored True->True | OK | mutant caught
+Kodus credits used up                GITHUB       byte-identical=True sha=09a7e45557572fec readers unchanged=True gate=passes | OK
+Kodus credits used up                GITLAB       byte-identical=True sha=09a7e45557572fec readers unchanged=True gate=n/a | OK
+Kodus credits used up                AZURE_REPOS  byte-identical=True sha=09a7e45557572fec readers unchanged=True gate=n/a | OK
+Kodus credits used up                FORGEJO      byte-identical=True sha=09a7e45557572fec readers unchanged=True gate=n/a | OK
+seat notice                          BITBUCKET    merge: chip=True html=False isKodyComment=True hasReviewMarker=False gate=passes | parent: chip=True html=False isKodyComment=True hasReviewMarker=False gate=passes | same text=True authored True->True | OK | mutant caught
+seat notice                          GITHUB       byte-identical=True sha=7cea4f3b8794f79b readers unchanged=True gate=passes | OK
+seat notice                          GITLAB       byte-identical=True sha=7cea4f3b8794f79b readers unchanged=True gate=n/a | OK
+seat notice                          AZURE_REPOS  byte-identical=True sha=7cea4f3b8794f79b readers unchanged=True gate=n/a | OK
+seat notice                          FORGEJO      byte-identical=True sha=7cea4f3b8794f79b readers unchanged=True gate=n/a | OK
+
+Billing failure case, Bitbucket, merge: {"posted": 1, "status": "skipped", "message": "Subscription Check Unavailable \u2014 The license service is temporarily unreachable \u2014 re-run the review in a few minutes", "billingCalls": ["GET /api/billing/validate-org-license -> 500"]}
+
+Body posted at merge:
+`kody|code-review`
+
+## Subscription check unavailable ⏳
+
+We couldn't confirm your subscription right now — the license service is temporarily unreachable.
+
+Please re-run the review in a few minutes (or push a new commit) and Kody will pick it up.
+
+Body posted at first parent:
+## Subscription check unavailable ⏳
+
+We couldn't confirm your subscription right now — the license service is temporarily unreachable.
+
+Please re-run the review in a few minutes (or push a new commit) and Kody will pick it up.
+
+<!-- kody-codereview -->
+
+Rule generator (S16): comments kept out of 13 merge ['human'] parent ['human']
+
+Distinct notices: 6 of 6
+
+Not OK rows: 0
