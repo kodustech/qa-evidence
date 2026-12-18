@@ -1,0 +1,6 @@
+['uuid', 'createdAt', 'updatedAt', 'correlationId', 'workflowType', 'handlerType', 'payload', 'status', 'priority', 'retryCount', 'maxRetries', 'organizationId', 'teamId', 'errorClassification', 'lastError', 'scheduledAt', 'startedAt', 'completedAt', 'currentStage', 'metadata', 'waitingForEvent', 'pipelineState']
+['819ec2b0-c65f-465e-929e-8242339da448', '2026-12-18 16:05:43.741738', 'CLI_CODE_REVIEW', 'PIPELINE_ASYNC', 'COMPLETED', '<orgB>', '2026-12-18 16:06:20.819']
+payload has OR 1=1 diff: True
+result keys ['duration', 'filesAnalyzed', 'issues', 'summary'] issues 2
+ - medium security_vulnerability User-controlled `name` is concatenated directly into the SQL string passed to `db.query`, allowing an attacker to inject arbitrary SQL throu
+ - medium bug The static `OR 1=1 --` suffix in the WHERE clause makes the condition always true and comments out the rest of the query, so `searchUsers` r
