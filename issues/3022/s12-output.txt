@@ -1,0 +1,43 @@
+### s12-merge-run1.txt
+    QA3022 {"label":"timeoutSignal","name":"TimeoutError","message":"The operation was aborted due to timeout","isDOMException":true,"category":"TRANSIENT","isAbortOrHardTimeout":true,"shouldFailover":false}
+    QA3022 {"label":"createAgentRunContext","name":"TimeoutError","message":"The operation was aborted due to timeout","isDOMException":true,"category":"TRANSIENT","isAbortOrHardTimeout":true,"shouldFailover":false}
+    QA3022 {"label":"RateLimitPausedClock.timeoutSignal","name":"TimeoutError","message":"The operation was aborted due to timeout","isDOMException":true,"category":"TRANSIENT","isAbortOrHardTimeout":true,"shouldFailover":false}
+    QA3022 {"label":"fetch aborted by timeoutSignal","name":"TimeoutError","message":"The operation was aborted due to timeout","isDOMException":true,"category":"TRANSIENT","isAbortOrHardTimeout":true,"shouldFailover":false}
+    QA3022 {"case":"i-own-timeout","attempts":["primary"],"result":"threw TimeoutError"}
+    QA3022 {"case":"ii-caller-aborted","attempts":["primary"],"result":"threw TimeoutError"}
+    QA3022 {"case":"iii-caller-aborted-distinct-error","attempts":["primary"],"result":"threw Service Unavailable"}
+Tests:       4 passed, 4 total
+
+### s12-merge-run2.txt
+    QA3022 {"label":"timeoutSignal","name":"TimeoutError","message":"The operation was aborted due to timeout","isDOMException":true,"category":"TRANSIENT","isAbortOrHardTimeout":true,"shouldFailover":false}
+    QA3022 {"label":"createAgentRunContext","name":"TimeoutError","message":"The operation was aborted due to timeout","isDOMException":true,"category":"TRANSIENT","isAbortOrHardTimeout":true,"shouldFailover":false}
+    QA3022 {"label":"RateLimitPausedClock.timeoutSignal","name":"TimeoutError","message":"The operation was aborted due to timeout","isDOMException":true,"category":"TRANSIENT","isAbortOrHardTimeout":true,"shouldFailover":false}
+    QA3022 {"label":"fetch aborted by timeoutSignal","name":"TimeoutError","message":"The operation was aborted due to timeout","isDOMException":true,"category":"TRANSIENT","isAbortOrHardTimeout":true,"shouldFailover":false}
+    QA3022 {"case":"i-own-timeout","attempts":["primary"],"result":"threw TimeoutError"}
+    QA3022 {"case":"ii-caller-aborted","attempts":["primary"],"result":"threw TimeoutError"}
+    QA3022 {"case":"iii-caller-aborted-distinct-error","attempts":["primary"],"result":"threw Service Unavailable"}
+Tests:       4 passed, 4 total
+
+### s12-fp-run1.txt
+    QA3022 {"label":"timeoutSignal","name":"AbortError","message":"This operation was aborted","isDOMException":true,"category":"TRANSIENT","isAbortOrHardTimeout":true,"shouldFailover":false}
+    QA3022 {"label":"createAgentRunContext","name":"AbortError","message":"This operation was aborted","isDOMException":true,"category":"TRANSIENT","isAbortOrHardTimeout":true,"shouldFailover":false}
+    QA3022 {"label":"RateLimitPausedClock.timeoutSignal","name":"TimeoutError","message":"The operation was aborted due to timeout","isDOMException":true,"category":"TRANSIENT","isAbortOrHardTimeout":true,"shouldFailover":false}
+    QA3022 {"label":"fetch aborted by timeoutSignal","name":"AbortError","message":"This operation was aborted","isDOMException":true,"category":"TRANSIENT","isAbortOrHardTimeout":true,"shouldFailover":false}
+    QA3022 {"case":"i-own-timeout","attempts":["primary"],"result":"threw AbortError"}
+    QA3022 {"case":"ii-caller-aborted","attempts":["primary"],"result":"threw TimeoutError"}
+    QA3022 {"case":"iii-caller-aborted-distinct-error","attempts":["primary","fallback"],"result":"fallback-ok"}
+Tests:       4 passed, 4 total
+
+### s12-fp-run2.txt
+    QA3022 {"label":"timeoutSignal","name":"AbortError","message":"This operation was aborted","isDOMException":true,"category":"TRANSIENT","isAbortOrHardTimeout":true,"shouldFailover":false}
+    QA3022 {"label":"createAgentRunContext","name":"AbortError","message":"This operation was aborted","isDOMException":true,"category":"TRANSIENT","isAbortOrHardTimeout":true,"shouldFailover":false}
+    QA3022 {"label":"RateLimitPausedClock.timeoutSignal","name":"TimeoutError","message":"The operation was aborted due to timeout","isDOMException":true,"category":"TRANSIENT","isAbortOrHardTimeout":true,"shouldFailover":false}
+    QA3022 {"label":"fetch aborted by timeoutSignal","name":"AbortError","message":"This operation was aborted","isDOMException":true,"category":"TRANSIENT","isAbortOrHardTimeout":true,"shouldFailover":false}
+    QA3022 {"case":"i-own-timeout","attempts":["primary"],"result":"threw AbortError"}
+    QA3022 {"case":"ii-caller-aborted","attempts":["primary"],"result":"threw TimeoutError"}
+    QA3022 {"case":"iii-caller-aborted-distinct-error","attempts":["primary","fallback"],"result":"fallback-ok"}
+Tests:       4 passed, 4 total
+
+### s12-mutant.txt
+Tests:       1 failed, 3 passed, 4 total
+
