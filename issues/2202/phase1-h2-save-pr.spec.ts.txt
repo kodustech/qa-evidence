@@ -1,0 +1,113 @@
+/**
+ * QA #2202 / H2 (S8, lead L1). Does the PR document still get saved when the
+ * host refuses the credential? Real SavePullRequestUseCase; the code-management
+ * facade delegates to the real Bitbucket Cloud / Azure adapters, which talk to
+ * the real hosts with a made-up credential (401). Only the persistence call
+ * (aggregateAndSaveDataStructure) is a spy. Same file at merge and parent.
+ */
+import { encrypt } from '@libs/common/utils/crypto';
+import { PlatformType } from '@libs/core/domain/enums';
+import { SavePullRequestUseCase } from '@libs/platformData/application/use-cases/pullRequests/save.use-case';
+import { BitbucketCloudService } from '@libs/platform/infrastructure/adapters/services/bitbucket/bitbucket-cloud.service';
+import { AzureReposService } from '@libs/platform/infrastructure/adapters/services/azureRepos/azureRepos.service';
+import { AzureReposRequestHelper } from '@libs/platform/infrastructure/adapters/services/azureRepos/azure-repos-request-helper';
+
+const SHA = process.env.QA_SHA_LABEL ?? 'unknown';
+const MADE_UP = 'qa2202-made-up-token-not-a-credential';
+const orgTeam = { organizationId: 'qa2202-org', teamId: 'qa2202-team' };
+const quiet = (s: any) =>
+    Object.defineProperty(s, 'logger', { value: { log() {}, warn() {}, error() {}, debug() {} } });
+jest.setTimeout(60000);
+
+function useCaseWith(adapter: any) {
+    const uc: any = Object.create(SavePullRequestUseCase.prototype);
+    const logged: string[] = [];
+    Object.defineProperty(uc, 'logger', {
+        value: { log() {}, warn() {}, debug() {}, error: (e: any) => logged.push(e?.message) },
+    });
+    const saves: any[] = [];
+    uc.integrationConfigService = {};
+    uc.pullRequestsService = {
+        aggregateAndSaveDataStructure: async (...args: any[]) => {
+            saves.push({ files: args[2], commits: args[7] });
+            return { number: args[0]?.number };
+        },
+    };
+    uc.codeManagement = {
+        getFilesByPullRequestId: (p: any) => adapter.getFilesByPullRequestId(p),
+        getCommitsForPullRequestForCodeReview: (p: any) => adapter.getCommitsForPullRequestForCodeReview(p),
+    };
+    return { uc, logged, saves };
+}
+
+async function run(host: string, adapter: any, platformType: PlatformType, payload: any) {
+    const { uc, logged, saves } = useCaseWith(adapter);
+    const result = await uc.execute({ payload, platformType, event: 'opened', organizationAndTeamData: orgTeam });
+    const row = {
+        sha: SHA,
+        host,
+        prDocumentSaved: saves.length > 0,
+        savedFiles: saves[0] ? JSON.stringify(saves[0].files) : undefined,
+        savedCommits: saves[0] ? JSON.stringify(saves[0].commits) : undefined,
+        result: result ? 'pr' : String(result),
+        errorLogs: logged,
+    };
+    console.log('H2ROW ' + JSON.stringify(row));
+}
+
+it('Bitbucket Cloud pullrequest:created during a refusal', async () => {
+    const s = quiet(Object.create(BitbucketCloudService.prototype));
+    s.getAuthDetails = async () => ({ email: 'qa2202@example.invalid', appPassword: encrypt(MADE_UP) });
+    s.findOneByOrganizationAndTeamDataAndConfigKey = async () => [
+        { id: '6b5a3f8e-1c1d-4d3f-9a55-2202aaaa0001', workspaceId: '6b5a3f8e-1c1d-4d3f-9a55-2202aaaa0002', name: 'claude-2202-cred' },
+    ];
+    s.getWorkspaceFromRepository = async () => '6b5a3f8e-1c1d-4d3f-9a55-2202aaaa0002';
+    const payload = {
+        pullrequest: {
+            id: 1,
+            title: 'qa 2202',
+            description: '',
+            state: 'OPEN',
+            author: { nickname: 'qa', uuid: '{11111111-2202-0000-0000-000000000001}' },
+            reviewers: [],
+            participants: [],
+            links: { html: { href: 'https://bitbucket.org/kodustech/claude-2202-cred/pull-requests/1' } },
+            source: { branch: { name: 'feature' }, commit: { hash: 'abc' }, repository: { full_name: 'kodustech/claude-2202-cred' } },
+            destination: { branch: { name: 'main' }, repository: { full_name: 'kodustech/claude-2202-cred' } },
+        },
+        repository: {
+            uuid: '{6b5a3f8e-1c1d-4d3f-9a55-2202aaaa0001}',
+            name: 'claude-2202-cred',
+            full_name: 'kodustech/claude-2202-cred',
+            links: { html: { href: 'https://bitbucket.org/kodustech/claude-2202-cred' } },
+        },
+        isDataCenterEvent: false,
+    };
+    await run('Bitbucket Cloud', s, PlatformType.BITBUCKET, payload);
+});
+
+it('Azure Repos git.pullrequest.created during a refusal', async () => {
+    const org = process.env.QA_AZ_ORG!;
+    const s = quiet(Object.create(AzureReposService.prototype));
+    Object.defineProperty(s, 'azureReposRequestHelper', { value: quiet(Object.create(AzureReposRequestHelper.prototype)) });
+    s.getAuthDetails = async () => ({ orgName: org, token: encrypt(MADE_UP) });
+    s.getProjectIdFromRepository = async () => '00000000-2202-0000-0000-000000000001';
+    const repoId = '00000000-2202-0000-0000-000000000002';
+    const payload = {
+        eventType: 'git.pullrequest.created',
+        resource: {
+            pullRequestId: 1,
+            status: 'active',
+            title: 'qa 2202',
+            description: '',
+            sourceRefName: 'refs/heads/feature',
+            targetRefName: 'refs/heads/main',
+            createdBy: { id: 'u1', displayName: 'qa', uniqueName: 'qa@example.invalid' },
+            url: `https://dev.azure.com/${org}/p/_apis/git/repositories/${repoId}/pullRequests/1`,
+            repository: { id: repoId, name: 'claude-2202-cred', project: { id: '00000000-2202-0000-0000-000000000001', name: 'p' }, webUrl: `https://dev.azure.com/${org}/p/_git/claude-2202-cred` },
+            lastMergeSourceCommit: { commitId: 'abc' },
+            reviewers: [],
+        },
+    };
+    await run('Azure Repos', s, PlatformType.AZURE_REPOS, payload);
+});
