@@ -1,0 +1,23 @@
+### s13-merge-run1.txt
+    QA3022 {"maxInflight":1,"dispatched":["A","C","D"],"contextSeenInsideEachCall":{"A":"review-A","C":"review-C","D":"review-D"},"results":["A","rejected: caller cancelled B","C","D"],"timeline":["A:start inflight=1","A:end","C:start inflight=1","C:end","D:start inflight=1","D:end"]}
+Tests:       1 passed, 1 total
+
+### s13-merge-run2.txt
+    QA3022 {"maxInflight":1,"dispatched":["A","C","D"],"contextSeenInsideEachCall":{"A":"review-A","C":"review-C","D":"review-D"},"results":["A","rejected: caller cancelled B","C","D"],"timeline":["A:start inflight=1","A:end","C:start inflight=1","C:end","D:start inflight=1","D:end"]}
+Tests:       1 passed, 1 total
+
+### s13-fp-run1.txt
+    QA3022 {"maxInflight":1,"dispatched":["A","C","D"],"contextSeenInsideEachCall":{"A":"review-A","C":"review-A","D":"review-A"},"results":["A","rejected: caller cancelled B","C","D"],"timeline":["A:start inflight=1","A:end","C:start inflight=1","C:end","D:start inflight=1","D:end"]}
+    Expected: "review-C"
+    Received: "review-A"
+Tests:       1 failed, 1 total
+
+### s13-fp-run2.txt
+    QA3022 {"maxInflight":1,"dispatched":["A","C","D"],"contextSeenInsideEachCall":{"A":"review-A","C":"review-A","D":"review-A"},"results":["A","rejected: caller cancelled B","C","D"],"timeline":["A:start inflight=1","A:end","C:start inflight=1","C:end","D:start inflight=1","D:end"]}
+    Expected: "review-C"
+    Received: "review-A"
+Tests:       1 failed, 1 total
+
+### s13-mutant.txt
+Tests:       1 failed, 1 total
+
