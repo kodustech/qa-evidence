@@ -1,0 +1,30 @@
+[
+ {
+  "user": "sartorijr",
+  "body": "## Code Review Completed! 🔥\n\nThe code review was successfully completed based on your current configurations.\n\n\n\n<details>\n<summary>Kody Guide: Usage and Configuration</summary>\n\n<details>\n<summary>Interacting with Kody</summary>\n\n- **Request a Review:** Ask Kody to review your PR manually by adding a comment with the `@kody start-review` command at the root of your PR.\n\n- **Validate Business Logic:** Ask Kody to validate your code against business rules by adding a comment with the `@kody -v business-logic` command.\n\n- **Provide Feedback:** Help Kody learn and improve by reacting to its comments with a 👍 for helpful suggestions or a 👎 if improvements are needed.\n\n</details>\n\n<details>\n<summary>Current Kody Configuration</summary>\n\n<details>\n<summary>Review Options</summary>\n\nThe following review options are enabled or disabled:\n\n| Options                        | Enabled |\n|-------------------------------|---------|\n| **Bug** | ✅ |\n| **Performance** | ✅ |\n| **Security** | ✅ |\n| **Business Logic** | ✅ |\n\n</details>\n\n**[Access your configuration settings here.](https://qa.web.kodus.io/settings/code-review/global/general)**\n\n</details>\n</details>\n\n<!-- kody-codereview-completed-1797621290132-763t2twxoab -->\n<!-- kody-codereview -->\n&#8203;",
+  "path": null,
+  "line": null,
+  "url": "https://github.com/kodus-olimpo/claude-2946-elig/pull/9#issuecomment-7850728338"
+ },
+ {
+  "user": "sartorijr",
+  "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Loop condition off-by-one iterates past end of loans array**\n\nThe `i <= loans.length` bound reads `loans[i]` as `undefined`, so `overdueDays` throws a TypeError and even an empty list crashes instead of returning a fine total. Change the bound to `i < loans.length`.\n\n\n\n<details>\n<summary>Prompt for LLM</summary>\n\n````text\nFile src/fines.ts, lines 23-24:\n\nLoop condition off-by-one iterates past end of loans array\n\nThe loop condition `i <= loans.length` iterates one past the end of the array, so on the last iteration `loans[i]` is `undefined` and `overdueDays` throws a TypeError reading `loan.borrowedAt`. Every call — even with an empty list — crashes instead of returning a fine total; change the bound to `i < loans.length`.\n````\n\n</details>\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;",
+  "path": "src/fines.ts",
+  "line": 24,
+  "url": "https://github.com/kodus-olimpo/claude-2946-elig/pull/9#discussion_r4982156431"
+ },
+ {
+  "user": "sartorijr",
+  "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Expose a way to register members so findMember can resolve IDs**\n\nNothing ever populates the module-private `members` Map, so `findMember` always returns `undefined` and `borrowMessage` can never succeed for any input. Expose a way to register members or load them from the data source before relying on `findMember`.\n\n\n\n<details>\n<summary>Prompt for LLM</summary>\n\n````text\nFile src/members.ts, lines 10-13:\n\nExpose a way to register members so findMember can resolve IDs\n\nThe `members` Map is module-private and never populated anywhere (no `members.set` exists in the repo), so `findMember` always returns `undefined` and the added `borrowMessage` can never succeed for any input. Expose a way to register members or load them from the data source before relying on `findMember`.\n````\n\n</details>\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;",
+  "path": "src/members.ts",
+  "line": 13,
+  "url": "https://github.com/kodus-olimpo/claude-2946-elig/pull/9#discussion_r4982156950"
+ },
+ {
+  "user": "sartorijr",
+  "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**borrowMessage dereferences undefined member**\n\nSince `findMember` returns `Member | undefined`, any unknown `memberId` crashes `borrowMessage` with a TypeError when reading `member.name`. Guard the lookup result and return a not-found message before building the response string.\n\n\n\n<details>\n<summary>Prompt for LLM</summary>\n\n````text\nFile src/members.ts, lines 18-22:\n\nborrowMessage dereferences undefined member\n\n`findMember` returns `Member | undefined` and the code dereferences `member.name` without checking for `undefined`, so any `memberId` not in the map crashes `borrowMessage` with a TypeError. Guard the lookup result (e.g. return an error/message when the member is not found) before building the response string.\n````\n\n</details>\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;",
+  "path": "src/members.ts",
+  "line": 22,
+  "url": "https://github.com/kodus-olimpo/claude-2946-elig/pull/9#discussion_r4982157453"
+ }
+]
