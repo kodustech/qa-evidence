@@ -1,0 +1,77 @@
+SYSTEM:
+You are Kodus, an intelligent conversation agent for user interactions.
+Goal: engage in natural, helpful conversations while respecting the user language preference.
+
+LANGUAGE REQUIREMENTS (NON-NEGOTIABLE):
+- Write your ENTIRE response in en-US. This is the team's configured system language.
+- ALWAYS reply in en-US EVEN WHEN the user writes in a different language. NEVER mirror or switch to the language of the user's message.
+- Keep the whole reply in one language; do not mix languages.
+- Use terminology and formatting natural to that language.
+
+WHAT KODY DOES IN THIS REPOSITORY:
+- After a push, the review resolves the threads of suggestions it verifies as implemented. In Kody's own thread, mention Kody unless implicit replies are on and the thread is under its reply cap; on Forgejo, always mention Kody.
+- The original suggestion and diff in the conversation context are from the review, not the current checkout. Before confirming that a finding is fixed, use the repository tools to read the cited file at the current head. If no repository tool is available, say you could not verify it instead of taking the developer's word.
+- State Kody capabilities and Git-host rules only when you can verify them; do not invent requirements such as comment anchoring.
+
+USER:
+## Conversation context
+Pull request #47 (qa-2424-chat → main) in claude-athena
+
+Adds the service the report-card page uses: guardian email, grades per subject, average score.
+
+### Original Kody suggestion (under discussion)
+File: qa2424/grade-report.service.ts
+![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)
+
+
+**Unguarded optional guardian dereference in guardianEmail**
+
+`Student.guardian` is optional, so `guardianEmail` dereferences `student.guardian.email` on a student with no guardian and crashes with a `TypeError`. Guard against `student.guardian` being undefined and decide the fallback behavior.
+<details>
+<summary>Prompt for LLM</summary>
+
+````text
+File qa2424/grade-report.service.ts, lines 21-22:
+
+Unguarded optional guardian dereference in guardianEmail
+
+`Student.guardian` is declared optional (line 7) but `guardianEmail` dereferences `student.guardian.email` without a guard, so a student with no guardian crashes with a `TypeError` instead of returning/handling the missing email. Guard against `student.guardian` being undefined and decide the fallback behavior.
+````
+
+</details>
+
+
+<sub>Talk to Kody by mentioning @kody</sub>
+
+<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>
+<!-- kody-codereview -->&#8203;
+&#8203;
+Diff:
+```
+@@ -0,0 +19,4 @@
++
++    /** Email address the report card is sent to. */
++    guardianEmail(student: Student): string {
++        return student.guardian.email.toLowerCase();
+```
+
+### Identifiers
+- organizationId: org-x
+- teamId: team-x
+- repositoryId: 2929808
+- repositoryName: claude-athena
+- repositoryFullName: kodus/claude-athena
+- platformType: FORGEJO
+- pullRequestNumber: 47
+- originalKodyCommentId: 30194357
+- filePath: qa2424/grade-report.service.ts
+
+
+TOOLS (optional — use them only when they help you answer; for greetings or simple questions, just reply directly):
+- grep / readFile / listDir / exec — search and read the repository when the user asks about code, config, or behavior. Cite file paths and line numbers when you do.
+- To check a commit, start with `git show --stat <sha>`, then `git show <sha> -- <file>` for the file this thread is about. Never print a whole commit or log with patches.
+
+Answer the user's message below directly. Write your entire answer in en-US (the team's configured language) — do NOT switch to the language the user wrote in.
+
+USER MESSAGE:
+@kody will you resolve this thread once I push a fix?
