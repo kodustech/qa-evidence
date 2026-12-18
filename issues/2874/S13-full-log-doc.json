@@ -1,0 +1,35 @@
+{
+ "_id": "6b257d543f0fab3b6fa81c2f",
+ "timestamp": "2026-12-18T18:37:08.159Z",
+ "level": "error",
+ "message": "Error updating another user",
+ "component": "UpdateAnotherUserUseCase",
+ "correlationId": "3db0b40b-4de3-4836-88e7-ba322da0d7e8",
+ "correlationIdSynthetic": true,
+ "tenantId": "unknown",
+ "executionId": null,
+ "sessionId": null,
+ "metadata": {
+  "component": "UpdateAnotherUserUseCase",
+  "level": "error",
+  "organizationId": "unknown",
+  "teamId": "unknown",
+  "tenantId": "unknown"
+ },
+ "attributes": {
+  "userId": "bf6e9daa-0642-4b10-ad3d-c349d52b2138",
+  "targetUserId": "bf6e9daa-0642-4b10-ad3d-c349d52b2138",
+  "data": {
+   "status": null,
+   "role": "contributor"
+  },
+  "component": "UpdateAnotherUserUseCase",
+  "originalCorrelationId": null
+ },
+ "error": {
+  "name": "BadRequestException",
+  "message": "The organization must keep at least one active owner",
+  "stack": "BadRequestException: The organization must keep at least one active owner\n    at UpdateAnotherUserUseCase.ensureAnActiveOwnerRemains (/usr/src/app/libs/identity/application/use-cases/user/update-another.use-case.ts:240:19)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at UpdateAnotherUserUseCase.execute (/usr/src/app/libs/identity/application/use-cases/user/update-another.use-case.ts:106:13)\n    at UsersController.updateAnother (/usr/src/app/apps/api/src/controllers/user.controller.ts:186:16)\n    at file:///usr/src/app/node_modules/@nestjs/core/router/router-execution-context.js:88:48"
+ },
+ "createdAt": "2026-12-18T18:37:08.159Z"
+}
