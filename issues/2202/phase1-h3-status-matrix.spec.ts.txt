@@ -1,0 +1,131 @@
+/**
+ * QA #2202 / H3 (S14, S15, S17, S19, S20 at harness level). The commit list of
+ * each adapter against a local HTTP server answering a chosen status/headers,
+ * through the real SDK (Octokit, Gitbeaker, Forgejo client, axios). Prints the
+ * adapter outcome and, at the merge, what the refusal classifier and the run
+ * reason make of the error. Needs API_ALLOWED_PRIVATE_HOSTS=127.0.0.1.
+ */
+import * as http from 'http';
+import axios from 'axios';
+import { Octokit } from '@octokit/rest';
+import { encrypt } from '@libs/common/utils/crypto';
+import { BitbucketDataCenterService } from '@libs/platform/infrastructure/adapters/services/bitbucket/bitbucket-data-center.service';
+import { ForgejoService } from '@libs/platform/infrastructure/adapters/services/forgejo.service';
+import { GithubService } from '@libs/platform/infrastructure/adapters/services/github/github.service';
+import { GitlabService } from '@libs/platform/infrastructure/adapters/services/gitlab.service';
+import { AzureReposService } from '@libs/platform/infrastructure/adapters/services/azureRepos/azureRepos.service';
+import { AzureReposRequestHelper } from '@libs/platform/infrastructure/adapters/services/azureRepos/azure-repos-request-helper';
+
+const SHA = process.env.QA_SHA_LABEL ?? 'unknown';
+const orgTeam = { organizationId: 'qa2202-org', teamId: 'qa2202-team' };
+let refusal: any, skip: any;
+try {
+    refusal = require('@libs/platform/infrastructure/adapters/services/code-host-credential-refusal').codeHostCredentialRefusal;
+    skip = require('@libs/code-review/pipeline/stages/credential-refusal-skip');
+} catch {}
+const quiet = (s: any) => Object.defineProperty(s, 'logger', { value: { log() {}, warn() {}, error() {}, debug() {} } });
+
+type Mode = { status?: number; headers?: Record<string, string>; body?: string; reset?: boolean; label: string };
+const MODES: Mode[] = [
+    { label: '401', status: 401, body: '{"message":"Bad credentials"}' },
+    { label: '403 plain (PAT lacks access)', status: 403, body: '{"message":"Resource not accessible by personal access token"}' },
+    { label: '403 x-ratelimit-remaining:0', status: 403, headers: { 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': String(Math.floor(Date.now() / 1000) + 1) }, body: '{"message":"API rate limit exceeded"}' },
+    { label: '403 retry-after', status: 403, headers: { 'retry-after': '1' }, body: '{"message":"You have exceeded a secondary rate limit"}' },
+    { label: '403 secondary-rate-limit body, no headers', status: 403, body: '{"message":"You have exceeded a secondary rate limit. Please wait a few minutes before you try again."}' },
+    { label: '404', status: 404, body: '{"message":"Not Found"}' },
+    { label: '429 retry-after', status: 429, headers: { 'retry-after': '1' }, body: '{"message":"Too Many Requests"}' },
+    { label: '500', status: 500, body: '{"message":"boom"}' },
+    { label: '502', status: 502, body: 'bad gateway' },
+    { label: '503', status: 503, body: 'unavailable' },
+    { label: '200 []', status: 200, body: '[]' },
+    { label: 'connection reset', reset: true },
+];
+
+let mode: Mode = MODES[0];
+let server: http.Server;
+let base = '';
+beforeAll(async () => {
+    server = http.createServer((req, res) => {
+        if (mode.reset) return req.socket.destroy();
+        let body = mode.body ?? '';
+        // Azure wraps lists in {value: []}, DC in {values: [], isLastPage}
+        if (mode.status === 200 && req.url?.includes('/rest/api/1.0')) body = '{"values":[],"isLastPage":true}';
+        if (mode.status === 200 && req.url?.includes('_apis')) body = '{"value":[]}';
+        res.writeHead(mode.status!, { 'content-type': 'application/json', ...(mode.headers ?? {}) });
+        res.end(body);
+    });
+    await new Promise<void>((r) => server.listen(0, '127.0.0.1', () => r()));
+    base = `http://127.0.0.1:${(server.address() as any).port}`;
+});
+afterAll(() => new Promise<void>((r) => server.close(() => r())));
+jest.setTimeout(120000);
+
+const ADAPTERS: Record<string, { platformType: string; read: () => Promise<unknown> }> = {
+    GitHub: {
+        platformType: 'GITHUB',
+        read: () => {
+            const s = quiet(Object.create(GithubService.prototype));
+            Object.defineProperty(s, 'cacheService', { value: { getFromCache: async () => null, addToCache: async () => {} } });
+            s.getGithubAuthDetails = async () => ({ org: 'acme', authMode: 'token' });
+            // retry/throttle plugins of the product's own octokit are not used here: plain client
+            s.instanceOctokit = async () => new Octokit({ auth: 'made-up', baseUrl: base, request: { retries: 0 } });
+            return s.getCommitsForPullRequestForCodeReview({ organizationAndTeamData: orgTeam, repository: { id: '1', name: 'w', fullName: 'acme/w' }, prNumber: 1 });
+        },
+    },
+    GitLab: {
+        platformType: 'GITLAB',
+        read: () => {
+            const s = quiet(Object.create(GitlabService.prototype));
+            s.getAuthDetails = async () => ({ accessToken: encrypt('made-up'), authMode: 'token', host: base });
+            return s.getCommitsForPullRequestForCodeReview({ organizationAndTeamData: orgTeam, repository: { id: '1', name: 'w', fullName: 'acme/w' }, prNumber: 1 });
+        },
+    },
+    Forgejo: {
+        platformType: 'FORGEJO',
+        read: () => {
+            const s = quiet(Object.create(ForgejoService.prototype));
+            s.getAuthDetails = async () => ({ host: base, accessToken: encrypt('made-up') });
+            return s.getCommitsForPullRequestForCodeReview({ organizationAndTeamData: orgTeam, repository: { id: '1', name: 'acme/w' }, prNumber: 1 });
+        },
+    },
+    'Bitbucket DC': {
+        platformType: 'BITBUCKET',
+        read: () => {
+            const s = quiet(Object.create(BitbucketDataCenterService.prototype));
+            s.getAuthDetails = async () => ({ host: base, appPassword: encrypt('made-up'), authMode: 'token' });
+            s.getRepoConfig = async () => ({ name: 'w', workspaceId: 'PRJ' });
+            s.getAxiosInstance = () => axios.create({ baseURL: `${base}/rest/api/1.0`, timeout: 5000 });
+            return s.getCommitsForPullRequestForCodeReview({ organizationAndTeamData: orgTeam, repository: { id: '1', name: 'w' }, prNumber: 1 });
+        },
+    },
+    'Azure Repos': {
+        platformType: 'AZURE_REPOS',
+        read: () => {
+            const s = quiet(Object.create(AzureReposService.prototype));
+            const helper: any = quiet(Object.create(AzureReposRequestHelper.prototype));
+            helper.azureRequest = async () => axios.create({ baseURL: base, timeout: 5000 });
+            Object.defineProperty(s, 'azureReposRequestHelper', { value: helper });
+            s.getAuthDetails = async () => ({ orgName: 'acme', token: encrypt('made-up') });
+            s.getProjectIdFromRepository = async () => 'p1';
+            return s.getCommitsForPullRequestForCodeReview({ organizationAndTeamData: orgTeam, repository: { id: 'r1', name: 'w', project: { id: 'p1' } }, prNumber: 1 });
+        },
+    },
+};
+
+const cases = Object.keys(ADAPTERS).flatMap((a) => MODES.map((m) => [a, m.label]));
+it.each(cases)('%s / %s', async (adapterName, label) => {
+    mode = MODES.find((m) => m.label === label)!;
+    const a = ADAPTERS[adapterName as string];
+    let row: any = { sha: SHA, adapter: adapterName, mode: label };
+    const t0 = Date.now();
+    try {
+        const v = await a.read();
+        row.outcome = 'returned ' + (Array.isArray(v) ? `array(${v.length})` : String(v));
+    } catch (e: any) {
+        row.outcome = 'threw ' + (e?.name ?? 'Error');
+        row.refusal = refusal ? refusal(e) ?? null : 'n/a';
+        if (skip && refusal?.(e)) row.runReason = skip.credentialRefusalSkip({ platformType: a.platformType } as any, e, 'the commit list')?.statusInfo?.message;
+    }
+    row.ms = Date.now() - t0;
+    console.log('H3ROW ' + JSON.stringify(row));
+});
