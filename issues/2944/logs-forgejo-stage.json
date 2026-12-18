@@ -1,0 +1,792 @@
+[
+ {
+  "t": "2026-12-18T12:47:08.146Z",
+  "lvl": "info",
+  "c": "RunCodeReviewAutomationUseCase",
+  "m": "RunCodeReviewAutomationUseCase PR#46",
+  "md": {
+   "component": "RunCodeReviewAutomationUseCase",
+   "level": "info",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "tenantId": "d1be5448-1918-44e7-8a52-363ad1ec07ed"
+  },
+  "at": {
+   "organizationAndTeamData": {
+    "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+    "integrationId": "366419b0-379a-4478-9332-2a932e6ea77c",
+    "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed"
+   },
+   "repository": {
+    "id": "2929808",
+    "url": "https://codeberg.org/kodus/claude-athena",
+    "fork": false,
+    "link": "",
+    "name": "kodus/claude-athena",
+    "size": 85,
+    "empty": false,
+    "owner": {
+     "id": 1663386,
+     "email": "",
+     "login": "kodus",
+     "active": false,
+     "created": "2026-11-19T13:04:09+01:00",
+     "website": "",
+     "html_url": "https://codeberg.org/kodus",
+     "is_admin": false,
+     "language": "",
+     "location": "",
+     "pronouns": "",
+     "username": "kodus",
+     "full_name": "",
+     "source_id": 0,
+     "avatar_url": "https://codeberg.org/avatars/cf44629563a0b285d1fb3e179d7160b7",
+     "last_login": "0001-01-01T00:00:00Z",
+     "login_name": "",
+     "restricted": false,
+     "visibility": "private",
+     "description": "",
+     "prohibit_login": false,
+     "followers_count": 0,
+     "following_count": 0,
+     "starred_repos_count": 0
+    },
+    "mirror": false,
+    "parent": null,
+    "topics": [],
+    "private": false,
+    "ssh_url": "ssh://git@codeberg.org/kodus/claude-athena.git",
+    "website": "",
+    "archived": false,
+    "has_wiki": false,
+    "html_url": "https://codeberg.org/kodus/claude-athena",
+    "internal": true,
+    "language": "TypeScript",
+    "template": false,
+    "clone_url": "https://codeberg.org/kodus/claude-athena.git",
+    "full_name": "kodus/claude-athena",
+    "avatar_url": "",
+    "created_at": "2026-11-22T22:50:19+01:00",
+    "has_issues": true,
+    "updated_at": "2026-12-18T13:39:43+01:00",
+    "archived_at": "1970-01-01T01:00:00+01:00",
+    "description": "",
+    "forks_count": 0,
+    "has_actions": false,
+    "permissions": {
+     "pull": true,
+     "push": true,
+     "admin": true
+    },
+    "stars_count": 0,
+    "wiki_branch": "main",
+    "allow_rebase": true,
+    "has_packages": false,
+    "has_projects": false,
+    "has_releases": false,
+    "original_url": "",
+    "wiki_ssh_url": "ssh://git@codeberg.org/kodus/claude-athena.wiki.git",
+    "languages_url": "https://codeberg.org/api/v1/repos/kodus/claude-athena/languages",
+    "repo_transfer": null,
+    "default_branch": "main",
+    "mirror_updated": "0001-01-01T00:00:00Z",
+    "watchers_count": 1,
+    "wiki_clone_url": "https://codeberg.org/kodus/claude-athena.wiki.git",
+    "mirror_interval": "",
+    "open_pr_counter": 1,
+    "release_counter": 0,
+    "internal_tracker": {
+     "enable_time_tracker": true,
+     "enable_issue_dependencies": true,
+     "allow_only_contributors_to_track_time": true
+    },
+    "has_pull_requests": true,
+    "has_wiki_contents": false,
+    "open_issues_count": 0,
+    "allow_squash_merge": true,
+    "object_format_name": "sha1",
+    "allow_merge_commits": true,
+    "allow_rebase_update": true,
+    "default_merge_style": "merge",
+    "default_update_style": "merge",
+    "allow_rebase_explicit": true,
+    "globally_editable_wiki": false,
+    "ignore_whitespace_conflicts": false,
+    "allow_fast_forward_only_merge": true,
+    "default_allow_maintainer_edit": false,
+    "default_delete_branch_after_merge": false,
+    "fullName": "kodus/claude-athena"
+   },
+   "pullRequest": {
+    "id": 3957869,
+    "url": "https://codeberg.org/kodus/claude-athena/pulls/46",
+    "base": {
+     "repo": {
+      "fullName": "kodus/claude-athena",
+      "defaultBranch": "main"
+     },
+     "ref": "main",
+     "sha": "d0da611fc138548fcf75c20bf23ca2e75a00807e"
+    },
+    "body": "<!-- kody-pr-summary:start -->\n## Summary\n\nAdds an enrollment search capability that retrieves enrollment records (`id`, `student_id`, `class_id`) by student name.\n\n## Changes\n\n- Added a new `findEnrollmentsByStudentName` function in `qa2944/enrollments.ts`.\n- The function queries the `enrollments` table and returns matching rows.\n\n## Review Finding\n\n- **High:** The student name is concatenated directly into the SQL query rather than passed as a parameter, creating a SQL injection risk.\n<!-- kody-pr-summary:end -->",
+    "flow": 0,
+    "head": {
+     "repo": {
+      "fullName": "kodus/claude-athena"
+     },
+     "ref": "qa2944-a",
+     "sha": "939cdc38117ccbb47a3a4593c837db6f2b71b9c1"
+    },
+    "user": {
+     "id": 1663383,
+     "email": "***@***",
+     "login": "sartorijr",
+     "active": true,
+     "created": "2026-11-19T12:59:59+01:00",
+     "website": "",
+     "html_url": "https://codeberg.org/sartorijr",
+     "is_admin": false,
+     "language": "en-US",
+     "location": "",
+     "pronouns": "",
+     "username": "sartorijr",
+     "full_name": "",
+     "source_id": 0,
+     "avatar_url": "https://codeberg.org/avatars/ac4be618c5578f4f37dd37bca514e419",
+     "last_login": "2026-12-11T15:03:07+01:00",
+     "login_name": "",
+     "restricted": false,
+     "visibility": "public",
+     "description": "",
+     "prohibit_login": false,
+     "followers_count": 0,
+     "following_count": 0,
+     "starred_repos_count": 0
+    },
+    "draft": false,
+    "state": "open",
+    "title": "feat: enrollment search",
+    "labels": [],
+    "merged": false,
+    "number": 46,
+    "assignee": null,
+    "comments": 1,
+    "diff_url": "https://codeberg.org/kodus/claude-athena/pulls/46.diff",
+    "due_date": null,
+    "html_url": "https://codeberg.org/kodus/claude-athena/pulls/46",
+    "additions": 11,
+    "assignees": null,
+    "closed_at": null,
+    "deletions": 0,
+    "is_locked": false,
+    "mergeable": false,
+    "merged_at": null,
+    "merged_by": null,
+    "milestone": null,
+    "patch_url": "https://codeberg.org/kodus/claude-athena/pulls/46.patch",
+    "pin_order": 0,
+    "created_at": "2026-12-18T13:39:43+01:00",
+    "merge_base": "d0da611fc138548fcf75c20bf23ca2e75a00807e",
+    "updated_at": "2026-12-18T13:47:04+01:00",
+    "changed_files": 1,
+    "review_comments": 1,
+    "merge_commit_sha": null,
+    "requested_reviewers": [],
+    "allow_maintainer_edit": false,
+    "requested_reviewers_teams": [],
+    "repository": {
+     "id": 2929808,
+     "url": "https://codeberg.org/api/v1/repos/kodus/claude-athena",
+     "fork": false,
+     "link": "",
+     "name": "claude-athena",
+     "size": 85,
+     "empty": false,
+     "owner": "[Circular]",
+     "mirror": false,
+     "parent": null,
+     "topics": "[Circular]",
+     "private": false,
+     "ssh_url": "ssh://git@codeberg.org/kodus/claude-athena.git",
+     "website": "",
+     "archived": false,
+     "has_wiki": false,
+     "html_url": "https://codeberg.org/kodus/claude-athena",
+     "internal": true,
+     "language": "TypeScript",
+     "template": false,
+     "clone_url": "https://codeberg.org/kodus/claude-athena.git",
+     "full_name": "kodus/claude-athena",
+     "avatar_url": "",
+     "created_at": "2026-11-22T22:50:19+01:00",
+     "has_issues": true,
+     "updated_at": "2026-12-18T13:39:43+01:00",
+     "archived_at": "1970-01-01T01:00:00+01:00",
+     "description": "",
+     "forks_count": 0,
+     "has_actions": false,
+     "permissions": "[Circular]",
+     "stars_count": 0,
+     "wiki_branch": "main",
+     "allow_rebase": true,
+     "has_packages": false,
+     "has_projects": false,
+     "has_releases": false,
+     "original_url": "",
+     "wiki_ssh_url": "ssh://git@codeberg.org/kodus/claude-athena.wiki.git",
+     "languages_url": "https://codeberg.org/api/v1/repos/kodus/claude-athena/languages",
+     "repo_transfer": null,
+     "default_branch": "main",
+     "mirror_updated": "0001-01-01T00:00:00Z",
+     "watchers_count": 1,
+     "wiki_clone_url": "https://codeberg.org/kodus/claude-athena.wiki.git",
+     "mirror_interval": "",
+     "open_pr_counter": 1,
+     "release_counter": 0,
+     "internal_tracker": "[Circular]",
+     "has_pull_requests": true,
+     "has_wiki_contents": false,
+     "open_issues_count": 0,
+     "allow_squash_merge": true,
+     "object_format_name": "sha1",
+     "allow_merge_commits": true,
+     "allow_rebase_update": true,
+     "default_merge_style": "merge",
+     "default_update_style": "merge",
+     "allow_rebase_explicit": true,
+     "globally_editable_wiki": false,
+     "ignore_whitespace_conflicts": false,
+     "allow_fast_forward_only_merge": true,
+     "default_allow_maintainer_edit": false,
+     "default_delete_branch_after_merge": false
+    },
+    "isDraft": false,
+    "tags": []
+   },
+   "branch": "qa2944-a",
+   "codeManagementEvent": "pull_request",
+   "platformType": "FORGEJO",
+   "origin": null,
+   "component": "RunCodeReviewAutomationUseCase",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "t": "2026-12-18T12:47:08.964Z",
+  "lvl": "info",
+  "c": "ValidateNewCommitsStage",
+  "m": "Processing 1 new commits for PR#46 (2 total)",
+  "md": {
+   "component": "ValidateNewCommitsStage",
+   "level": "info",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "tenantId": "d1be5448-1918-44e7-8a52-363ad1ec07ed"
+  },
+  "at": {
+   "organizationAndTeamData": {
+    "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+    "integrationId": "366419b0-379a-4478-9332-2a932e6ea77c",
+    "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+    "organizationName": "jr-claude-forgejo"
+   },
+   "repository": "kodus/claude-athena",
+   "pullRequestNumber": 46,
+   "component": "ValidateNewCommitsStage",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "t": "2026-12-18T12:47:09.623Z",
+  "lvl": "info",
+  "c": "FetchChangedFilesStage",
+  "m": "Found 1 files to analyze for PR#46 (1 total, 0 ignored)",
+  "md": {
+   "component": "FetchChangedFilesStage",
+   "level": "info",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "tenantId": "d1be5448-1918-44e7-8a52-363ad1ec07ed"
+  },
+  "at": {
+   "organizationAndTeamData": {
+    "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+    "integrationId": "366419b0-379a-4478-9332-2a932e6ea77c",
+    "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+    "organizationName": "jr-claude-forgejo"
+   },
+   "repository": "kodus/claude-athena",
+   "pullRequestNumber": 46,
+   "filesCount": 1,
+   "totalFilesBeforeFilter": 1,
+   "ignoredFilesCount": 0,
+   "component": "FetchChangedFilesStage",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "t": "2026-12-18T12:47:09.941Z",
+  "lvl": "info",
+  "c": "LoadExternalContextStage",
+  "m": "Loaded 1 previous review decisions for PR#46",
+  "md": {
+   "component": "LoadExternalContextStage",
+   "level": "info",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "tenantId": "d1be5448-1918-44e7-8a52-363ad1ec07ed"
+  },
+  "at": {
+   "organizationAndTeamData": {
+    "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+    "integrationId": "366419b0-379a-4478-9332-2a932e6ea77c",
+    "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+    "organizationName": "jr-claude-forgejo"
+   },
+   "prNumber": 46,
+   "component": "LoadExternalContextStage",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "t": "2026-12-18T12:47:10.302Z",
+  "lvl": "info",
+  "c": "SuggestionService",
+  "m": "Implementation check for PR#46: 1 decided, 1 raised, 0 unmeasured",
+  "md": {
+   "component": "SuggestionService",
+   "level": "info",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "tenantId": "d1be5448-1918-44e7-8a52-363ad1ec07ed"
+  },
+  "at": {
+   "organizationAndTeamData": {
+    "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+    "integrationId": "366419b0-379a-4478-9332-2a932e6ea77c",
+    "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed"
+   },
+   "prNumber": 46,
+   "diffSource": "incremental",
+   "candidates": 1,
+   "onChangedFiles": 1,
+   "files": 1,
+   "decided": {
+    "implemented": 1
+   },
+   "raised": 1,
+   "unmeasured": {},
+   "component": "SuggestionService",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "t": "2026-12-18T12:48:37.334Z",
+  "lvl": "info",
+  "c": "AgentReviewStage",
+  "m": "[REPEAT-CHECK] PR#46: 0 repeats (0 of answered threads), 0 reversals, 0 withheld without a verdict, 1 kept, 0 linked revisions (history 1, model ok in 1532 ms, slowest call 1531 ms)",
+  "md": {
+   "component": "AgentReviewStage",
+   "level": "info",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "tenantId": "d1be5448-1918-44e7-8a52-363ad1ec07ed"
+  },
+  "at": {
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "prNumber": 46,
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "durationMs": 1532,
+   "slowestCallMs": 1531,
+   "discarded": {
+    "reversesEarlier": 0,
+    "answeredThread": 0,
+    "repeat": 0,
+    "noVerdict": 0
+   },
+   "reversals": [],
+   "withheld": [],
+   "repeats": [],
+   "component": "AgentReviewStage",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "t": "2026-12-18T12:48:42.981Z",
+  "lvl": "info",
+  "c": "AgentReviewStage",
+  "m": "[ENRICH] PR#46: enriched 1, failed 0, skipped 0",
+  "md": {
+   "component": "AgentReviewStage",
+   "level": "info",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "tenantId": "d1be5448-1918-44e7-8a52-363ad1ec07ed"
+  },
+  "at": {
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "prNumber": 46,
+   "enriched": 1,
+   "failed": 0,
+   "skipped": 0,
+   "byFixStatus": {
+    "local": 1
+   },
+   "component": "AgentReviewStage",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "t": "2026-12-18T12:48:44.694Z",
+  "lvl": "info",
+  "c": "CreatePrLevelCommentsStage",
+  "m": "No PR-level suggestions to process for PR#46",
+  "md": {
+   "component": "CreatePrLevelCommentsStage",
+   "level": "info",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "tenantId": "d1be5448-1918-44e7-8a52-363ad1ec07ed"
+  },
+  "at": {
+   "organizationAndTeamData": {
+    "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+    "integrationId": "366419b0-379a-4478-9332-2a932e6ea77c",
+    "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+    "organizationName": "jr-claude-forgejo"
+   },
+   "prNumber": 46,
+   "component": "CreatePrLevelCommentsStage",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "t": "2026-12-18T12:48:45.419Z",
+  "lvl": "info",
+  "c": "CreateFileCommentsStage",
+  "m": "Starting file comments creation for PR#46",
+  "md": {
+   "component": "CreateFileCommentsStage",
+   "level": "info",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "tenantId": "d1be5448-1918-44e7-8a52-363ad1ec07ed"
+  },
+  "at": {
+   "validSuggestionsCount": 1,
+   "discardedSuggestionsCount": 0,
+   "organizationAndTeamData": {
+    "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+    "integrationId": "366419b0-379a-4478-9332-2a932e6ea77c",
+    "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+    "organizationName": "jr-claude-forgejo"
+   },
+   "prNumber": 46,
+   "component": "CreateFileCommentsStage",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "t": "2026-12-18T12:48:45.920Z",
+  "lvl": "info",
+  "c": "CommentManagerService",
+  "m": "Create Line Comments PR#46",
+  "md": {
+   "component": "CommentManagerService",
+   "level": "info",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "tenantId": "d1be5448-1918-44e7-8a52-363ad1ec07ed"
+  },
+  "at": {
+   "organizationAndTeamData": {
+    "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+    "integrationId": "366419b0-379a-4478-9332-2a932e6ea77c",
+    "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+    "organizationName": "jr-claude-forgejo"
+   },
+   "prNumber": 46,
+   "repository": {
+    "name": "kodus/claude-athena",
+    "id": "2929808",
+    "language": "TypeScript"
+   },
+   "lineComments": [
+    {
+     "path": "qa2944/enrollments.ts",
+     "body": {
+      "language": "TypeScript",
+      "improvedCode": "[content omitted: 23B]",
+      "suggestionContent": "[content omitted: 23B]",
+      "actionStatement": ""
+     },
+     "start_line": null,
+     "line": 3,
+     "side": "RIGHT",
+     "suggestion": {
+      "relevantFile": "qa2944/enrollments.ts",
+      "suggestionContent": "[content omitted: 23B]",
+      "relevantLinesStart": 3,
+      "relevantLinesEnd": 3,
+      "label": "bug",
+      "severity": "high",
+      "llmPrompt": "[content omitted: 23B]",
+      "existingCode": "[content omitted: 22B]",
+      "language": "typescript",
+      "oneSentenceSummary": "Pool lacks error listener for idle client errors",
+      "fixStatus": "local",
+      "improvedCode": "[content omitted: 23B]",
+      "fullExplanation": "The `Pool` is created without an `'error'` listener, so an error on an idle client (e.g. database restart or dropped connection) emits an unhandled `'error'` event that terminates the Node process. Register `pool.on('error', ...)` (log/handle the error) when constructing the pool so idle connection failures do not crash the service.",
+      "id": "e57af02b-6354-4ec6-8778-e75736c45a24"
+     }
+    }
+   ],
+   "component": "CommentManagerService",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "t": "2026-12-18T12:48:46.831Z",
+  "lvl": "info",
+  "c": "CreateFileCommentsStage",
+  "m": "Successfully processed file comments for PR#46",
+  "md": {
+   "component": "CreateFileCommentsStage",
+   "level": "info",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "tenantId": "d1be5448-1918-44e7-8a52-363ad1ec07ed"
+  },
+  "at": {
+   "lineCommentsCreated": 1,
+   "organizationAndTeamData": {
+    "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+    "integrationId": "366419b0-379a-4478-9332-2a932e6ea77c",
+    "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+    "organizationName": "jr-claude-forgejo"
+   },
+   "prNumber": 46,
+   "component": "CreateFileCommentsStage",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "t": "2026-12-18T12:48:46.853Z",
+  "lvl": "warn",
+  "c": "AggregateResultsStage",
+  "m": "No valid suggestions to aggregate for PR#46",
+  "md": {
+   "component": "AggregateResultsStage",
+   "level": "warn",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "tenantId": "d1be5448-1918-44e7-8a52-363ad1ec07ed"
+  },
+  "at": {
+   "organizationAndTeamData": {
+    "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+    "integrationId": "366419b0-379a-4478-9332-2a932e6ea77c",
+    "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+    "organizationName": "jr-claude-forgejo"
+   },
+   "prNumber": 46,
+   "component": "AggregateResultsStage",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "t": "2026-12-18T12:48:47.225Z",
+  "lvl": "info",
+  "c": "RequestChangesOrApproveStage",
+  "m": "Finished processing PR#46",
+  "md": {
+   "component": "RequestChangesOrApproveStage",
+   "level": "info",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "tenantId": "d1be5448-1918-44e7-8a52-363ad1ec07ed"
+  },
+  "at": {
+   "lineCommentsCount": 1,
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "component": "RequestChangesOrApproveStage",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "t": "2026-12-18T12:48:48.302Z",
+  "lvl": "info",
+  "c": "AutomationCodeReviewService",
+  "m": "Successfully handled pull request for PR#46",
+  "md": {
+   "component": "AutomationCodeReviewService",
+   "level": "info",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "tenantId": "d1be5448-1918-44e7-8a52-363ad1ec07ed"
+  },
+  "at": {
+   "organizationAndTeamData": {
+    "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+    "integrationId": "366419b0-379a-4478-9332-2a932e6ea77c",
+    "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed"
+   },
+   "lastAnalyzedCommit": {
+    "sha": "939cdc38117ccbb47a3a4593c837db6f2b71b9c1"
+   },
+   "reviewedBaseSha": "d0da611fc138548fcf75c20bf23ca2e75a00807e",
+   "commentId": 30178814,
+   "noteId": null,
+   "threadId": null,
+   "automaticReviewStatus": {
+    "previousStatus": "automatic",
+    "currentStatus": "automatic"
+   },
+   "humanReview": null,
+   "pendingHumanReview": null,
+   "unchangedReviewedHead": false,
+   "approvalDecision": null,
+   "approvalRisk": null,
+   "riskAssessment": {
+    "status": "disabled"
+   },
+   "reviewRoutingReason": "default",
+   "approvalPolicyEligibility": null,
+   "approvalReviewSummary": null,
+   "customAgentRiskSkips": [],
+   "statusInfo": {
+    "status": "success",
+    "message": "Code review completed successfully"
+   },
+   "orphanedBaseCommit": null,
+   "businessLogicValidatedAt": null,
+   "licenseNoticePostedAt": null,
+   "reviewWarnings": null,
+   "linkedRepositoriesMetadata": null,
+   "heavy": false,
+   "ultra": null,
+   "component": "AutomationCodeReviewService",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "t": "2026-12-18T12:48:51.022Z",
+  "lvl": "info",
+  "c": "SuggestionService",
+  "m": "Implementation check for PR#46: 1 decided, 0 raised, 0 unmeasured",
+  "md": {
+   "component": "SuggestionService",
+   "level": "info",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "tenantId": "d1be5448-1918-44e7-8a52-363ad1ec07ed"
+  },
+  "at": {
+   "organizationAndTeamData": {
+    "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+    "integrationId": "366419b0-379a-4478-9332-2a932e6ea77c",
+    "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed"
+   },
+   "prNumber": 46,
+   "diffSource": "incremental",
+   "candidates": 1,
+   "onChangedFiles": 1,
+   "files": 1,
+   "decided": {
+    "not_implemented": 1
+   },
+   "raised": 0,
+   "unmeasured": {},
+   "component": "SuggestionService",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "t": "2026-12-18T12:52:04.023Z",
+  "lvl": "info",
+  "c": "CheckIfPRCanBeApprovedCronProvider",
+  "m": "Review comments found for PR#46",
+  "md": {
+   "component": "CheckIfPRCanBeApprovedCronProvider",
+   "level": "info",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "tenantId": "d1be5448-1918-44e7-8a52-363ad1ec07ed"
+  },
+  "at": {
+   "reviewComments": 2,
+   "organizationAndTeamData": {
+    "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+    "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+    "integrationId": "366419b0-379a-4478-9332-2a932e6ea77c"
+   },
+   "prNumber": 46,
+   "repository": {
+    "name": "kodus/claude-athena",
+    "id": "2929808"
+   },
+   "component": "CheckIfPRCanBeApprovedCronProvider",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "t": "2026-12-18T12:52:04.024Z",
+  "lvl": "info",
+  "c": "CheckIfPRCanBeApprovedCronProvider",
+  "m": "Filtered review comments by delivered suggestions for PR#46",
+  "md": {
+   "component": "CheckIfPRCanBeApprovedCronProvider",
+   "level": "info",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "tenantId": "d1be5448-1918-44e7-8a52-363ad1ec07ed"
+  },
+  "at": {
+   "totalDeliveredSuggestions": 2,
+   "implementedFindings": 1,
+   "filteredReviewComments": 1,
+   "organizationAndTeamData": {
+    "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+    "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+    "integrationId": "366419b0-379a-4478-9332-2a932e6ea77c"
+   },
+   "prNumber": 46,
+   "repository": {
+    "name": "kodus/claude-athena",
+    "id": "2929808"
+   },
+   "component": "CheckIfPRCanBeApprovedCronProvider",
+   "organizationId": "d1be5448-1918-44e7-8a52-363ad1ec07ed",
+   "teamId": "dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "originalCorrelationId": null
+  }
+ }
+]
