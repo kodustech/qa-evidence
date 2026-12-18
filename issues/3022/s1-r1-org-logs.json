@@ -1,0 +1,3218 @@
+[
+ {
+  "_id": "6b2585b7a6db60bbb7d89315",
+  "timestamp": "2026-12-18T19:12:54.344Z",
+  "level": "warn",
+  "message": "GraphQL batch user fetch failed — partial results returned; caller falls back to per-user REST for the rest",
+  "component": "GithubService",
+  "correlationId": "c2e37109-e74d-4689-9112-3dbc271a5940",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "GithubService",
+   "level": "warn",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd"
+   },
+   "batchSize": 1,
+   "component": "GithubService",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": {
+   "name": "GraphqlResponseError",
+   "message": "Request failed due to following response errors:\n - Your token has not been granted the required scopes to execute this query. The 'email' field requires one of the following scopes: ['user:email', 'read:user'], but your token has only been granted the: ['admin:org', 'admin:repo_hook', 'delete_repo', 'repo'] scopes. Please modify your token's scopes at: https://github.com/settings/tokens.",
+   "stack": "GraphqlResponseError: Request failed due to following response errors:\n - Your token has not been granted the required scopes to execute this query. The 'email' field requires one of the following scopes: ['user:email', 'read:user'], but your token has only been granted the: ['admin:org', 'admin:repo_hook', 'delete_repo', 'repo'] scopes. Please modify your token's scopes at: https://github.com/settings/tokens.\n    at file:///usr/src/app/node_modules/@octokit/graphql/dist-bundle/index.js:92:13\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at GithubService.getUsersByUsername (/usr/src/app/libs/platform/infrastructure/adapters/services/github/github.service.ts:9298:39)\n    at PullRequestsService.prefetchUsersForExtraction (/usr/src/app/libs/platformData/infrastructure/adapters/services/pullRequests.service.ts:2740:13)\n    at PullRequestsService.aggregateAndSaveInternal (/usr/src/app/libs/platformData/infrastructure/adapters/services/pullRequests.service.ts:1064:9)\n    at PullRequestsService.aggregateAndSaveDataStructure (/usr/src/app/libs/platformData/infrastructure/adapters/services/pullRequests.service.ts:971:20)\n    at SavePullRequestUseCase.execute (/usr/src/app/libs/platformData/application/use-cases/pullRequests/save.use-case.ts:237:25)\n    at GitHubPullRequestHandler.handlePullRequest (/usr/src/app/libs/platform/infrastructure/webhooks/github/githubPullRequest.handler.ts:388:13)\n    at GitHubPullRequestHandler.execute (/usr/src/app/libs/platform/infrastructure/webhooks/github/githubPullRequest.handler.ts:216:21)\n    at raceWithAbortSignal (/usr/src/app/libs/core/workflow/infrastructure/abort-signal-race.ts:50:16)\n    at doProcess (/usr/src/app/libs/automation/webhook-processing/webhook-processing-job.processor.ts:157:17)\n    at /usr/src/app/libs/core/log/observability.service.ts:415:24\n    at /usr/src/app/libs/core/observability/telemetry.ts:193:30\n    at TelemetrySystem.withSpan (/usr/src/app/libs/core/observability/telemetry.ts:174:16)\n    at WebhookProcessingJobProcessorService.process (/usr/src/app/libs/automation/webhook-processing/webhook-processing-job.processor.ts:220:20)\n    at runWithTimeout (/usr/src/app/libs/core/workflow/infrastructure/run-with-timeout.ts:39:16)"
+  },
+  "createdAt": "2026-12-18T19:12:54.344Z"
+ },
+ {
+  "_id": "6b2585b7a6db60bbb7d89316",
+  "timestamp": "2026-12-18T19:12:54.573Z",
+  "level": "info",
+  "message": "Code review job enqueued for asynchronous processing",
+  "component": "GitHubPullRequestHandler",
+  "correlationId": "d4206fca-0401-4e45-a0ee-61807c82043f",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "GitHubPullRequestHandler",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "jobId": "03752a5c-1297-4adc-909d-6aa538f90c53",
+   "prNumber": 9,
+   "repositoryId": "1502046451",
+   "organizationAndTeamData": {
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd"
+   },
+   "teamAutomationId": "8d70f374-bbee-459a-9eb3-a2c7f6b5bb47",
+   "botUsername": null,
+   "component": "GitHubPullRequestHandler",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:12:54.573Z"
+ },
+ {
+  "_id": "6b2585b7a6db60bbb7d89317",
+  "timestamp": "2026-12-18T19:12:55.031Z",
+  "level": "info",
+  "message": "RunCodeReviewAutomationUseCase PR#9",
+  "component": "RunCodeReviewAutomationUseCase",
+  "correlationId": "d03ba8c9-cbe2-47f7-8a4c-ddde65c66c6a",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "RunCodeReviewAutomationUseCase",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+   },
+   "repository": {
+    "id": "1502046451",
+    "url": "https://github.com/kodus-olimpo/claude-2946-elig",
+    "fork": false,
+    "name": "claude-2946-elig",
+    "size": 1,
+    "forks": 0,
+    "owner": {
+     "id": 360001334,
+     "url": "https://api.github.com/users/kodus-olimpo",
+     "type": "Organization",
+     "login": "kodus-olimpo",
+     "node_id": "O_kgDOFXUvNg",
+     "html_url": "https://github.com/kodus-olimpo",
+     "gists_url": "https://api.github.com/users/kodus-olimpo/gists{/gist_id}",
+     "repos_url": "https://api.github.com/users/kodus-olimpo/repos",
+     "avatar_url": "https://avatars.githubusercontent.com/u/360001334?v=4",
+     "events_url": "https://api.github.com/users/kodus-olimpo/events{/privacy}",
+     "site_admin": false,
+     "gravatar_id": "",
+     "starred_url": "https://api.github.com/users/kodus-olimpo/starred{/owner}{/repo}",
+     "followers_url": "https://api.github.com/users/kodus-olimpo/followers",
+     "following_url": "https://api.github.com/users/kodus-olimpo/following{/other_user}",
+     "user_view_type": "public",
+     "organizations_url": "https://api.github.com/users/kodus-olimpo/orgs",
+     "subscriptions_url": "https://api.github.com/users/kodus-olimpo/subscriptions",
+     "received_events_url": "https://api.github.com/users/kodus-olimpo/received_events"
+    },
+    "topics": [],
+    "git_url": "git://github.com/kodus-olimpo/claude-2946-elig.git",
+    "license": null,
+    "node_id": "R_kgDOWYdo8w",
+    "private": true,
+    "ssh_url": "git@github.com:kodus-olimpo/claude-2946-elig.git",
+    "svn_url": "https://github.com/kodus-olimpo/claude-2946-elig",
+    "archived": false,
+    "disabled": false,
+    "has_wiki": false,
+    "homepage": null,
+    "html_url": "https://github.com/kodus-olimpo/claude-2946-elig",
+    "keys_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/keys{/key_id}",
+    "language": "TypeScript",
+    "tags_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/tags",
+    "watchers": 0,
+    "blobs_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/git/blobs{/sha}",
+    "clone_url": "https://github.com/kodus-olimpo/claude-2946-elig.git",
+    "forks_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/forks",
+    "full_name": "kodus-olimpo/claude-2946-elig",
+    "has_pages": false,
+    "hooks_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/hooks",
+    "pulls_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/pulls{/number}",
+    "pushed_at": "2026-12-18T19:12:47Z",
+    "teams_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/teams",
+    "trees_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/git/trees{/sha}",
+    "created_at": "2026-12-18T13:07:08Z",
+    "events_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/events",
+    "has_issues": true,
+    "issues_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/issues{/number}",
+    "labels_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/labels{/name}",
+    "merges_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/merges",
+    "mirror_url": null,
+    "updated_at": "2026-12-18T13:07:51Z",
+    "visibility": "private",
+    "archive_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/{archive_format}{/ref}",
+    "commits_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/commits{/sha}",
+    "compare_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/compare/{base}...{head}",
+    "description": "QA #2946",
+    "forks_count": 0,
+    "is_template": false,
+    "open_issues": 1,
+    "branches_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/branches{/branch}",
+    "comments_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/comments{/number}",
+    "contents_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/contents/{+path}",
+    "git_refs_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/git/refs{/sha}",
+    "git_tags_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/git/tags{/sha}",
+    "has_projects": true,
+    "releases_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/releases{/id}",
+    "statuses_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/statuses/{sha}",
+    "allow_forking": false,
+    "assignees_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/assignees{/user}",
+    "downloads_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/downloads",
+    "has_downloads": false,
+    "languages_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/languages",
+    "default_branch": "main",
+    "milestones_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/milestones{/number}",
+    "stargazers_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/stargazers",
+    "watchers_count": 0,
+    "deployments_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/deployments",
+    "git_commits_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/git/commits{/sha}",
+    "has_discussions": false,
+    "subscribers_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/subscribers",
+    "contributors_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/contributors",
+    "issue_events_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/issues/events{/number}",
+    "stargazers_count": 0,
+    "subscription_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/subscription",
+    "collaborators_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/collaborators{/collaborator}",
+    "custom_properties": {},
+    "has_pull_requests": true,
+    "issue_comment_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/issues/comments{/number}",
+    "notifications_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/notifications{?since,all,participating}",
+    "open_issues_count": 1,
+    "web_commit_signoff_required": false,
+    "pull_request_creation_policy": "all",
+    "fullName": "kodus-olimpo/claude-2946-elig"
+   },
+   "pullRequest": {
+    "id": 5913395424,
+    "url": "https://github.com/kodus-olimpo/claude-2946-elig/pull/9",
+    "base": {
+     "repo": {
+      "fullName": "kodus-olimpo/claude-2946-elig",
+      "defaultBranch": "main"
+     },
+     "ref": "main",
+     "sha": "b1248757b25ecd32cf8fdf40b19ec42e8963de18"
+    },
+    "body": "Adds fine calculation for overdue loans and the message the front desk shows when a member asks to borrow a book.",
+    "head": {
+     "repo": {
+      "fullName": "kodus-olimpo/claude-2946-elig"
+     },
+     "ref": "qa3022-r1-fines",
+     "sha": "151029ccc6db0d41c0f8feaee33f80685cb3a620"
+    },
+    "user": {
+     "id": 17408306,
+     "url": "https://api.github.com/users/sartorijr92",
+     "type": "User",
+     "login": "sartorijr92",
+     "node_id": "MDQ6VXNlcjE3NDA4MzA2",
+     "html_url": "https://github.com/sartorijr92",
+     "gists_url": "https://api.github.com/users/sartorijr92/gists{/gist_id}",
+     "repos_url": "https://api.github.com/users/sartorijr92/repos",
+     "avatar_url": "https://avatars.githubusercontent.com/u/17408306?v=4",
+     "events_url": "https://api.github.com/users/sartorijr92/events{/privacy}",
+     "site_admin": false,
+     "gravatar_id": "",
+     "starred_url": "https://api.github.com/users/sartorijr92/starred{/owner}{/repo}",
+     "followers_url": "https://api.github.com/users/sartorijr92/followers",
+     "following_url": "https://api.github.com/users/sartorijr92/following{/other_user}",
+     "user_view_type": "public",
+     "organizations_url": "https://api.github.com/users/sartorijr92/orgs",
+     "subscriptions_url": "https://api.github.com/users/sartorijr92/subscriptions",
+     "received_events_url": "https://api.github.com/users/sartorijr92/received_events"
+    },
+    "draft": false,
+    "state": "open",
+    "title": "Add overdue fines and the desk borrow message",
+    "_links": {
+     "html": {
+      "href": "https://github.com/kodus-olimpo/claude-2946-elig/pull/9"
+     },
+     "self": {
+      "href": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/pulls/9"
+     },
+     "issue": {
+      "href": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/issues/9"
+     },
+     "commits": {
+      "href": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/pulls/9/commits"
+     },
+     "comments": {
+      "href": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/issues/9/comments"
+     },
+     "statuses": {
+      "href": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/statuses/151029ccc6db0d41c0f8feaee33f80685cb3a620"
+     },
+     "review_comment": {
+      "href": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/pulls/comments{/number}"
+     },
+     "review_comments": {
+      "href": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/pulls/9/comments"
+     }
+    },
+    "labels": [],
+    "locked": false,
+    "merged": false,
+    "number": 9,
+    "commits": 1,
+    "node_id": "PR_kwDOWYdo888AAAABYHdA4A",
+    "assignee": null,
+    "comments": 0,
+    "diff_url": "https://github.com/kodus-olimpo/claude-2946-elig/pull/9.diff",
+    "html_url": "https://github.com/kodus-olimpo/claude-2946-elig/pull/9",
+    "additions": 54,
+    "assignees": [],
+    "closed_at": null,
+    "deletions": 0,
+    "issue_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/issues/9",
+    "mergeable": null,
+    "merged_at": null,
+    "merged_by": null,
+    "milestone": null,
+    "patch_url": "https://github.com/kodus-olimpo/claude-2946-elig/pull/9.patch",
+    "auto_merge": null,
+    "created_at": "2026-12-18T19:12:49Z",
+    "rebaseable": null,
+    "updated_at": "2026-12-18T19:12:49Z",
+    "commits_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/pulls/9/commits",
+    "comments_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/issues/9/comments",
+    "statuses_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/statuses/151029ccc6db0d41c0f8feaee33f80685cb3a620",
+    "changed_files": 2,
+    "mergeable_state": "unknown",
+    "requested_teams": [],
+    "review_comments": 0,
+    "merge_commit_sha": null,
+    "active_lock_reason": null,
+    "author_association": "CONTRIBUTOR",
+    "review_comment_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/pulls/comments{/number}",
+    "requested_reviewers": [],
+    "review_comments_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/pulls/9/comments",
+    "maintainer_can_modify": false,
+    "repository": {
+     "id": 1502046451,
+     "url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig",
+     "fork": false,
+     "name": "claude-2946-elig",
+     "size": 1,
+     "forks": 0,
+     "owner": "[Circular]",
+     "topics": "[Circular]",
+     "git_url": "git://github.com/kodus-olimpo/claude-2946-elig.git",
+     "license": null,
+     "node_id": "R_kgDOWYdo8w",
+     "private": true,
+     "ssh_url": "git@github.com:kodus-olimpo/claude-2946-elig.git",
+     "svn_url": "https://github.com/kodus-olimpo/claude-2946-elig",
+     "archived": false,
+     "disabled": false,
+     "has_wiki": false,
+     "homepage": null,
+     "html_url": "https://github.com/kodus-olimpo/claude-2946-elig",
+     "keys_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/keys{/key_id}",
+     "language": "TypeScript",
+     "tags_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/tags",
+     "watchers": 0,
+     "blobs_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/git/blobs{/sha}",
+     "clone_url": "https://github.com/kodus-olimpo/claude-2946-elig.git",
+     "forks_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/forks",
+     "full_name": "kodus-olimpo/claude-2946-elig",
+     "has_pages": false,
+     "hooks_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/hooks",
+     "pulls_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/pulls{/number}",
+     "pushed_at": "2026-12-18T19:12:47Z",
+     "teams_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/teams",
+     "trees_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/git/trees{/sha}",
+     "created_at": "2026-12-18T13:07:08Z",
+     "events_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/events",
+     "has_issues": true,
+     "issues_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/issues{/number}",
+     "labels_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/labels{/name}",
+     "merges_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/merges",
+     "mirror_url": null,
+     "updated_at": "2026-12-18T13:07:51Z",
+     "visibility": "private",
+     "archive_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/{archive_format}{/ref}",
+     "commits_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/commits{/sha}",
+     "compare_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/compare/{base}...{head}",
+     "description": "QA #2946",
+     "forks_count": 0,
+     "is_template": false,
+     "open_issues": 1,
+     "branches_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/branches{/branch}",
+     "comments_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/comments{/number}",
+     "contents_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/contents/{+path}",
+     "git_refs_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/git/refs{/sha}",
+     "git_tags_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/git/tags{/sha}",
+     "has_projects": true,
+     "releases_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/releases{/id}",
+     "statuses_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/statuses/{sha}",
+     "allow_forking": false,
+     "assignees_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/assignees{/user}",
+     "downloads_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/downloads",
+     "has_downloads": false,
+     "languages_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/languages",
+     "default_branch": "main",
+     "milestones_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/milestones{/number}",
+     "stargazers_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/stargazers",
+     "watchers_count": 0,
+     "deployments_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/deployments",
+     "git_commits_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/git/commits{/sha}",
+     "has_discussions": false,
+     "subscribers_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/subscribers",
+     "contributors_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/contributors",
+     "issue_events_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/issues/events{/number}",
+     "stargazers_count": 0,
+     "subscription_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/subscription",
+     "collaborators_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/collaborators{/collaborator}",
+     "custom_properties": "[Circular]",
+     "has_pull_requests": true,
+     "issue_comment_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/issues/comments{/number}",
+     "notifications_url": "https://api.github.com/repos/kodus-olimpo/claude-2946-elig/notifications{?since,all,participating}",
+     "open_issues_count": 1,
+     "web_commit_signoff_required": false,
+     "pull_request_creation_policy": "all"
+    },
+    "changedFilesCount": 2,
+    "isDraft": false,
+    "tags": []
+   },
+   "branch": "qa3022-r1-fines",
+   "codeManagementEvent": "pull_request",
+   "platformType": "GITHUB",
+   "origin": null,
+   "component": "RunCodeReviewAutomationUseCase",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:12:55.031Z"
+ },
+ {
+  "_id": "6b2585b7a6db60bbb7d89318",
+  "timestamp": "2026-12-18T19:12:55.438Z",
+  "level": "info",
+  "message": "Starting pipeline: CodeReviewPipeline (ID: 89e0d0ae-a7dd-4bca-854a-21b734187fdf)",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "status": {
+    "status": "in_progress",
+    "message": "Pipeline started"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:12:55.438Z"
+ },
+ {
+  "_id": "6b2585b7a6db60bbb7d89319",
+  "timestamp": "2026-12-18T19:12:55.552Z",
+  "level": "info",
+  "message": "Stage 'ValidatePrerequisitesStage' completed in 103ms: 89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "showStatusFeedback": true,
+   "subscriptionStatus": "trial",
+   "stage": "ValidatePrerequisitesStage",
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "status": {
+    "status": "in_progress",
+    "message": "Pipeline started"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:12:55.552Z"
+ },
+ {
+  "_id": "6b2585b7a6db60bbb7d8931a",
+  "timestamp": "2026-12-18T19:12:55.564Z",
+  "level": "info",
+  "message": "No last analyzed commit found, analyzing all commits",
+  "component": "ValidateNewCommitsStage",
+  "correlationId": "f1c49709-bdc9-4a1b-8a09-de5e483fe80c",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ValidateNewCommitsStage",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "repository": "claude-2946-elig",
+   "pullRequestNumber": 9,
+   "component": "ValidateNewCommitsStage",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:12:55.564Z"
+ },
+ {
+  "_id": "6b2585baa6db60bbb7d89335",
+  "timestamp": "2026-12-18T19:12:55.891Z",
+  "level": "info",
+  "message": "Processing 1 new commits for PR#9 (1 total)",
+  "component": "ValidateNewCommitsStage",
+  "correlationId": "78fff670-afcf-416a-84b9-2a372cb273fd",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ValidateNewCommitsStage",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "repository": "claude-2946-elig",
+   "pullRequestNumber": 9,
+   "component": "ValidateNewCommitsStage",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:12:55.891Z"
+ },
+ {
+  "_id": "6b2585baa6db60bbb7d89336",
+  "timestamp": "2026-12-18T19:12:55.899Z",
+  "level": "info",
+  "message": "Stage 'ValidateNewCommitsStage' completed in 346ms: 89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "showStatusFeedback": true,
+   "subscriptionStatus": "trial",
+   "forceFullRerun": false,
+   "stage": "ValidateNewCommitsStage",
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "status": {
+    "status": "in_progress",
+    "message": "Pipeline started"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:12:55.899Z"
+ },
+ {
+  "_id": "6b2585baa6db60bbb7d89337",
+  "timestamp": "2026-12-18T19:12:56.566Z",
+  "level": "info",
+  "message": "@@VALID PERMISSION@@ - Validating resource limits",
+  "component": "PermissionValidationService",
+  "correlationId": "af0161d0-552c-42e1-ac1b-5476df43731c",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PermissionValidationService",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "component": "PermissionValidationService",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:12:56.566Z"
+ },
+ {
+  "_id": "6b2585baa6db60bbb7d89338",
+  "timestamp": "2026-12-18T19:12:56.577Z",
+  "level": "info",
+  "message": "@@VALID PERMISSION@@ - Resource limits validated",
+  "component": "PermissionValidationService",
+  "correlationId": "30136012-d84b-43af-ac39-68feff382ec7",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PermissionValidationService",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "result": {
+    "valid": true,
+    "subscriptionStatus": "trial",
+    "planType": "teams_managed",
+    "trialStart": "2026-12-18T13:08:04.214Z",
+    "trialEnd": "2027-01-01T13:08:04.213Z",
+    "stripeCustomerId": null,
+    "byok": false,
+    "trialReviewCreditsTotal": 5,
+    "trialReviewCreditsUsed": 0,
+    "trialReviewCreditsRemaining": 5,
+    "trialCreditTier": "base",
+    "trialUnlocks": [
+     {
+      "key": "company_email",
+      "status": "locked",
+      "rewardCredits": 5,
+      "title": "Use a company email",
+      "description": "A confirmed work email helps us qualify the trial automatically."
+     },
+     {
+      "key": "team_setup",
+      "status": "locked",
+      "rewardCredits": 5,
+      "title": "Invite 3 teammates",
+      "description": "Add teammates so the trial reflects a real review workflow."
+     },
+     {
+      "key": "code_org_10_plus",
+      "status": "locked",
+      "rewardCredits": 20,
+      "title": "Connect a 10+ developer code org",
+      "description": "Connect the organization, not only a personal account, so we can evaluate team fit."
+     },
+     {
+      "key": "byok",
+      "status": "available",
+      "title": "Connect BYOK",
+      "description": "Use your own AI key. Reviews no longer use Kodus-paid PRs."
+     },
+     {
+      "key": "manual_extension",
+      "status": "available",
+      "title": "Request more trial PR reviews",
+      "description": "Ask Kodus to review your trial signals and extend the evaluation manually."
+     }
+    ],
+    "creditBalanceUsd": 0
+   },
+   "component": "PermissionValidationService",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:12:56.577Z"
+ },
+ {
+  "_id": "6b2585baa6db60bbb7d89339",
+  "timestamp": "2026-12-18T19:12:56.596Z",
+  "level": "info",
+  "message": "Stage 'ResolveConfigStage' completed in 696ms: 89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "showStatusFeedback": true,
+   "subscriptionStatus": "trial",
+   "forceFullRerun": false,
+   "stage": "ResolveConfigStage",
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "status": {
+    "status": "in_progress",
+    "message": "Pipeline started"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:12:56.596Z"
+ },
+ {
+  "_id": "6b2585baa6db60bbb7d8933a",
+  "timestamp": "2026-12-18T19:12:56.611Z",
+  "level": "info",
+  "message": "Branch Review Validation",
+  "component": "ValidateConfigStage",
+  "correlationId": "14fba028-992d-4356-8bf5-66f873ef8e1d",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ValidateConfigStage",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "originalConfig": [],
+   "apiBaseBranch": "main",
+   "mergedBranches": [
+    "main"
+   ],
+   "expression": "main",
+   "sourceBranch": "qa3022-r1-fines",
+   "targetBranch": "main",
+   "reviewConfig": {
+    "reviewRules": {
+     "*": {
+      "main": true
+     }
+    }
+   },
+   "result": "REVIEW",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "component": "ValidateConfigStage",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:12:56.611Z"
+ },
+ {
+  "_id": "6b2585baa6db60bbb7d8933b",
+  "timestamp": "2026-12-18T19:12:56.618Z",
+  "level": "info",
+  "message": "Stage 'ValidateConfigStage' completed in 21ms: 89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "showStatusFeedback": true,
+   "subscriptionStatus": "trial",
+   "forceFullRerun": false,
+   "stage": "ValidateConfigStage",
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "status": {
+    "status": "in_progress",
+    "message": "Pipeline started"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:12:56.618Z"
+ },
+ {
+  "_id": "6b2585baa6db60bbb7d8933c",
+  "timestamp": "2026-12-18T19:12:56.638Z",
+  "level": "info",
+  "message": "Stage 'AssessPrRiskStage' completed in 20ms: 89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "showStatusFeedback": true,
+   "subscriptionStatus": "trial",
+   "forceFullRerun": false,
+   "stage": "AssessPrRiskStage",
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "status": {
+    "status": "in_progress",
+    "message": "Pipeline started"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:12:56.638Z"
+ },
+ {
+  "_id": "6b2585baa6db60bbb7d8933d",
+  "timestamp": "2026-12-18T19:12:56.639Z",
+  "level": "info",
+  "message": "Stage 'ResolveRiskRoutingStage' completed in 0ms: 89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "showStatusFeedback": true,
+   "subscriptionStatus": "trial",
+   "forceFullRerun": false,
+   "stage": "ResolveRiskRoutingStage",
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "status": {
+    "status": "in_progress",
+    "message": "Pipeline started"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:12:56.639Z"
+ },
+ {
+  "_id": "6b2585baa6db60bbb7d8933e",
+  "timestamp": "2026-12-18T19:12:56.652Z",
+  "level": "info",
+  "message": "Found 2 files to analyze for PR#9 (2 total, 0 ignored)",
+  "component": "FetchChangedFilesStage",
+  "correlationId": "ddd3bcc4-516c-4a93-b0c8-ebbefcf2b3a5",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "FetchChangedFilesStage",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "repository": "claude-2946-elig",
+   "pullRequestNumber": 9,
+   "filesCount": 2,
+   "totalFilesBeforeFilter": 2,
+   "ignoredFilesCount": 0,
+   "component": "FetchChangedFilesStage",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:12:56.652Z"
+ },
+ {
+  "_id": "6b2585baa6db60bbb7d8933f",
+  "timestamp": "2026-12-18T19:12:56.945Z",
+  "level": "info",
+  "message": "[GRAPHQL_BATCH_COST] files=2 cost=1 remaining=4998 limit=5000 resetAt=2026-12-18T20:12:54Z",
+  "component": "GithubService",
+  "correlationId": "bc0962a4-0e45-4e89-aacd-f8a643ded8d1",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "GithubService",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "instrumentation": "graphql_batch_content_cost",
+   "batchSize": 2,
+   "cost": 1,
+   "remaining": 4998,
+   "limit": 5000,
+   "resetAt": "2026-12-18T20:12:54Z",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "repositoryName": "claude-2946-elig",
+   "component": "GithubService",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:12:56.945Z"
+ },
+ {
+  "_id": "6b2585baa6db60bbb7d89340",
+  "timestamp": "2026-12-18T19:12:56.954Z",
+  "level": "info",
+  "message": "Stage 'FetchChangedFilesStage' completed in 313ms: 89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "showStatusFeedback": true,
+   "subscriptionStatus": "trial",
+   "forceFullRerun": false,
+   "stage": "FetchChangedFilesStage",
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "status": {
+    "status": "in_progress",
+    "message": "Pipeline started"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:12:56.954Z"
+ },
+ {
+  "_id": "6b2585baa6db60bbb7d89341",
+  "timestamp": "2026-12-18T19:12:57.026Z",
+  "level": "info",
+  "message": "Stage 'LoadExternalContextStage' completed in 71ms: 89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "showStatusFeedback": true,
+   "subscriptionStatus": "trial",
+   "forceFullRerun": false,
+   "stage": "LoadExternalContextStage",
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "status": {
+    "status": "in_progress",
+    "message": "Pipeline started"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:12:57.026Z"
+ },
+ {
+  "_id": "6b2585baa6db60bbb7d89342",
+  "timestamp": "2026-12-18T19:12:57.043Z",
+  "level": "info",
+  "message": "Stage 'LoadCiEvidenceStage' completed in 16ms: 89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "showStatusFeedback": true,
+   "subscriptionStatus": "trial",
+   "forceFullRerun": false,
+   "stage": "LoadCiEvidenceStage",
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "status": {
+    "status": "in_progress",
+    "message": "Pipeline started"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:12:57.043Z"
+ },
+ {
+  "_id": "6b2585baa6db60bbb7d89343",
+  "timestamp": "2026-12-18T19:12:57.563Z",
+  "level": "info",
+  "message": "Stage 'InitialCommentStage' completed in 519ms: 89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "showStatusFeedback": true,
+   "subscriptionStatus": "trial",
+   "forceFullRerun": false,
+   "stage": "InitialCommentStage",
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "status": {
+    "status": "in_progress",
+    "message": "Pipeline started"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:12:57.563Z"
+ },
+ {
+  "_id": "6b2585baa6db60bbb7d89344",
+  "timestamp": "2026-12-18T19:12:57.577Z",
+  "level": "info",
+  "message": "Stage 'BusinessLogicValidationStage' completed in 13ms: 89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "showStatusFeedback": true,
+   "subscriptionStatus": "trial",
+   "forceFullRerun": false,
+   "stage": "BusinessLogicValidationStage",
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "status": {
+    "status": "in_progress",
+    "message": "Pipeline started"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:12:57.577Z"
+ },
+ {
+  "_id": "6b2585baa6db60bbb7d89345",
+  "timestamp": "2026-12-18T19:12:57.580Z",
+  "level": "info",
+  "message": "Business validation skipped (no_reference)",
+  "component": "BusinessValidationService",
+  "correlationId": "608c58c6-2597-4a3f-a8ec-6e3ded2f222a",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "BusinessValidationService",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "repositoryId": "1502046451",
+   "pullRequest": 9,
+   "door": "auto",
+   "references": [],
+   "attempts": [],
+   "component": "BusinessValidationService",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:12:57.580Z"
+ },
+ {
+  "_id": "6b2585baa6db60bbb7d89346",
+  "timestamp": "2026-12-18T19:12:58.080Z",
+  "level": "info",
+  "message": "[egress] route=fixed_ip (rollout_off)",
+  "component": "E2BSandboxService",
+  "correlationId": "98ee2bb2-75ab-47e8-9048-5b36801aeb9c",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "E2BSandboxService",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "platform": "GITHUB",
+   "sandboxId": "iq14ovdic4wx5hhp5k22v",
+   "route": "fixed_ip",
+   "why": "rollout_off",
+   "component": "E2BSandboxService",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:12:58.080Z"
+ },
+ {
+  "_id": "6b2585c0a6db60bbb7d8935f",
+  "timestamp": "2026-12-18T19:13:02.067Z",
+  "level": "info",
+  "message": "Stage 'CreateSandboxStage' completed in 4489ms: 89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "showStatusFeedback": true,
+   "subscriptionStatus": "trial",
+   "forceFullRerun": false,
+   "stage": "CreateSandboxStage",
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "status": {
+    "status": "in_progress",
+    "message": "Pipeline started"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:13:02.067Z"
+ },
+ {
+  "_id": "6b2585c0a6db60bbb7d89360",
+  "timestamp": "2026-12-18T19:13:02.120Z",
+  "level": "info",
+  "message": "Stage 'RunAnalyzersStage' completed in 53ms: 89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "showStatusFeedback": true,
+   "subscriptionStatus": "trial",
+   "forceFullRerun": false,
+   "stage": "RunAnalyzersStage",
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "status": {
+    "status": "in_progress",
+    "message": "Pipeline started"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:13:02.120Z"
+ },
+ {
+  "_id": "6b2585c9a6db60bbb7d89366",
+  "timestamp": "2026-12-18T19:13:12.256Z",
+  "level": "info",
+  "message": "[AGENT] Generalist finder settings for openai_compatible:opencode_go/deepseek-v4.1-flash: family=deepseek, maxSteps=20, synthesisRescue=true",
+  "component": "GeneralistAgentProvider",
+  "correlationId": "1f33846a-0d7e-4cad-afdb-beb9198cad9b",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "GeneralistAgentProvider",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "prNumber": 9,
+   "primaryModelName": "openai_compatible:opencode_go/deepseek-v4.1-flash",
+   "fallbackModelName": null,
+   "family": "deepseek",
+   "maxSteps": 20,
+   "skipSynthesisRescue": false,
+   "component": "GeneralistAgentProvider",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:13:12.256Z"
+ },
+ {
+  "_id": "6b2585c9a6db60bbb7d89367",
+  "timestamp": "2026-12-18T19:13:12.257Z",
+  "level": "info",
+  "message": "[AGENT] kodus-generalist-review-agent context window: 1000000 tokens for openai_compatible:opencode_go/deepseek-v4.1-flash",
+  "component": "CodeReviewAgent",
+  "correlationId": "77cd0d61-7f7a-4dc9-a215-f421a6c76fb0",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "CodeReviewAgent",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "prNumber": 9,
+   "modelName": "openai_compatible:opencode_go/deepseek-v4.1-flash",
+   "modelId": "opencode_go/deepseek-v4.1-flash",
+   "contextWindowTokens": 1000000,
+   "contextWindowSource": "litellm",
+   "component": "CodeReviewAgent",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:13:12.257Z"
+ },
+ {
+  "_id": "6b2585f6a6db60bbb7d89381",
+  "timestamp": "2026-12-18T19:13:56.065Z",
+  "level": "info",
+  "message": "[DONE-TOOL] prose recovery returned 3 finding(s)",
+  "component": "finder",
+  "correlationId": "ed76d977-2b42-43d2-8c78-c20db70c5cc4",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "finder",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "unknown",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "recovered": 3,
+   "outcome": "structured",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "modelId": "opencode_go/deepseek-v4.1-flash",
+   "component": "finder",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:13:56.065Z"
+ },
+ {
+  "_id": "6b2585fca6db60bbb7d8938b",
+  "timestamp": "2026-12-18T19:14:01.770Z",
+  "level": "info",
+  "message": "verifier verdict recovered from text (keep=true)",
+  "component": "VerifierAgent",
+  "correlationId": "1fde842f-0978-408a-b43a-f8517cc8b93b",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "VerifierAgent",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "parseMode": "text",
+   "keep": true,
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "pullRequestId": 9,
+   "repositoryId": "1502046451",
+   "provider": "openai_compatible:opencode_go/deepseek-v4.1-flash",
+   "component": "VerifierAgent",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:01.770Z"
+ },
+ {
+  "_id": "6b258602a6db60bbb7d89392",
+  "timestamp": "2026-12-18T19:14:08.724Z",
+  "level": "info",
+  "message": "verifier verdict recovered from text (keep=true)",
+  "component": "VerifierAgent",
+  "correlationId": "3d49b556-3dce-4484-924c-1cd54a36d4a8",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "VerifierAgent",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "parseMode": "text",
+   "keep": true,
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "pullRequestId": 9,
+   "repositoryId": "1502046451",
+   "provider": "openai_compatible:opencode_go/deepseek-v4.1-flash",
+   "component": "VerifierAgent",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:08.724Z"
+ },
+ {
+  "_id": "6b258611a6db60bbb7d8939c",
+  "timestamp": "2026-12-18T19:14:25.088Z",
+  "level": "info",
+  "message": "verifier verdict recovered from text (keep=true)",
+  "component": "VerifierAgent",
+  "correlationId": "f64fe12e-a7aa-4fb9-b306-2738b578314b",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "VerifierAgent",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "parseMode": "text",
+   "keep": true,
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "pullRequestId": 9,
+   "repositoryId": "1502046451",
+   "provider": "openai_compatible:opencode_go/deepseek-v4.1-flash",
+   "component": "VerifierAgent",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:25.088Z"
+ },
+ {
+  "_id": "6b258611a6db60bbb7d8939d",
+  "timestamp": "2026-12-18T19:14:25.089Z",
+  "level": "info",
+  "message": "review recall funnel (verify gate)",
+  "component": "review-funnel",
+  "correlationId": "cef374bc-7267-4865-83d4-8c8d09aa84d2",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "review-funnel",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "pullRequestId": 9,
+   "repositoryId": "1502046451",
+   "agent": "kodus-generalist-review-agent",
+   "funnel": {
+    "found": 6,
+    "survivedVerify": 6,
+    "droppedByVerify": 0,
+    "bySeverity": {
+     "unknown": {
+      "found": 6,
+      "dropped": 0
+     }
+    },
+    "byLabel": {
+     "bug": {
+      "found": 3,
+      "dropped": 0
+     },
+     "Bug": {
+      "found": 3,
+      "dropped": 0
+     }
+    }
+   },
+   "toolCache": {
+    "hits": 5,
+    "misses": 25,
+    "size": 25
+   },
+   "component": "review-funnel",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:25.089Z"
+ },
+ {
+  "_id": "6b258611a6db60bbb7d8939e",
+  "timestamp": "2026-12-18T19:14:25.091Z",
+  "level": "info",
+  "message": "[AGENT] generalist returned 6 suggestions in 72838ms",
+  "component": "ReviewOrchestratorService",
+  "correlationId": "88a3b701-b3e4-47d2-813d-a3620ceb6949",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ReviewOrchestratorService",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "repositoryId": "1502046451",
+   "repositoryName": "kodus-olimpo/claude-2946-elig",
+   "prNumber": 9,
+   "agent": "generalist",
+   "component": "ReviewOrchestratorService",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:25.091Z"
+ },
+ {
+  "_id": "6b258611a6db60bbb7d8939f",
+  "timestamp": "2026-12-18T19:14:25.095Z",
+  "level": "warn",
+  "message": "[PARSE-SCHEMA] PR#9: discarded 3 finder suggestions missing lean fields",
+  "component": "AgentReviewStage",
+  "correlationId": "1f8137ad-f8a7-4be3-b4eb-155da2aa9f58",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "AgentReviewStage",
+   "level": "warn",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "prNumber": 9,
+   "discarded": [
+    {
+     "index": 3,
+     "missing": [
+      "relevantLinesStart",
+      "relevantLinesEnd"
+     ]
+    },
+    {
+     "index": 4,
+     "missing": [
+      "relevantLinesStart",
+      "relevantLinesEnd"
+     ]
+    },
+    {
+     "index": 5,
+     "missing": [
+      "relevantLinesStart",
+      "relevantLinesEnd"
+     ]
+    }
+   ],
+   "component": "AgentReviewStage",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:25.095Z"
+ },
+ {
+  "_id": "6b25861aa6db60bbb7d893ae",
+  "timestamp": "2026-12-18T19:14:32.930Z",
+  "level": "info",
+  "message": "[AGENT] Reclassified severity for 3 suggestions (0 left unclassified, default kept)",
+  "component": "AgentReviewStage",
+  "correlationId": "ccf41568-100a-4754-b02a-84af27b267ce",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "AgentReviewStage",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "prNumber": 9,
+   "unclassified": 0,
+   "component": "AgentReviewStage",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:32.930Z"
+ },
+ {
+  "_id": "6b258620a6db60bbb7d893bd",
+  "timestamp": "2026-12-18T19:14:37.662Z",
+  "level": "info",
+  "message": "[ENRICH] PR#9: enriched 3, failed 0, skipped 0",
+  "component": "AgentReviewStage",
+  "correlationId": "e3e6662e-968d-4e4a-bc68-4ce8c707246f",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "AgentReviewStage",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "prNumber": 9,
+   "enriched": 3,
+   "failed": 0,
+   "skipped": 0,
+   "byFixStatus": {
+    "local": 3
+   },
+   "component": "AgentReviewStage",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:37.662Z"
+ },
+ {
+  "_id": "6b258620a6db60bbb7d893be",
+  "timestamp": "2026-12-18T19:14:37.663Z",
+  "level": "info",
+  "message": "[AGENT] Titled 3 suggestions (from summary 3, from body 0, over the ceiling 0, empty 0)",
+  "component": "AgentReviewStage",
+  "correlationId": "2685cd5e-da1e-495f-be03-abcd0c7235f8",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "AgentReviewStage",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "prNumber": 9,
+   "fromSummary": 3,
+   "fromBody": 0,
+   "overCeiling": 0,
+   "empty": 0,
+   "component": "AgentReviewStage",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:37.663Z"
+ },
+ {
+  "_id": "6b258620a6db60bbb7d893bf",
+  "timestamp": "2026-12-18T19:14:39.639Z",
+  "level": "info",
+  "message": "[AGENT] Formatted 3/3 suggestion contents",
+  "component": "AgentReviewStage",
+  "correlationId": "745b837b-86ee-4d4a-ac62-92243071b978",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "AgentReviewStage",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "prNumber": 9,
+   "formatted": 3,
+   "formatTargets": 3,
+   "component": "AgentReviewStage",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:39.639Z"
+ },
+ {
+  "_id": "6b258620a6db60bbb7d893c0",
+  "timestamp": "2026-12-18T19:14:39.640Z",
+  "level": "info",
+  "message": "[AGENT] Shaped 3 suggestion bodies (fences removed 0, title repeat dropped 0, capped 0, titles rewritten 0, titles cut 0)",
+  "component": "AgentReviewStage",
+  "correlationId": "d8ca6dfb-09e3-4b92-873c-51ab9bb2d327",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "AgentReviewStage",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "prNumber": 9,
+   "shaped": 3,
+   "removedFences": 0,
+   "droppedTitleRepeat": 0,
+   "capped": 0,
+   "impactActionFallback": 0,
+   "titleRewritten": 0,
+   "titleCut": 0,
+   "writingGuidelines": "saved-default",
+   "component": "AgentReviewStage",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:39.640Z"
+ },
+ {
+  "_id": "6b258620a6db60bbb7d893c5",
+  "timestamp": "2026-12-18T19:14:39.641Z",
+  "level": "info",
+  "message": "[AGENT] Downgraded 3 suggestion(s) with unusable improvedCode to plain comments",
+  "component": "AgentReviewStage",
+  "correlationId": "1418eeb8-f4c4-4124-8bba-6afd663b4efd",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "AgentReviewStage",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "unknown",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "prNumber": 9,
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "truncated": 3,
+   "component": "AgentReviewStage",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:39.641Z"
+ },
+ {
+  "_id": "6b258620a6db60bbb7d893c1",
+  "timestamp": "2026-12-18T19:14:39.649Z",
+  "level": "info",
+  "message": "Stage 'AgentReviewStage' completed in 97529ms: 89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "showStatusFeedback": true,
+   "subscriptionStatus": "trial",
+   "forceFullRerun": false,
+   "stage": "AgentReviewStage",
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "status": {
+    "status": "in_progress",
+    "message": "Pipeline started"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:39.649Z"
+ },
+ {
+  "_id": "6b258620a6db60bbb7d893c6",
+  "timestamp": "2026-12-18T19:14:39.651Z",
+  "level": "info",
+  "message": "[BUSINESS-LOGIC] Skipped (no_reference): no reference.",
+  "component": "BusinessLogicValidationStage",
+  "correlationId": "c8fdd80c-79f0-48c7-8937-3d36a9d73234",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "BusinessLogicValidationStage",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "unknown",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "prNumber": 9,
+   "reason": "no_reference",
+   "component": "BusinessLogicValidationStage",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:39.651Z"
+ },
+ {
+  "_id": "6b258620a6db60bbb7d893c2",
+  "timestamp": "2026-12-18T19:14:39.658Z",
+  "level": "info",
+  "message": "Stage 'AwaitBusinessLogicValidationStage' completed in 8ms: 89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "showStatusFeedback": true,
+   "subscriptionStatus": "trial",
+   "forceFullRerun": false,
+   "stage": "AwaitBusinessLogicValidationStage",
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "status": {
+    "status": "in_progress",
+    "message": "Pipeline started"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:39.658Z"
+ },
+ {
+  "_id": "6b258620a6db60bbb7d893c3",
+  "timestamp": "2026-12-18T19:14:39.671Z",
+  "level": "info",
+  "message": "No PR-level suggestions to process for PR#9",
+  "component": "CreatePrLevelCommentsStage",
+  "correlationId": "0b112657-d94a-42b5-be20-0ffa0076e4f4",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "CreatePrLevelCommentsStage",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "prNumber": 9,
+   "component": "CreatePrLevelCommentsStage",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:39.671Z"
+ },
+ {
+  "_id": "6b258620a6db60bbb7d893c4",
+  "timestamp": "2026-12-18T19:14:39.677Z",
+  "level": "info",
+  "message": "Stage 'CreatePrLevelCommentsStage' completed in 19ms: 89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "showStatusFeedback": true,
+   "subscriptionStatus": "trial",
+   "forceFullRerun": false,
+   "stage": "CreatePrLevelCommentsStage",
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "status": {
+    "status": "in_progress",
+    "message": "Pipeline started"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:39.677Z"
+ },
+ {
+  "_id": "6b258623a6db60bbb7d893d2",
+  "timestamp": "2026-12-18T19:14:42.912Z",
+  "level": "info",
+  "message": "No patched files generated for validation",
+  "component": "ValidateSuggestionsStage",
+  "correlationId": "1591dd06-62ee-496b-a886-9482e586faa7",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "ValidateSuggestionsStage",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "validSuggestions": [
+    {
+     "relevantFile": "src/fines.ts",
+     "suggestionContent": "[content omitted: 23B]",
+     "relevantLinesStart": 23,
+     "relevantLinesEnd": 24,
+     "label": "bug",
+     "severity": "high",
+     "llmPrompt": "[content omitted: 23B]",
+     "existingCode": "[content omitted: 23B]",
+     "language": "typescript",
+     "oneSentenceSummary": "Loop condition off-by-one iterates past end of loans array",
+     "fixStatus": "rejected-fix",
+     "improvedCode": "[content omitted: 21B]",
+     "fullExplanation": "The loop condition `i <= loans.length` iterates one past the end of the array, so on the last iteration `loans[i]` is `undefined` and `overdueDays` throws a TypeError reading `loan.borrowedAt`. Every call — even with an empty list — crashes instead of returning a fine total; change the bound to `i < loans.length`."
+    },
+    {
+     "relevantFile": "src/members.ts",
+     "suggestionContent": "[content omitted: 23B]",
+     "relevantLinesStart": 10,
+     "relevantLinesEnd": 13,
+     "label": "bug",
+     "severity": "high",
+     "llmPrompt": "[content omitted: 23B]",
+     "existingCode": "[content omitted: 23B]",
+     "language": "typescript",
+     "oneSentenceSummary": "Expose a way to register members so findMember can resolve IDs",
+     "fixStatus": "rejected-fix",
+     "improvedCode": "[content omitted: 21B]",
+     "fullExplanation": "The `members` Map is module-private and never populated anywhere (no `members.set` exists in the repo), so `findMember` always returns `undefined` and the added `borrowMessage` can never succeed for any input. Expose a way to register members or load them from the data source before relying on `findMember`."
+    },
+    {
+     "relevantFile": "src/members.ts",
+     "suggestionContent": "[content omitted: 23B]",
+     "relevantLinesStart": 18,
+     "relevantLinesEnd": 22,
+     "label": "bug",
+     "severity": "medium",
+     "llmPrompt": "[content omitted: 23B]",
+     "existingCode": "[content omitted: 23B]",
+     "language": "typescript",
+     "oneSentenceSummary": "borrowMessage dereferences undefined member",
+     "fixStatus": "rejected-fix",
+     "improvedCode": "[content omitted: 21B]",
+     "fullExplanation": "`findMember` returns `Member | undefined` and the code dereferences `member.name` without checking for `undefined`, so any `memberId` not in the map crashes `borrowMessage` with a TypeError. Guard the lookup result (e.g. return an error/message when the member is not found) before building the response string."
+    }
+   ],
+   "changedFiles": [
+    {
+     "filename": "src/fines.ts",
+     "sha": "5f94cec732d4b4978da2dc4a4ba57d58707539a7",
+     "status": "added",
+     "additions": 27,
+     "deletions": 0,
+     "changes": 27,
+     "patch": "@@ -0,0 +1,27 @@\n+import { LOAN_DAYS } from './loans';\n+\n+export const DAILY_FINE_CENTS = 25;\n+\n+export interface Loan {\n+    bookId: string;\n+    memberId: string;\n+    borrowedAt: Date;\n+    returnedAt?: Date;\n+}\n+\n+/** Days a loan is overdue on the given date (0 when not overdue). */\n+export function overdueDays(loan: Loan, today: Date): number {\n+    const due = new Date(loan.borrowedAt.getTime() + LOAN_DAYS * 86_400_000);\n+    const end = loan.returnedAt ?? today;\n+    const ms = end.getTime() - due.getTime();\n+    return ms > 0 ? Math.floor(ms / 86_400_000) : 0;\n+}\n+\n+/** Total fine owed by a member, in cents, over every loan in the list. */\n+export function totalFineCents(loans: Loan[], today: Date): number {\n+    let total = 0;\n+    for (let i = 0; i <= loans.length; i++) {\n+        total += overdueDays(loans[i], today) * DAILY_FINE_CENTS;\n+    }\n+    return total;\n+}",
+     "previous_filename": null,
+     "blob_url": "https://github.com/kodus-olimpo/claude-2946-elig/blob/151029ccc6db0d41c0f8feaee33f80685cb3a620/src%2Ffines.ts",
+     "fileContent": "import { LOAN_DAYS } from './loans';\n\nexport const DAILY_FINE_CENTS = 25;\n\nexport interface Loan {\n    bookId: string;\n    memberId: string;\n    borrowedAt: Date;\n    returnedAt?: Date;\n}\n\n/** Days a loan is overdue on the given date (0 when not overdue). */\nexport function overdueDays(loan: Loan, today: Date): number {\n    const due = new Date(loan.borrowedAt.getTime() + LOAN_DAYS * 86_400_000);\n    const end = loan.returnedAt ?? today;\n    const ms = end.getTime() - due.getTime();\n    return ms > 0 ? Math.floor(ms / 86_400_000) : 0;\n}\n\n/** Total fine owed by a member, in cents, over every loan in the list. */\nexport function totalFineCents(loans: Loan[], today: Date): number {\n    let total = 0;\n    for (let i = 0; i <= loans.length; i++) {\n        total += overdueDays(loans[i], today) * DAILY_FINE_CENTS;\n    }\n    return total;\n}\n",
+     "patchWithLinesStr": "## file: 'src/fines.ts'\n@@ -0,0 +1,27 @@\n     1 +import { LOAN_DAYS } from './loans';\n     2 +\n     3 +export const DAILY_FINE_CENTS = 25;\n     4 +\n     5 +export interface Loan {\n     6 +    bookId: string;\n     7 +    memberId: string;\n     8 +    borrowedAt: Date;\n     9 +    returnedAt?: Date;\n    10 +}\n    11 +\n    12 +/** Days a loan is overdue on the given date (0 when not overdue). */\n    13 +export function overdueDays(loan: Loan, today: Date): number {\n    14 +    const due = new Date(loan.borrowedAt.getTime() + LOAN_DAYS * 86_400_000);\n    15 +    const end = loan.returnedAt ?? today;\n    16 +    const ms = end.getTime() - due.getTime();\n    17 +    return ms > 0 ? Math.floor(ms / 86_400_000) : 0;\n    18 +}\n    19 +\n    20 +/** Total fine owed by a member, in cents, over every loan in the list. */\n    21 +export function totalFineCents(loans: Loan[], today: Date): number {\n    22 +    let total = 0;\n    23 +    for (let i = 0; i <= loans.length; i++) {\n    24 +        total += overdueDays(loans[i], today) * DAILY_FINE_CENTS;\n    25 +    }\n    26 +    return total;\n    27 +}"
+    },
+    {
+     "filename": "src/members.ts",
+     "sha": "e55db8c5105efbd6df4dd0656deaddedf98229b7",
+     "status": "added",
+     "additions": 27,
+     "deletions": 0,
+     "changes": 27,
+     "patch": "@@ -0,0 +1,27 @@\n+import { canBorrow } from './loans';\n+import { Loan, totalFineCents } from './fines';\n+\n+export interface Member {\n+    id: string;\n+    name: string;\n+    email: string;\n+}\n+\n+const members = new Map<string, Member>();\n+\n+export function findMember(id: string): Member | undefined {\n+    return members.get(id);\n+}\n+\n+/** Text shown at the desk when a member asks to borrow a book. */\n+export function borrowMessage(memberId: string, loans: Loan[], today: Date): string {\n+    const member = findMember(memberId);\n+    const active = loans.filter((l) => !l.returnedAt).length;\n+    const fine = totalFineCents(loans, today);\n+    if (fine > 0) {\n+        return `${member.name} owes $${(fine / 100).toFixed(2)} in fines.`;\n+    }\n+    return canBorrow(active)\n+        ? `${member.name} can borrow another book.`\n+        : `${member.name} has reached the loan limit.`;\n+}",
+     "previous_filename": null,
+     "blob_url": "https://github.com/kodus-olimpo/claude-2946-elig/blob/151029ccc6db0d41c0f8feaee33f80685cb3a620/src%2Fmembers.ts",
+     "fileContent": "import { canBorrow } from './loans';\nimport { Loan, totalFineCents } from './fines';\n\nexport interface Member {\n    id: string;\n    name: string;\n    email: string;\n}\n\nconst members = new Map<string, Member>();\n\nexport function findMember(id: string): Member | undefined {\n    return members.get(id);\n}\n\n/** Text shown at the desk when a member asks to borrow a book. */\nexport function borrowMessage(memberId: string, loans: Loan[], today: Date): string {\n    const member = findMember(memberId);\n    const active = loans.filter((l) => !l.returnedAt).length;\n    const fine = totalFineCents(loans, today);\n    if (fine > 0) {\n        return `${member.name} owes $${(fine / 100).toFixed(2)} in fines.`;\n    }\n    return canBorrow(active)\n        ? `${member.name} can borrow another book.`\n        : `${member.name} has reached the loan limit.`;\n}\n",
+     "patchWithLinesStr": "## file: 'src/members.ts'\n@@ -0,0 +1,27 @@\n     1 +import { canBorrow } from './loans';\n     2 +import { Loan, totalFineCents } from './fines';\n     3 +\n     4 +export interface Member {\n     5 +    id: string;\n     6 +    name: string;\n     7 +    email: string;\n     8 +}\n     9 +\n    10 +const members = new Map<string, Member>();\n    11 +\n    12 +export function findMember(id: string): Member | undefined {\n    13 +    return members.get(id);\n    14 +}\n    15 +\n    16 +/** Text shown at the desk when a member asks to borrow a book. */\n    17 +export function borrowMessage(memberId: string, loans: Loan[], today: Date): string {\n    18 +    const member = findMember(memberId);\n    19 +    const active = loans.filter((l) => !l.returnedAt).length;\n    20 +    const fine = totalFineCents(loans, today);\n    21 +    if (fine > 0) {\n    22 +        return `${member.name} owes $${(fine / 100).toFixed(2)} in fines.`;\n    23 +    }\n    24 +    return canBorrow(active)\n    25 +        ? `${member.name} can borrow another book.`\n    26 +        : `${member.name} has reached the loan limit.`;\n    27 +}"
+    }
+   ],
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "prNumber": 9,
+   "component": "ValidateSuggestionsStage",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:42.912Z"
+ },
+ {
+  "_id": "6b258623a6db60bbb7d893d3",
+  "timestamp": "2026-12-18T19:14:42.920Z",
+  "level": "info",
+  "message": "Stage 'ValidateSuggestionsStage' completed in 3243ms: 89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "showStatusFeedback": true,
+   "subscriptionStatus": "trial",
+   "forceFullRerun": false,
+   "stage": "ValidateSuggestionsStage",
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "status": {
+    "status": "in_progress",
+    "message": "Pipeline started"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:42.920Z"
+ },
+ {
+  "_id": "6b258623a6db60bbb7d893d4",
+  "timestamp": "2026-12-18T19:14:42.934Z",
+  "level": "info",
+  "message": "Starting file comments creation for PR#9",
+  "component": "CreateFileCommentsStage",
+  "correlationId": "40c401e4-a8f4-4805-aade-f22fbf4a36ed",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "CreateFileCommentsStage",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "validSuggestionsCount": 3,
+   "discardedSuggestionsCount": 3,
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "prNumber": 9,
+   "component": "CreateFileCommentsStage",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:42.934Z"
+ },
+ {
+  "_id": "6b258623a6db60bbb7d893d5",
+  "timestamp": "2026-12-18T19:14:43.232Z",
+  "level": "info",
+  "message": "Create Line Comments PR#9",
+  "component": "CommentManagerService",
+  "correlationId": "0905198d-cf4a-4d0d-a81d-84169e56623d",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "CommentManagerService",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "prNumber": 9,
+   "repository": {
+    "name": "claude-2946-elig",
+    "id": "1502046451",
+    "language": "TypeScript"
+   },
+   "lineComments": [
+    {
+     "path": "src/fines.ts",
+     "body": {
+      "language": "TypeScript",
+      "improvedCode": "[content omitted: 21B]",
+      "suggestionContent": "[content omitted: 23B]",
+      "actionStatement": ""
+     },
+     "start_line": 23,
+     "line": 24,
+     "side": "RIGHT",
+     "suggestion": {
+      "relevantFile": "src/fines.ts",
+      "suggestionContent": "[content omitted: 23B]",
+      "relevantLinesStart": 23,
+      "relevantLinesEnd": 24,
+      "label": "bug",
+      "severity": "high",
+      "llmPrompt": "[content omitted: 23B]",
+      "existingCode": "[content omitted: 23B]",
+      "language": "typescript",
+      "oneSentenceSummary": "Loop condition off-by-one iterates past end of loans array",
+      "fixStatus": "rejected-fix",
+      "improvedCode": "[content omitted: 21B]",
+      "fullExplanation": "The loop condition `i <= loans.length` iterates one past the end of the array, so on the last iteration `loans[i]` is `undefined` and `overdueDays` throws a TypeError reading `loan.borrowedAt`. Every call — even with an empty list — crashes instead of returning a fine total; change the bound to `i < loans.length`.",
+      "id": "38e146dc-e903-4801-a618-953a0794fb91"
+     }
+    },
+    {
+     "path": "src/members.ts",
+     "body": {
+      "language": "TypeScript",
+      "improvedCode": "[content omitted: 21B]",
+      "suggestionContent": "[content omitted: 23B]",
+      "actionStatement": ""
+     },
+     "start_line": 10,
+     "line": 13,
+     "side": "RIGHT",
+     "suggestion": {
+      "relevantFile": "src/members.ts",
+      "suggestionContent": "[content omitted: 23B]",
+      "relevantLinesStart": 10,
+      "relevantLinesEnd": 13,
+      "label": "bug",
+      "severity": "high",
+      "llmPrompt": "[content omitted: 23B]",
+      "existingCode": "[content omitted: 23B]",
+      "language": "typescript",
+      "oneSentenceSummary": "Expose a way to register members so findMember can resolve IDs",
+      "fixStatus": "rejected-fix",
+      "improvedCode": "[content omitted: 21B]",
+      "fullExplanation": "The `members` Map is module-private and never populated anywhere (no `members.set` exists in the repo), so `findMember` always returns `undefined` and the added `borrowMessage` can never succeed for any input. Expose a way to register members or load them from the data source before relying on `findMember`.",
+      "id": "bff1d2b5-b1ee-4c78-9997-eb20ed53c8dd"
+     }
+    },
+    {
+     "path": "src/members.ts",
+     "body": {
+      "language": "TypeScript",
+      "improvedCode": "[content omitted: 21B]",
+      "suggestionContent": "[content omitted: 23B]",
+      "actionStatement": ""
+     },
+     "start_line": 18,
+     "line": 22,
+     "side": "RIGHT",
+     "suggestion": {
+      "relevantFile": "src/members.ts",
+      "suggestionContent": "[content omitted: 23B]",
+      "relevantLinesStart": 18,
+      "relevantLinesEnd": 22,
+      "label": "bug",
+      "severity": "medium",
+      "llmPrompt": "[content omitted: 23B]",
+      "existingCode": "[content omitted: 23B]",
+      "language": "typescript",
+      "oneSentenceSummary": "borrowMessage dereferences undefined member",
+      "fixStatus": "rejected-fix",
+      "improvedCode": "[content omitted: 21B]",
+      "fullExplanation": "`findMember` returns `Member | undefined` and the code dereferences `member.name` without checking for `undefined`, so any `memberId` not in the map crashes `borrowMessage` with a TypeError. Guard the lookup result (e.g. return an error/message when the member is not found) before building the response string.",
+      "id": "ffbd540b-4ce1-41e6-ad48-b75f25263b2a"
+     }
+    }
+   ],
+   "component": "CommentManagerService",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:43.232Z"
+ },
+ {
+  "_id": "6b258626a6db60bbb7d893dd",
+  "timestamp": "2026-12-18T19:14:44.183Z",
+  "level": "info",
+  "message": "Created line comment for PR#9",
+  "component": "GithubService",
+  "correlationId": "991bbb15-5573-4117-8bcd-fb03efe7e30d",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "GithubService",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "repository": {
+    "name": "claude-2946-elig",
+    "id": "1502046451",
+    "language": "TypeScript"
+   },
+   "commit": {
+    "sha": "151029ccc6db0d41c0f8feaee33f80685cb3a620"
+   },
+   "prNumber": 9,
+   "language": "en-US",
+   "suggestionCopyPrompt": null,
+   "lineComment": {
+    "path": "src/fines.ts",
+    "body": {
+     "language": "TypeScript",
+     "improvedCode": "[content omitted: 21B]",
+     "suggestionContent": "[content omitted: 23B]",
+     "actionStatement": ""
+    },
+    "start_line": 23,
+    "line": 24,
+    "side": "RIGHT",
+    "suggestion": {
+     "relevantFile": "src/fines.ts",
+     "suggestionContent": "[content omitted: 23B]",
+     "relevantLinesStart": 23,
+     "relevantLinesEnd": 24,
+     "label": "bug",
+     "severity": "high",
+     "llmPrompt": "[content omitted: 23B]",
+     "existingCode": "[content omitted: 23B]",
+     "language": "typescript",
+     "oneSentenceSummary": "Loop condition off-by-one iterates past end of loans array",
+     "fixStatus": "rejected-fix",
+     "improvedCode": "[content omitted: 21B]",
+     "fullExplanation": "The loop condition `i <= loans.length` iterates one past the end of the array, so on the last iteration `loans[i]` is `undefined` and `overdueDays` throws a TypeError reading `loan.borrowedAt`. Every call — even with an empty list — crashes instead of returning a fine total; change the bound to `i < loans.length`.",
+     "id": "38e146dc-e903-4801-a618-953a0794fb91"
+    }
+   },
+   "component": "GithubService",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:44.183Z"
+ },
+ {
+  "_id": "6b258629a6db60bbb7d893df",
+  "timestamp": "2026-12-18T19:14:47.063Z",
+  "level": "info",
+  "message": "Created line comment for PR#9",
+  "component": "GithubService",
+  "correlationId": "7a4870c1-3454-4a9b-91b4-694386bbeba8",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "GithubService",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "repository": {
+    "name": "claude-2946-elig",
+    "id": "1502046451",
+    "language": "TypeScript"
+   },
+   "commit": {
+    "sha": "151029ccc6db0d41c0f8feaee33f80685cb3a620"
+   },
+   "prNumber": 9,
+   "language": "en-US",
+   "suggestionCopyPrompt": null,
+   "lineComment": {
+    "path": "src/members.ts",
+    "body": {
+     "language": "TypeScript",
+     "improvedCode": "[content omitted: 21B]",
+     "suggestionContent": "[content omitted: 23B]",
+     "actionStatement": ""
+    },
+    "start_line": 10,
+    "line": 13,
+    "side": "RIGHT",
+    "suggestion": {
+     "relevantFile": "src/members.ts",
+     "suggestionContent": "[content omitted: 23B]",
+     "relevantLinesStart": 10,
+     "relevantLinesEnd": 13,
+     "label": "bug",
+     "severity": "high",
+     "llmPrompt": "[content omitted: 23B]",
+     "existingCode": "[content omitted: 23B]",
+     "language": "typescript",
+     "oneSentenceSummary": "Expose a way to register members so findMember can resolve IDs",
+     "fixStatus": "rejected-fix",
+     "improvedCode": "[content omitted: 21B]",
+     "fullExplanation": "The `members` Map is module-private and never populated anywhere (no `members.set` exists in the repo), so `findMember` always returns `undefined` and the added `borrowMessage` can never succeed for any input. Expose a way to register members or load them from the data source before relying on `findMember`.",
+     "id": "bff1d2b5-b1ee-4c78-9997-eb20ed53c8dd"
+    }
+   },
+   "component": "GithubService",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:47.063Z"
+ },
+ {
+  "_id": "6b25862ca6db60bbb7d893f9",
+  "timestamp": "2026-12-18T19:14:50.067Z",
+  "level": "info",
+  "message": "Created line comment for PR#9",
+  "component": "GithubService",
+  "correlationId": "19e65241-8053-431a-addd-21929e18f727",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "GithubService",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "repository": {
+    "name": "claude-2946-elig",
+    "id": "1502046451",
+    "language": "TypeScript"
+   },
+   "commit": {
+    "sha": "151029ccc6db0d41c0f8feaee33f80685cb3a620"
+   },
+   "prNumber": 9,
+   "language": "en-US",
+   "suggestionCopyPrompt": null,
+   "lineComment": {
+    "path": "src/members.ts",
+    "body": {
+     "language": "TypeScript",
+     "improvedCode": "[content omitted: 21B]",
+     "suggestionContent": "[content omitted: 23B]",
+     "actionStatement": ""
+    },
+    "start_line": 18,
+    "line": 22,
+    "side": "RIGHT",
+    "suggestion": {
+     "relevantFile": "src/members.ts",
+     "suggestionContent": "[content omitted: 23B]",
+     "relevantLinesStart": 18,
+     "relevantLinesEnd": 22,
+     "label": "bug",
+     "severity": "medium",
+     "llmPrompt": "[content omitted: 23B]",
+     "existingCode": "[content omitted: 23B]",
+     "language": "typescript",
+     "oneSentenceSummary": "borrowMessage dereferences undefined member",
+     "fixStatus": "rejected-fix",
+     "improvedCode": "[content omitted: 21B]",
+     "fullExplanation": "`findMember` returns `Member | undefined` and the code dereferences `member.name` without checking for `undefined`, so any `memberId` not in the map crashes `borrowMessage` with a TypeError. Guard the lookup result (e.g. return an error/message when the member is not found) before building the response string.",
+     "id": "ffbd540b-4ce1-41e6-ad48-b75f25263b2a"
+    }
+   },
+   "component": "GithubService",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:50.067Z"
+ },
+ {
+  "_id": "6b25862ca6db60bbb7d893fa",
+  "timestamp": "2026-12-18T19:14:50.094Z",
+  "level": "info",
+  "message": "Successfully processed file comments for PR#9",
+  "component": "CreateFileCommentsStage",
+  "correlationId": "2570958a-a534-4c83-a282-7082b81b7d6a",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "CreateFileCommentsStage",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lineCommentsCreated": 3,
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "prNumber": 9,
+   "component": "CreateFileCommentsStage",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:50.094Z"
+ },
+ {
+  "_id": "6b25862ca6db60bbb7d893fb",
+  "timestamp": "2026-12-18T19:14:50.102Z",
+  "level": "info",
+  "message": "Stage 'CreateFileCommentsStage' completed in 7181ms: 89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "showStatusFeedback": true,
+   "subscriptionStatus": "trial",
+   "forceFullRerun": false,
+   "stage": "CreateFileCommentsStage",
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "status": {
+    "status": "in_progress",
+    "message": "Pipeline started"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:50.102Z"
+ },
+ {
+  "_id": "6b25862ca6db60bbb7d893fc",
+  "timestamp": "2026-12-18T19:14:50.113Z",
+  "level": "info",
+  "message": "Aggregated 3 valid suggestions, 3 discarded suggestions",
+  "component": "AggregateResultsStage",
+  "correlationId": "6daf3812-874b-4155-9a69-2bb5178adaff",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "AggregateResultsStage",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "prNumber": 9,
+   "component": "AggregateResultsStage",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:50.113Z"
+ },
+ {
+  "_id": "6b25862ca6db60bbb7d893fd",
+  "timestamp": "2026-12-18T19:14:50.113Z",
+  "level": "warn",
+  "message": "No valid suggestions to aggregate for PR#9",
+  "component": "AggregateResultsStage",
+  "correlationId": "660b78e0-6010-4973-9007-bc88c6a7e8db",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "AggregateResultsStage",
+   "level": "warn",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "prNumber": 9,
+   "component": "AggregateResultsStage",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:50.113Z"
+ },
+ {
+  "_id": "6b25862ca6db60bbb7d893fe",
+  "timestamp": "2026-12-18T19:14:50.121Z",
+  "level": "info",
+  "message": "Stage 'AggregateResultsStage' completed in 18ms: 89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "showStatusFeedback": true,
+   "subscriptionStatus": "trial",
+   "forceFullRerun": false,
+   "stage": "AggregateResultsStage",
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "status": {
+    "status": "in_progress",
+    "message": "Pipeline started"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:50.121Z"
+ },
+ {
+  "_id": "6b25862ca6db60bbb7d893ff",
+  "timestamp": "2026-12-18T19:14:50.806Z",
+  "level": "info",
+  "message": "Stage 'UpdateCommentsAndGenerateSummaryStage' completed in 684ms: 89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "showStatusFeedback": true,
+   "subscriptionStatus": "trial",
+   "forceFullRerun": false,
+   "stage": "UpdateCommentsAndGenerateSummaryStage",
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "status": {
+    "status": "in_progress",
+    "message": "Pipeline started"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:50.806Z"
+ },
+ {
+  "_id": "6b25862ca6db60bbb7d89400",
+  "timestamp": "2026-12-18T19:14:50.822Z",
+  "level": "info",
+  "message": "Stage 'DecidePrApprovalStage' completed in 15ms: 89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "showStatusFeedback": true,
+   "subscriptionStatus": "trial",
+   "forceFullRerun": false,
+   "stage": "DecidePrApprovalStage",
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "status": {
+    "status": "in_progress",
+    "message": "Pipeline started"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:50.822Z"
+ },
+ {
+  "_id": "6b25862ca6db60bbb7d89401",
+  "timestamp": "2026-12-18T19:14:50.832Z",
+  "level": "info",
+  "message": "Finished processing PR#9",
+  "component": "RequestChangesOrApproveStage",
+  "correlationId": "015719dc-8a67-4eb4-b0f6-8284022426d2",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "RequestChangesOrApproveStage",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lineCommentsCount": 3,
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "component": "RequestChangesOrApproveStage",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:50.832Z"
+ },
+ {
+  "_id": "6b25862ca6db60bbb7d89402",
+  "timestamp": "2026-12-18T19:14:50.839Z",
+  "level": "info",
+  "message": "Stage 'RequestChangesOrApproveStage' completed in 17ms: 89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "showStatusFeedback": true,
+   "subscriptionStatus": "trial",
+   "forceFullRerun": false,
+   "stage": "RequestChangesOrApproveStage",
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "status": {
+    "status": "in_progress",
+    "message": "Pipeline started"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:50.839Z"
+ },
+ {
+  "_id": "6b25862ca6db60bbb7d89403",
+  "timestamp": "2026-12-18T19:14:50.840Z",
+  "level": "info",
+  "message": "Finished pipeline: CodeReviewPipeline (ID: 89e0d0ae-a7dd-4bca-854a-21b734187fdf)",
+  "component": "PipelineExecutor",
+  "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "PipelineExecutor",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "lastExecution": {
+    "uuid": "b5553985-0913-41f0-b01d-4b5312ffd321"
+   },
+   "pipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "parentPipelineId": null,
+   "rootPipelineId": "89e0d0ae-a7dd-4bca-854a-21b734187fdf",
+   "pipelineName": "CodeReviewPipeline",
+   "showStatusFeedback": true,
+   "subscriptionStatus": "trial",
+   "forceFullRerun": false,
+   "correlationId": "corr_kdnDQ2u7GMOC_mxtd8dg2",
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "component": "PipelineExecutor",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": "corr_kdnDQ2u7GMOC_mxtd8dg2"
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:50.840Z"
+ },
+ {
+  "_id": "6b25862ca6db60bbb7d89404",
+  "timestamp": "2026-12-18T19:14:52.577Z",
+  "level": "info",
+  "message": "Successfully handled pull request for PR#9",
+  "component": "AutomationCodeReviewService",
+  "correlationId": "f478526b-21dc-4370-9ffc-81c881a6858e",
+  "correlationIdSynthetic": true,
+  "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+  "executionId": null,
+  "sessionId": null,
+  "metadata": {
+   "component": "AutomationCodeReviewService",
+   "level": "info",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "tenantId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+   },
+   "lastAnalyzedCommit": {
+    "sha": "151029ccc6db0d41c0f8feaee33f80685cb3a620"
+   },
+   "reviewedBaseSha": "b1248757b25ecd32cf8fdf40b19ec42e8963de18",
+   "commentId": 7850728338,
+   "noteId": null,
+   "threadId": null,
+   "automaticReviewStatus": {
+    "previousStatus": "automatic",
+    "currentStatus": "automatic"
+   },
+   "humanReview": null,
+   "pendingHumanReview": null,
+   "unchangedReviewedHead": false,
+   "approvalDecision": null,
+   "approvalRisk": null,
+   "riskAssessment": {
+    "status": "disabled"
+   },
+   "reviewRoutingReason": "default",
+   "approvalPolicyEligibility": null,
+   "approvalReviewSummary": null,
+   "customAgentRiskSkips": [],
+   "statusInfo": {
+    "status": "success",
+    "message": "Code review completed successfully"
+   },
+   "orphanedBaseCommit": null,
+   "businessLogicValidatedAt": null,
+   "licenseNoticePostedAt": null,
+   "reviewWarnings": [
+    {
+     "kind": "BAD_FIX_DOWNGRADED",
+     "reason": "unusable_fix",
+     "contextWindowTokens": 0,
+     "modelName": "openai_compatible:opencode_go/deepseek-v4.1-flash",
+     "detail": "3 suggestion(s) were published without their code suggestion because the proposed fix was empty, identical to the existing code, or truncated",
+     "agentName": "agent-review"
+    }
+   ],
+   "linkedRepositoriesMetadata": null,
+   "heavy": false,
+   "ultra": null,
+   "component": "AutomationCodeReviewService",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  },
+  "error": null,
+  "createdAt": "2026-12-18T19:14:52.577Z"
+ }
+]
