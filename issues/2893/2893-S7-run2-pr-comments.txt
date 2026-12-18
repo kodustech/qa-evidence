@@ -1,0 +1,93 @@
+None:None https://github.com/kodus-olimpo/claude-athena/pull/115#issuecomment-7840443625
+## Code Review Completed! 🔥
+
+The code review was successfully completed based on your current configurations.
+
+
+
+<details>
+<summary>Kody Guide: Usage and Configuration</summary>
+
+<details>
+<summary>Interacting with Kody</summary>
+
+- **Request a Review:** Ask Kody to review your PR manually by adding a comment with the `@kody start-review` command at the root of your PR.
+
+- **Validate Business Logic:** Ask Kody to validate your code against business rules by adding a comment with the `@kody -v business-logic` command.
+
+- **Provide Feedback:** Help Kody learn and improve by reacting to its comments with a 👍 for helpful suggestions or a 👎 if improvements are needed.
+
+</details>
+
+<details>
+<summ
+----
+qa2893/enrollment-fees.service.ts:21 https://github.com/kodus-olimpo/claude-athena/pull/115#discussion_r4977436469
+![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)
+
+
+**Direct console logging violates the service logging rule**
+
+The service's standard log handling is skipped, so student and fee data may reach unintended consumers. Add a `logger` field using `new Logger(EnrollmentFeesService.name)`, then replace `console.log` with `this.logger.log`.
+
+Kody rule violation: [QA2893 no console\.log in services](https://qa.web.kodus.io/settings/code-review/1468014267/kody-rules/bfebc25f-c746-4633-b867-264142bbc56b?teamId=8aecb3fa-b4e5-46e4-99e
+----
+qa2893/enrollment-fees.service.ts:20 https://github.com/kodus-olimpo/claude-athena/pull/115#discussion_r4977436875
+![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)
+
+
+**Loop reads past the end of the enrollment list**
+
+Every nonempty list throws when the loop leaves `e` undefined and reads `e.monthlyFee`. Change the condition to `i < enrollments.length`.
+
+
+
+<details>
+<summary>Prompt for LLM</summary>
+
+````text
+File qa2893/enrollment-fees.service.ts, lines 18-20:
+
+Loop reads past the end of the enrollment list
+
+The loop reads `enrollments[enrollments.length]` after processing the final valid element, so `e` is `undefined` and accessing `e.monthlyFee` t
+----
+qa2893/enrollment-fees.service.ts:13 https://github.com/kodus-olimpo/claude-athena/pull/115#discussion_r4977437363
+![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)
+
+
+**Sibling discount is not capped at 30%**
+
+In `siblingDiscount`, `Math.max` gives students with no siblings 30% off and lets larger sibling counts exceed the policy cap. Clamp the lower bound, then use `Math.min` to cap the rate at 30%.
+
+
+
+<details>
+<summary>Prompt for LLM</summary>
+
+````text
+File qa2893/enrollment-fees.service.ts, lines 12-13:
+
+Sibling discount is not capped at 30%
+
+The calculation makes 30% the minimum discount rather than the documented maximum, so students with n
+----
+qa2893/enrollment-fees.service.ts:21 https://github.com/kodus-olimpo/claude-athena/pull/115#discussion_r4977437837
+![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Security](https://img.shields.io/badge/Security-D50000) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)
+
+
+**Enrollment fee calculation logs student and financial data**
+
+Every application-log consumer can access personal and financial enrollment data. Remove the `console.log`, or replace it with a redacted structured diagnostic that excludes `studentId` and fee values.
+
+
+
+<details>
+<summary>Prompt for LLM</summary>
+
+````text
+File qa2893/enrollment-fees.service.ts, line 21:
+
+Enrollment fee calculation logs student and financial data
+
+Each calculation writes a student identifier 
