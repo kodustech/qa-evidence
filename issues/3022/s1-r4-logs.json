@@ -1,0 +1,233 @@
+[
+ {
+  "timestamp": "2026-12-18T20:06:13.444Z",
+  "level": "info",
+  "message": "[AGENT] Dispatching 1 agents in parallel for PR#9: generalist",
+  "component": "ReviewOrchestratorService",
+  "metadata": {
+   "organizationId": "unknown"
+  },
+  "attributes": {
+   "prNumber": 9,
+   "agents": [
+    "generalist"
+   ],
+   "filesCount": 2,
+   "component": "ReviewOrchestratorService",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "timestamp": "2026-12-18T20:07:24.277Z",
+  "level": "info",
+  "message": "[AGENT] generalist returned 1 suggestions in 70828ms",
+  "component": "ReviewOrchestratorService",
+  "metadata": {
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "repositoryId": "1502046451",
+   "repositoryName": "kodus-olimpo/claude-2946-elig",
+   "prNumber": 9,
+   "agent": "generalist",
+   "component": "ReviewOrchestratorService",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "timestamp": "2026-12-18T20:07:24.278Z",
+  "level": "info",
+  "message": "[AGENT] Orchestrator completed for PR#9: 1 suggestions, 0 failures, 0 incomplete in 70834ms",
+  "component": "ReviewOrchestratorService",
+  "metadata": {
+   "organizationId": "unknown"
+  },
+  "attributes": {
+   "prNumber": 9,
+   "totalSuggestions": 1,
+   "totalDurationMs": 70834,
+   "failureCount": 0,
+   "failedAgents": [],
+   "incompleteAgents": [],
+   "component": "ReviewOrchestratorService",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "timestamp": "2026-12-18T20:07:26.640Z",
+  "level": "info",
+  "message": "[REPEAT-CHECK] PR#9: 0 repeats (0 of answered threads), 0 reversals, 0 withheld without a verdict, 1 kept, 0 linked revisions (history 3, model ok in 2077 ms, slowest call 2077 ms)",
+  "component": "AgentReviewStage",
+  "metadata": {
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "prNumber": 9,
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "durationMs": 2077,
+   "slowestCallMs": 2077,
+   "discarded": {
+    "reversesEarlier": 0,
+    "answeredThread": 0,
+    "repeat": 0,
+    "noVerdict": 0
+   },
+   "reversals": [],
+   "withheld": [],
+   "repeats": [],
+   "component": "AgentReviewStage",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "timestamp": "2026-12-18T20:07:34.886Z",
+  "level": "info",
+  "message": "[SEVERITY] Classified 1 suggestions: medium",
+  "component": "SeverityClassifier",
+  "metadata": {
+   "organizationId": "unknown"
+  },
+  "attributes": {
+   "component": "SeverityClassifier",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "timestamp": "2026-12-18T20:07:34.887Z",
+  "level": "info",
+  "message": "[AGENT] Reclassified severity for 1 suggestions (0 left unclassified, default kept)",
+  "component": "AgentReviewStage",
+  "metadata": {
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "prNumber": 9,
+   "unclassified": 0,
+   "component": "AgentReviewStage",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "timestamp": "2026-12-18T20:07:38.635Z",
+  "level": "info",
+  "message": "[ENRICH] PR#9: enriched 1, failed 0, skipped 0",
+  "component": "AgentReviewStage",
+  "metadata": {
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "prNumber": 9,
+   "enriched": 1,
+   "failed": 0,
+   "skipped": 0,
+   "byFixStatus": {
+    "local": 1
+   },
+   "component": "AgentReviewStage",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "timestamp": "2026-12-18T20:07:38.638Z",
+  "level": "info",
+  "message": "[AGENT] Titled 1 suggestions (from summary 1, from body 0, over the ceiling 0, empty 0)",
+  "component": "AgentReviewStage",
+  "metadata": {
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "prNumber": 9,
+   "fromSummary": 1,
+   "fromBody": 0,
+   "overCeiling": 0,
+   "empty": 0,
+   "component": "AgentReviewStage",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "timestamp": "2026-12-18T20:07:39.753Z",
+  "level": "info",
+  "message": "[AGENT] Formatted 1/1 suggestion contents",
+  "component": "AgentReviewStage",
+  "metadata": {
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "prNumber": 9,
+   "formatted": 1,
+   "formatTargets": 1,
+   "component": "AgentReviewStage",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "timestamp": "2026-12-18T20:07:39.754Z",
+  "level": "info",
+  "message": "[AGENT] Shaped 1 suggestion bodies (fences removed 0, title repeat dropped 0, capped 0, titles rewritten 0, titles cut 0)",
+  "component": "AgentReviewStage",
+  "metadata": {
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "organizationAndTeamData": {
+    "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+    "integrationId": "15ed9f01-14e7-40e8-93db-f127038056dd",
+    "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+    "organizationName": "jr-claude-2946"
+   },
+   "prNumber": 9,
+   "shaped": 1,
+   "removedFences": 0,
+   "droppedTitleRepeat": 0,
+   "capped": 0,
+   "impactActionFallback": 0,
+   "titleRewritten": 0,
+   "titleCut": 0,
+   "writingGuidelines": "saved-default",
+   "component": "AgentReviewStage",
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "teamId": "5e2deaef-42e5-4f77-a6a3-a1fbff3a6125",
+   "originalCorrelationId": null
+  }
+ },
+ {
+  "timestamp": "2026-12-18T20:07:39.756Z",
+  "level": "info",
+  "message": "[AGENT] Downgraded 1 suggestion(s) with unusable improvedCode to plain comments",
+  "component": "AgentReviewStage",
+  "metadata": {
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e"
+  },
+  "attributes": {
+   "prNumber": 9,
+   "organizationId": "3fd9f8ee-b530-4fa9-a207-c575f9ddc66e",
+   "truncated": 1,
+   "component": "AgentReviewStage",
+   "originalCorrelationId": null
+  }
+ }
+]
