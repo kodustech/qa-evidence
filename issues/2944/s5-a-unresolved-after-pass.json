@@ -1,0 +1,250 @@
+{
+ "readAt": "2026-12-18T12:30:46Z",
+ "step": "s5-a-unresolved-after-pass",
+ "pr": "https://github.com/kodus-olimpo/claude-1663-retry/pull/18",
+ "head": "bf129934917abd5becc04997ec1c7da4e9432e3e",
+ "githubReviews": [
+  {
+   "user": "sartorijr",
+   "state": "COMMENTED",
+   "at": "2026-12-17T21:44:01Z",
+   "commit": "7466e82ff9",
+   "body": ""
+  },
+  {
+   "user": "sartorijr",
+   "state": "COMMENTED",
+   "at": "2026-12-17T21:44:04Z",
+   "commit": "7466e82ff9",
+   "body": ""
+  },
+  {
+   "user": "sartorijr92",
+   "state": "COMMENTED",
+   "at": "2026-12-17T21:45:32Z",
+   "commit": "7466e82ff9",
+   "body": ""
+  },
+  {
+   "user": "sartorijr92",
+   "state": "COMMENTED",
+   "at": "2026-12-17T21:45:34Z",
+   "commit": "7466e82ff9",
+   "body": ""
+  },
+  {
+   "user": "sartorijr",
+   "state": "COMMENTED",
+   "at": "2026-12-17T21:45:45Z",
+   "commit": "bf12993491",
+   "body": ""
+  },
+  {
+   "user": "sartorijr",
+   "state": "APPROVED",
+   "at": "2026-12-18T12:24:05Z",
+   "commit": "bf12993491",
+   "body": ""
+  }
+ ],
+ "threads": [
+  {
+   "thread": "PRRT_kwDOWJI_I87F1ATI",
+   "resolved": true,
+   "by": "sartorijr92",
+   "at": "qa2944/enrollments.ts:12",
+   "comments": [
+    {
+     "id": "4969625881",
+     "author": "sartorijr",
+     "body": "      **SQL injection via string-concatenated student name query** The string-concatenated `name` lets user in"
+    },
+    {
+     "id": "4969643399",
+     "author": "sartorijr92",
+     "body": "Good catch, I will look at this one tomorrow."
+    },
+    {
+     "id": "4969645312",
+     "author": "sartorijr",
+     "body": "Sounds good — no rush. When you get to it, the fix is just swapping the concatenation for a placeholder: ```ts"
+    }
+   ]
+  },
+  {
+   "thread": "PRRT_kwDOWJI_I87F1AYC",
+   "resolved": false,
+   "by": null,
+   "at": "qa2944/enrollments.ts:18",
+   "comments": [
+    {
+     "id": "4969626395",
+     "author": "sartorijr",
+     "body": "      **Missing await on pool.query in enrollStudent** The unawaited Promise is treated as the result, so `.ro"
+    }
+   ]
+  },
+  {
+   "thread": "PRRT_kwDOWJI_I87F1C0g",
+   "resolved": false,
+   "by": null,
+   "at": "qa2944/enrollments.ts:6",
+   "comments": [
+    {
+     "id": "4969643148",
+     "author": "sartorijr92",
+     "body": "Should this interface live next to the student types instead?"
+    }
+   ]
+  }
+ ],
+ "prComments": [
+  {
+   "id": 7821984150,
+   "user": "sartorijr",
+   "created": "2026-12-17T21:42:39Z",
+   "updated": "2026-12-17T21:45:48Z",
+   "body": "## Code Review Completed! 🔥\n\nThe code review was successfully completed based on your current configurations.\n\n\n\n<details>\n<summary>Kody Guide: Usage and Configuration</summary>\n\n<details>\n<summary>Interacting with Kody</summary>\n\n- **Request a Review:** Ask Kody to review your PR manually by adding a comment with the `@kody start-review` command at the root of your PR.\n\n- **Validate Business Logic:** Ask Kody to validate your code against business rules by adding a comment with the `@kody -v business-logic` command.\n\n- **Provide Feedback:** Help Kody learn and improve by reacting to its comments with a 👍 for helpful suggestions or a 👎 if improvements are needed.\n\n</details>\n\n<details>\n<summary>Current Kody Configuration</summary>\n\n<details>\n<summary>Review Options</summary>\n\nThe following review options are enabled or disabled:\n\n| Options                        | Enabled |\n|-------------------------------|---------|\n| **Bug** | ✅ |\n| **Performance** | ✅ |\n| **Security** | ✅ |\n| **Business Logic** | ✅ |\n\n</details>\n\n**[Access your configuration settings here.](https://qa.web.kodus.io/settings/code-review/global/general)**\n\n</details>\n</details>\n\n<!-- kody-codereview-completed-17975"
+  },
+  {
+   "id": 7822027142,
+   "user": "sartorijr",
+   "created": "2026-12-17T21:44:12Z",
+   "updated": "2026-12-18T12:24:06Z",
+   "body": "<!-- kodus-conditional-approval -->\n**Automatic approval completed**\n\nKody's assessment:\n> Approved by policy `QA 2944 policy`."
+  },
+  {
+   "id": 7822076890,
+   "user": "sartorijr",
+   "created": "2026-12-17T21:45:48Z",
+   "updated": "2026-12-17T21:46:31Z",
+   "body": "# Kody Review Complete\n**Great news!** 🎉\nNo issues were found that match your current review configurations.\n\nKeep up the excellent work! 🚀\n\n<details>\n<summary>Kody Guide: Usage and Configuration</summary>\n\n<details>\n<summary>Interacting with Kody</summary>\n\n- **Request a Review:** Ask Kody to review your PR manually by adding a comment with the `@kody start-review` command at the root of your PR.\n\n- **Validate Business Logic:** Ask Kody to validate your code against business rules by adding a comment with the `@kody -v business-logic` command.\n\n- **Provide Feedback:** Help Kody learn and improve by reacting to its comments with a 👍 for helpful suggestions or a 👎 if improvements are needed.\n\n</details>\n\n<details>\n<summary>Current Kody Configuration</summary>\n\n<details>\n<summary>Review Options</summary>\n\nThe following review options are enabled or disabled:\n\n| Options                        | Enabled |\n|-------------------------------|---------|\n| **Bug** | ✅ |\n| **Performance** | ✅ |\n| **Security** | ✅ |\n| **Business Logic** | ✅ |\n\n</details>\n\n**[Access your configuration settings here.](https://qa.web.kodus.io/settings/code-review/global/general)**\n\n</details>\n</details>\n\n<!-- kod"
+  }
+ ],
+ "runs": [
+  {
+   "run": "bfa6713a-8ced-4aec-bd09-19e8e99f5d7a",
+   "status": "success",
+   "created": "2026-12-17 21:45:45.868205",
+   "updated": "2026-12-18 12:24:06.210489",
+   "approvalDecision": {
+    "kind": "hold",
+    "reason": "Review findings remain unresolved.",
+    "policies": [
+     {
+      "reason": "matched",
+      "status": "matched",
+      "policyId": "qa2944",
+      "policyName": "QA 2944 policy"
+     }
+    ],
+    "matchedPolicy": {
+     "id": "qa2944",
+     "name": "QA 2944 policy"
+    },
+    "reviewedBaseSha": "32f869182ea7984b5041fc10698e152427093eaf",
+    "reviewedHeadSha": "bf129934917abd5becc04997ec1c7da4e9432e3e",
+    "reviewedMetadataKey": "9dbdaa4f7963e2f3fcdb2d1ce582c9edd4cdcf157e170eb182d3a48f9ba8810a"
+   },
+   "approvalRecheck": {
+    "kind": "approve",
+    "reason": "Approved by policy `QA 2944 policy`.",
+    "policies": [
+     {
+      "reason": "matched",
+      "status": "matched",
+      "policyId": "qa2944",
+      "policyName": "QA 2944 policy"
+     }
+    ],
+    "decidedAt": "2026-12-18T12:24:06.208Z",
+    "matchedPolicy": {
+     "id": "qa2944",
+     "name": "QA 2944 policy"
+    },
+    "reviewedBaseSha": "32f869182ea7984b5041fc10698e152427093eaf",
+    "reviewedHeadSha": "bf129934917abd5becc04997ec1c7da4e9432e3e",
+    "reviewedMetadataKey": "9dbdaa4f7963e2f3fcdb2d1ce582c9edd4cdcf157e170eb182d3a48f9ba8810a"
+   }
+  },
+  {
+   "run": "552c7b28-1c2c-41e0-bf8b-e85eed1f037e",
+   "status": "success",
+   "created": "2026-12-17 21:42:37.768885",
+   "updated": "2026-12-17 21:44:14.665586",
+   "approvalDecision": {
+    "kind": "hold",
+    "reason": "The review is not clean or did not complete.",
+    "policies": [
+     {
+      "reason": "unjudged",
+      "status": "not-evaluated",
+      "policyId": "qa2944",
+      "policyName": "QA 2944 policy"
+     }
+    ],
+    "reviewedBaseSha": "32f869182ea7984b5041fc10698e152427093eaf",
+    "reviewedHeadSha": "7466e82ff962029a8be7099dd9d74a71db59e7a9"
+   },
+   "approvalRecheck": null
+  }
+ ],
+ "apiDecision": [
+  200,
+  {
+   "executionId": "bfa6713a-8ced-4aec-bd09-19e8e99f5d7a",
+   "reviewedAt": "2026-12-17T21:45:45.868Z",
+   "policies": [
+    {
+     "id": "qa2944",
+     "name": "QA 2944 policy",
+     "status": "matched",
+     "reason": "matched",
+     "reasonText": "Matched."
+    }
+   ],
+   "decision": {
+    "kind": "approve",
+    "reason": "Approved by policy `QA 2944 policy`.",
+    "matchedPolicy": {
+     "id": "qa2944",
+     "name": "QA 2944 policy"
+    }
+   },
+   "risk": {
+    "status": "disabled"
+   },
+   "reviewedHeadSha": "bf129934917abd5becc04997ec1c7da4e9432e3e",
+   "isLatestRun": true,
+   "reviewInProgress": false
+  }
+ ],
+ "apiList": [
+  {
+   "prNumber": 18,
+   "repositoryName": "claude-1663-retry",
+   "approvalDecision": {
+    "kind": "approve",
+    "reason": "Approved by policy `QA 2944 policy`.",
+    "matchedPolicy": {
+     "id": "qa2944",
+     "name": "QA 2944 policy"
+    }
+   },
+   "status": "open",
+   "updatedAt": "2026-12-18T12:24:07.176Z",
+   "executionId": "bfa6713a-8ced-4aec-bd09-19e8e99f5d7a"
+  },
+  {
+   "prNumber": 18,
+   "repositoryName": "claude-1663-retry",
+   "approvalDecision": {
+    "kind": "hold",
+    "reason": "The review is not clean or did not complete."
+   },
+   "status": "open",
+   "updatedAt": "2026-12-18T12:24:07.176Z",
+   "executionId": "552c7b28-1c2c-41e0-bf8b-e85eed1f037e"
+  }
+ ]
+}
