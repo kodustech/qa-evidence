@@ -1,0 +1,97 @@
+{
+ "note": "Real GraphContextService.generateContextLegacy + readGraphJson + KodusGraphCli extracted at 392803395d, real kodus-graph 0.3.0, bash sandbox that rejects on non-zero exit like E2B. A stale graph.json (one node in src/old/stale.ts) is written before each run. parse-fails: only the parse --files command for graph.json is failed (exit 1). mutant: same as parse-fails with the new rm -f removed.",
+ "runs": {
+  "parse-fails": {
+   "mode": "parse-fails",
+   "transcript": [
+    "stale graph.json written: 96b4ac3f78a0864c",
+    "$ which kodus-graph 2>/dev/null && kodus-graph --version 2>/dev/null || true  -> exit 0  graph.json=96b4ac3f78a0864c",
+    "$ cd <repo> && rm -f '.kodus-graph/graph.json'  -> exit 0  graph.json=absent",
+    "$ cd <repo> && mkdir -p '.kodus-graph' && kodus-graph parse --files 'README.md' 'src/billing/price.ts' 'src/discounts/sibling-discount.service.ts' 'src/enrollment...  -> exit 1 (injected)  graph.json=absent",
+    "$ mkdir -p <repo>/.kodus-graph  -> exit 0  graph.json=absent",
+    "$ cd <repo> && rm -rf .kodus-graph/base-files && mkdir -p .kodus-graph/base-files && for f in 'README.md' 'src/billing/price.ts' 'src/discounts/sibling-discount.s...  -> exit 0  graph.json=absent",
+    "$ cd <repo> && mkdir -p '.kodus-graph' && kodus-graph parse --files 'src/billing/price.ts' 'src/discounts/sibling-discount.service.ts' 'src/enrollment/enrollment....  -> exit 0  graph.json=absent",
+    "$ cd <repo> && mkdir -p '.kodus-graph' && kodus-graph context --files 'README.md' 'src/billing/price.ts' 'src/discounts/sibling-discount.service.ts' 'src/enrollme...  -> exit 0  graph.json=absent"
+   ],
+   "contextChars": 7756,
+   "graphJsonSha256AtEnd": "absent",
+   "readGraphJson": null,
+   "logs": [
+    "info [KODUS-GRAPH] generateContextLegacy called: changedFiles=12, baseBranch=main, sandboxType=e2b",
+    "info [KODUS-GRAPH] Version 0.3.0 already installed, skipping",
+    "warn [KODUS-GRAPH] Failed to parse changed files for ranking, continuing without graph JSON :: CommandExitError: exit status 1",
+    "info [KODUS-GRAPH] Diff written to sandbox: 116941 chars, 12 files",
+    "info [KODUS-GRAPH] buildBaseGraphFromGit: base graph built from 10/12 files on origin/main",
+    "info [KODUS-GRAPH] Context generated: 7756 chars for 12 changed files (baseGraph=yes)"
+   ]
+  },
+  "ok": {
+   "mode": "ok",
+   "transcript": [
+    "stale graph.json written: 96b4ac3f78a0864c",
+    "$ which kodus-graph 2>/dev/null && kodus-graph --version 2>/dev/null || true  -> exit 0  graph.json=96b4ac3f78a0864c",
+    "$ cd <repo> && rm -f '.kodus-graph/graph.json'  -> exit 0  graph.json=absent",
+    "$ cd <repo> && mkdir -p '.kodus-graph' && kodus-graph parse --files 'README.md' 'src/billing/price.ts' 'src/discounts/sibling-discount.service.ts' 'src/enrollment...  -> exit 0  graph.json=999b2ad0e8bbae88",
+    "$ mkdir -p <repo>/.kodus-graph  -> exit 0  graph.json=999b2ad0e8bbae88",
+    "$ cd <repo> && rm -rf .kodus-graph/base-files && mkdir -p .kodus-graph/base-files && for f in 'README.md' 'src/billing/price.ts' 'src/discounts/sibling-discount.s...  -> exit 0  graph.json=999b2ad0e8bbae88",
+    "$ cd <repo> && mkdir -p '.kodus-graph' && kodus-graph parse --files 'src/billing/price.ts' 'src/discounts/sibling-discount.service.ts' 'src/enrollment/enrollment....  -> exit 0  graph.json=999b2ad0e8bbae88",
+    "$ cd <repo> && mkdir -p '.kodus-graph' && kodus-graph context --files 'README.md' 'src/billing/price.ts' 'src/discounts/sibling-discount.service.ts' 'src/enrollme...  -> exit 0  graph.json=999b2ad0e8bbae88"
+   ],
+   "contextChars": 7797,
+   "graphJsonSha256AtEnd": "999b2ad0e8bbae88",
+   "readGraphJson": {
+    "nodes": 163,
+    "edges": 434,
+    "files": [
+     "src/billing/price.ts",
+     "src/discounts/sibling-discount.service.ts",
+     "src/enrollment/enrollment.service.ts",
+     "src/invoices/invoice.controller.ts",
+     "src/invoices/invoice.service.ts",
+     "src/jobs/late-fee.job.ts",
+     "src/payment-plans/payment-plan.service.ts",
+     "src/refunds/refund.service.ts",
+     "src/reports/revenue-report.service.ts",
+     "src/scholarships/scholarship.service.ts",
+     "test/billing/price.spec.ts"
+    ]
+   },
+   "logs": [
+    "info [KODUS-GRAPH] generateContextLegacy called: changedFiles=12, baseBranch=main, sandboxType=e2b",
+    "info [KODUS-GRAPH] Version 0.3.0 already installed, skipping",
+    "info [KODUS-GRAPH] Diff written to sandbox: 116941 chars, 12 files",
+    "info [KODUS-GRAPH] buildBaseGraphFromGit: base graph built from 10/12 files on origin/main",
+    "info [KODUS-GRAPH] Context generated: 7797 chars for 12 changed files (baseGraph=yes)"
+   ]
+  },
+  "mutant": {
+   "mode": "parse-fails",
+   "transcript": [
+    "stale graph.json written: 96b4ac3f78a0864c",
+    "$ which kodus-graph 2>/dev/null && kodus-graph --version 2>/dev/null || true  -> exit 0  graph.json=96b4ac3f78a0864c",
+    "$ cd <repo> && mkdir -p '.kodus-graph' && kodus-graph parse --files 'README.md' 'src/billing/price.ts' 'src/discounts/sibling-discount.service.ts' 'src/enrollment...  -> exit 1 (injected)  graph.json=96b4ac3f78a0864c",
+    "$ mkdir -p <repo>/.kodus-graph  -> exit 0  graph.json=96b4ac3f78a0864c",
+    "$ cd <repo> && rm -rf .kodus-graph/base-files && mkdir -p .kodus-graph/base-files && for f in 'README.md' 'src/billing/price.ts' 'src/discounts/sibling-discount.s...  -> exit 0  graph.json=96b4ac3f78a0864c",
+    "$ cd <repo> && mkdir -p '.kodus-graph' && kodus-graph parse --files 'src/billing/price.ts' 'src/discounts/sibling-discount.service.ts' 'src/enrollment/enrollment....  -> exit 0  graph.json=96b4ac3f78a0864c",
+    "$ cd <repo> && mkdir -p '.kodus-graph' && kodus-graph context --files 'README.md' 'src/billing/price.ts' 'src/discounts/sibling-discount.service.ts' 'src/enrollme...  -> exit 0  graph.json=96b4ac3f78a0864c"
+   ],
+   "contextChars": 7791,
+   "graphJsonSha256AtEnd": "96b4ac3f78a0864c",
+   "readGraphJson": {
+    "nodes": 1,
+    "edges": 0,
+    "files": [
+     "src/old/stale.ts"
+    ]
+   },
+   "logs": [
+    "info [KODUS-GRAPH] generateContextLegacy called: changedFiles=12, baseBranch=main, sandboxType=e2b",
+    "info [KODUS-GRAPH] Version 0.3.0 already installed, skipping",
+    "warn [KODUS-GRAPH] Failed to parse changed files for ranking, continuing without graph JSON :: CommandExitError: exit status 1",
+    "info [KODUS-GRAPH] Diff written to sandbox: 116941 chars, 12 files",
+    "info [KODUS-GRAPH] buildBaseGraphFromGit: base graph built from 10/12 files on origin/main",
+    "info [KODUS-GRAPH] Context generated: 7791 chars for 12 changed files (baseGraph=yes)"
+   ]
+  }
+ }
+}
