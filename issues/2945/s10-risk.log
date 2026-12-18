@@ -1,0 +1,8 @@
+2026-12-18T15:55:01.649Z risk dialog Preview on a PR Uses your current criteria. No comments are posted. Repository Select repository PR number Preview risk
+2026-12-18T15:55:01.672Z ["","Select repository","123","Preview risk"]
+2026-12-18T15:55:04.841Z POST /api/proxy/api/code-review/risk/preview
+2026-12-18T15:55:06.003Z REROUTE POST /api/proxy/api/code-review/risk/preview -> real 403 text/html <html> <head><title>403 Forbidden</title></head> <body> <cen
+2026-12-18T15:55:06.009Z CONSOLE warning [blocked-before-api] refused before reaching the API {route: /code-review/risk/preview, method: POST}
+2026-12-18T15:55:06.087Z RESULT s10-6-risk-preview firewall A firewall blocked this request before it reached Kodus, usually because part of the text looks like a SQL injection. Rephrase that part, or contact support if it keeps happening.
+2026-12-18T15:55:06.237Z SERVER-ACTION payload= [{"route":"/code-review/risk/preview","method":"POST"}]
+2026-12-18T15:55:06.570Z shot s10-6-risk-preview /settings/code-review/global/risk
