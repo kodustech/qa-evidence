@@ -1,0 +1,79 @@
+- 2026-12-17T21:06:23Z ORG created jr-claude-2691-bb
+- 2026-12-17T21:06:38Z LICENSE jr-claude-2691-bb {'trialReviewCreditsRemaining': 5, 'trialReviewCreditsUsed': 0} -> {'trialReviewCreditsRemaining': 0, 'trialReviewCreditsUsed': 5}
+- 2026-12-17T21:06:39Z SETUP done jr-claude-2691-bb BITBUCKET claude-2691-a 5fa95b41-85cf-4f05-bba4-038f5d3904b3
+- 2026-12-17T21:06:45Z ORG created jr-claude-2691-bbk
+- 2026-12-17T21:06:57Z LICENSE jr-claude-2691-bbk {'trialReviewCreditsRemaining': 5, 'trialReviewCreditsUsed': 0} -> {'trialReviewCreditsRemaining': 0, 'trialReviewCreditsUsed': 5}
+- 2026-12-17T21:06:58Z SETUP done jr-claude-2691-bbk BITBUCKET claude-2691-b 8b7a6499-8064-4b0d-b367-90b9c128d314
+- 2026-12-17T21:07:03Z ORG created jr-claude-2691-gl
+- 2026-12-17T21:07:15Z LICENSE jr-claude-2691-gl {'trialReviewCreditsRemaining': 5, 'trialReviewCreditsUsed': 0} -> {'trialReviewCreditsRemaining': 0, 'trialReviewCreditsUsed': 5}
+- 2026-12-17T21:07:16Z SETUP done jr-claude-2691-gl GITLAB claude-2691-c 90454081
+- 2026-12-17T21:07:18Z ORG created jr-claude-2691-az
+- 2026-12-17T21:07:30Z LICENSE jr-claude-2691-az {'trialReviewCreditsRemaining': 5, 'trialReviewCreditsUsed': 0} -> {'trialReviewCreditsRemaining': 0, 'trialReviewCreditsUsed': 5}
+- 2026-12-17T21:07:31Z SETUP done jr-claude-2691-az AZURE_REPOS claude-2691-c 93d05248-4f7d-448c-8609-5acf26038a94
+- 2026-12-17T21:07:32Z ORG created jr-claude-2691-gh
+- 2026-12-17T21:07:43Z LICENSE jr-claude-2691-gh {'trialReviewCreditsRemaining': 5, 'trialReviewCreditsUsed': 0} -> {'trialReviewCreditsRemaining': 0, 'trialReviewCreditsUsed': 5}
+- 2026-12-17T21:07:44Z SETUP done jr-claude-2691-gh GITHUB claude-public-3047 1497043144
+- 2026-12-17T21:08:02Z RELEASE TRACK -bbk -> alpha
+- 2026-12-17T21:08:04Z BYOK -bbk default k1 None None 201 
+- 2026-12-17T21:10:00Z PUSH jr-claude-2691-bbk afb54743a13e
+- 2026-12-17T21:10:02Z PR opened jr-claude-2691-bbk https://bitbucket.org/kodustech/claude-2691-b/pull-requests/1
+- 2026-12-17T21:10:10Z PUSH jr-claude-2691-bb e366950f9c0f
+- 2026-12-17T21:10:12Z PR opened jr-claude-2691-bb https://bitbucket.org/kodustech/claude-2691-a/pull-requests/1
+- 2026-12-17T21:10:18Z PUSH jr-claude-2691-gl 153c17b1376d
+- 2026-12-17T21:10:20Z PR opened jr-claude-2691-gl https://gitlab.com/sartorijr/claude-2691-c/-/merge_requests/1
+- 2026-12-17T21:10:27Z PUSH jr-claude-2691-az fb3048a996a7
+- 2026-12-17T21:10:28Z PR opened jr-claude-2691-az azure PR 254
+- 2026-12-17T21:11:16Z PUSH jr-claude-2691-bb d94ee72b71c2
+- 2026-12-17T21:11:17Z COMMENT jr-claude-2691-bb PR 1 id 928656784 parent 928656224: ok, I will connect our key this week
+- 2026-12-17T21:11:18Z COMMENT jr-claude-2691-bb PR 1 id 928656792 parent 928656224: @kody which key do I need to connect?
+- 2026-12-17T21:11:23Z COMMENT -gl reply 201 4515313607
+- 2026-12-17T21:11:27Z COMMENT -az reply 200 2
+- 2026-12-17T21:11:28Z BYOK -bbk default ds {'codeReviewHeavy': 'k1'} None 201 
+- 2026-12-17T21:11:29Z COMMENT jr-claude-2691-bbk PR 1 id 928656975 parent None: @kody review --heavy
+- 2026-12-17T21:13:06Z LICENSE jr-claude-2691-bb {'subscriptionStatus': 'trial'} -> {'subscriptionStatus': 'canceled'}
+- 2026-12-17T21:13:41Z COMMENT jr-claude-2691-bbk PR 1 id 928658281 parent 928657078: thanks, topping up this afternoon
+- 2026-12-17T21:14:32Z COMMENT jr-claude-2691-bbk PR 1 id 928658841 parent 928656153: How long after the top-up can I run the review again?
+- 2026-12-17T21:16:06Z BYOK -bbk default ds {'codeReviewHeavy': 'k1'} ['k1', 'k2', 'k3'] 201 
+- 2026-12-17T21:16:11Z COMMENT jr-claude-2691-bbk PR 1 id 928659704 parent None: @kody review --ultra
+- 2026-12-17T21:17:04Z COMMENT jr-claude-2691-bbk PR 1 id 928660129 parent 928659770: thanks, topping up this afternoon
+- 2026-12-17T21:18:15Z COMMENT jr-claude-2691-bbk PR 1 id 928660745 parent None: @kody review --heavy
+- 2026-12-17T21:18:47Z COMMENT jr-claude-2691-bbk PR 1 id 928660982 parent 928660784: Maria, can you top this up? I don't have billing access
+- 2026-12-17T21:19:38Z COMMENT jr-claude-2691-bbk PR 1 id 928661406 parent 928660784: Let's merge this one without the review, the release is today
+- 2026-12-17T21:19:40Z BYOK -gl -> DeepSeek 201
+- 2026-12-17T21:19:43Z COMMENT -gl reply 4515372561
+- 2026-12-17T21:26:54Z PUSH jr-claude-2691-bb 22dcfcd9287f
+- 2026-12-17T21:27:05Z PUSH jr-claude-2691-gh b95f7f7de4b2
+- 2026-12-17T21:27:08Z PR opened jr-claude-2691-gh https://github.com/kodus-olimpo/claude-public-3047/pull/2
+- 2026-12-17T21:27:34Z COMMENT jr-claude-2691-bb PR 1 id 928665342 parent 928665052: ok, I will ask finance to renew
+- 2026-12-17T21:28:45Z LICENSE jr-claude-2691-bb {'subscriptionStatus': 'canceled', 'planType': 'teams_managed'} -> {'subscriptionStatus': 'active', 'planType': 'free_byok'}
+- 2026-12-17T21:29:01Z PRs closed -gl -az -gh
+- 2026-12-17T21:29:38Z BYOK -bbk default ds None None 201 
+- 2026-12-17T21:29:39Z COMMENT jr-claude-2691-bbk PR 1 id 928666367 parent None: @kody review
+- 2026-12-17T21:29:39Z REVIEW 1 (real, DeepSeek) started on -bbk PR 1
+- 2026-12-17T21:29:48Z COMMENT jr-claude-2691-bbk PR 1 id 928666458 parent None: @kody review
+- 2026-12-17T21:44:01Z PUSH jr-claude-2691-bb 94c63eeee2cc
+- 2026-12-17T21:44:58Z CONFIG -bb repo showStatusFeedback -> False 201 
+- 2026-12-17T21:45:07Z PUSH jr-claude-2691-bb c2fe684c97d2
+- 2026-12-17T21:46:08Z CONFIG -bb repo showStatusFeedback -> True 201 
+- 2026-12-17T21:46:13Z LICENSE jr-claude-2691-bb {'planType': 'free_byok', 'totalLicenses': 0, 'assignedLicenses': 0} -> {'planType': 'teams_managed', 'totalLicenses': 0, 'assignedLicenses': 0}
+- 2026-12-17T21:53:46Z LICENSE jr-claude-forgejo {'subscriptionStatus': 'active'} -> {'subscriptionStatus': 'canceled'}
+- 2026-12-17T22:02:32Z COMMENT jr-claude-2691-bb PR 1 id 928681310 parent None: @kody review
+- 2026-12-17T22:06:22Z COMMENT jr-claude-2691-bb PR 1 id 928682851 parent None: @kody review
+- 2026-12-17T22:10:53Z PUSH jr-claude-2691-bb b4a61ff69fdb
+- 2026-12-18T12:18:14Z LICENSE jr-claude-forgejo {'subscriptionStatus': 'canceled', 'planType': 'free_byok'} -> {'subscriptionStatus': 'active', 'planType': 'free_byok'}
+- 2026-12-18T12:18:15Z FORGEJO restored and free again (no wait needed for the next user: canceled was never read by a review of mine)
+- 2026-12-18T12:19:07Z PRs declined: claude-2691-a #1, claude-2691-b #1
+- 2026-12-18T12:19:12Z LICENSE jr-claude-2691-bb {'subscriptionStatus': 'active', 'planType': 'teams_managed', 'totalLicenses': 0, 'assignedLicenses': 0, 'trialReviewCreditsRemaining': 0, 'trialReviewCreditsUsed': 5} -> {'subscriptionStatus': 'trial', 'planType': 'teams_managed', 'totalLicenses': 0, 'assignedLicenses': 0, 'trialReviewCreditsRemaining': 5, 'trialReviewCreditsUsed': 0}
+- 2026-12-18T12:19:16Z REPOS unselected jr-claude-2691-bb 201
+- 2026-12-18T12:19:20Z LICENSE jr-claude-2691-bbk {'subscriptionStatus': 'trial', 'planType': 'teams_managed', 'totalLicenses': 0, 'assignedLicenses': 0, 'trialReviewCreditsRemaining': 0, 'trialReviewCreditsUsed': 5} -> {'subscriptionStatus': 'trial', 'planType': 'teams_managed', 'totalLicenses': 0, 'assignedLicenses': 0, 'trialReviewCreditsRemaining': 5, 'trialReviewCreditsUsed': 0}
+- 2026-12-18T12:19:24Z REPOS unselected jr-claude-2691-bbk 201
+- 2026-12-18T12:19:27Z LICENSE jr-claude-2691-gl {'subscriptionStatus': 'trial', 'planType': 'teams_managed', 'totalLicenses': 0, 'assignedLicenses': 0, 'trialReviewCreditsRemaining': 0, 'trialReviewCreditsUsed': 5} -> {'subscriptionStatus': 'trial', 'planType': 'teams_managed', 'totalLicenses': 0, 'assignedLicenses': 0, 'trialReviewCreditsRemaining': 5, 'trialReviewCreditsUsed': 0}
+- 2026-12-18T12:19:36Z REPOS unselected jr-claude-2691-gl 201
+- 2026-12-18T12:19:39Z LICENSE jr-claude-2691-az {'subscriptionStatus': 'trial', 'planType': 'teams_managed', 'totalLicenses': 0, 'assignedLicenses': 0, 'trialReviewCreditsRemaining': 0, 'trialReviewCreditsUsed': 5} -> {'subscriptionStatus': 'trial', 'planType': 'teams_managed', 'totalLicenses': 0, 'assignedLicenses': 0, 'trialReviewCreditsRemaining': 5, 'trialReviewCreditsUsed': 0}
+- 2026-12-18T12:19:43Z REPOS unselected jr-claude-2691-az 201
+- 2026-12-18T12:19:47Z LICENSE jr-claude-2691-gh {'subscriptionStatus': 'trial', 'planType': 'teams_managed', 'totalLicenses': 0, 'assignedLicenses': 0, 'trialReviewCreditsRemaining': 0, 'trialReviewCreditsUsed': 5} -> {'subscriptionStatus': 'trial', 'planType': 'teams_managed', 'totalLicenses': 0, 'assignedLicenses': 0, 'trialReviewCreditsRemaining': 5, 'trialReviewCreditsUsed': 0}
+- 2026-12-18T12:19:51Z REPOS unselected jr-claude-2691-gh 201
+- 2026-12-18T12:19:55Z BYOK removed jr-claude-2691-bbk 2 row
+- 2026-12-18T12:19:56Z BYOK removed jr-claude-2691-gl 2 row
+- 2026-12-18T12:19:58Z RELEASE TRACK -bbk -> beta
+- 2026-12-18T12:20:11Z CONFIG -bb code_review_config restored to the pre-test row True
