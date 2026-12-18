@@ -1,0 +1,148 @@
+{
+ "github_events": [
+  {
+   "event": "renamed",
+   "at": "2026-12-18T13:23:19Z",
+   "label": null,
+   "actor": "sartorijr"
+  },
+  {
+   "event": "labeled",
+   "at": "2026-12-18T13:25:07Z",
+   "label": "kody-ready-for-human-review",
+   "actor": "sartorijr"
+  }
+ ],
+ "approval_comment": [
+  {
+   "created": "2026-12-18T13:19:37Z",
+   "updated": "2026-12-18T13:28:09Z",
+   "body": "<!-- kodus-conditional-approval -->\n**Automatic approval held**\n\nKody's assessment:\n> The Git provider did not accept the approval. Kody will try again at the next check."
+  }
+ ],
+ "cron_passes": [
+  "2026-12-18T13:24:00.030Z",
+  "2026-12-18T13:28:00.102Z",
+  "2026-12-18T13:32:00.184Z"
+ ],
+ "eligibility_calls_pr4": [
+  {
+   "timestamp": "2026-12-18T13:24:56.012Z",
+   "status": "ok",
+   "pr": 4,
+   "model": "openai_compatible:opencode_go/deepseek-v4.1-flash",
+   "policy": "j",
+   "head": "318587462249384e16311c2b908073a14df082e6"
+  },
+  {
+   "timestamp": "2026-12-18T13:28:03.974Z",
+   "status": "ok",
+   "pr": 4,
+   "model": "openai_compatible:opencode_go/deepseek-v4.1-flash",
+   "policy": "j",
+   "head": "318587462249384e16311c2b908073a14df082e6"
+  }
+ ],
+ "run": {
+  "uuid": "63fcbfdf-ecf4-4e28-b308-b7d6b16d2f34",
+  "approvalDecision": {
+   "kind": "out-of-scope",
+   "reason": "No approval policy matched.\n- `J`: The PR does not show enough to confirm the eligibility instruction. Kody checks again when the PR or the policy changes.",
+   "policies": [
+    {
+     "reason": "instruction-insufficient-context",
+     "status": "not-matched",
+     "policyId": "j",
+     "rationale": "The PR names LIB-50 and asserts it is Done, but the supplied evidence does not show an actual Jira link or independently confirm the ticket status.",
+     "policyName": "J",
+     "evidenceKey": "9e219414cb72813f85e7aabc967a8096c82b1b4ebdb535fa759ead1b093be7f1"
+    }
+   ],
+   "reviewedBaseSha": "b1248757b25ecd32cf8fdf40b19ec42e8963de18",
+   "reviewedHeadSha": "318587462249384e16311c2b908073a14df082e6",
+   "reviewedMetadataKey": "cf8e39dbb5ddf1ae5d83c103fa4c6c8f66578594b3c7e749d877a2eb3f2f3672",
+   "requiresHumanApproval": true
+  },
+  "approvalRecheck": {
+   "kind": "hold",
+   "reason": "The Git provider did not accept the approval. Kody will try again at the next check.",
+   "decidedAt": "2026-12-18T13:28:08.856Z"
+  },
+  "approvalPolicyEligibility": {
+   "65020a97b5cfbd4150be96e3df5c4abc38c6705af906c11415c80719b87e4c5d": {
+    "key": "65020a97b5cfbd4150be96e3df5c4abc38c6705af906c11415c80719b87e4c5d",
+    "status": "eligible",
+    "rationale": "The PR references Jira ticket LIB-50 and states that the ticket’s status is Done, satisfying the eligibility instruction."
+   }
+  }
+ },
+ "logs": [
+  {
+   "t": "2026-12-18T13:24:04.602Z",
+   "level": "info",
+   "component": "ApprovalPoliciesService",
+   "message": "Approval eligibility instruction left undecided",
+   "attrs": {
+    "prNumber": 2,
+    "policyId": "j",
+    "headSha": "f2d7434254d2fa66ad3b9c6b5a663df75b5567c5",
+    "cause": "evidence-incomplete"
+   }
+  },
+  {
+   "t": "2026-12-18T13:24:07.290Z",
+   "level": "info",
+   "component": "ApprovalPoliciesService",
+   "message": "Approval eligibility instruction left undecided",
+   "attrs": {
+    "prNumber": 1,
+    "policyId": "j",
+    "headSha": "cd9beed2a15cf16d83ffc710d104f8b108047cbd",
+    "cause": "insufficient-context"
+   }
+  },
+  {
+   "t": "2026-12-18T13:25:00.950Z",
+   "level": "info",
+   "component": "ApprovalPoliciesService",
+   "message": "Approval eligibility instruction left undecided",
+   "attrs": {
+    "prNumber": 4,
+    "policyId": "j",
+    "headSha": "318587462249384e16311c2b908073a14df082e6",
+    "cause": "insufficient-context"
+   }
+  },
+  {
+   "t": "2026-12-18T13:28:04.018Z",
+   "level": "info",
+   "component": "ApprovalPoliciesService",
+   "message": "Approval eligibility instruction left undecided",
+   "attrs": {
+    "prNumber": 2,
+    "policyId": "j",
+    "headSha": "f2d7434254d2fa66ad3b9c6b5a663df75b5567c5",
+    "cause": "evidence-incomplete"
+   }
+  },
+  {
+   "t": "2026-12-18T13:28:08.224Z",
+   "level": "error",
+   "component": "GithubService approvePullRequest",
+   "message": "Error to approve pull request #4",
+   "attrs": {
+    "prNumber": 4,
+    "headSha": "318587462249384e16311c2b908073a14df082e6"
+   }
+  },
+  {
+   "t": "2026-12-18T13:28:08.225Z",
+   "level": "warn",
+   "component": "CheckIfPRCanBeApprovedCronProvider",
+   "message": "The provider refused the automatic approval",
+   "attrs": {
+    "prNumber": 4
+   }
+  }
+ ]
+}
