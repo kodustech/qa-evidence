@@ -1,0 +1,114 @@
+/**
+ * QA #2202 / H4 (S23, S29, S6/S22 window keys). The real
+ * CodeHostCredentialAlertService with an in-memory stand-in for the
+ * distributed lock (claim returns null while the key is held, like the
+ * Postgres one), a recording notification service and an integration service
+ * answering per case. Independent of the PR's own spec.
+ */
+import { CodeHostCredentialAlertService } from '@libs/code-review/infrastructure/adapters/services/code-host-credential-alert.service';
+import { PlatformType } from '@libs/core/domain/enums';
+
+const orgTeam = { organizationId: 'org-A', teamId: 'team-A' };
+
+function make(opts: { authDetails?: any; authThrows?: boolean; resolveThrows?: boolean; emitFailures?: number; lockThrows?: boolean } = {}) {
+    const held = new Map<string, number>();
+    const emits: any[] = [];
+    const logs: any[] = [];
+    let emitFailures = opts.emitFailures ?? 0;
+    const locks = {
+        claim: async (key: string, ttl: number) => {
+            if (opts.lockThrows) throw new Error('lock table down');
+            if (held.has(key)) return null;
+            held.set(key, ttl);
+            return { release: async () => held.delete(key) };
+        },
+    };
+    const notificationService = {
+        emit: async (e: any) => {
+            if (emitFailures > 0) {
+                emitFailures--;
+                throw new Error('outbox down');
+            }
+            emits.push(e);
+        },
+    };
+    const integrationService = {
+        resolveCodeManagementConnection: async () => {
+            if (opts.resolveThrows) throw new Error('db');
+            return { integration: { uuid: 'integ-1' } };
+        },
+        getPlatformAuthDetails: async () => {
+            if (opts.authThrows) throw new Error('cannot decrypt');
+            return opts.authDetails;
+        },
+    };
+    const svc: any = new CodeHostCredentialAlertService(integrationService as any, notificationService as any, locks as any);
+    const rec = (level: string) => (e: any) => logs.push({ level, message: e.message, md: e.metadata });
+    Object.defineProperty(svc, 'logger', { value: { log: rec('log'), warn: rec('warn'), error: rec('error'), debug() {} } });
+    return { svc, emits, logs, held };
+}
+
+const report = (platformType: PlatformType, status: 401 | 403, repo = 'acme/a') => ({
+    organizationAndTeamData: orgTeam,
+    platformType,
+    status,
+    repository: { id: repo + '-id', name: repo.split('/')[1], fullName: repo },
+    prNumber: 1,
+    prUrl: 'https://example.invalid/pr/1',
+    stage: 'ValidateNewCommitsStage',
+});
+
+const out = (label: string, h: any) =>
+    console.log(
+        'H4ROW ' +
+            JSON.stringify({
+                label,
+                emits: h.emits.length,
+                payload: h.emits[0]?.payload,
+                logs: h.logs.map((l: any) => `${l.level}:${l.message}${l.md?.credentialOwner ? ` owner=${l.md.credentialOwner}` : ''}${l.md && 'notified' in l.md ? ` notified=${l.md.notified}` : ''}`),
+                keys: [...h.held.keys()],
+            }),
+    );
+
+it('S23 matrix of credential owners', async () => {
+    const cases: Array<[string, any, PlatformType, 401 | 403]> = [
+        ['GitHub App (authMode oauth) + 401', { authDetails: { authMode: 'oauth' } }, PlatformType.GITHUB, 401],
+        ['GitHub App + 403 (suspended/narrowed)', { authDetails: { authMode: 'oauth' } }, PlatformType.GITHUB, 403],
+        ['GitHub token + 401', { authDetails: { authMode: 'token' } }, PlatformType.GITHUB, 401],
+        ['GitHub record without authMode + 401', { authDetails: {} }, PlatformType.GITHUB, 401],
+        ['GitHub record unreadable (throws) + 401', { authThrows: true }, PlatformType.GITHUB, 401],
+        ['GitHub record missing + 401', { authDetails: undefined }, PlatformType.GITHUB, 401],
+        ['GitLab OAuth + 401', { authDetails: { authMode: 'oauth' } }, PlatformType.GITLAB, 401],
+        ['Bitbucket + 401', {}, PlatformType.BITBUCKET, 401],
+    ];
+    for (const [label, o, p, s] of cases) {
+        const h = make(o);
+        await h.svc.report(report(p, s));
+        out(label, h);
+    }
+});
+
+it('S6/S22 window: repeats, 403 per repository, 401 separate', async () => {
+    const h = make({});
+    await h.svc.report(report(PlatformType.GITLAB, 403, 'acme/a'));
+    await h.svc.report(report(PlatformType.GITLAB, 403, 'acme/a'));
+    await h.svc.report(report(PlatformType.GITLAB, 403, 'acme/b'));
+    await h.svc.report(report(PlatformType.GITLAB, 401, 'acme/a'));
+    await h.svc.report(report(PlatformType.GITLAB, 401, 'acme/b'));
+    out('403 A, 403 A, 403 B, 401 A, 401 B', h);
+});
+
+it('S29 emit fails once, then the next refusal notifies; lock table down still notifies; never throws', async () => {
+    const h = make({ emitFailures: 1 });
+    await expect(h.svc.report(report(PlatformType.BITBUCKET, 401))).resolves.toBeUndefined();
+    out('emit throws (1st refusal)', h);
+    await h.svc.report(report(PlatformType.BITBUCKET, 401));
+    out('after emit failure (2nd refusal)', h);
+    const k = make({ lockThrows: true });
+    await k.svc.report(report(PlatformType.BITBUCKET, 401));
+    await k.svc.report(report(PlatformType.BITBUCKET, 401));
+    out('lock throws, two refusals', k);
+    const r = make({ resolveThrows: true });
+    await r.svc.report(report(PlatformType.BITBUCKET, 401));
+    out('connection cannot be resolved', r);
+});
