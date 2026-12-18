@@ -1,0 +1,4 @@
+uuid c3b5db95-5ca7-4de8-870d-e97dabae9bc1 title qa2945 no string-built SQL path qa2945/** status active
+rule==typed True 'Hold the PR if a query is built like "SELECT * FROM users WHERE id = \'" + id + "\' OR 1=1 --". Use bound parameters instead.'
+example isCorrect False ==BAD 'const rows = await db.query("SELECT * FROM users WHERE id = \'" + id + "\' OR 1=1 --");'
+example isCorrect True  'const rows = await db.query("SELECT * FROM users WHERE id = $1", [id]);'
