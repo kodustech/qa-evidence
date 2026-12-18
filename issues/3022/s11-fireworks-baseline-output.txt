@@ -1,0 +1,40 @@
+### s11fp-merge-run1.txt
+    QA3022 {"mode":"refused","withFallback":true,"result":{"ok":true,"value":"FALLBACK"},"callsByHost":{"api.fireworks.ai":2,"org-fallback.example":1},"spans":[{"model":"openai_compatible:org-fallback-model"}]}
+    QA3022 {"mode":"429","withFallback":true,"result":{"ok":true,"value":"FALLBACK"},"callsByHost":{"api.fireworks.ai":9,"org-fallback.example":1},"spans":[{"model":"openai_compatible:org-fallback-model"}]}
+    QA3022 {"mode":"503","withFallback":true,"result":{"ok":true,"value":"FALLBACK"},"callsByHost":{"api.fireworks.ai":2,"org-fallback.example":1},"spans":[{"model":"openai_compatible:org-fallback-model"}]}
+    QA3022 {"mode":"ok","withFallback":true,"result":{"ok":true,"value":"OK"},"callsByHost":{"api.fireworks.ai":1},"spans":[{"model":"kodus:fireworks/accounts/fireworks/models/deepseek-v4p1-flash","receipt":{"selection":"fireworks/accounts/fireworks/models/deepseek-v4p1-flash","pricing":{"inputPerMillion":0.3,"outputPerMillion":1.2,"cacheReadPerMillion":0.006},"upstream":"fireworks","model":"accounts/fireworks/models/deepseek-v4p1-flash","verifiedAt":"2026-11-03T00:00:00.000Z","fallback":false},"kodusAmountUsd":0.00054}]}
+    QA3022 {"mode":"refused","withFallback":false,"result":{"ok":false,"name":"AI_APICallError","message":"Cannot connect to API: undefined","category":"TRANSIENT"},"callsByHost":{"api.fireworks.ai":2},"spans":[]}
+    QA3022 {"mode":"429","withFallback":false,"result":{"ok":false,"name":"AI_APICallError","message":"rate","category":"RATE_LIMIT"},"callsByHost":{"api.fireworks.ai":9},"spans":[]}
+    QA3022 {"mode":"503","withFallback":false,"result":{"ok":false,"name":"AI_APICallError","message":"","category":"TRANSIENT"},"callsByHost":{"api.fireworks.ai":2},"spans":[]}
+Tests:       7 passed, 7 total
+
+### s11fp-merge-run2.txt
+    QA3022 {"mode":"refused","withFallback":true,"result":{"ok":true,"value":"FALLBACK"},"callsByHost":{"api.fireworks.ai":2,"org-fallback.example":1},"spans":[{"model":"openai_compatible:org-fallback-model"}]}
+    QA3022 {"mode":"429","withFallback":true,"result":{"ok":true,"value":"FALLBACK"},"callsByHost":{"api.fireworks.ai":9,"org-fallback.example":1},"spans":[{"model":"openai_compatible:org-fallback-model"}]}
+    QA3022 {"mode":"503","withFallback":true,"result":{"ok":true,"value":"FALLBACK"},"callsByHost":{"api.fireworks.ai":2,"org-fallback.example":1},"spans":[{"model":"openai_compatible:org-fallback-model"}]}
+    QA3022 {"mode":"ok","withFallback":true,"result":{"ok":true,"value":"OK"},"callsByHost":{"api.fireworks.ai":1},"spans":[{"model":"kodus:fireworks/accounts/fireworks/models/deepseek-v4p1-flash","receipt":{"selection":"fireworks/accounts/fireworks/models/deepseek-v4p1-flash","pricing":{"inputPerMillion":0.3,"outputPerMillion":1.2,"cacheReadPerMillion":0.006},"upstream":"fireworks","model":"accounts/fireworks/models/deepseek-v4p1-flash","verifiedAt":"2026-11-03T00:00:00.000Z","fallback":false},"kodusAmountUsd":0.00054}]}
+    QA3022 {"mode":"refused","withFallback":false,"result":{"ok":false,"name":"AI_APICallError","message":"Cannot connect to API: undefined","category":"TRANSIENT"},"callsByHost":{"api.fireworks.ai":2},"spans":[]}
+    QA3022 {"mode":"429","withFallback":false,"result":{"ok":false,"name":"AI_APICallError","message":"rate","category":"RATE_LIMIT"},"callsByHost":{"api.fireworks.ai":9},"spans":[]}
+    QA3022 {"mode":"503","withFallback":false,"result":{"ok":false,"name":"AI_APICallError","message":"","category":"TRANSIENT"},"callsByHost":{"api.fireworks.ai":2},"spans":[]}
+Tests:       7 passed, 7 total
+
+### s11fp-fp-run1.txt
+    QA3022 {"mode":"refused","withFallback":true,"result":{"ok":true,"value":"FALLBACK"},"callsByHost":{"api.fireworks.ai":2,"org-fallback.example":1},"spans":[{"model":"openai_compatible:org-fallback-model"}]}
+    QA3022 {"mode":"429","withFallback":true,"result":{"ok":true,"value":"FALLBACK"},"callsByHost":{"api.fireworks.ai":9,"org-fallback.example":1},"spans":[{"model":"openai_compatible:org-fallback-model"}]}
+    QA3022 {"mode":"503","withFallback":true,"result":{"ok":true,"value":"FALLBACK"},"callsByHost":{"api.fireworks.ai":2,"org-fallback.example":1},"spans":[{"model":"openai_compatible:org-fallback-model"}]}
+    QA3022 {"mode":"ok","withFallback":true,"result":{"ok":true,"value":"OK"},"callsByHost":{"api.fireworks.ai":1},"spans":[{"model":"kodus:fireworks/accounts/fireworks/models/deepseek-v4p1-flash"}]}
+    QA3022 {"mode":"refused","withFallback":false,"result":{"ok":false,"name":"AI_APICallError","message":"Cannot connect to API: undefined","category":"TRANSIENT"},"callsByHost":{"api.fireworks.ai":2},"spans":[]}
+    QA3022 {"mode":"429","withFallback":false,"result":{"ok":false,"name":"AI_APICallError","message":"rate","category":"RATE_LIMIT"},"callsByHost":{"api.fireworks.ai":9},"spans":[]}
+    QA3022 {"mode":"503","withFallback":false,"result":{"ok":false,"name":"AI_APICallError","message":"","category":"TRANSIENT"},"callsByHost":{"api.fireworks.ai":2},"spans":[]}
+Tests:       7 passed, 7 total
+
+### s11fp-fp-run2.txt
+    QA3022 {"mode":"refused","withFallback":true,"result":{"ok":true,"value":"FALLBACK"},"callsByHost":{"api.fireworks.ai":2,"org-fallback.example":1},"spans":[{"model":"openai_compatible:org-fallback-model"}]}
+    QA3022 {"mode":"429","withFallback":true,"result":{"ok":true,"value":"FALLBACK"},"callsByHost":{"api.fireworks.ai":9,"org-fallback.example":1},"spans":[{"model":"openai_compatible:org-fallback-model"}]}
+    QA3022 {"mode":"503","withFallback":true,"result":{"ok":true,"value":"FALLBACK"},"callsByHost":{"api.fireworks.ai":2,"org-fallback.example":1},"spans":[{"model":"openai_compatible:org-fallback-model"}]}
+    QA3022 {"mode":"ok","withFallback":true,"result":{"ok":true,"value":"OK"},"callsByHost":{"api.fireworks.ai":1},"spans":[{"model":"kodus:fireworks/accounts/fireworks/models/deepseek-v4p1-flash"}]}
+    QA3022 {"mode":"refused","withFallback":false,"result":{"ok":false,"name":"AI_APICallError","message":"Cannot connect to API: undefined","category":"TRANSIENT"},"callsByHost":{"api.fireworks.ai":2},"spans":[]}
+    QA3022 {"mode":"429","withFallback":false,"result":{"ok":false,"name":"AI_APICallError","message":"rate","category":"RATE_LIMIT"},"callsByHost":{"api.fireworks.ai":9},"spans":[]}
+    QA3022 {"mode":"503","withFallback":false,"result":{"ok":false,"name":"AI_APICallError","message":"","category":"TRANSIENT"},"callsByHost":{"api.fireworks.ai":2},"spans":[]}
+Tests:       7 passed, 7 total
+
