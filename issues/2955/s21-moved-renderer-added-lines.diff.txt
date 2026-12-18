@@ -1,0 +1,79 @@
++import { buttonVariants } from "@components/ui/button";
++    CodeReviewTimelineItem,
++    PullRequestExecution,
++    ReviewWarning,
++    ReviewWarningKind,
++} from "@services/pull-requests";
++import { AlertTriangleIcon, ChevronDownIcon } from "lucide-react";
++import { knownStageErrorHint, reviewStatus } from "./pr-commit-timeline";
++import { ReviewModeTag } from "./review-mode-tag";
++// One review run as the PR list's expanded row and the PR page's Runs tab
++// show it: status, commit, warnings and its stages in order.
++export const TimeAgoDisplay = ({
++export const getStatusBadge = (
++    status: string,
++    errorMessage?: string | null,
++) => {
++/**
++ * Why a run failed, was skipped or finished with errors: the run's own
++ * message (written for a failed or skipped run), else the message of the
++ * stage that failed. Null for a run that went through, or whose cause was not
++ * recorded.
++ */
++export const runFailureCause = (
++    execution: PullRequestExecution,
++): string | null => {
++    const status = reviewStatus(execution);
++    if (
++        status !== "error" &&
++        status !== "partial_error" &&
++        status !== "skipped"
++    )
++        return null;
++    const own = execution.automationExecution?.errorMessage?.trim();
++    if (own) return own;
++    const failedStage = [...(execution.codeReviewTimeline ?? [])]
++        .reverse()
++        .find(
++            (item) =>
++                (item.status === "error" || item.status === "partial_error") &&
++                item.message?.trim(),
++        );
++    return failedStage?.message.trim() ?? null;
++};
++
++export const ReviewExecutionDetail = ({
++    headerExtra,
++    children,
++    /** Omitted when the run's position is not known (older runs not loaded). */
++    number?: number;
++    /** Shown in the run's header, beside its status. */
++    headerExtra?: React.ReactNode;
++    /** Shown in the open run, above its stages; mounted only while open. */
++    children?: React.ReactNode;
++    // The run's own message is not one of its stages: show it, with what to
++    // do when the cause is known. A stage's message shows on the stage.
++    const runMessage =
++        status === "error" || status === "skipped"
++            ? execution.automationExecution?.errorMessage?.trim()
++            : undefined;
++    const runHint = runMessage ? knownStageErrorHint(runMessage) : null;
++                        {number === undefined ? "Review" : `Review ${number}`}
++                    {headerExtra}
++                    {runMessage && (
++                        <div
++                            className={cn(
++                                "text-xs",
++                                status === "error"
++                                    ? "text-danger"
++                                    : "text-text-secondary",
++                            )}>
++                            <p className="break-words">{runMessage}</p>
++                            {runHint && (
++                                <p className="text-text-secondary mt-1">
++                                    {runHint}
++                                </p>
++                            )}
++                        </div>
++                    )}
++                    {children}
