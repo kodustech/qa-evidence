@@ -1,0 +1,26 @@
+/** QA #2202 / H5 (S12, S9 copy). Real email + in-app registries at the merge, real render. */
+import * as fs from 'fs';
+import { render } from '@react-email/render';
+import { EMAIL_TEMPLATE_REGISTRY } from '@libs/notifications/infrastructure/adapters/channels/email-template.registry';
+import { IN_APP_TEMPLATE_REGISTRY } from '@libs/notifications/infrastructure/adapters/channels/in-app-template.registry';
+import { NotificationEvent } from '@libs/notifications/domain/catalog/events';
+import { EVENT_DEFAULTS } from '@libs/notifications/domain/catalog/defaults';
+
+const E = NotificationEvent.CODE_HOST_CREDENTIAL_REJECTED;
+const OUT = process.env.QA_OUT_DIR!;
+const cases: Record<string, any> = {
+    'bitbucket-401': { platform: 'Bitbucket', httpStatus: 401, repoName: 'kodustech/claude-2202-cred', prUrl: 'https://bitbucket.org/kodustech/claude-2202-cred/pull-requests/1', integrationId: 'i1' },
+    'gitlab-403': { platform: 'GitLab', httpStatus: 403, repoName: 'sartorijr/claude-2202-cred', prUrl: 'https://gitlab.com/sartorijr/claude-2202-cred/-/merge_requests/1', integrationId: 'i1' },
+    'azure-401-no-repo': { platform: 'Azure Repos', httpStatus: 401 },
+};
+it('renders', async () => {
+    console.log('H5DEFAULTS ' + JSON.stringify({ ...EVENT_DEFAULTS[E], defaultChannels: [...(EVENT_DEFAULTS[E] as any).defaultChannels] }));
+    for (const [k, m] of Object.entries(cases)) {
+        const t = (EMAIL_TEMPLATE_REGISTRY as any)[E](m, { webUrl: 'https://qa.web.kodus.io' });
+        const html = await render(t.react);
+        fs.writeFileSync(`${OUT}/email-${k}.html`, html);
+        const inapp = (IN_APP_TEMPLATE_REGISTRY as any)[E](m);
+        const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((x) => x[1]).filter((h) => !h.includes('kodus.io/') || h.includes('settings') || h.includes('pull'));
+        console.log('H5ROW ' + JSON.stringify({ case: k, subject: t.subject, from: t.from, inApp: inapp, emailLinks: hrefs }));
+    }
+});
