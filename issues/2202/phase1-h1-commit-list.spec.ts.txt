@@ -1,0 +1,182 @@
+/**
+ * QA #2202 / H1. Commit list on a refused credential, every git host.
+ * Real adapter code, real SDK / HTTP client, real host answering a made-up
+ * credential (Bitbucket Cloud, Azure DevOps, GitHub, GitLab.com, Codeberg).
+ * Bitbucket Data Center has no public host: a local HTTP server answers 401/403.
+ * Only the stored-record lookups (auth details, repository config) are stubbed.
+ * Runs unchanged at the merge and at its first parent; prints one JSON line per case.
+ */
+import * as http from 'http';
+import pino from 'pino';
+const { deepSanitize } = jest.requireActual('@libs/core/log/logger') as any;
+import axios from 'axios';
+import { Octokit } from '@octokit/rest';
+import { encrypt } from '@libs/common/utils/crypto';
+import { AzureReposService } from '@libs/platform/infrastructure/adapters/services/azureRepos/azureRepos.service';
+import { AzureReposRequestHelper } from '@libs/platform/infrastructure/adapters/services/azureRepos/azure-repos-request-helper';
+import { BitbucketCloudService } from '@libs/platform/infrastructure/adapters/services/bitbucket/bitbucket-cloud.service';
+import { BitbucketDataCenterService } from '@libs/platform/infrastructure/adapters/services/bitbucket/bitbucket-data-center.service';
+import { ForgejoService } from '@libs/platform/infrastructure/adapters/services/forgejo.service';
+import { GithubService } from '@libs/platform/infrastructure/adapters/services/github/github.service';
+import { GitlabService } from '@libs/platform/infrastructure/adapters/services/gitlab.service';
+
+const SHA = process.env.QA_SHA_LABEL ?? 'unknown';
+const MADE_UP = 'qa2202-made-up-token-not-a-credential';
+const orgTeam = { organizationId: 'qa2202-org', teamId: 'qa2202-team' };
+
+let refusal: ((e: unknown) => unknown) | undefined;
+let skip: any;
+try {
+    refusal =
+        require('@libs/platform/infrastructure/adapters/services/code-host-credential-refusal').codeHostCredentialRefusal;
+    skip = require('@libs/code-review/pipeline/stages/credential-refusal-skip');
+} catch {
+    refusal = undefined;
+}
+
+const quiet = (s: any) =>
+    Object.defineProperty(s, 'logger', {
+        value: { log() {}, warn() {}, error() {}, debug() {} },
+    });
+
+function statusOf(e: any): unknown {
+    return (
+        e?.status ??
+        e?.response?.status ??
+        e?.cause?.response?.status ??
+        e?.cause?.status
+    );
+}
+
+async function outcome(host: string, platformType: string, run: () => Promise<unknown>) {
+    let row: any;
+    try {
+        const value = await run();
+        row = { host, outcome: 'returned', value: Array.isArray(value) ? `array(${value.length})` : value };
+    } catch (e: any) {
+        row = {
+            host,
+            outcome: 'threw',
+            name: e?.name,
+            httpStatus: statusOf(e),
+            refusal: refusal ? refusal(e) ?? null : 'n/a at this sha',
+        };
+        const ser = JSON.stringify(deepSanitize(pino.stdSerializers.err(e)));
+        const forms = [MADE_UP, Buffer.from(`qa2202@example.invalid:${MADE_UP}`).toString('base64'), Buffer.from(`:${MADE_UP}`).toString('base64'), Buffer.from(`undefined:${MADE_UP}`).toString('base64')];
+        row.loggedErrorBytes = ser.length;
+        const paths: string[] = [];
+        const walk = (o: any, pre: string, d = 0) => { if (d > 6 || o == null) return; if (typeof o === 'string') { forms.forEach((f, i) => { if (o.includes(f)) paths.push(pre + ' form' + i + ' ctx=' + o.slice(Math.max(0, o.indexOf(f) - 60), o.indexOf(f)).replace(/\s+/g, ' ')); }); return; } if (typeof o === 'object') for (const k of Object.keys(o)) walk(o[k], pre + '.' + k, d + 1); };
+        walk(JSON.parse(ser), 'err');
+        row.leakPaths = paths;
+        row.secretFormsInLoggedError = forms.filter((f) => ser.includes(f)).length;
+        row.authHeaderNameInLoggedError = /authorization|private-token/i.test(ser);
+        if (skip && refusal?.(e)) {
+            const r = skip.credentialRefusalSkip({ platformType } as any, e, 'the commit list');
+            row.runReason = r?.statusInfo?.message;
+            row.runStatus = r?.statusInfo?.status;
+        }
+    }
+    console.log('H1ROW ' + JSON.stringify({ sha: SHA, ...row }));
+    return row;
+}
+
+let server: http.Server;
+let port = 0;
+let dcStatus = 401;
+beforeAll(async () => {
+    server = http.createServer((req, res) => {
+        res.writeHead(dcStatus, { 'content-type': 'application/json' });
+        res.end(JSON.stringify({ errors: [{ message: 'Authentication failed. Please check your credentials and try again.' }] }));
+    });
+    await new Promise<void>((r) => server.listen(0, '127.0.0.1', () => r()));
+    port = (server.address() as any).port;
+});
+afterAll(() => new Promise<void>((r) => server.close(() => r())));
+
+jest.setTimeout(60000);
+
+it('Bitbucket Cloud (api.bitbucket.org, made-up API token)', async () => {
+    const s = quiet(Object.create(BitbucketCloudService.prototype));
+    s.getAuthDetails = async () => ({ email: 'qa2202@example.invalid', appPassword: encrypt(MADE_UP) });
+    s.findOneByOrganizationAndTeamDataAndConfigKey = async () => [
+        { id: '6b5a3f8e-1c1d-4d3f-9a55-2202aaaa0001', workspaceId: '6b5a3f8e-1c1d-4d3f-9a55-2202aaaa0002' },
+    ];
+    await outcome('Bitbucket Cloud', 'BITBUCKET', () =>
+        s.getCommitsForPullRequestForCodeReview({
+            organizationAndTeamData: orgTeam,
+            repository: { id: '6b5a3f8e-1c1d-4d3f-9a55-2202aaaa0001', name: 'claude-2202' },
+            prNumber: 1,
+        }),
+    );
+});
+
+it('Azure Repos (dev.azure.com, made-up PAT)', async () => {
+    const org = process.env.QA_AZ_ORG;
+    if (!org) throw new Error('QA_AZ_ORG missing');
+    const s = quiet(Object.create(AzureReposService.prototype));
+    const helper = quiet(Object.create(AzureReposRequestHelper.prototype));
+    Object.defineProperty(s, 'azureReposRequestHelper', { value: helper });
+    s.getAuthDetails = async () => ({ orgName: org, token: encrypt(MADE_UP) });
+    s.getProjectIdFromRepository = async () => '00000000-2202-0000-0000-000000000001';
+    await outcome('Azure Repos', 'AZURE_REPOS', () =>
+        s.getCommitsForPullRequestForCodeReview({
+            organizationAndTeamData: orgTeam,
+            repository: { id: '00000000-2202-0000-0000-000000000002', name: 'claude-2202', project: { id: 'x' } },
+            prNumber: 1,
+        }),
+    );
+});
+
+it('GitHub token (api.github.com, made-up PAT)', async () => {
+    const s = quiet(Object.create(GithubService.prototype));
+    Object.defineProperty(s, 'cacheService', { value: { getFromCache: async () => null, addToCache: async () => {} } });
+    s.getGithubAuthDetails = async () => ({ org: 'kodus-olimpo', authMode: 'token', authToken: encrypt(MADE_UP) });
+    s.instanceOctokit = async () => new Octokit({ auth: MADE_UP });
+    await outcome('GitHub', 'GITHUB', () =>
+        s.getCommitsForPullRequestForCodeReview({
+            organizationAndTeamData: orgTeam,
+            repository: { id: '1', name: 'claude-2202-cred', fullName: 'kodus-olimpo/claude-2202-cred' },
+            prNumber: 1,
+        }),
+    );
+});
+
+it('GitLab (gitlab.com, made-up PAT)', async () => {
+    const s = quiet(Object.create(GitlabService.prototype));
+    s.getAuthDetails = async () => ({ accessToken: encrypt(MADE_UP), authMode: 'token' });
+    await outcome('GitLab', 'GITLAB', () =>
+        s.getCommitsForPullRequestForCodeReview({
+            organizationAndTeamData: orgTeam,
+            repository: { id: '1', name: 'claude-2202-cred', fullName: 'sartorijr/claude-2202-cred' },
+            prNumber: 1,
+        }),
+    );
+});
+
+it('Forgejo (codeberg.org, made-up token)', async () => {
+    const s = quiet(Object.create(ForgejoService.prototype));
+    s.getAuthDetails = async () => ({ host: 'https://codeberg.org', accessToken: encrypt(MADE_UP) });
+    await outcome('Forgejo', 'FORGEJO', () =>
+        s.getCommitsForPullRequestForCodeReview({
+            organizationAndTeamData: orgTeam,
+            repository: { id: '1', name: 'forgejo/forgejo', fullName: 'forgejo/forgejo' },
+            prNumber: 1,
+        }),
+    );
+});
+
+it.each([401, 403])('Bitbucket Data Center (local server answering %s)', async (status) => {
+    dcStatus = status;
+    const s = quiet(Object.create(BitbucketDataCenterService.prototype));
+    s.getAuthDetails = async () => ({ host: `http://127.0.0.1:${port}`, appPassword: encrypt(MADE_UP), authMode: 'token' });
+    s.getRepoConfig = async () => ({ name: 'claude-2202', workspaceId: 'PRJ' });
+    s.getAxiosInstance = () =>
+        axios.create({ baseURL: `http://127.0.0.1:${port}/rest/api/1.0`, headers: { Authorization: 'Bearer x' }, timeout: 5000 });
+    await outcome(`Bitbucket Data Center ${status}`, 'BITBUCKET', () =>
+        s.getCommitsForPullRequestForCodeReview({
+            organizationAndTeamData: orgTeam,
+            repository: { id: '1', name: 'claude-2202' },
+            prNumber: 1,
+        }),
+    );
+});
