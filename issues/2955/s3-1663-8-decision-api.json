@@ -1,0 +1,84 @@
+{
+ "data": {
+  "executionId": "124c3b3f-e8ac-4c04-885b-5562589c6f4e",
+  "reviewedAt": "2026-12-13T22:40:11.123Z",
+  "policies": [
+   {
+    "id": "p1",
+    "name": "Team Alpha only",
+    "status": "not-matched",
+    "reason": "author-mismatch",
+    "reasonText": "The PR author did not match."
+   },
+   {
+    "id": "p2",
+    "name": "Team Beta only",
+    "status": "not-matched",
+    "reason": "author-mismatch",
+    "reasonText": "The PR author did not match."
+   },
+   {
+    "id": "p3",
+    "name": "Docs title rule",
+    "status": "not-matched",
+    "reason": "outside-included-files",
+    "reasonText": "The PR changes files outside the included paths.",
+    "detail": {
+     "files": [
+      "src/other.md"
+     ]
+    }
+   },
+   {
+    "id": "p4",
+    "name": "Tiny changes",
+    "status": "not-matched",
+    "reason": "line-limit-exceeded",
+    "reasonText": "The changed-line limit was exceeded.",
+    "detail": {
+     "changedLines": 12,
+     "maxChangedLines": 2
+    }
+   },
+   {
+    "id": "p5",
+    "name": "No notes",
+    "status": "not-matched",
+    "reason": "excluded-file",
+    "reasonText": "The PR changes an excluded file.",
+    "detail": {
+     "files": [
+      "qa2948/notes-9.md"
+     ]
+    }
+   },
+   {
+    "id": "p6",
+    "name": "Ticket gate",
+    "status": "unavailable",
+    "reason": "instruction-unavailable",
+    "reasonText": "The eligibility instruction could not be evaluated.",
+    "rationale": "The PR evidence does not identify a linked Jira ticket or provide its status, so the Done requirement cannot be verified."
+   },
+   {
+    "id": "p7",
+    "name": "Old team (off)",
+    "status": "disabled",
+    "reason": "disabled",
+    "reasonText": "Disabled."
+   }
+  ],
+  "decision": {
+   "kind": "out-of-scope",
+   "reason": "No approval policy matched.\n- `Docs title rule`: The PR changes files outside the included paths.\n- `Tiny changes`: The changed-line limit was exceeded.\n- `No notes`: The PR changes an excluded file.\n- `Ticket gate`: The eligibility instruction could not be evaluated.\n2 other policies apply only to different PR authors."
+  },
+  "risk": {
+   "status": "disabled"
+  },
+  "reviewedHeadSha": "484f670df771df095452039cc5855c2e9ebd937a",
+  "isLatestRun": true,
+  "reviewInProgress": false
+ },
+ "statusCode": 200,
+ "type": "Object"
+}
