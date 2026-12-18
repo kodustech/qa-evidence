@@ -1,0 +1,42 @@
+[
+ [
+  "S1-T1",
+  "POST",
+  "qa.api/parameters/create-or-update-code-review",
+  401,
+  "application/json",
+  "API",
+  401,
+  "api.users.unauthorized"
+ ],
+ [
+  "S1-T1-web",
+  "POST",
+  "qa.web/api/proxy/api/parameters/create-or-update-code-review",
+  401,
+  "application/json",
+  "API",
+  401,
+  "api.users.unauthorized"
+ ],
+ [
+  "S14b",
+  "GET",
+  "qa.api/kody-rules/find-library-kody-rules?filters=%27%20OR%201%3D1%20--",
+  403,
+  "text/html",
+  "WAF",
+  null,
+  "<html>"
+ ],
+ [
+  "S14b-ctl",
+  "GET",
+  "qa.api/kody-rules/find-library-kody-rules?filters=select",
+  400,
+  "application/json",
+  "API",
+  400,
+  "property filters should not exist"
+ ]
+]
