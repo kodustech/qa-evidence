@@ -1,0 +1,39 @@
+# R1 https://github.com/kodus-olimpo/claude-2889-a/pull/8 : observability_logs_ts lines (components GraphContextService/CodeReviewAgent/AgentReviewStage log org "unknown"; filtered to this PR by message and time). Backend 5320f814611b.
+2026-12-18T20:28:15.959Z info  GraphContextService  org=unknown [KODUS-GRAPH] generateContextLegacy called: changedFiles=12, baseBranch=main, sandboxType=e2b
+2026-12-18T20:28:22.312Z info  GraphContextService  org=unknown [KODUS-GRAPH] Diff written to sandbox: 116926 chars, 12 files
+2026-12-18T20:28:22.650Z info  GraphContextService  org=unknown [KODUS-GRAPH] buildBaseGraphFromGit: base graph built from 10/12 files on origin/main
+2026-12-18T20:28:23.181Z info  GraphContextService  org=unknown [KODUS-GRAPH] Context generated: 7797 chars for 12 changed files (baseGraph=yes)
+2026-12-18T20:28:23.273Z info  CodeReviewAgent      org=unknown [AGENT] kodus-generalist-review-agent using model: openai_compatible:opencode_go/deepseek-v4.1-flash
+2026-12-18T20:28:23.274Z info  CodeReviewAgent      org=21094b8d-8ee0-49bd-9ce3-f09f72e732c8 [AGENT] kodus-generalist-review-agent context window: 64000 tokens for openai_compatible:opencode_go/deepseek-v4.1-flash
+2026-12-18T20:28:23.370Z info  CodeReviewAgent      org=unknown [AGENT] kodus-generalist-review-agent large-PR aggressive filter dropped 2 low-signal files (tests/md/css): 49743 → 49376 prompt tokens
+2026-12-18T20:28:23.377Z warn  CodeReviewAgent      org=unknown [AGENT] kodus-generalist-review-agent prompt exceeds context budget (49376 tokens > 35200 budget), splitting into batches
+2026-12-18T20:28:23.378Z info  CodeReviewAgent      org=unknown [AGENT] kodus-generalist-review-agent PR#8: reviewing 10 files in 2 batch(es)
+2026-12-18T20:28:23.379Z info  CodeReviewAgent      org=unknown [AGENT] kodus-generalist-review-agent batch 1/2 starting: 6 files
+2026-12-18T20:28:23.381Z info  CodeReviewAgent      org=unknown [AGENT] kodus-generalist-review-agent batch 1/2 using model: openai_compatible:opencode_go/deepseek-v4.1-flash
+2026-12-18T20:28:23.382Z info  CodeReviewAgent      org=21094b8d-8ee0-49bd-9ce3-f09f72e732c8 [AGENT] kodus-generalist-review-agent batch 1/2 context window: 64000 tokens for openai_compatible:opencode_go/deepseek-v4.1-flash
+2026-12-18T20:28:23.388Z info  CodeReviewAgent      org=unknown [AGENT] kodus-generalist-review-agent batch 1/2 prompt context: memoryRules=0, overrides=true, language=en-US
+2026-12-18T20:32:04.166Z info  CodeReviewAgent      org=unknown [AGENT] kodus-generalist-review-agent batch 1/2 completed: 1 findings
+2026-12-18T20:32:04.167Z info  CodeReviewAgent      org=unknown [AGENT] kodus-generalist-review-agent batch 2/2 starting: 4 files
+2026-12-18T20:32:04.171Z info  CodeReviewAgent      org=unknown [AGENT] kodus-generalist-review-agent batch 2/2 using model: openai_compatible:opencode_go/deepseek-v4.1-flash
+2026-12-18T20:32:04.172Z info  CodeReviewAgent      org=21094b8d-8ee0-49bd-9ce3-f09f72e732c8 [AGENT] kodus-generalist-review-agent batch 2/2 context window: 64000 tokens for openai_compatible:opencode_go/deepseek-v4.1-flash
+2026-12-18T20:32:04.178Z info  CodeReviewAgent      org=unknown [AGENT] kodus-generalist-review-agent batch 2/2 prompt context: memoryRules=0, overrides=true, language=en-US
+2026-12-18T20:35:49.558Z info  CodeReviewAgent      org=unknown [AGENT] kodus-generalist-review-agent batch 2/2 completed: 0 findings
+2026-12-18T20:35:49.558Z info  CodeReviewAgent      org=unknown [AGENT] kodus-generalist-review-agent PR#8 all batches done: 1 total findings in 446286ms
+2026-12-18T20:35:49.560Z info  AgentReviewStage     org=unknown [AGENT] Review fidelity warnings: LOW_SIGNAL_FILES_DROPPED
+2026-12-18T20:35:53.352Z info  AgentReviewStage     org=21094b8d-8ee0-49bd-9ce3-f09f72e732c8 [AGENT] Reclassified severity for 1 suggestions (0 left unclassified, default kept)
+2026-12-18T20:35:59.074Z info  AgentReviewStage     org=21094b8d-8ee0-49bd-9ce3-f09f72e732c8 [ENRICH] PR#8: enriched 1, failed 0, skipped 0
+2026-12-18T20:35:59.074Z info  AgentReviewStage     org=21094b8d-8ee0-49bd-9ce3-f09f72e732c8 [AGENT] Titled 1 suggestions (from summary 1, from body 0, over the ceiling 0, empty 0)
+2026-12-18T20:36:00.835Z info  AgentReviewStage     org=21094b8d-8ee0-49bd-9ce3-f09f72e732c8 [AGENT] Formatted 1/1 suggestion contents
+2026-12-18T20:36:00.836Z info  AgentReviewStage     org=21094b8d-8ee0-49bd-9ce3-f09f72e732c8 [AGENT] Shaped 1 suggestion bodies (fences removed 0, title repeat dropped 0, capped 0, titles rewritten 0, titles cut 0)
+
+# Batch 1/2 first request (local recording proxy): CoverageContract has no tier groups, because batch-runner.ts passes fileTiers: undefined to each batch and each batch fits its budget
+<CoverageContract>
+    Below are the changed hunks. Go DEEP on the ones that can hide a bug — trace callers, read the surrounding logic, challenge each with adversarial questions. SKIP trivial hunks (renames, formatting, comments, config/lockfiles). You do NOT need to read every hunk: fully reasoning about the few suspicious ones beats skimming all of them. Depth of analysis over breadth of reading.
+- src/billing/price.ts (changed lines 5-12, 34-39)
+- src/discounts/sibling-discount.service.ts (changed lines 8-303)
+- src/enrollment/enrollment.service.ts (changed lines 8-303)
+- src/invoices/invoice.controller.ts (changed lines 8-303)
+- src/invoices/invoice.service.ts (changed lines 8-303)
+- src/jobs/late-fee.job.ts (changed lines 8-303)
+
+  </CoverageContract>
