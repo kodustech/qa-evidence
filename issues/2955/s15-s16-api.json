@@ -1,0 +1,162 @@
+{
+ "S15": [
+  {
+   "org": "jr-claude-1663",
+   "path": "/pull-requests/decision?repositoryId=1485979427&prNumber=11&teamId=774dba3d-c778-4715-abbc-8b91801e7525&executionId=124c3b3f-e8ac-4c04-885b-5562589c6f4e",
+   "status": 404,
+   "body": null,
+   "case": "1663 owner, PR #11 with a run of #8"
+  },
+  {
+   "org": "jr-claude-1663",
+   "path": "/pull-requests/decision?repositoryId=1485979427&prNumber=11&teamId=774dba3d-c778-4715-abbc-8b91801e7525&executionId=fb996ac0-d8be-4c49-9c33-f147acdd9fd5",
+   "status": 404,
+   "body": null,
+   "case": "1663 owner, PR #11 with a Forgejo-org run id"
+  },
+  {
+   "org": "jr-claude-1663",
+   "path": "/pull-requests/decision?repositoryId=2929808&prNumber=36&teamId=774dba3d-c778-4715-abbc-8b91801e7525&executionId=fb996ac0-d8be-4c49-9c33-f147acdd9fd5",
+   "status": 404,
+   "body": null,
+   "case": "1663 owner, Forgejo repo/PR/run ids, own team"
+  },
+  {
+   "org": "jr-claude-1663",
+   "path": "/pull-requests/decision?repositoryId=2929808&prNumber=36&teamId=dd476ab6-cbc0-44de-8b11-cf685c363918&executionId=fb996ac0-d8be-4c49-9c33-f147acdd9fd5",
+   "status": 404,
+   "body": null,
+   "case": "1663 owner, Forgejo team id + Forgejo repo/PR/run"
+  },
+  {
+   "org": "jr-claude-1663",
+   "path": "/pull-requests/decision?repositoryId=2929808&prNumber=36&teamId=dd476ab6-cbc0-44de-8b11-cf685c363918",
+   "status": 404,
+   "body": null,
+   "case": "1663 owner, Forgejo team, latest (no executionId)"
+  },
+  {
+   "org": "jr-claude-github",
+   "path": "/pull-requests/decision?repositoryId=1485979427&prNumber=11&teamId=774dba3d-c778-4715-abbc-8b91801e7525&executionId=26ad33ae-1984-42ab-b06f-6e541f5606cf",
+   "status": 404,
+   "body": null,
+   "case": "GitHub-org owner, 1663 team/repo/PR/run"
+  },
+  {
+   "org": "jr-claude-github",
+   "path": "/pull-requests/decision?repositoryId=1485979427&prNumber=11&teamId=8aecb3fa-b4e5-46e4-99ea-cdcf7007363d&executionId=26ad33ae-1984-42ab-b06f-6e541f5606cf",
+   "status": 404,
+   "body": null,
+   "case": "GitHub-org owner, own team, 1663 repo/PR/run"
+  },
+  {
+   "org": "jr-claude-1663",
+   "path": "/pull-requests/decision?repositoryId=1485979427&prNumber=11&teamId=8aecb3fa-b4e5-46e4-99ea-cdcf7007363d&executionId=26ad33ae-1984-42ab-b06f-6e541f5606cf",
+   "status": 404,
+   "body": null,
+   "case": "1663 owner, wrong teamId (GitHub org team)"
+  },
+  {
+   "org": "jr-claude-1663",
+   "path": "/pull-requests/decision?repositoryId=1485979427&prNumber=11&teamId=774dba3d-c778-4715-abbc-8b91801e7525&executionId=26ad33ae-1984-42ab-b06f-6e541f5606cf",
+   "status": 200,
+   "body": {
+    "data": {
+     "executionId": "26ad33ae-1984-42ab-b06f-6e541f5606cf",
+     "decision": {
+      "kind": "hold",
+      "reason": "The PR already has an approval, so Kody did not approve again.",
+      "matchedPolicy": {
+       "id": "p3",
+       "name": "Docs title rule"
+      }
+     },
+     "policies": 7
+    },
+    "statusCode": 200,
+    "type": "Object"
+   },
+   "case": "control: 1663 owner, own run"
+  }
+ ],
+ "S16": [
+  {
+   "org": "jr-claude-1663",
+   "path": "/pull-requests/decision?repositoryId=1485979427&prNumber=11&teamId=774dba3d-c778-4715-abbc-8b91801e7525&executionId=abc",
+   "status": 400,
+   "body": {
+    "statusCode": 400,
+    "timestamp": "2026-12-18T16:52:48.371Z",
+    "path": "/pull-requests/decision?repositoryId=1485979427&prNumber=11&teamId=774dba3d-c778-4715-abbc-8b91801e7525&executionId=abc",
+    "error": "Bad Request",
+    "message": "executionId must be a UUID"
+   },
+   "case": "executionId=abc"
+  },
+  {
+   "org": "jr-claude-1663",
+   "path": "/pull-requests/decision?repositoryId=1485979427&prNumber=11&teamId=774dba3d-c778-4715-abbc-8b91801e7525&executionId=",
+   "status": 200,
+   "body": {
+    "data": {
+     "executionId": "26ad33ae-1984-42ab-b06f-6e541f5606cf",
+     "decision": {
+      "kind": "hold",
+      "reason": "The PR already has an approval, so Kody did not approve again.",
+      "matchedPolicy": {
+       "id": "p3",
+       "name": "Docs title rule"
+      }
+     },
+     "policies": 7
+    },
+    "statusCode": 200,
+    "type": "Object"
+   },
+   "case": "executionId empty"
+  },
+  {
+   "org": "jr-claude-1663",
+   "path": "/pull-requests/decision?repositoryId=1485979427&prNumber=11&teamId=774dba3d-c778-4715-abbc-8b91801e7525&executionId=26AD33AE-1984-42AB-B06F-6E541F5606CF",
+   "status": 200,
+   "body": {
+    "data": {
+     "executionId": "26ad33ae-1984-42ab-b06f-6e541f5606cf",
+     "decision": {
+      "kind": "hold",
+      "reason": "The PR already has an approval, so Kody did not approve again.",
+      "matchedPolicy": {
+       "id": "p3",
+       "name": "Docs title rule"
+      }
+     },
+     "policies": 7
+    },
+    "statusCode": 200,
+    "type": "Object"
+   },
+   "case": "uppercase UUID of the latest run"
+  },
+  {
+   "org": "jr-claude-1663",
+   "path": "/pull-requests/decision?repositoryId=1485979427&prNumber=11&teamId=774dba3d-c778-4715-abbc-8b91801e7525&executionId=1%27%20or%20%271%27%3D%271",
+   "status": 403,
+   "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n",
+   "case": "quote injection"
+  },
+  {
+   "org": "jr-claude-1663",
+   "path": "/pull-requests/decision?repositoryId=1485979427&prNumber=11&teamId=774dba3d-c778-4715-abbc-8b91801e7525&executionId=cf9ab704-78a4-470a-8731-c4bafa9b0581",
+   "status": 404,
+   "body": null,
+   "case": "random valid UUID"
+  },
+  {
+   "org": "jr-claude-1663",
+   "path": "/pull-requests/decision?repositoryId=1485979427&prNumber=19&teamId=774dba3d-c778-4715-abbc-8b91801e7525&executionId=cc8983bc-b695-4e5b-9a46-9bb9b17e544c",
+   "status": 404,
+   "body": null,
+   "case": "PR R skipped run R4 (no decision)"
+  }
+ ]
+}
