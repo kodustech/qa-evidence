@@ -1,0 +1,34 @@
+import * as fs from 'fs';
+import { keepHunksWithin, hunkNewRanges } from './pr-owned-hunks';
+// QA #2838 S10: 5,000+ line compare patch with 200 hunks vs 150 PR ranges, 100 runs.
+it('perf', () => {
+    const hunks: string[] = [];
+    let newLine = 1;
+    for (let h = 0; h < 200; h++) {
+        const start = newLine + 10;
+        const body: string[] = [];
+        for (let i = 0; i < 3; i++) body.push(` ctx ${h}-${i}`);
+        for (let i = 0; i < 9; i++) body.push(`-old ${h}-${i}`);
+        for (let i = 0; i < 10; i++) body.push(`+new ${h}-${i}`);
+        for (let i = 0; i < 3; i++) body.push(` ctx2 ${h}-${i}`);
+        hunks.push(`@@ -${start},15 +${start},16 @@ fn${h}()\n` + body.join('\n'));
+        newLine = start + 16;
+    }
+    const patch = hunks.join('\n');
+    const lines = patch.split('\n').length;
+    const prPatch = Array.from({ length: 150 }, (_, i) => {
+        const s = 11 + i * 26 + (i % 3) * 5; // ranges overlapping hunks partially
+        return `@@ -${s},8 +${s},8 @@\n` + Array.from({ length: 8 }, () => ' x').join('\n');
+    }).join('\n');
+    const ranges = hunkNewRanges(prPatch);
+    const times: number[] = [];
+    let out: string | null = null;
+    for (let r = 0; r < 100; r++) {
+        const t0 = process.hrtime.bigint();
+        out = keepHunksWithin(patch, ranges);
+        times.push(Number(process.hrtime.bigint() - t0) / 1e6);
+    }
+    times.sort((a, b) => a - b);
+    const res = { patchLines: lines, hunks: 200, ranges: ranges.length, runs: 100, medianMs: times[50], p95Ms: times[95], maxMs: times[99], keptHunks: (out ?? '').split('\n').filter((l) => l.startsWith('@@')).length };
+    fs.writeFileSync(process.env.QA_OUT as string, JSON.stringify(res, null, 1));
+});
