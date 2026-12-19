@@ -1,0 +1,506 @@
+[
+ {
+  "t": "2026-12-19T14:53:45.159Z",
+  "l": "warn",
+  "c": "GithubService",
+  "m": "GraphQL batch user fetch failed \u2014 partial results returned; caller falls back to per-user REST for the rest",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:45.422Z",
+  "l": "info",
+  "c": "GitHubPullRequestHandler",
+  "m": "Code review job enqueued for asynchronous processing",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:45.971Z",
+  "l": "info",
+  "c": "RunCodeReviewAutomationUseCase",
+  "m": "RunCodeReviewAutomationUseCase PR#20",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:46.323Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Starting pipeline: CodeReviewPipeline (ID: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de)",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:46.439Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Stage 'ValidatePrerequisitesStage' completed in 105ms: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:46.452Z",
+  "l": "info",
+  "c": "ValidateNewCommitsStage",
+  "m": "No last analyzed commit found, analyzing all commits",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:46.711Z",
+  "l": "info",
+  "c": "ValidateNewCommitsStage",
+  "m": "Processing 1 new commits for PR#20 (1 total)",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:46.719Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Stage 'ValidateNewCommitsStage' completed in 279ms: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:47.251Z",
+  "l": "info",
+  "c": "PermissionValidationService",
+  "m": "@@VALID PERMISSION@@ - Validating resource limits",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:47.268Z",
+  "l": "info",
+  "c": "PermissionValidationService",
+  "m": "@@VALID PERMISSION@@ - Resource limits validated",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:47.285Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Stage 'ResolveConfigStage' completed in 565ms: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:47.300Z",
+  "l": "info",
+  "c": "ValidateConfigStage",
+  "m": "Branch Review Validation",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:47.308Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Stage 'ValidateConfigStage' completed in 22ms: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:47.325Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Stage 'AssessPrRiskStage' completed in 16ms: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:47.326Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Stage 'ResolveRiskRoutingStage' completed in 0ms: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:47.338Z",
+  "l": "info",
+  "c": "FetchChangedFilesStage",
+  "m": "Found 1 files to analyze for PR#20 (1 total, 0 ignored)",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:47.770Z",
+  "l": "info",
+  "c": "GithubService",
+  "m": "[GRAPHQL_BATCH_COST] files=1 cost=1 remaining=4999 limit=5000 resetAt=2026-12-19T15:53:47Z",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:47.778Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Stage 'FetchChangedFilesStage' completed in 451ms: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:47.815Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Stage 'LoadExternalContextStage' completed in 36ms: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:47.832Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Stage 'LoadCiEvidenceStage' completed in 16ms: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:48.301Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Stage 'InitialCommentStage' completed in 468ms: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:48.314Z",
+  "l": "info",
+  "c": "PermissionValidationService",
+  "m": "@@VALID PERMISSION@@ - Validating resource limits",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:48.317Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Stage 'BusinessLogicValidationStage' completed in 15ms: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:48.332Z",
+  "l": "info",
+  "c": "PermissionValidationService",
+  "m": "@@VALID PERMISSION@@ - Resource limits validated",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:48.406Z",
+  "l": "info",
+  "c": "BusinessValidationService",
+  "m": "Business validation skipped (no_tracker)",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:48.693Z",
+  "l": "info",
+  "c": "E2BSandboxService",
+  "m": "[egress] route=fixed_ip (rollout_off)",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:52.180Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Stage 'CreateSandboxStage' completed in 3863ms: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:52.236Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Stage 'RunAnalyzersStage' completed in 55ms: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:59.720Z",
+  "l": "info",
+  "c": "KodyRulesReuseService",
+  "m": "[kody-rules-reuse] decision for PR#20: ran (not_command)",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:59.732Z",
+  "l": "info",
+  "c": "GeneralistAgentProvider",
+  "m": "[AGENT] Generalist finder settings for openai_compatible:opencode_go/deepseek-v4.1-flash: family=deepseek, maxSteps=20, synthesisRescue=true",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:53:59.732Z",
+  "l": "info",
+  "c": "CodeReviewAgent",
+  "m": "[AGENT] kodus-generalist-review-agent context window: 1000000 tokens for openai_compatible:opencode_go/deepseek-v4.1-flash",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:54:13.682Z",
+  "l": "info",
+  "c": "KodyRulesShardedAgent",
+  "m": "Kody Rule candidate withheld without verified evidence",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:54:13.683Z",
+  "l": "info",
+  "c": "KodyRulesShardedAgent",
+  "m": "[kody-rules-shard] prompt cache: 1 file shard(s) in 1 head group(s), 0 shared; 0 of 0 sibling(s) read their leader, 0 sent early; 0 wait(s), 0 ms; 1 leader(s) released at the model's answer",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:54:13.685Z",
+  "l": "info",
+  "c": "KodyRulesShardedAgent",
+  "m": "[AGENT] kodus-rules-review-agent (sharded) done for PR#20: 0 suggestions (0 confirmed across 1 shards; 0 detector candidate(s) offered; lookup 2 grep / 1 read / 0 exists) in 13957ms",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:54:44.264Z",
+  "l": "info",
+  "c": "review-funnel",
+  "m": "review recall funnel (verify gate)",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:54:44.266Z",
+  "l": "info",
+  "c": "ReviewOrchestratorService",
+  "m": "[AGENT] generalist returned 3 suggestions in 44537ms",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:54:44.267Z",
+  "l": "info",
+  "c": "ReviewOrchestratorService",
+  "m": "[AGENT] kody-rules returned 0 suggestions in 13957ms",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:54:44.294Z",
+  "l": "info",
+  "c": "KodyRulesReuseService",
+  "m": "[kody-rules-reuse] mark written for PR#20",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:54:56.275Z",
+  "l": "info",
+  "c": "AgentReviewStage",
+  "m": "[AGENT] Reclassified severity for 3 suggestions (0 left unclassified, default kept)",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:37.776Z",
+  "l": "info",
+  "c": "AgentReviewStage",
+  "m": "[ENRICH] PR#20: enriched 3, failed 0, skipped 0",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:37.778Z",
+  "l": "info",
+  "c": "AgentReviewStage",
+  "m": "[AGENT] Titled 3 suggestions (from summary 3, from body 0, over the ceiling 0, empty 0)",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:39.671Z",
+  "l": "info",
+  "c": "AgentReviewStage",
+  "m": "[AGENT] Formatted 3/3 suggestion contents",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:39.673Z",
+  "l": "info",
+  "c": "AgentReviewStage",
+  "m": "[AGENT] Shaped 3 suggestion bodies (fences removed 0, title repeat dropped 0, capped 0, titles rewritten 0, titles cut 0)",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:39.682Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Stage 'AgentReviewStage' completed in 107446ms: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:39.683Z",
+  "l": "info",
+  "c": "BusinessLogicValidationStage",
+  "m": "[BUSINESS-LOGIC] Skipped (no_tracker): no tracker.",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:39.691Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Stage 'AwaitBusinessLogicValidationStage' completed in 8ms: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:39.702Z",
+  "l": "info",
+  "c": "CreatePrLevelCommentsStage",
+  "m": "No PR-level suggestions to process for PR#20",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:39.710Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Stage 'CreatePrLevelCommentsStage' completed in 18ms: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:42.349Z",
+  "l": "info",
+  "c": "ValidateSuggestionsStage",
+  "m": "No patched files generated for validation",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:42.358Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Stage 'ValidateSuggestionsStage' completed in 2647ms: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:42.373Z",
+  "l": "info",
+  "c": "CreateFileCommentsStage",
+  "m": "Starting file comments creation for PR#20",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:42.671Z",
+  "l": "info",
+  "c": "CommentManagerService",
+  "m": "Create Line Comments PR#20",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:43.487Z",
+  "l": "info",
+  "c": "GithubService",
+  "m": "Created line comment for PR#20",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:46.431Z",
+  "l": "info",
+  "c": "GithubService",
+  "m": "Created line comment for PR#20",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:49.406Z",
+  "l": "info",
+  "c": "GithubService",
+  "m": "Created line comment for PR#20",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:49.433Z",
+  "l": "info",
+  "c": "CreateFileCommentsStage",
+  "m": "Successfully processed file comments for PR#20",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:49.441Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Stage 'CreateFileCommentsStage' completed in 7082ms: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:49.451Z",
+  "l": "info",
+  "c": "AggregateResultsStage",
+  "m": "Aggregated 3 valid suggestions, 0 discarded suggestions",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:49.452Z",
+  "l": "warn",
+  "c": "AggregateResultsStage",
+  "m": "No valid suggestions to aggregate for PR#20",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:49.459Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Stage 'AggregateResultsStage' completed in 17ms: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:49.471Z",
+  "l": "info",
+  "c": "UpdateCommentsAndGenerateSummaryStage",
+  "m": "Generating summary for PR#20",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:49.757Z",
+  "l": "info",
+  "c": "CommentManagerService",
+  "m": "GenerateSummaryPR: Start PR#20. After get PR data",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:53.051Z",
+  "l": "info",
+  "c": "CommentManagerService",
+  "m": "GenerateSummaryPR: End PR#20. After concatenate",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:54.629Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Stage 'UpdateCommentsAndGenerateSummaryStage' completed in 5169ms: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:54.646Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Stage 'DecidePrApprovalStage' completed in 16ms: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:54.656Z",
+  "l": "info",
+  "c": "RequestChangesOrApproveStage",
+  "m": "Finished processing PR#20",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:54.664Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Stage 'RequestChangesOrApproveStage' completed in 17ms: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:54.664Z",
+  "l": "info",
+  "c": "PipelineExecutor",
+  "m": "Finished pipeline: CodeReviewPipeline (ID: 93a1d747-e3aa-467e-b0b1-3cd994e3d3de)",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:55:56.439Z",
+  "l": "info",
+  "c": "AutomationCodeReviewService",
+  "m": "Successfully handled pull request for PR#20",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:56:01.970Z",
+  "l": "info",
+  "c": "CheckIfPRCanBeApprovedCronProvider",
+  "m": "Open pull requests found",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:56:02.596Z",
+  "l": "info",
+  "c": "PermissionValidationService",
+  "m": "@@VALID PERMISSION@@ - Validating resource limits",
+  "md": {}
+ },
+ {
+  "t": "2026-12-19T14:56:02.613Z",
+  "l": "info",
+  "c": "PermissionValidationService",
+  "m": "@@VALID PERMISSION@@ - Resource limits validated",
+  "md": {}
+ }
+]
