@@ -1,0 +1,87 @@
+{
+ "org": "jr-claude-2691-gl",
+ "since": "2026-12-19T14:14:00Z",
+ "health": "b17930d1dc461a1dad51f542207c5946f843c156",
+ "pr": 2,
+ "executions": [
+  {
+   "uuid": "28e2b8b6-701e-4c15-a2ad-41925f6311ef",
+   "status": "skipped",
+   "origin": "System",
+   "errorMessage": "User Not Licensed \u2014 Assign seat to user",
+   "createdAt": "2026-12-19T14:14:36.159285",
+   "updatedAt": "2026-12-19T14:14:37.589309",
+   "licenseNoticePostedAt": "2026-12-19T14:14:37.284Z"
+  }
+ ],
+ "logs": [
+  {
+   "t": "2026-12-19T14:14:36.464Z",
+   "level": "warn",
+   "component": "PermissionValidationService",
+   "message": "User not licensed"
+  },
+  {
+   "t": "2026-12-19T14:14:36.906Z",
+   "level": "warn",
+   "component": "ValidatePrerequisitesStage",
+   "message": "User not licensed but company has licenses"
+  },
+  {
+   "t": "2026-12-19T14:14:37.300Z",
+   "level": "info",
+   "component": "NotificationService",
+   "message": "Notification emitted: review.skipped_no_license"
+  },
+  {
+   "t": "2026-12-19T14:14:37.309Z",
+   "level": "info",
+   "component": "PipelineExecutor",
+   "message": "Pipeline 'CodeReviewPipeline' skipped due to SKIP status fb537164-9894-462b-ba04-f23e751e0fea"
+  },
+  {
+   "t": "2026-12-19T14:14:37.458Z",
+   "level": "info",
+   "component": "NotificationConsumer",
+   "message": "Processing notification: review.skipped_no_license"
+  },
+  {
+   "t": "2026-12-19T14:14:37.587Z",
+   "level": "info",
+   "component": "CodeReviewHandlerService",
+   "message": "Review skipped for PR#2 - notification already handled"
+  }
+ ],
+ "correlationIds": [],
+ "outbox": [
+  {
+   "createdAt": "2026-12-19T14:14:37.293281",
+   "routingKey": "notification.review.skipped_no_license",
+   "status": "SENT",
+   "attempts": 1,
+   "processedAt": "2026-12-19T14:14:37.456",
+   "lastError": null,
+   "correlationId": "26ff8904-720c-4552-8a9f-73d647278d8e",
+   "recipients": [
+    {
+     "kind": "role",
+     "role": "owner"
+    }
+   ]
+  }
+ ],
+ "deliveries_since_in_org": [],
+ "deliveries_by_outbox_correlationId": [],
+ "user_notifications": [],
+ "rules": [
+  {
+   "event": "review.skipped_no_license",
+   "role": "*",
+   "channels": {
+    "email": false,
+    "in_app": false
+   },
+   "updatedAt": "2026-12-19T13:31:34.227785"
+  }
+ ]
+}
