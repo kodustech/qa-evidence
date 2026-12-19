@@ -1,0 +1,141 @@
+{
+ "tree": "parent",
+ "H2": {
+  "ms": 510,
+  "rssDeltaMB": 0,
+  "rgBefore": 0,
+  "rgAfter": 0,
+  "unmet": [
+   "r-sym"
+  ],
+  "unmetCauses": {
+   "symbol-references": "lookup_failed"
+  },
+  "slices": [],
+  "totalChars": 0,
+  "stats": {
+   "grep": 1,
+   "read": 0,
+   "exists": 0,
+   "failures": 1
+  },
+  "warns": [
+   {
+    "message": "[rule-context] could not retrieve symbol-references for packages/core/js-sdk/src/admin/product-option.ts; the rules that need it will not be judged: RangeError [ERR_CHILD_PROCESS_STDIO_MAXBUFFER]: stdout maxBuffer length exceeded",
+    "metadata": {
+     "filename": "packages/core/js-sdk/src/admin/product-option.ts",
+     "need": "symbol-references",
+     "degraded": false,
+     "cause": "lookup_failed",
+     "lookupAvailable": true,
+     "unavailableReason": ""
+    }
+   }
+  ]
+ },
+ "H3_lines": {
+  "retrieveLine": 179,
+  "classLine": 5
+ },
+ "H3b_real_unused_retrieve": {
+  "kept": 0,
+  "dropped": [
+   "unverifiable: RangeError [ERR_CHILD_PROCESS_STDIO_MAXBUFFER]: stdout maxBuffer length exceeded"
+  ],
+  "warns": [
+   "[claim-checker] could not verify a unused claim — dropping the finding: RangeError [ERR_CHILD_PROCESS_STDIO_MAXBUFFER]: stdout maxBuffer length exceeded"
+  ]
+ },
+ "H3b_real_unused_ProductOption": {
+  "kept": 0,
+  "dropped": [
+   "unverifiable: RangeError [ERR_CHILD_PROCESS_STDIO_MAXBUFFER]: stdout maxBuffer length exceeded"
+  ],
+  "warns": [
+   "[claim-checker] could not verify a unused claim — dropping the finding: RangeError [ERR_CHILD_PROCESS_STDIO_MAXBUFFER]: stdout maxBuffer length exceeded"
+  ]
+ },
+ "H3c_real_duplicate_ProductOption": {
+  "kept": 0,
+  "dropped": [
+   "unverifiable: RangeError [ERR_CHILD_PROCESS_STDIO_MAXBUFFER]: stdout maxBuffer length exceeded"
+  ],
+  "warns": [
+   "[claim-checker] could not verify a duplicate claim — dropping the finding: RangeError [ERR_CHILD_PROCESS_STDIO_MAXBUFFER]: stdout maxBuffer length exceeded"
+  ]
+ },
+ "H3a_cap_unused_only_own_line": {
+  "kept": 1,
+  "dropped": [],
+  "warns": []
+ },
+ "H3c_cap_duplicate_only_own_line": {
+  "kept": 0,
+  "dropped": [
+   "claimed \"ProductOption\" already exists, but it exists nowhere else in the repository"
+  ],
+  "warns": []
+ },
+ "H3d_pick": {
+  "file": "packages/modules/product/src/repositories/product.ts",
+  "lines": [
+   "./packages/modules/product/src/repositories/product.ts:1:import { Product, ProductOption } from \"@models\"",
+   "./packages/modules/product/src/repositories/product.ts:60:      options: InferEntityType<typeof ProductOption>[],",
+   "./packages/modules/product/src/repositories/product.ts:330:  async canDeleteProductOption("
+  ]
+ },
+ "H3d_cap_import_cut_after_import": {
+  "kept": 1,
+  "dropped": [],
+  "warns": []
+ },
+ "H3d_control_full_answer": {
+  "kept": 0,
+  "dropped": [
+   "claimed \"ProductOption\" is unused, but this file uses it at packages/modules/product/src/repositories/product.ts:60"
+  ],
+  "warns": []
+ },
+ "H5c_no_matches": {
+  "kept": 0,
+  "dropped": [
+   "unverifiable: could not read src/a.ts: Error: ENOENT: no such file or directory, lstat '/tmp/q3087/medusa/src/a.ts'"
+  ],
+  "warns": [
+   "[claim-checker] could not verify a unused claim — dropping the finding: could not read src/a.ts: Error: ENOENT: no such file or directory, lstat '/tmp/q3087/medusa/src/a.ts'"
+  ]
+ },
+ "H5c_error": {
+  "kept": 0,
+  "dropped": [
+   "unverifiable: Error: rg exited 2"
+  ],
+  "warns": [
+   "[claim-checker] could not verify a unused claim — dropping the finding: Error: rg exited 2"
+  ]
+ },
+ "H5c_plain_only_own": {
+  "kept": 0,
+  "dropped": [
+   "unverifiable: could not read src/a.ts: Error: ENOENT: no such file or directory, lstat '/tmp/q3087/medusa/src/a.ts'"
+  ],
+  "warns": [
+   "[claim-checker] could not verify a unused claim — dropping the finding: could not read src/a.ts: Error: ENOENT: no such file or directory, lstat '/tmp/q3087/medusa/src/a.ts'"
+  ]
+ },
+ "H4": {
+  "threw": "ERR_CHILD_PROCESS_STDIO_MAXBUFFER"
+ },
+ "H5b": {
+  "out": "./src/notes.md:2:[output truncated]\n",
+  "truncatedFlag": "n/a"
+ },
+ "H5a": {
+  "dbl": "n/a",
+  "crlf": "n/a",
+  "trailingWs": "n/a",
+  "none": "n/a",
+  "empty": "n/a",
+  "undef": "n/a"
+ }
+}
