@@ -1,0 +1,120 @@
+{
+ "org": "jr-claude-2691-gh",
+ "since": "2026-12-19T14:18:50Z",
+ "health": "b17930d1dc461a1dad51f542207c5946f843c156",
+ "pr": 3,
+ "executions": [
+  {
+   "uuid": "e5c06ffe-54a4-4b4e-afe7-222ba322addf",
+   "status": "skipped",
+   "origin": "System",
+   "errorMessage": "User Not Licensed \u2014 Assign seat to user",
+   "createdAt": "2026-12-19T14:19:05.336457",
+   "updatedAt": "2026-12-19T14:19:08.672973",
+   "licenseNoticePostedAt": "2026-12-19T14:19:07.989Z"
+  }
+ ],
+ "logs": [
+  {
+   "t": "2026-12-19T14:19:05.820Z",
+   "level": "warn",
+   "component": "PermissionValidationService",
+   "message": "User not licensed"
+  },
+  {
+   "t": "2026-12-19T14:19:06.365Z",
+   "level": "warn",
+   "component": "ValidatePrerequisitesStage",
+   "message": "User not licensed but company has licenses"
+  },
+  {
+   "t": "2026-12-19T14:19:08.003Z",
+   "level": "info",
+   "component": "NotificationService",
+   "message": "Notification emitted: review.skipped_no_license"
+  },
+  {
+   "t": "2026-12-19T14:19:08.013Z",
+   "level": "info",
+   "component": "PipelineExecutor",
+   "message": "Pipeline 'CodeReviewPipeline' skipped due to SKIP status 9436d6e5-7b3d-417c-b664-213c5a4b697f"
+  },
+  {
+   "t": "2026-12-19T14:19:08.250Z",
+   "level": "info",
+   "component": "NotificationConsumer",
+   "message": "Processing notification: review.skipped_no_license"
+  },
+  {
+   "t": "2026-12-19T14:19:08.670Z",
+   "level": "info",
+   "component": "CodeReviewHandlerService",
+   "message": "Review skipped for PR#3 - notification already handled"
+  }
+ ],
+ "correlationIds": [],
+ "outbox": [
+  {
+   "createdAt": "2026-12-19T14:19:07.996288",
+   "routingKey": "notification.review.skipped_no_license",
+   "status": "SENT",
+   "attempts": 1,
+   "processedAt": "2026-12-19T14:19:08.249",
+   "lastError": null,
+   "correlationId": "9c0b58d1-c3a8-486c-a2ca-730daa93f081",
+   "recipients": [
+    {
+     "kind": "role",
+     "role": "owner"
+    }
+   ]
+  }
+ ],
+ "deliveries_since_in_org": [
+  {
+   "createdAt": "2026-12-19T14:19:08.259284",
+   "event": "review.skipped_no_license",
+   "channel": "email",
+   "recipientRole": "owner",
+   "deliveryStatus": "delivered",
+   "correlationId": "9c0b58d1-c3a8-486c-a2ca-730daa93f081",
+   "has_user": true,
+   "attempts": 0,
+   "lastError": null
+  },
+  {
+   "createdAt": "2026-12-19T14:19:08.349716",
+   "event": "review.skipped_no_license",
+   "channel": "in_app",
+   "recipientRole": "owner",
+   "deliveryStatus": "delivered",
+   "correlationId": "9c0b58d1-c3a8-486c-a2ca-730daa93f081",
+   "has_user": true,
+   "attempts": 0,
+   "lastError": null
+  }
+ ],
+ "deliveries_by_outbox_correlationId": [
+  {
+   "correlationId": "9c0b58d1-c3a8-486c-a2ca-730daa93f081",
+   "channel": "email",
+   "deliveryStatus": "delivered",
+   "recipientRole": "owner"
+  },
+  {
+   "correlationId": "9c0b58d1-c3a8-486c-a2ca-730daa93f081",
+   "channel": "in_app",
+   "deliveryStatus": "delivered",
+   "recipientRole": "owner"
+  }
+ ],
+ "user_notifications": [
+  {
+   "createdAt": "2026-12-19T14:19:08.356745",
+   "readAt": null,
+   "event": "review.skipped_no_license",
+   "channel": "in_app"
+  }
+ ],
+ "rules": []
+}
