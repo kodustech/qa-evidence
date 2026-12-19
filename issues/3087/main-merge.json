@@ -1,0 +1,156 @@
+{
+ "tree": "merge",
+ "H2": {
+  "ms": 486,
+  "rssDeltaMB": 54.3,
+  "rgBefore": 0,
+  "rgAfter": 0,
+  "unmet": [],
+  "slices": [
+   {
+    "kind": "symbol-references",
+    "label": "repository occurrences of `ProductOption`",
+    "len": 6000,
+    "truncated": true,
+    "head": "./integration-tests/helpers/product-seeder.js.txt:5:  ProductOption,\n./integration-tests/helpers/product-seeder.js.txt:1",
+    "tail": "s/modules/__tests__/product/workflows/update-product-options.spec.ts:316:       "
+   },
+   {
+    "kind": "symbol-references",
+    "label": "repository occurrences of `retrieve`",
+    "len": 0,
+    "truncated": true,
+    "head": "",
+    "tail": ""
+   }
+  ],
+  "totalChars": 6000,
+  "stats": {
+   "grep": 2,
+   "read": 0,
+   "exists": 0,
+   "failures": 0
+  },
+  "warns": []
+ },
+ "H3_lines": {
+  "retrieveLine": 179,
+  "classLine": 5
+ },
+ "H3b_real_unused_retrieve": {
+  "kept": 0,
+  "dropped": [
+   "claimed \"retrieve\" is unused, but it is used at output.txt:24, packages/eslint-plugin/src/rules/medusa-context-on-context-param/__tests__/rule.spec.ts:22, packages/eslint-plugin/src/rules/medusa-context-on-context-param/__tests__/rule.spec.ts:117"
+  ],
+  "warns": []
+ },
+ "H3b_real_unused_ProductOption": {
+  "kept": 0,
+  "dropped": [
+   "claimed \"ProductOption\" is unused, but it is used at www/apps/book/public/llms-full.txt:42798, www/apps/book/public/llms-full.txt:42799, www/apps/book/public/llms-full.txt:43243"
+  ],
+  "warns": []
+ },
+ "H3c_real_duplicate_ProductOption": {
+  "kept": 1,
+  "dropped": [],
+  "warns": []
+ },
+ "H3a_cap_unused_only_own_line": {
+  "kept": 0,
+  "dropped": [
+   "unverifiable: the grep for \"ProductOption\" stopped at the output cap, so a match past it was not seen and \"unused\" cannot be confirmed"
+  ],
+  "warns": [
+   "[claim-checker] could not verify a unused claim — dropping the finding: the grep for \"ProductOption\" stopped at the output cap, so a match past it was not seen and \"unused\" cannot be confirmed"
+  ]
+ },
+ "H3c_cap_duplicate_only_own_line": {
+  "kept": 0,
+  "dropped": [
+   "unverifiable: the grep for \"ProductOption\" stopped at the output cap, so a duplicate past it was not seen"
+  ],
+  "warns": [
+   "[claim-checker] could not verify a duplicate claim — dropping the finding: the grep for \"ProductOption\" stopped at the output cap, so a duplicate past it was not seen"
+  ]
+ },
+ "H3d_pick": {
+  "file": "packages/core/js-sdk/src/admin/index.ts",
+  "lines": [
+   "./packages/core/js-sdk/src/admin/index.ts:50:import { ProductOption } from \"./product-option.js\"",
+   "./packages/core/js-sdk/src/admin/index.ts:78:  public productOption: ProductOption",
+   "./packages/core/js-sdk/src/admin/index.ts:273:    this.productOption = new ProductOption(client)"
+  ]
+ },
+ "H3d_cap_import_cut_after_import": {
+  "kept": 0,
+  "dropped": [
+   "unverifiable: the grep stopped at the output cap, so a use of \"import { ProductOption } from \"./product-option.js\"\" past it was not seen"
+  ],
+  "warns": [
+   "[claim-checker] could not verify a unused claim — dropping the finding: the grep stopped at the output cap, so a use of \"import { ProductOption } from \"./product-option.js\"\" past it was not seen"
+  ]
+ },
+ "H3d_control_full_answer": {
+  "kept": 0,
+  "dropped": [
+   "claimed \"ProductOption\" is unused, but this file uses it at packages/core/js-sdk/src/admin/index.ts:78, packages/core/js-sdk/src/admin/index.ts:273"
+  ],
+  "warns": []
+ },
+ "H5c_no_matches": {
+  "kept": 0,
+  "dropped": [
+   "unverifiable: could not read src/a.ts: Error: ENOENT: no such file or directory, lstat '/tmp/q3087/medusa/src/a.ts'"
+  ],
+  "warns": [
+   "[claim-checker] could not verify a unused claim — dropping the finding: could not read src/a.ts: Error: ENOENT: no such file or directory, lstat '/tmp/q3087/medusa/src/a.ts'"
+  ]
+ },
+ "H5c_error": {
+  "kept": 0,
+  "dropped": [
+   "unverifiable: Error: rg exited 2"
+  ],
+  "warns": [
+   "[claim-checker] could not verify a unused claim — dropping the finding: Error: rg exited 2"
+  ]
+ },
+ "H5c_plain_only_own": {
+  "kept": 0,
+  "dropped": [
+   "unverifiable: could not read src/a.ts: Error: ENOENT: no such file or directory, lstat '/tmp/q3087/medusa/src/a.ts'"
+  ],
+  "warns": [
+   "[claim-checker] could not verify a unused claim — dropping the finding: could not read src/a.ts: Error: ENOENT: no such file or directory, lstat '/tmp/q3087/medusa/src/a.ts'"
+  ]
+ },
+ "H4": {
+  "bytes": 77,
+  "lines": 3,
+  "heads": [
+   "./src/a.ts:1:export function retrieveAll(a) { return a; }",
+   "",
+   "[output truncated]"
+  ],
+  "truncatedFlag": true
+ },
+ "H4_claim": {
+  "kept": 0,
+  "dropped": [
+   "unverifiable: the grep for \"retrieveAll\" stopped at the output cap, so a match past it was not seen and \"unused\" cannot be confirmed"
+  ]
+ },
+ "H5b": {
+  "out": "./src/notes.md:2:[output truncated]\n",
+  "truncatedFlag": false
+ },
+ "H5a": {
+  "dbl": true,
+  "crlf": true,
+  "trailingWs": true,
+  "none": false,
+  "empty": false,
+  "undef": false
+ }
+}
