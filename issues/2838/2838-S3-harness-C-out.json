@@ -1,0 +1,80 @@
+{
+ "merge": {
+  "files": [],
+  "calls": [
+   {
+    "endpoint": "listCommits"
+   },
+   {
+    "endpoint": "compare",
+    "args": {
+     "owner": "kodus-olimpo",
+     "repo": "claude-2427-trial",
+     "basehead": "71f535c548ba2b8677e350aed4f91856a19103e6...a57dcf584859e3e00b1d3933cd8f5efb0468d83d"
+    }
+   },
+   {
+    "endpoint": "listFiles"
+   }
+  ],
+  "ms": 0.570875
+ },
+ "mergeWithFlag": {
+  "files": [
+   {
+    "filename": "src/qa2838/orders.ts",
+    "status": "modified",
+    "additions": 1,
+    "deletions": 1,
+    "changes": 2,
+    "patch": "@@ -77,7 +77,7 @@ export function repriceOrder(\n }\n \n export function markPaid(order: SchoolStoreOrder): SchoolStoreOrder {\n-    if (order.status !== 'open') {\n+    if (order.status === 'cancelled') {\n         throw new Error(`Order ${order.id} is ${order.status}`);\n     }\n     return { ...order, status: 'paid' };"
+   }
+  ],
+  "calls": [
+   {
+    "endpoint": "listCommits"
+   },
+   {
+    "endpoint": "compare",
+    "args": {
+     "owner": "kodus-olimpo",
+     "repo": "claude-2427-trial",
+     "basehead": "71f535c548ba2b8677e350aed4f91856a19103e6...a57dcf584859e3e00b1d3933cd8f5efb0468d83d"
+    }
+   },
+   {
+    "endpoint": "listFiles"
+   }
+  ],
+  "ms": 0.03475
+ },
+ "parent": {
+  "files": [
+   {
+    "filename": "src/qa2838/orders.ts",
+    "status": "modified",
+    "additions": 1,
+    "deletions": 1,
+    "changes": 2,
+    "patch": "@@ -77,7 +77,7 @@ export function repriceOrder(\n }\n \n export function markPaid(order: SchoolStoreOrder): SchoolStoreOrder {\n-    if (order.status !== 'open') {\n+    if (order.status === 'cancelled') {\n         throw new Error(`Order ${order.id} is ${order.status}`);\n     }\n     return { ...order, status: 'paid' };"
+   }
+  ],
+  "calls": [
+   {
+    "endpoint": "listCommits"
+   },
+   {
+    "endpoint": "compare",
+    "args": {
+     "owner": "kodus-olimpo",
+     "repo": "claude-2427-trial",
+     "basehead": "71f535c548ba2b8677e350aed4f91856a19103e6...a57dcf584859e3e00b1d3933cd8f5efb0468d83d"
+    }
+   },
+   {
+    "endpoint": "listFiles"
+   }
+  ],
+  "ms": 0.121125
+ }
+}
