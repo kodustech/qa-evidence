@@ -1,0 +1,105 @@
+{
+ "merge": {
+  "files": [
+   {
+    "filename": "src/qa2838/orders.ts",
+    "status": "modified",
+    "additions": 5,
+    "deletions": 4,
+    "changes": 9,
+    "patch": "@@ -24,12 +24,12 @@ export function createOrder(\n     if (!lines.length) {\n         throw new Error('An order needs at least one line');\n     }\n-    if (campusId !== undefined && !campusId.trim()) {\n-        throw new Error('campusId cannot be blank');\n+    if (campusId !== undefined && !/^[A-Z]{2,5}$/.test(campusId)) {\n+        throw new Error(`Invalid campus code \"${campusId}\"`);\n     }\n     return {\n         id,\n         campusId,\n         studentId,\n-        lines: lines.map((line) => ({ ...line })),\n+        lines: lines.map((line) => ({ ...line, quantity: Math.max(1, line.quantity) })),\n         createdAt: new Date(),"
+   }
+  ],
+  "calls": [
+   {
+    "endpoint": "listCommits"
+   },
+   {
+    "endpoint": "compare",
+    "args": {
+     "owner": "kodus-olimpo",
+     "repo": "claude-2427-trial",
+     "basehead": "9f2a550b078610470057988ecf233ebabd1b6d79...71f535c548ba2b8677e350aed4f91856a19103e6"
+    }
+   },
+   {
+    "endpoint": "listFiles"
+   }
+  ],
+  "ms": 0.872458
+ },
+ "mergeWithFlag": {
+  "files": [
+   {
+    "filename": "src/qa2838/orders.ts",
+    "status": "modified",
+    "additions": 5,
+    "deletions": 4,
+    "changes": 9,
+    "patch": "@@ -24,14 +24,14 @@ export function createOrder(\n     if (!lines.length) {\n         throw new Error('An order needs at least one line');\n     }\n-    if (campusId !== undefined && !campusId.trim()) {\n-        throw new Error('campusId cannot be blank');\n+    if (campusId !== undefined && !/^[A-Z]{2,5}$/.test(campusId)) {\n+        throw new Error(`Invalid campus code \"${campusId}\"`);\n     }\n     return {\n         id,\n         campusId,\n         studentId,\n-        lines: lines.map((line) => ({ ...line })),\n+        lines: lines.map((line) => ({ ...line, quantity: Math.max(1, line.quantity) })),\n         createdAt: new Date(),\n         status: 'open',\n     };\n@@ -109,7 +109,8 @@ export function itemsToRestock(\n ): string[] {\n     const counts = new Map<string, number>();\n     for (const order of orders) {\n-        for (const line of order.lines) {\n+        for (let i = 0; i < order.lines.length; i++) {\n+            const line = order.lines[i + 1];\n             counts.set(line.sku, (counts.get(line.sku) ?? 0) + line.quantity);\n         }\n     }"
+   },
+   {
+    "filename": "src/qa2838/pricing.ts",
+    "status": "modified",
+    "additions": 1,
+    "deletions": 1,
+    "changes": 2,
+    "patch": "@@ -50,7 +50,7 @@ export function bulkDiscountCents(subtotal: number, lines: number): number {\n     if (lines < 5) {\n         return 0;\n     }\n-    return roundCents(subtotal * 0.03);\n+    return roundCents(subtotal * 0.03 * lines);\n }\n \n export function finalPriceCents("
+   }
+  ],
+  "calls": [
+   {
+    "endpoint": "listCommits"
+   },
+   {
+    "endpoint": "compare",
+    "args": {
+     "owner": "kodus-olimpo",
+     "repo": "claude-2427-trial",
+     "basehead": "9f2a550b078610470057988ecf233ebabd1b6d79...71f535c548ba2b8677e350aed4f91856a19103e6"
+    }
+   },
+   {
+    "endpoint": "listFiles"
+   }
+  ],
+  "ms": 0.040958
+ },
+ "parent": {
+  "files": [
+   {
+    "filename": "src/qa2838/orders.ts",
+    "status": "modified",
+    "additions": 5,
+    "deletions": 4,
+    "changes": 9,
+    "patch": "@@ -24,14 +24,14 @@ export function createOrder(\n     if (!lines.length) {\n         throw new Error('An order needs at least one line');\n     }\n-    if (campusId !== undefined && !campusId.trim()) {\n-        throw new Error('campusId cannot be blank');\n+    if (campusId !== undefined && !/^[A-Z]{2,5}$/.test(campusId)) {\n+        throw new Error(`Invalid campus code \"${campusId}\"`);\n     }\n     return {\n         id,\n         campusId,\n         studentId,\n-        lines: lines.map((line) => ({ ...line })),\n+        lines: lines.map((line) => ({ ...line, quantity: Math.max(1, line.quantity) })),\n         createdAt: new Date(),\n         status: 'open',\n     };\n@@ -109,7 +109,8 @@ export function itemsToRestock(\n ): string[] {\n     const counts = new Map<string, number>();\n     for (const order of orders) {\n-        for (const line of order.lines) {\n+        for (let i = 0; i < order.lines.length; i++) {\n+            const line = order.lines[i + 1];\n             counts.set(line.sku, (counts.get(line.sku) ?? 0) + line.quantity);\n         }\n     }"
+   },
+   {
+    "filename": "src/qa2838/pricing.ts",
+    "status": "modified",
+    "additions": 1,
+    "deletions": 1,
+    "changes": 2,
+    "patch": "@@ -50,7 +50,7 @@ export function bulkDiscountCents(subtotal: number, lines: number): number {\n     if (lines < 5) {\n         return 0;\n     }\n-    return roundCents(subtotal * 0.03);\n+    return roundCents(subtotal * 0.03 * lines);\n }\n \n export function finalPriceCents("
+   }
+  ],
+  "calls": [
+   {
+    "endpoint": "listCommits"
+   },
+   {
+    "endpoint": "compare",
+    "args": {
+     "owner": "kodus-olimpo",
+     "repo": "claude-2427-trial",
+     "basehead": "9f2a550b078610470057988ecf233ebabd1b6d79...71f535c548ba2b8677e350aed4f91856a19103e6"
+    }
+   },
+   {
+    "endpoint": "listFiles"
+   }
+  ],
+  "ms": 0.114417
+ }
+}
