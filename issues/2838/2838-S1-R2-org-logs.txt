@@ -1,0 +1,68 @@
+2026-12-19T14:57:34.726Z info GitHubPullRequestHandler Code review job enqueued for asynchronous processing
+2026-12-19T14:57:35.578Z info RunCodeReviewAutomationUseCase RunCodeReviewAutomationUseCase PR#4
+2026-12-19T14:57:35.942Z info PipelineExecutor Starting pipeline: CodeReviewPipeline (ID: 52a1675e-4fe8-4419-9b4d-e70d407182eb)
+2026-12-19T14:57:36.014Z info PipelineExecutor Stage 'ValidatePrerequisitesStage' completed in 61ms: 52a1675e-4fe8-4419-9b4d-e70d407182eb
+2026-12-19T14:57:36.029Z info ValidateNewCommitsStage Found last analyzed commit: {"sha":"9f2a550b078610470057988ecf233ebabd1b6d79"}
+2026-12-19T14:57:36.336Z info ValidateNewCommitsStage Processing 2 new commits for PR#4 (3 total)
+2026-12-19T14:57:36.344Z info PipelineExecutor Stage 'ValidateNewCommitsStage' completed in 329ms: 52a1675e-4fe8-4419-9b4d-e70d407182eb
+2026-12-19T14:57:37.283Z info PermissionValidationService @@VALID PERMISSION@@ - Validating resource limits
+2026-12-19T14:57:37.299Z info PermissionValidationService @@VALID PERMISSION@@ - Resource limits validated
+2026-12-19T14:57:37.313Z info PipelineExecutor Stage 'ResolveConfigStage' completed in 969ms: 52a1675e-4fe8-4419-9b4d-e70d407182eb
+2026-12-19T14:57:37.326Z info ValidateConfigStage Branch Review Validation
+2026-12-19T14:57:37.333Z info PipelineExecutor Stage 'ValidateConfigStage' completed in 18ms: 52a1675e-4fe8-4419-9b4d-e70d407182eb
+2026-12-19T14:57:37.348Z info PipelineExecutor Stage 'AssessPrRiskStage' completed in 14ms: 52a1675e-4fe8-4419-9b4d-e70d407182eb
+2026-12-19T14:57:37.349Z info PipelineExecutor Stage 'ResolveRiskRoutingStage' completed in 0ms: 52a1675e-4fe8-4419-9b4d-e70d407182eb
+2026-12-19T14:57:37.360Z info FetchChangedFilesStage Found 1 files to analyze for PR#4 (1 total, 0 ignored)
+2026-12-19T14:57:37.521Z info PipelineExecutor Stage 'FetchChangedFilesStage' completed in 171ms: 52a1675e-4fe8-4419-9b4d-e70d407182eb
+2026-12-19T14:57:37.550Z info LoadExternalContextStage Loaded 1 previous review decisions for PR#4
+2026-12-19T14:57:37.558Z info PipelineExecutor Stage 'LoadExternalContextStage' completed in 36ms: 52a1675e-4fe8-4419-9b4d-e70d407182eb
+2026-12-19T14:57:37.575Z info PipelineExecutor Stage 'LoadCiEvidenceStage' completed in 16ms: 52a1675e-4fe8-4419-9b4d-e70d407182eb
+2026-12-19T14:57:37.586Z info InitialCommentStage Minimizing previous review comment for subsequent review on PR#4
+2026-12-19T14:57:38.411Z info GithubService Successfully minimized comment IC_kwDOWXgtTM8AAAAB1QosGg
+2026-12-19T14:57:38.411Z info CommentManagerService Successfully minimized previous review comment for PR#4
+2026-12-19T14:57:38.478Z info SuggestionService Implementation check for PR#4: 1 decided, 0 raised, 0 unmeasured
+2026-12-19T14:57:38.964Z info PipelineExecutor Stage 'InitialCommentStage' completed in 1388ms: 52a1675e-4fe8-4419-9b4d-e70d407182eb
+2026-12-19T14:57:38.976Z info PipelineExecutor Stage 'BusinessLogicValidationStage' completed in 11ms: 52a1675e-4fe8-4419-9b4d-e70d407182eb
+2026-12-19T14:57:39.302Z info BusinessValidationService Business validation skipped (no_reference)
+2026-12-19T14:57:39.327Z info E2BSandboxService [egress] route=fixed_ip (rollout_off)
+2026-12-19T14:57:43.434Z info PipelineExecutor Stage 'CreateSandboxStage' completed in 4458ms: 52a1675e-4fe8-4419-9b4d-e70d407182eb
+2026-12-19T14:57:43.489Z info PipelineExecutor Stage 'RunAnalyzersStage' completed in 54ms: 52a1675e-4fe8-4419-9b4d-e70d407182eb
+2026-12-19T14:58:12.959Z info GeneralistAgentProvider [AGENT] Generalist finder settings for openai_compatible:opencode_go/deepseek-v4.1-flash: family=deepseek, maxSteps=20, synthesisRescue=true
+2026-12-19T14:58:12.960Z info CodeReviewAgent [AGENT] kodus-generalist-review-agent context window: 1000000 tokens for openai_compatible:opencode_go/deepseek-v4.1-flash
+2026-12-19T14:59:45.039Z info finder [DONE-TOOL] prose recovery returned 0 finding(s)
+2026-12-19T15:00:00.710Z info VerifierAgent verifier verdict recovered from text (keep=true)
+2026-12-19T15:00:04.490Z info CheckIfPRCanBeApprovedCronProvider Open pull requests found
+2026-12-19T15:00:09.231Z info review-funnel review recall funnel (verify gate)
+2026-12-19T15:00:09.233Z info ReviewOrchestratorService [AGENT] generalist returned 1 suggestions in 116276ms
+2026-12-19T15:00:09.589Z info AgentReviewStage [REPEAT-CHECK] PR#4: 0 repeats (0 of answered threads), 0 reversals, 0 withheld without a verdict, 1 kept, 0 linked revisions (history 1, model not-needed in 0 ms, slowest call 0 ms)
+2026-12-19T15:00:12.274Z info AgentReviewStage [AGENT] Reclassified severity for 1 suggestions (0 left unclassified, default kept)
+2026-12-19T15:00:17.546Z info AgentReviewStage [ENRICH] PR#4: enriched 1, failed 0, skipped 0
+2026-12-19T15:00:17.547Z info AgentReviewStage [AGENT] Titled 1 suggestions (from summary 1, from body 0, over the ceiling 0, empty 0)
+2026-12-19T15:00:19.156Z info AgentReviewStage [AGENT] Formatted 1/1 suggestion contents
+2026-12-19T15:00:19.156Z info AgentReviewStage [AGENT] Shaped 1 suggestion bodies (fences removed 0, title repeat dropped 0, capped 0, titles rewritten 0, titles cut 0)
+2026-12-19T15:00:19.157Z info AgentReviewStage [AGENT] Downgraded 1 suggestion(s) with unusable improvedCode to plain comments
+2026-12-19T15:00:19.166Z info PipelineExecutor Stage 'AgentReviewStage' completed in 155676ms: 52a1675e-4fe8-4419-9b4d-e70d407182eb
+2026-12-19T15:00:19.167Z info BusinessLogicValidationStage [BUSINESS-LOGIC] Skipped (no_reference): no reference.
+2026-12-19T15:00:19.175Z info PipelineExecutor Stage 'AwaitBusinessLogicValidationStage' completed in 8ms: 52a1675e-4fe8-4419-9b4d-e70d407182eb
+2026-12-19T15:00:19.188Z info CreatePrLevelCommentsStage No PR-level suggestions to process for PR#4
+2026-12-19T15:00:19.195Z info PipelineExecutor Stage 'CreatePrLevelCommentsStage' completed in 19ms: 52a1675e-4fe8-4419-9b4d-e70d407182eb
+2026-12-19T15:00:23.284Z info ValidateSuggestionsStage No patched files generated for validation
+2026-12-19T15:00:23.292Z info PipelineExecutor Stage 'ValidateSuggestionsStage' completed in 4096ms: 52a1675e-4fe8-4419-9b4d-e70d407182eb
+2026-12-19T15:00:23.306Z info CreateFileCommentsStage Starting file comments creation for PR#4
+2026-12-19T15:00:23.687Z info CommentManagerService Create Line Comments PR#4
+2026-12-19T15:00:24.490Z info GithubService Created line comment for PR#4
+2026-12-19T15:00:24.519Z info CreateFileCommentsStage Successfully processed file comments for PR#4
+2026-12-19T15:00:24.527Z info PipelineExecutor Stage 'CreateFileCommentsStage' completed in 1235ms: 52a1675e-4fe8-4419-9b4d-e70d407182eb
+2026-12-19T15:00:24.538Z info AggregateResultsStage Aggregated 1 valid suggestions, 1 discarded suggestions
+2026-12-19T15:00:24.539Z warn AggregateResultsStage No valid suggestions to aggregate for PR#4
+2026-12-19T15:00:24.546Z info PipelineExecutor Stage 'AggregateResultsStage' completed in 19ms: 52a1675e-4fe8-4419-9b4d-e70d407182eb
+2026-12-19T15:00:24.559Z info UpdateCommentsAndGenerateSummaryStage Generating summary for PR#4
+2026-12-19T15:00:24.831Z info CommentManagerService GenerateSummaryPR: Start PR#4. After get PR data
+2026-12-19T15:00:28.050Z info CommentManagerService UpdateSummaryPR: concatenate behavior for PR#4
+2026-12-19T15:00:28.050Z info CommentManagerService GenerateSummaryPR: End PR#4. After concatenate
+2026-12-19T15:00:29.734Z info PipelineExecutor Stage 'UpdateCommentsAndGenerateSummaryStage' completed in 5187ms: 52a1675e-4fe8-4419-9b4d-e70d407182eb
+2026-12-19T15:00:29.758Z info PipelineExecutor Stage 'DecidePrApprovalStage' completed in 23ms: 52a1675e-4fe8-4419-9b4d-e70d407182eb
+2026-12-19T15:00:29.768Z info RequestChangesOrApproveStage Finished processing PR#4
+2026-12-19T15:00:29.776Z info PipelineExecutor Stage 'RequestChangesOrApproveStage' completed in 17ms: 52a1675e-4fe8-4419-9b4d-e70d407182eb
+2026-12-19T15:00:29.776Z info PipelineExecutor Finished pipeline: CodeReviewPipeline (ID: 52a1675e-4fe8-4419-9b4d-e70d407182eb)
+2026-12-19T15:00:32.576Z info AutomationCodeReviewService Successfully handled pull request for PR#4
