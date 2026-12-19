@@ -1,0 +1,68 @@
+jest.mock(
+    '../../../../../ee/configs/environment/environment',
+    () => ({ environment: {} }),
+    { virtual: true },
+);
+import * as fs from 'fs';
+import { ConfigService } from '@nestjs/config';
+import { GithubService as MergeService } from './github.service';
+import { GithubService as ParentService } from './github.service.parent';
+
+// QA #2838 harness: real GithubService.getChangedFilesSinceLastCommit, only
+// octokit stubbed with real GitHub responses captured for the test PR.
+const FX = process.env.QA_FX as string; // dir with compare.json, prfiles.json, commits.json, meta.json
+const OUT = process.env.QA_OUT as string;
+
+const run = async (Svc: any, includeAllCompareHunks: boolean) => {
+    const compare = JSON.parse(fs.readFileSync(`${FX}/compare.json`, 'utf8'));
+    const prFiles = JSON.parse(fs.readFileSync(`${FX}/prfiles.json`, 'utf8'));
+    const commits = JSON.parse(fs.readFileSync(`${FX}/commits.json`, 'utf8'));
+    const meta = JSON.parse(fs.readFileSync(`${FX}/meta.json`, 'utf8'));
+    const service = new Svc(
+        { findOne: jest.fn() } as any,
+        {} as any,
+        { createOrUpdateConfig: jest.fn() } as any,
+        { getFromCache: jest.fn().mockResolvedValue(null), addToCache: jest.fn() } as any,
+        { get: jest.fn() } as unknown as ConfigService,
+    );
+    const listCommits = jest.fn();
+    const listFiles = jest.fn();
+    const calls: any[] = [];
+    const paginate = jest.fn(async (endpoint: any, args: any) => {
+        calls.push({ endpoint: endpoint === listCommits ? 'listCommits' : 'listFiles', args });
+        return endpoint === listCommits ? commits : prFiles;
+    });
+    const compareCommitsWithBasehead = jest.fn(async (args: any) => {
+        calls.push({ endpoint: 'compare', args });
+        return { data: compare };
+    });
+    jest.spyOn(service as any, 'getGithubAuthDetails').mockResolvedValue({ org: 'kodus-olimpo' });
+    jest.spyOn(service as any, 'instanceOctokit').mockResolvedValue({
+        paginate,
+        pulls: { listCommits, listFiles },
+        repos: { compareCommitsWithBasehead },
+    });
+    (service as any).logger = { log: jest.fn(), warn: jest.fn(), error: jest.fn(), debug: jest.fn() };
+    const t0 = process.hrtime.bigint();
+    const files = await service.getChangedFilesSinceLastCommit({
+        organizationAndTeamData: { organizationId: 'org', teamId: 't' },
+        repository: { id: '1', name: 'claude-2427-trial' },
+        prNumber: meta.prNumber,
+        lastCommit: { sha: meta.lastCommit },
+        ...(includeAllCompareHunks ? { includeAllCompareHunks } : {}),
+    });
+    const ms = Number(process.hrtime.bigint() - t0) / 1e6;
+    return { files, calls: calls.map((c) => c.endpoint === 'compare' ? c : { endpoint: c.endpoint }), ms };
+};
+
+describe('qa2838 harness', () => {
+    it('runs merge, merge+flag and parent on the captured responses', async () => {
+        const out = {
+            merge: await run(MergeService, false),
+            mergeWithFlag: await run(MergeService, true),
+            parent: await run(ParentService, false),
+        };
+        fs.writeFileSync(OUT, JSON.stringify(out, null, 1));
+        expect(out.merge.calls.find((c: any) => c.endpoint === 'compare')).toBeTruthy();
+    });
+});
