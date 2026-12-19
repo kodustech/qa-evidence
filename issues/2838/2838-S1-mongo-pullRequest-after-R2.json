@@ -1,0 +1,55 @@
+{
+ "updatedAt": "2026-12-19T15:00:24.513Z",
+ "commits": [
+  "9f2a550b078610470057988ecf233ebabd1b6d79",
+  "639284da21b9e32966b17945270e21d651a1f9b8",
+  "71f535c548ba2b8677e350aed4f91856a19103e6"
+ ],
+ "files": [
+  {
+   "path": "src/qa2838/orders.ts",
+   "added": 5,
+   "deleted": 4,
+   "changes": 9,
+   "patch": "@@ -24,12 +24,12 @@ export function createOrder(\n     if (!lines.length) {\n         throw new Error('An order needs at least one line');\n     }\n-    if (campusId !== undefined && !campusId.trim()) {\n-        throw new Error('campusId cannot be blank');\n+    if (campusId !== undefined && !/^[A-Z]{2,5}$/.test(campusId)) {\n+        throw new Error(`Invalid campus code \"${campusId}\"`);\n     }\n     return {\n         id,\n         campusId,\n         studentId,\n-        lines: lines.map((line) => ({ ...line })),\n+        lines: lines.map((line) => ({ ...line, quantity: Math.max(1, line.quantity) })),\n         createdAt: new Date(),",
+   "updatedAt": "2026-12-19T15:00:24.500Z",
+   "sugg": [
+    {
+     "id": "83078709-05d0-44e8-8026-10e50ad06ffe",
+     "line": "34-34",
+     "deliveryStatus": "sent",
+     "impl": "not_implemented",
+     "title": "createOrder silently clamps non-positive line quantities to 1",
+     "commentId": 4988430843,
+     "createdAt": "2026-12-19T15:00:24.500Z"
+    },
+    {
+     "id": "19ef9666-3498-481f-bfcc-b0c675e00310",
+     "line": "27-28",
+     "deliveryStatus": "not_sent",
+     "title": "bug",
+     "createdAt": "2026-12-19T15:00:24.500Z"
+    }
+   ]
+  },
+  {
+   "path": "src/qa2838/pricing.ts",
+   "added": 5,
+   "deleted": 2,
+   "changes": 7,
+   "patch": "@@ -7,7 +7,7 @@ const BASE_PRICES_CENTS: Record<string, number> = {\n };\n \n export function roundCents(value: number): number {\n-    return Math.round(value);\n+    return Math.round(value * 100) / 100;\n }\n \n export function basePriceFor(sku: string): number {\n@@ -25,7 +25,10 @@ export function gradeMultiplier(gradeLevel: number): number {\n     if (gradeLevel <= 9) {\n         return 1.1;\n     }\n-    return 1.2;\n+    if (gradeLevel <= 11) {\n+        return 1.2;\n+    }\n+    return 1.25;\n }\n \n export function unitPriceFor(sku: string, gradeLevel: number): number {",
+   "updatedAt": "2026-12-19T14:56:44.048Z",
+   "sugg": [
+    {
+     "id": "d2f4b746-ff43-4c54-b12a-04da6e39a67e",
+     "line": "9-11",
+     "deliveryStatus": "sent",
+     "impl": "not_implemented",
+     "title": "roundCents returns fractional cents instead of integer cents",
+     "commentId": 4988416491,
+     "createdAt": "2026-12-19T14:56:44.048Z"
+    }
+   ]
+  }
+ ]
+}
