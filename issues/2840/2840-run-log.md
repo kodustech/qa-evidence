@@ -1,0 +1,34 @@
+- 2026-12-19T13:29:22Z REPOS selected jr-claude-2691-bbk claude-2691-b 201
+- 2026-12-19T13:29:28Z LICENSE jr-claude-2691-bbk {'subscriptionStatus': 'trial', 'planType': 'teams_managed', 'totalLicenses': 0} -> {'subscriptionStatus': 'active', 'planType': 'teams_managed', 'totalLicenses': 0}
+- 2026-12-19T13:29:35Z REPOS selected jr-claude-2691-gl sartorijr/claude-2691-c 201
+- 2026-12-19T13:29:37Z LICENSE jr-claude-2691-gl {'subscriptionStatus': 'trial', 'planType': 'teams_managed', 'totalLicenses': 0} -> {'subscriptionStatus': 'active', 'planType': 'teams_managed', 'totalLicenses': 0}
+- 2026-12-19T13:29:44Z REPOS selected jr-claude-2691-az claude-2691-c 201
+- 2026-12-19T13:29:47Z LICENSE jr-claude-2691-az {'subscriptionStatus': 'trial', 'planType': 'teams_managed', 'totalLicenses': 0} -> {'subscriptionStatus': 'active', 'planType': 'teams_managed', 'totalLicenses': 0}
+- 2026-12-19T13:29:51Z REPOS selected jr-claude-2691-gh claude-public-3047 201
+- 2026-12-19T13:29:54Z LICENSE jr-claude-2691-gh {'subscriptionStatus': 'trial', 'planType': 'teams_managed', 'totalLicenses': 0} -> {'subscriptionStatus': 'active', 'planType': 'teams_managed', 'totalLicenses': 0}
+- 2026-12-19T13:29Z RESUME (backend b17930d1dc). Snapshots ev/license-before-*.json (all four: trial/teams_managed/0 seats, 5 trial credits), 0 rule rows, no repo selected, auto_license_assignment has no enabled flag (az only, ignoredUsers list).
+- 2026-12-19T13:31-13:33Z RULES via editor: gl * {email:false,in_app:false}; bbk owner {false,false}; az owner {email:false,in_app:true}; gh none.
+- 2026-12-19T14:14:30Z PUSH jr-claude-2691-gl 198a5dd75d9f
+- 2026-12-19T14:14:30Z PR opened jr-claude-2691-gl https://gitlab.com/sartorijr/claude-2691-c/-/merge_requests/2
+- 2026-12-19T14:16:35Z PUSH jr-claude-2691-bbk e4152ac87dd3
+- 2026-12-19T14:16:36Z PR opened jr-claude-2691-bbk https://bitbucket.org/kodustech/claude-2691-b/pull-requests/2
+- 2026-12-19T14:17:45Z PUSH jr-claude-2691-az 3cc53ed68485
+- 2026-12-19T14:17:45Z PR opened jr-claude-2691-az azure PR 260
+- 2026-12-19T14:19:00Z PUSH jr-claude-2691-gh f23da90218cd
+- 2026-12-19T14:19:01Z PR opened jr-claude-2691-gh https://github.com/kodus-olimpo/claude-public-3047/pull/3
+- 2026-12-19T14:45:02Z PR closed jr-claude-2691-bbk 2 200
+- 2026-12-19T14:45:06Z RULES deleted jr-claude-2691-bbk [['owner'], ['DELETE 1']]
+- 2026-12-19T14:45:07Z REPOS unselected jr-claude-2691-bbk 201
+- 2026-12-19T14:45:10Z LICENSE jr-claude-2691-bbk {'subscriptionStatus': 'active', 'planType': 'teams_managed', 'totalLicenses': 0} -> {'subscriptionStatus': 'trial', 'planType': 'teams_managed', 'totalLicenses': 0}
+- 2026-12-19T14:45:17Z PR closed jr-claude-2691-gl 2 200
+- 2026-12-19T14:45:18Z RULES deleted jr-claude-2691-gl [['*'], ['DELETE 1']]
+- 2026-12-19T14:45:20Z REPOS unselected jr-claude-2691-gl 201
+- 2026-12-19T14:45:23Z LICENSE jr-claude-2691-gl {'subscriptionStatus': 'active', 'planType': 'teams_managed', 'totalLicenses': 0} -> {'subscriptionStatus': 'trial', 'planType': 'teams_managed', 'totalLicenses': 0}
+- 2026-12-19T14:45:30Z PR closed jr-claude-2691-az 260 200
+- 2026-12-19T14:45:31Z RULES deleted jr-claude-2691-az [['owner'], ['DELETE 1']]
+- 2026-12-19T14:45:32Z REPOS unselected jr-claude-2691-az 201
+- 2026-12-19T14:45:35Z LICENSE jr-claude-2691-az {'subscriptionStatus': 'active', 'planType': 'teams_managed', 'totalLicenses': 0} -> {'subscriptionStatus': 'trial', 'planType': 'teams_managed', 'totalLicenses': 0}
+- 2026-12-19T14:45:43Z PR closed jr-claude-2691-gh 3 200
+- 2026-12-19T14:45:44Z RULES deleted jr-claude-2691-gh [['DELETE 0']]
+- 2026-12-19T14:45:47Z REPOS unselected jr-claude-2691-gh 201
+- 2026-12-19T14:45:49Z LICENSE jr-claude-2691-gh {'subscriptionStatus': 'active', 'planType': 'teams_managed', 'totalLicenses': 0} -> {'subscriptionStatus': 'trial', 'planType': 'teams_managed', 'totalLicenses': 0}
