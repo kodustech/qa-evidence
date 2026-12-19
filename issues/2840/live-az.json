@@ -1,0 +1,137 @@
+{
+ "org": "jr-claude-2691-az",
+ "since": "2026-12-19T14:17:30Z",
+ "health": "b17930d1dc461a1dad51f542207c5946f843c156",
+ "pr": 260,
+ "executions": [
+  {
+   "uuid": "392eaab4-cff3-4f16-a25b-8ebefa977468",
+   "status": "skipped",
+   "origin": "System",
+   "errorMessage": "User Not Licensed \u2014 Assign seat to user",
+   "createdAt": "2026-12-19T14:17:57.024475",
+   "updatedAt": "2026-12-19T14:17:58.177143",
+   "licenseNoticePostedAt": "2026-12-19T14:17:58.153Z"
+  }
+ ],
+ "logs": [
+  {
+   "t": "2026-12-19T14:17:55.381Z",
+   "level": "info",
+   "component": "CentralizedConfigSyncListener",
+   "message": "Centralized config not enabled or validation failed, skipping sync"
+  },
+  {
+   "t": "2026-12-19T14:17:55.432Z",
+   "level": "info",
+   "component": "CentralizedConfigSyncListener",
+   "message": "Centralized config not enabled or validation failed, skipping sync"
+  },
+  {
+   "t": "2026-12-19T14:17:55.435Z",
+   "level": "info",
+   "component": "CentralizedConfigSyncListener",
+   "message": "Centralized config not enabled or validation failed, skipping sync"
+  },
+  {
+   "t": "2026-12-19T14:17:55.438Z",
+   "level": "info",
+   "component": "CentralizedConfigSyncListener",
+   "message": "Centralized config not enabled or validation failed, skipping sync"
+  },
+  {
+   "t": "2026-12-19T14:17:57.155Z",
+   "level": "warn",
+   "component": "PermissionValidationService",
+   "message": "User not licensed"
+  },
+  {
+   "t": "2026-12-19T14:17:57.909Z",
+   "level": "warn",
+   "component": "ValidatePrerequisitesStage",
+   "message": "User not licensed but company has licenses"
+  },
+  {
+   "t": "2026-12-19T14:17:58.166Z",
+   "level": "info",
+   "component": "NotificationService",
+   "message": "Notification emitted: review.skipped_no_license"
+  },
+  {
+   "t": "2026-12-19T14:17:58.174Z",
+   "level": "info",
+   "component": "PipelineExecutor",
+   "message": "Pipeline 'CodeReviewPipeline' skipped due to SKIP status 181e2af3-9ec9-4d41-89f9-0343312257f3"
+  },
+  {
+   "t": "2026-12-19T14:17:58.175Z",
+   "level": "info",
+   "component": "CodeReviewHandlerService",
+   "message": "Review skipped for PR#260 - notification already handled"
+  },
+  {
+   "t": "2026-12-19T14:17:58.238Z",
+   "level": "info",
+   "component": "NotificationConsumer",
+   "message": "Processing notification: review.skipped_no_license"
+  }
+ ],
+ "correlationIds": [],
+ "outbox": [
+  {
+   "createdAt": "2026-12-19T14:17:58.159593",
+   "routingKey": "notification.review.skipped_no_license",
+   "status": "SENT",
+   "attempts": 1,
+   "processedAt": "2026-12-19T14:17:58.238",
+   "lastError": null,
+   "correlationId": "63472ac5-09a4-4bd1-a676-95a2e2a276eb",
+   "recipients": [
+    {
+     "kind": "role",
+     "role": "owner"
+    }
+   ]
+  }
+ ],
+ "deliveries_since_in_org": [
+  {
+   "createdAt": "2026-12-19T14:17:58.248236",
+   "event": "review.skipped_no_license",
+   "channel": "in_app",
+   "recipientRole": "owner",
+   "deliveryStatus": "delivered",
+   "correlationId": "63472ac5-09a4-4bd1-a676-95a2e2a276eb",
+   "has_user": true,
+   "attempts": 0,
+   "lastError": null
+  }
+ ],
+ "deliveries_by_outbox_correlationId": [
+  {
+   "correlationId": "63472ac5-09a4-4bd1-a676-95a2e2a276eb",
+   "channel": "in_app",
+   "deliveryStatus": "delivered",
+   "recipientRole": "owner"
+  }
+ ],
+ "user_notifications": [
+  {
+   "createdAt": "2026-12-19T14:17:58.254517",
+   "readAt": null,
+   "event": "review.skipped_no_license",
+   "channel": "in_app"
+  }
+ ],
+ "rules": [
+  {
+   "event": "review.skipped_no_license",
+   "role": "owner",
+   "channels": {
+    "email": false,
+    "in_app": true
+   },
+   "updatedAt": "2026-12-19T13:33:18.689533"
+  }
+ ]
+}
