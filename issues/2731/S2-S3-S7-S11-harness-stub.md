@@ -4,10 +4,10 @@ Code: worktree at merge `108b7edf61`; "parent" runs swap the 6 changed source fi
 
 ## Runs
 
+(A first setup attempt was refused by the BYOK private-address guard before any call; the harness then set `API_ALLOWED_PRIVATE_HOSTS=127.0.0.1:8731`. That attempt is not listed.)
+
 | run | side | spec / model | agent | appendOnlyHistory | status | steps | submitted / verdict | trace | error |
 |---|---|---|---|---|---|---|---|---|---|
-| merge-lens-1 | merge | claude-opus-5-5  | lens-says-one-thing-does-another | True | error | 0 | False | force-finalize@0 error | Cannot connect to API: BYOK base URL host "127.0.0.1" resolves to a private or reserved address (127.0.0.1); the call was not sent. |
-| merge-lens-1 | merge | claude-opus-5-5  | lens-text-that-ships | True | error | 0 | False | force-finalize@0 error | Cannot connect to API: BYOK base URL host "127.0.0.1" resolves to a private or reserved address (127.0.0.1); the call was not sent. |
 | merge-lens-1 | merge | claude-opus-5-5  | lens-says-one-thing-does-another | True | budget-exhausted | 3 | True | force-finalize@0 force-finalize@1 force-finalize@2 |  |
 | merge-lens-1 | merge | claude-opus-5-5  | lens-text-that-ships | True | budget-exhausted | 3 | True | force-finalize@0 force-finalize@1 force-finalize@2 |  |
 | merge-lens-2 | merge | claude-opus-5-5  | lens-says-one-thing-does-another | True | budget-exhausted | 3 | False | force-finalize@0 force-finalize@1 force-finalize@2 |  |
@@ -57,6 +57,8 @@ Code: worktree at merge `108b7edf61`; "parent" runs swap the 6 changed source fi
 | s7-generic-fallback-claude | merge | opencode_go/deepseek-v4.1-flash generic spec (no flag, legacy ForceFinalize); fallback claude-opus-5-5 | lens-says-one-thing-does-another | None | budget-exhausted | 3 | True | force-finalize@1 active-tools-ignored@1 force-finalize@2 active-tools-ignored@2 |  |
 | s7-generic-control | merge | opencode_go/deepseek-v4.1-flash generic spec (no flag, legacy ForceFinalize) | lens-says-one-thing-does-another | None | budget-exhausted | 3 | True | force-finalize@1 force-finalize@2 |  |
 | s7-generic-primary-claude | merge | claude-opus-5-5 generic spec (no flag, legacy ForceFinalize) | lens-says-one-thing-does-another | None | budget-exhausted | 3 | True | force-finalize@1 active-tools-ignored@1 force-finalize@2 active-tools-ignored@2 |  |
+| merge-longrun-6 | merge | claude-opus-5-5  | generalist-like | True | budget-exhausted | 6 | True | budget.band budget.band force-finalize@4 force-finalize@5 |  |
+| merge-longrun-12 | merge | claude-opus-5-5  | generalist-like | True | completed | 8 | True | budget.band budget.band |  |
 
 ## Stub request log per run (tool list sent on each step)
 
@@ -252,3 +254,21 @@ Code: worktree at merge `108b7edf61`; "parent" runs swap the 6 changed source fi
 - conv a4d19f349c step 1 model claude-opus-5-5 status 200 tools [readFile, grep, submitResult] replayed_thinking 0 -> ['readFile', 'readFile']  
 - conv a4d19f349c step 2 model claude-opus-5-5 status 200 tools [readFile, grep, submitResult] replayed_thinking 1 -> ['grep', 'grep'] | note: You are at the final step. Call submitResult now with the findings you 
 - conv a4d19f349c step 3 model claude-opus-5-5 status 200 tools [readFile, grep, submitResult] replayed_thinking 2 -> ['submitResult'] | note: You are at the final step. Call submitResult now with the findings you 
+
+### merge-longrun-6
+- conv 97145b01fd step 1 model claude-opus-5-5 status 200 tools [readFile, grep, submitResult] replayed_thinking 0 -> ['grep', 'grep']  
+- conv 97145b01fd step 2 model claude-opus-5-5 status 200 tools [readFile, grep, submitResult] replayed_thinking 1 -> ['grep', 'readFile']  
+- conv 97145b01fd step 3 model claude-opus-5-5 status 200 tools [readFile, grep, submitResult] replayed_thinking 2 -> ['grep']  
+- conv 97145b01fd step 4 model claude-opus-5-5 status 200 tools [readFile, grep, submitResult] replayed_thinking 3 -> ['submitResult']  
+- conv 97145b01fd step 5 model claude-opus-5-5 status 200 tools [readFile, grep, submitResult] replayed_thinking 4 -> ['submitResult'] | note: You are on step 5 of 6. Call submitResult with your findings on this s 
+- conv 97145b01fd step 6 model claude-opus-5-5 status 200 tools [readFile, grep, submitResult] replayed_thinking 5 -> ['submitResult'] | note: You are on step 6 of 6. Call submitResult now with the findings you ha 
+
+### merge-longrun-12
+- conv 97145b01fd step 1 model claude-opus-5-5 status 200 tools [readFile, grep, submitResult] replayed_thinking 0 -> ['grep', 'grep']  
+- conv 97145b01fd step 2 model claude-opus-5-5 status 200 tools [readFile, grep, submitResult] replayed_thinking 1 -> ['grep', 'readFile']  
+- conv 97145b01fd step 3 model claude-opus-5-5 status 200 tools [readFile, grep, submitResult] replayed_thinking 2 -> ['grep', 'grep']  
+- conv 97145b01fd step 4 model claude-opus-5-5 status 200 tools [readFile, grep, submitResult] replayed_thinking 3 -> ['readFile', 'grep']  
+- conv 97145b01fd step 5 model claude-opus-5-5 status 200 tools [readFile, grep, submitResult] replayed_thinking 4 -> ['grep', 'grep']  
+- conv 97145b01fd step 6 model claude-opus-5-5 status 200 tools [readFile, grep, submitResult] replayed_thinking 5 -> ['grep', 'grep']  
+- conv 97145b01fd step 7 model claude-opus-5-5 status 200 tools [readFile, grep, submitResult] replayed_thinking 6 -> ['submitResult']  
+- conv 97145b01fd step 8 model claude-opus-5-5 status 200 tools [readFile, grep, submitResult] replayed_thinking 7 -> end_turn  
