@@ -1,4 +1,4 @@
-# #2100 S1/S2: migration effect on QA Postgres (read-only, 2026-12-21 ~14:40Z, backend ff10e161e7)
+# #2100 S1/S2: migration effect on QA Postgres (read-only, 2026-12-21 ~14:40Z; tables re-run 14:43Z, backend ff10e161e7)
 
 `public.migrations`: id 227 `RelinkDanglingRepositoryRecords2026121500000000` (timestamp 6121500000000, shared with id 224 `AddRuntimeSuiteCiEvents2026121500000000`).
 Rows still carrying the migration batch stamp `updatedAt = 2026-12-16 19:29:02.100955`: 397 (713 repositories rows in total).
@@ -25,7 +25,12 @@ SELECT b.platform,
 
 platform | batch_rows | config_exists | is_repositories_config | active_connection | same_platform | config_lists_it
 ```
-
+AZURE_REPOS | 11 | 11 | 11 | 11 | 11 | 11
+BITBUCKET | 12 | 12 | 12 | 12 | 12 | 12
+FORGEJO | 5 | 5 | 5 | 5 | 5 | 5
+GITHUB | 359 | 359 | 359 | 359 | 359 | 359
+GITLAB | 10 | 10 | 10 | 10 | 10 | 10
+ | 397 | 397 | 397 | 397 | 397 | 397
 ```
 
 ## S2: rows still dangling, classified with the migration's LISTED rule (distinct configs)
@@ -57,7 +62,8 @@ SELECT CASE WHEN own_team_lists THEN 'A listed by stored team config (must be 0)
 
 bucket | rows | stored value is a team uuid | min createdAt | max createdAt | max updatedAt
 ```
-
+C ambiguous: 2+ configs, none own team | 11 | 9 | 2026-04-18 18:57:46.343796 | 2026-07-20 14:57:47.989545 | 2026-11-14 16:28:34.173582
+D listed by no active config | 107 | 84 | 2026-04-18 16:56:12.135186 | 2026-12-19 15:20:18.381056 | 2026-12-19 15:37:24.54929
 ```
 
 Buckets A (the stored team's own config lists it) and B (exactly one active config lists it) are absent: the migration left nothing it should have relinked. 2 dangling rows were created after the run (2026-12-19); both are listed by no active connection (connection removed later). 0 rows holding a team uuid were created after 2026-11-10.
