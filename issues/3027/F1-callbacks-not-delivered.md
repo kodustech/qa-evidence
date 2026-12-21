@@ -21,3 +21,5 @@ Activity log of org B via `POST /user-log/code-review-settings/search` (owner B)
 ]
 
 Org A: credit pack bought (Stripe sandbox) at 21:42:45Z, balance $20.00 shown at 21:43:12Z. Owner in-app notifications (`GET /notifications`, credits.purchased has in_app default on for owner): total 0 at 21:43:30Z, 21:45:15Z and now.
+2026-12-21T22:11:17Z 39671509ee B log total 2
+A owner notifications 0
