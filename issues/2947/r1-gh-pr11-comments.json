@@ -1,0 +1,29 @@
+{
+ "review_comments": [
+  {
+   "id": 5002249151,
+   "path": "src/orders/order.service.ts",
+   "line": 23,
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**applyDiscount requires a reason that existing callers omit**\n\nEvery discount request throws a TypeError from `reason.trim()` and fails type-checking because existing callers are still two-argument. Thread a reason through each caller from its actual source (e.g. the request body) rather than adding a required parameter call sites cannot supply.\n\n\n\n<details>\n<summary>Prompt for LLM</summary>\n\n````text\nFile src/orders/order.service.ts, lines 17-23:\n\napplyDiscount requires a reason that existing callers omit\n\n`reason` was added as a required third parameter, yet every existing caller (`src/api/orders.controller.ts:11`, `src/checkout/cart.tsx:14`, and the spec cases at `src/orders/order.service.spec.ts:8` and `:13`) still passes only two arguments, so `reason` is `undefined` and `reason.trim()` on line 21 throws a TypeError on every discount request while also failing type-checking. Thread a reason through each caller from its actual source (e.g. the request body) rather than adding a required parameter that existing call sites cannot supply.\n````\n\n</details>\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;",
+   "created_at": "2026-12-21T13:58:26Z",
+   "html_url": "https://github.com/kodus-olimpo/claude-2946-elig/pull/11#discussion_r5002249151"
+  },
+  {
+   "id": 5002249825,
+   "path": "src/pricing/format.ts",
+   "line": 1,
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**formatPrice signature change leaves callers passing no currency**\n\nExisting callers pass `undefined` as the currency, so `formatPrice` results are wrong or fail. Update each caller in this PR to pass the order's currency.\n\n**Also found in:**\n- `src/orders/order.service.ts:17-17`\n\nKody rule violation: [Update every caller when a function signature changes](https://qa.web.kodus.io/settings/code-review/1502046451/kody-rules/b7a20de3-9736-41c1-871d-6cc0be065324?teamId=5e2deaef-42e5-4f77-a6a3-a1fbff3a6125)\n\n\n\n<details>\n<summary>Prompt for LLM</summary>\n\n````text\nFile src/pricing/format.ts, line 1:\n\nformatPrice signature change leaves callers passing no currency\n\nformatPrice now requires a `currency` argument, but existing callers were not updated in this PR. `src/checkout/cart.tsx:15` still calls `await formatPrice(sumItems(priced.items))` and `src/api/orders.controller.ts:12` calls `await formatPrice(updated.total)` with only the value; both will pass `undefined` as the currency and fail/format incorrectly. Update each caller to pass the order's currency in the same PR.\n\n**Also found in:**\n- `src/orders/order.service.ts:17-17`\n\nKody rule violation: [Update every caller when a function signature changes](https://qa.web.kodus.io/settings/code-review/1502046451/kody-rules/b7a20de3-9736-41c1-871d-6cc0be065324?teamId=5e2deaef-42e5-4f77-a6a3-a1fbff3a6125)\n````\n\n</details>\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;",
+   "created_at": "2026-12-21T13:58:29Z",
+   "html_url": "https://github.com/kodus-olimpo/claude-2946-elig/pull/11#discussion_r5002249825"
+  }
+ ],
+ "issue_comments": [
+  {
+   "id": 7914354852,
+   "body": "## Code Review Completed! 🔥\n\nThe code review was successfully completed based on your current configurations.\n\n\n\n<details>\n<summary>Kody Guide: Usage and Configuration</summary>\n\n<details>\n<summary>Interacting with Kody</summary>\n\n- **Request a Review:** Ask Kody to review your PR manually by adding a comment with the `@kody start-review` command at the root of your PR.\n\n- **Validate Business Logic:** Ask Kody to validate your code against business rules by adding a comment with the `@kody -v business-logic` command.\n\n- **Provide Feedback:** Help Kody learn and improve by reacting to its comments with a 👍 for helpful suggestions or a 👎 if improvements are needed.\n\n</details>\n\n<details>\n<summary>Current Kody Configuration</summary>\n\n<details>\n<summary>Review Options</summary>\n\nThe following review options are enabled or disabled:\n\n| Options                        | Enabled |\n|-------------------------------|---------|\n| **Bug** | ✅ |\n| **Performance** | ✅ |\n| **Security** | ✅ |\n| **Business Logic** | ✅ |\n\n</details>\n\n**[Access your configuration settings here.](https://qa.web.kodus.io/settings/code-review/global/general)**\n\n</details>\n</details>\n\n<!-- kody-codereview-completed-1797861509607-pg0t3vc5phi -->\n<!-- kody-codereview -->\n&#8203;",
+   "created_at": "2026-12-21T13:56:14Z",
+   "updated_at": "2026-12-21T13:58:29Z",
+   "html_url": "https://github.com/kodus-olimpo/claude-2946-elig/pull/11#issuecomment-7914354852"
+  }
+ ]
+}
