@@ -1,0 +1,406 @@
+{
+ "S4_save_2026-12-21T14:23:19Z": {
+  "repositories_row_after": [
+   "9ec4a6c1-1905-447c-9011-ee6c7a3fe6da",
+   "BITBUCKET",
+   "e4e2ea45-7597-4333-8e23-8e897f6791a7",
+   "integration_config_id=6f175ae8-2a79-4eec-ba6a-5b6b4d082f35 (REPOSITORIES config, not team c2bc10db)",
+   "ast_graph_status=ready",
+   "createdAt 14:23:20.207708",
+   "updatedAt 14:23:40.805043"
+  ],
+  "logs": {
+   "orgFiltered": [
+    {
+     "timestamp": "2026-12-21T14:23:20.193Z",
+     "level": "info",
+     "message": "Starting PR historical backfill",
+     "component": "BackfillHistoricalPRsUseCase"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:20.248Z",
+     "level": "info",
+     "message": "[AST-GRAPH] Enqueued full build for kodustech/claude-qa2100-link",
+     "component": "RepositoryConnectionService"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:20.868Z",
+     "level": "info",
+     "message": "Completed PR historical backfill",
+     "component": "BackfillHistoricalPRsUseCase"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:21.861Z",
+     "level": "info",
+     "message": "[egress] route=fixed_ip (rollout_off)",
+     "component": "E2BSandboxService"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:22.311Z",
+     "level": "info",
+     "message": "Bitbucket webhook created",
+     "component": "BitbucketCloudService"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:22.311Z",
+     "level": "info",
+     "message": "Bitbucket webhook setup finished",
+     "component": "BitbucketCloudService"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:22.330Z",
+     "level": "info",
+     "message": "Recorded webhook setup outcome",
+     "component": "WebhookSetupFailures"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:40.853Z",
+     "level": "info",
+     "message": "[AST-GRAPH-JOB] Sandbox cleaned up for kodustech/claude-qa2100-link",
+     "component": "AstGraphBuildJobProcessor"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:41.935Z",
+     "level": "info",
+     "message": "SandboxLeaseManager: killed single-use sandbox immediately sandboxId=\"ivvcl2ofxcbqjwqe5x8ba\" prKey=\"2b4fdd21-4a09-4464-80bd-f4417ec8843a:9ec4a6c1-1905-447c-9011-ee6c7a3fe6da:graph:a3c34679-3952-454e-8c1a-4f594d29ee03\"",
+     "component": "SandboxLeaseManager"
+    },
+    {
+     "timestamp": "2026-12-21T14:24:02.153Z",
+     "level": "info",
+     "message": "Open pull requests found",
+     "component": "CheckIfPRCanBeApprovedCronProvider"
+    }
+   ],
+   "astAnyOrg": [
+    {
+     "timestamp": "2026-12-21T14:23:20.195Z",
+     "level": "info",
+     "message": "Fetching PRs for repository claude-qa2100-link",
+     "component": "BackfillHistoricalPRsUseCase"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:20.197Z",
+     "level": "info",
+     "message": "[AST-GRAPH] Processing 1 repos for AST graph build (platform=BITBUCKET)",
+     "component": "CreateRepositoriesUseCase"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:20.248Z",
+     "level": "info",
+     "message": "[AST-GRAPH] Enqueued full build for kodustech/claude-qa2100-link",
+     "component": "RepositoryConnectionService"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:20.868Z",
+     "level": "info",
+     "message": "No PRs found for repository claude-qa2100-link",
+     "component": "BackfillHistoricalPRsUseCase"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:21.374Z",
+     "level": "info",
+     "message": "[AST-GRAPH-JOB] Starting build for kodustech/claude-qa2100-link",
+     "component": "AstGraphBuildJobProcessor"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:21.399Z",
+     "level": "info",
+     "message": "[AST-GRAPH-JOB] Auth resolved for kodustech/claude-qa2100-link (13ms)",
+     "component": "AstGraphBuildJobProcessor"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:21.408Z",
+     "level": "info",
+     "message": "SandboxLeaseManager: acquire prKey=\"2b4fdd21-4a09-4464-80bd-f4417ec8843a:9ec4a6c1-1905-447c-9011-ee6c7a3fe6da:graph:a3c34679-3952-454e-8c1a-4f594d29ee03\" consumer=\"graph-build\"",
+     "component": "SandboxLeaseManager"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:21.416Z",
+     "level": "info",
+     "message": "SandboxLeaseManager: creator path \u2014 creating sandbox prKey=\"2b4fdd21-4a09-4464-80bd-f4417ec8843a:9ec4a6c1-1905-447c-9011-ee6c7a3fe6da:graph:a3c34679-3952-454e-8c1a-4f594d29ee03\" consumer=\"graph-build\"",
+     "component": "SandboxLeaseManager"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:22.833Z",
+     "level": "info",
+     "message": "[DEBUG] Git clone starting: refspec=refs/heads/main localRef=cli-head cloneUrl=https://bitbucket.org/kodustech/claude-qa2100-link",
+     "component": "E2BSandboxService"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:24.436Z",
+     "level": "info",
+     "message": "SandboxLeaseManager: sandbox READY prKey=\"2b4fdd21-4a09-4464-80bd-f4417ec8843a:9ec4a6c1-1905-447c-9011-ee6c7a3fe6da:graph:a3c34679-3952-454e-8c1a-4f594d29ee03\" consumer=\"graph-build\" leaseId=\"fbdb52fa-783e-4ba4-a968-e8571ec411fa\"",
+     "component": "SandboxLeaseManager"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:24.526Z",
+     "level": "info",
+     "message": "[AST-GRAPH-JOB] Sandbox ready for kodustech/claude-qa2100-link (3121ms)",
+     "component": "AstGraphBuildJobProcessor"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:24.526Z",
+     "level": "info",
+     "message": "[AST-GRAPH-JOB] HEAD sha resolved: 72112f54 for kodustech/claude-qa2100-link",
+     "component": "AstGraphBuildJobProcessor"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:24.533Z",
+     "level": "info",
+     "message": "[AST-GRAPH] Starting full build for repo 9ec4a6c1-1905-447c-9011-ee6c7a3fe6da",
+     "component": "GraphIndexerService"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:40.497Z",
+     "level": "info",
+     "message": "[AST-GRAPH] kodus-graph installed (15953ms)",
+     "component": "GraphIndexerService"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:40.702Z",
+     "level": "info",
+     "message": "[AST-GRAPH] Parse completed (204ms)",
+     "component": "GraphIndexerService"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:40.803Z",
+     "level": "info",
+     "message": "[AST-GRAPH] Graph read from sandbox (101ms): 5 nodes, 10 edges",
+     "component": "GraphIndexerService"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:40.845Z",
+     "level": "info",
+     "message": "[AST-GRAPH] DB persist completed (42ms)",
+     "component": "GraphIndexerService"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:40.846Z",
+     "level": "info",
+     "message": "[AST-GRAPH] Full build COMPLETE for repo 9ec4a6c1-1905-447c-9011-ee6c7a3fe6da in 16313ms \u2014 5 nodes, 10 edges",
+     "component": "GraphIndexerService"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:40.852Z",
+     "level": "info",
+     "message": "[AST-GRAPH-JOB] Build COMPLETED for kodustech/claude-qa2100-link in 19475ms",
+     "component": "AstGraphBuildJobProcessor"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:40.853Z",
+     "level": "info",
+     "message": "[AST-GRAPH-JOB] Sandbox cleaned up for kodustech/claude-qa2100-link",
+     "component": "AstGraphBuildJobProcessor"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:41.803Z",
+     "level": "info",
+     "message": "SandboxLeaseManager: release waited for the holder's running commands leaseId=\"fbdb52fa-783e-4ba4-a968-e8571ec411fa\" prKey=\"2b4fdd21-4a09-4464-80bd-f4417ec8843a:9ec4a6c1-1905-447c-9011-ee6c7a3fe6da:graph:a3c34679-3952-454e-8c1a-4f594d29ee03\"",
+     "component": "SandboxLeaseManager"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:41.809Z",
+     "level": "info",
+     "message": "SandboxLeaseManager: released leaseId=\"fbdb52fa-783e-4ba4-a968-e8571ec411fa\" prKey=\"2b4fdd21-4a09-4464-80bd-f4417ec8843a:9ec4a6c1-1905-447c-9011-ee6c7a3fe6da:graph:a3c34679-3952-454e-8c1a-4f594d29ee03\" leaseCount=0",
+     "component": "SandboxLeaseManager"
+    },
+    {
+     "timestamp": "2026-12-21T14:23:41.935Z",
+     "level": "info",
+     "message": "SandboxLeaseManager: killed single-use sandbox immediately sandboxId=\"ivvcl2ofxcbqjwqe5x8ba\" prKey=\"2b4fdd21-4a09-4464-80bd-f4417ec8843a:9ec4a6c1-1905-447c-9011-ee6c7a3fe6da:graph:a3c34679-3952-454e-8c1a-4f594d29ee03\"",
+     "component": "SandboxLeaseManager"
+    },
+    {
+     "timestamp": "2026-12-21T14:24:20.872Z",
+     "level": "info",
+     "message": "No last analyzed commit found, analyzing all commits",
+     "component": "ValidateNewCommitsStage"
+    },
+    {
+     "timestamp": "2026-12-21T14:24:21.977Z",
+     "level": "info",
+     "message": "[GRAPHQL_BATCH_COST] files=1 cost=1 remaining=4993 limit=5000 resetAt=2026-12-21T14:56:08Z",
+     "component": "GithubService"
+    },
+    {
+     "timestamp": "2026-12-21T14:24:26.867Z",
+     "level": "info",
+     "message": "[KODUS-GRAPH] Step 1/4: Installing kodus-graph...",
+     "component": "GraphContextService"
+    }
+   ]
+  }
+ },
+ "S9_review_PR1_opened_14:30:45Z": {
+  "record_during_review": "integration_config_id=c2bc10db-ec00-41fb-9c77-c8e91f7b6056 (team uuid, seeded), ast_graph_status=ready",
+  "automation_execution": [
+   "f9124c73-8bb0-4e7e-bbc4-282f96dc4b68",
+   "success",
+   "PR 1",
+   "2026-12-21 14:30:50.674644",
+   "2026-12-21 14:31:42.291051"
+  ],
+  "logs": {
+   "graphContextService": [
+    {
+     "timestamp": "2026-12-21T14:30:59.152Z",
+     "message": "[KODUS-GRAPH] Step 1/4: Installing kodus-graph...",
+     "component": "GraphContextService"
+    },
+    {
+     "timestamp": "2026-12-21T14:31:07.707Z",
+     "message": "[KODUS-GRAPH] Step 2/4: Parsing 1 changed files...",
+     "component": "GraphContextService"
+    },
+    {
+     "timestamp": "2026-12-21T14:31:07.986Z",
+     "message": "[KODUS-GRAPH] Step 3/4: Exporting subgraph from DB for repo 9ec4a6c1-1905-447c-9011-ee6c7a3fe6da...",
+     "component": "GraphContextService"
+    },
+    {
+     "timestamp": "2026-12-21T14:31:07.996Z",
+     "message": "[KODUS-GRAPH] Step 3/4: Subgraph exported: 1152 chars, writing to sandbox at /home/user/repo/.kodus-graph/base-graph.json",
+     "component": "GraphContextService"
+    },
+    {
+     "timestamp": "2026-12-21T14:31:08.277Z",
+     "message": "[KODUS-GRAPH] Diff written to sandbox: 418 chars, 1 files",
+     "component": "GraphContextService"
+    },
+    {
+     "timestamp": "2026-12-21T14:31:08.278Z",
+     "message": "[KODUS-GRAPH] Step 4/4: Generating prompt context with base graph...",
+     "component": "GraphContextService"
+    },
+    {
+     "timestamp": "2026-12-21T14:31:08.615Z",
+     "message": "[KODUS-GRAPH] Context generated with DB baseline: 1011 chars",
+     "component": "GraphContextService"
+    }
+   ],
+   "orgGraphOrStatus": [
+    {
+     "timestamp": "2026-12-21T14:30:50.698Z",
+     "message": "Starting pipeline: CodeReviewPipeline (ID: 714440bb-f929-493b-b6a3-bfb27bbcad68)",
+     "component": "PipelineExecutor"
+    },
+    {
+     "timestamp": "2026-12-21T14:30:50.801Z",
+     "message": "Stage 'ValidatePrerequisitesStage' completed in 102ms: 714440bb-f929-493b-b6a3-bfb27bbcad68",
+     "component": "PipelineExecutor"
+    },
+    {
+     "timestamp": "2026-12-21T14:30:51.147Z",
+     "message": "Stage 'ValidateNewCommitsStage' completed in 345ms: 714440bb-f929-493b-b6a3-bfb27bbcad68",
+     "component": "PipelineExecutor"
+    },
+    {
+     "timestamp": "2026-12-21T14:30:52.684Z",
+     "message": "Stage 'ResolveConfigStage' completed in 1536ms: 714440bb-f929-493b-b6a3-bfb27bbcad68",
+     "component": "PipelineExecutor"
+    },
+    {
+     "timestamp": "2026-12-21T14:30:52.709Z",
+     "message": "Stage 'ValidateConfigStage' completed in 24ms: 714440bb-f929-493b-b6a3-bfb27bbcad68",
+     "component": "PipelineExecutor"
+    },
+    {
+     "timestamp": "2026-12-21T14:30:52.728Z",
+     "message": "Stage 'AssessPrRiskStage' completed in 18ms: 714440bb-f929-493b-b6a3-bfb27bbcad68",
+     "component": "PipelineExecutor"
+    },
+    {
+     "timestamp": "2026-12-21T14:30:52.729Z",
+     "message": "Stage 'ResolveRiskRoutingStage' completed in 0ms: 714440bb-f929-493b-b6a3-bfb27bbcad68",
+     "component": "PipelineExecutor"
+    },
+    {
+     "timestamp": "2026-12-21T14:30:53.505Z",
+     "message": "Stage 'FetchChangedFilesStage' completed in 775ms: 714440bb-f929-493b-b6a3-bfb27bbcad68",
+     "component": "PipelineExecutor"
+    },
+    {
+     "timestamp": "2026-12-21T14:30:53.546Z",
+     "message": "Stage 'LoadExternalContextStage' completed in 40ms: 714440bb-f929-493b-b6a3-bfb27bbcad68",
+     "component": "PipelineExecutor"
+    },
+    {
+     "timestamp": "2026-12-21T14:30:53.566Z",
+     "message": "Stage 'LoadCiEvidenceStage' completed in 19ms: 714440bb-f929-493b-b6a3-bfb27bbcad68",
+     "component": "PipelineExecutor"
+    },
+    {
+     "timestamp": "2026-12-21T14:30:54.150Z",
+     "message": "Stage 'InitialCommentStage' completed in 584ms: 714440bb-f929-493b-b6a3-bfb27bbcad68",
+     "component": "PipelineExecutor"
+    },
+    {
+     "timestamp": "2026-12-21T14:30:54.166Z",
+     "message": "Stage 'BusinessLogicValidationStage' completed in 14ms: 714440bb-f929-493b-b6a3-bfb27bbcad68",
+     "component": "PipelineExecutor"
+    },
+    {
+     "timestamp": "2026-12-21T14:30:59.074Z",
+     "message": "Stage 'CreateSandboxStage' completed in 4907ms: 714440bb-f929-493b-b6a3-bfb27bbcad68",
+     "component": "PipelineExecutor"
+    },
+    {
+     "timestamp": "2026-12-21T14:30:59.135Z",
+     "message": "Stage 'RunAnalyzersStage' completed in 61ms: 714440bb-f929-493b-b6a3-bfb27bbcad68",
+     "component": "PipelineExecutor"
+    },
+    {
+     "timestamp": "2026-12-21T14:31:37.036Z",
+     "message": "Stage 'AgentReviewStage' completed in 37900ms: 714440bb-f929-493b-b6a3-bfb27bbcad68",
+     "component": "PipelineExecutor"
+    },
+    {
+     "timestamp": "2026-12-21T14:31:37.047Z",
+     "message": "Stage 'AwaitBusinessLogicValidationStage' completed in 10ms: 714440bb-f929-493b-b6a3-bfb27bbcad68",
+     "component": "PipelineExecutor"
+    },
+    {
+     "timestamp": "2026-12-21T14:31:37.068Z",
+     "message": "Stage 'CreatePrLevelCommentsStage' completed in 21ms: 714440bb-f929-493b-b6a3-bfb27bbcad68",
+     "component": "PipelineExecutor"
+    },
+    {
+     "timestamp": "2026-12-21T14:31:37.089Z",
+     "message": "Stage 'ValidateSuggestionsStage' completed in 20ms: 714440bb-f929-493b-b6a3-bfb27bbcad68",
+     "component": "PipelineExecutor"
+    },
+    {
+     "timestamp": "2026-12-21T14:31:37.153Z",
+     "message": "Stage 'CreateFileCommentsStage' completed in 64ms: 714440bb-f929-493b-b6a3-bfb27bbcad68",
+     "component": "PipelineExecutor"
+    },
+    {
+     "timestamp": "2026-12-21T14:31:37.174Z",
+     "message": "Stage 'AggregateResultsStage' completed in 20ms: 714440bb-f929-493b-b6a3-bfb27bbcad68",
+     "component": "PipelineExecutor"
+    },
+    {
+     "timestamp": "2026-12-21T14:31:42.047Z",
+     "message": "Stage 'UpdateCommentsAndGenerateSummaryStage' completed in 4872ms: 714440bb-f929-493b-b6a3-bfb27bbcad68",
+     "component": "PipelineExecutor"
+    },
+    {
+     "timestamp": "2026-12-21T14:31:42.101Z",
+     "message": "Stage 'DecidePrApprovalStage' completed in 53ms: 714440bb-f929-493b-b6a3-bfb27bbcad68",
+     "component": "PipelineExecutor"
+    },
+    {
+     "timestamp": "2026-12-21T14:31:42.257Z",
+     "message": "Stage 'RequestChangesOrApproveStage' completed in 155ms: 714440bb-f929-493b-b6a3-bfb27bbcad68",
+     "component": "PipelineExecutor"
+    },
+    {
+     "timestamp": "2026-12-21T14:31:42.258Z",
+     "message": "Finished pipeline: CodeReviewPipeline (ID: 714440bb-f929-493b-b6a3-bfb27bbcad68)",
+     "component": "PipelineExecutor"
+    }
+   ]
+  }
+ }
+}
