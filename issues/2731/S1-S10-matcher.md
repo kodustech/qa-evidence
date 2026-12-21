@@ -161,3 +161,16 @@ wrong: 4
  ]
 }
 ```
+
+## Extra ids (dated snapshots, aliases)
+```
+claude-opus-5-5-20261101                      true
+claude-haiku-5-5-20261015                     true
+claude-fable-5-1-20260901                     true
+claude-opus-5-5-latest                        true
+claude-opus-latest                            false
+anthropic.claude-opus-5-5-20261101-v1:0       true
+claude-opus-5.5                               true
+claude-opus-5-50                              true
+claude-opus-55                                true
+```
