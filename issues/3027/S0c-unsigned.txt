@@ -1,0 +1,14 @@
+2026-12-21T20:59:41Z
+health version 0d4969d433b12c4ed2d096e0d3049954be28f3e8
+POST /billing/events/user-status-changed (unsigned, body {})
+{"statusCode":401,"timestamp":"2026-12-21T20:59:42.564Z","path":"/billing/events/user-status-changed","error":"Unauthorized","message":"Missing signature"}  -> HTTP 401
+
+POST /user-log/status-change (unsigned, body {})
+{"statusCode":401,"timestamp":"2026-12-21T20:59:43.038Z","path":"/user-log/status-change","error":"Unauthorized","message":"Missing signature"}  -> HTTP 401
+
+POST /billing/events/payment-failed (unsigned, body {})
+{"statusCode":401,"timestamp":"2026-12-21T20:59:43.472Z","path":"/billing/events/payment-failed","error":"Unauthorized","message":"Missing signature"}  -> HTTP 401
+
+POST /billing/events/does-not-exist (unsigned, body {})
+{"statusCode":404,"timestamp":"2026-12-21T20:59:43.900Z","path":"/billing/events/does-not-exist","error":"Not Found","message":"Cannot POST /billing/events/does-not-exist"}  -> HTTP 404
+
