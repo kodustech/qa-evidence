@@ -6,7 +6,7 @@
 - 2026-12-21T23:06:05.555Z User Enabled gitId=2 status=active userName='2' teamId=<teamA> level=global actor={'userId': '<ownerA>', 'userEmail': '<email>'} | User <email> enabled license for user "2" (2)
 - 2026-12-21T23:07:00.839Z User Disabled gitId=4 status=inactive userName='4' teamId=<teamA> level=global actor={'userId': '<ownerA>', 'userEmail': '<email>'} | User <email> disabled license for user "4" (4)
 - 2026-12-21T23:07:20.250Z User Enabled gitId=4 status=active userName='4' teamId=<teamA> level=global actor={'userId': '<ownerA>', 'userEmail': '<email>'} | User <email> enabled license for user "4" (4)
-- 2026-12-21T23:08:12.499Z User Disabled gitId=4 status=inactive userName='Stripe seat change' teamId=<teamA> level=global actor={'userId': '', 'userEmail': 'system@kodus.ai'} | User system@kodus.ai disabled license for user "Stripe seat change" (4)
+- 2026-12-21T23:08:12.499Z User Disabled gitId=4 status=inactive userName='Stripe seat change' teamId=<teamA> level=global actor={'userId': '', 'userEmail': '<system>'} | User <system> disabled license for user "Stripe seat change" (4)
 
 ## Mongo codeReviewSettingsLog user-status docs for org B since 21:00Z: 1
 - 2026-12-21T23:04:35.561Z User Disabled gitId=583231 status=inactive userName='octocat' teamId=<teamB> level=global actor={'userId': '<ownerB>', 'userEmail': '<email>'} | User <email> disabled license for user "octocat" (583231)
