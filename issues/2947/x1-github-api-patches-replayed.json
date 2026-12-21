@@ -1,0 +1,46 @@
+{
+ "what": "the patches GitHub returns for PRs 14 (R5), 15 (R6 control), 16 (R7), through the real extractor + retrieveForShard at parent 2d7c1466cb and merge 3fe3689b81; greps = the symbols the lookup searches (cap MAX_SYMBOLS_PER_FILE = 3)",
+ "rows": [
+  {
+   "pr": "https://github.com/kodus-olimpo/claude-2946-elig/pull/14",
+   "file": "Members/Member.cs",
+   "patch": "@@ -7,8 +7,9 @@ public class Member\n     public string LastName { get; set; } = \"\";\n     public DateOnly RenewsOn { get; set; }\n \n-    public void Renew(int months)\n+    public void Renew(int months, decimal fee)\n     {\n+        if (fee < 0) throw new ArgumentOutOfRangeException(nameof(fee));\n         RenewsOn = RenewsOn.AddMonths(months);\n     }\n }",
+   "parentGreps": [
+    "Member",
+    "Renew"
+   ],
+   "mergeGreps": [
+    "Member",
+    "LastName",
+    "RenewsOn"
+   ]
+  },
+  {
+   "pr": "https://github.com/kodus-olimpo/claude-2946-elig/pull/15",
+   "file": "Plans/Plan.cs",
+   "patch": "@@ -6,7 +6,7 @@ public class Plan\n \n     // Plans are extended by whole months only.\n \n-    public void Extend(int months)\n+    public void Extend(int months, bool prorate)\n     {\n         endsOn = endsOn.AddMonths(months);\n     }",
+   "parentGreps": [
+    "Plan",
+    "Extend"
+   ],
+   "mergeGreps": [
+    "Plan",
+    "Extend"
+   ]
+  },
+  {
+   "pr": "https://github.com/kodus-olimpo/claude-2946-elig/pull/16",
+   "file": "Orders/Order.cs",
+   "patch": "@@ -8,11 +8,13 @@ public class Order\n     public DateTime PlacedAt { get; set; }\n     public string Status { get; private set; } = \"open\";\n \n-    public void Cancel(string reason)\n+    public void Cancel(string reason, bool refund)\n     {\n         Status = \"cancelled\";\n         CancelReason = reason;\n+        RefundRequested = refund;\n     }\n \n     public string? CancelReason { get; private set; }\n+    public bool RefundRequested { get; private set; }\n }",
+   "parentGreps": [
+    "Order",
+    "Cancel"
+   ],
+   "mergeGreps": [
+    "Order",
+    "PlacedAt",
+    "Status"
+   ]
+  }
+ ]
+}
