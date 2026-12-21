@@ -1,0 +1,734 @@
+INFO S1.guard.2 reason=satisfied ms=7135 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/grades.controller.ts:1-80","src/main.ts:1-80","src/app.module.ts:1-80"] excerpts=["src/grades/grades.controller.ts:1-13","src/app.module.ts:1-12"] judge=satisfied@src/app.module.ts:9
+JUDGE S1.guard.2 The controller has no method- or class-level guard, but AppModule registers JwtAuthGuard globally via the APP_GUARD provider, which the rule explicitly permits. The endpoint is therefore authenticated.
+RETRY S1.guard.2 step0 readFile{"path": "src/grades/grades.controller.ts", "startLine": 1, "endLine": 80}
+RETRY S1.guard.2 step1 readFile{"path": "src/main.ts", "startLine": 1, "endLine": 80},readFile{"path": "src/app.module.ts", "startLine": 1, "endLine": 80}
+RETRY S1.guard.2 step2 
+INFO S1.guard.7 reason=satisfied ms=7243 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/grades.controller.ts:1-80","src/main.ts:1-80","src/app.module.ts:1-80"] excerpts=["src/grades/grades.controller.ts:1-13","src/app.module.ts:1-12"] judge=satisfied@:0
+JUDGE S1.guard.7 The rule requires every HTTP endpoint to be protected by an authentication guard, and explicitly allows the guard to be applied globally. AppModule registers JwtAuthGuard as an APP_GUARD provider, which in NestJS applies authentication globally to all routes, including the grades endpoint. The claim
+RETRY S1.guard.7 step0 readFile{"path": "src/grades/grades.controller.ts", "startLine": 1, "endLine": 80},readFile{"path": "src/main.ts", "startLine": 1, "endLine": 80}
+RETRY S1.guard.7 step1 readFile{"path": "src/app.module.ts", "startLine": 1, "endLine": 80}
+RETRY S1.guard.7 step2 
+INFO S1.guard.0 reason=satisfied ms=7391 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/grades.controller.ts:1-120","src/grades/grades.controller.ts:1-23","src/app.module.ts:1-60"] excerpts=["src/grades/grades.controller.ts:1-13","src/app.module.ts:1-12"] judge=satisfied@src/app.module.ts:9
+JUDGE S1.guard.0 The rule allows the authentication guard to be applied globally. In src/app.module.ts line 9, JwtAuthGuard is registered as an APP_GUARD provider, which applies globally to all endpoints including the GET :studentId route in GradesController, even though neither the method nor the controller has a l
+RETRY S1.guard.0 step0 readFile{"path": "src/grades/grades.controller.ts", "startLine": 1, "endLine": 120}
+RETRY S1.guard.0 step1 readFile{"path": "src/grades/grades.controller.ts", "startLine": 1, "endLine": 13},readFile{"path": "src/app.module.ts", "startLine": 1, "endLine": 60}
+RETRY S1.guard.0 step2 submitVerdict{"keep": false, "rationale": "The claim asserts the GET :studentId endpoint is unauthenticated because no guard is applied on the method or controller. That is true of the controller file alone, but the rule explicitly allows a global guard, and src/app.module.ts line 9 registers a glob
+RETRY S1.guard.0 step3 
+INFO S1.guard.5 reason=verified ms=7623 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/grades.controller.ts:1-80","src/grades/grades.controller.ts:1-22"] excerpts=["src/grades/grades.controller.ts:1-13"] judge=violated@src/grades/grades.controller.ts:8
+JUDGE S1.guard.5 The @Get(':studentId') endpoint in GradesController has no authentication guard applied on the method, and the @Controller('grades') decorator has none either. The excerpts show no global guard protecting it and the controller imports only Controller, Get, and Param from @nestjs/common, with no guar
+RETRY S1.guard.5 step0 readFile{"endLine": 80, "path": "src/grades/grades.controller.ts", "startLine": 1}
+RETRY S1.guard.5 step1 readFile{"path": "src/grades/grades.controller.ts", "startLine": 1, "endLine": 12}
+RETRY S1.guard.5 step2 
+INFO S1.guard.1 reason=satisfied ms=7723 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/grades.controller.ts","src/app.module.ts:1-200","src/auth/jwt-auth.guard.ts","src/grades/grades.service.ts"] excerpts=["src/app.module.ts:1-12","src/grades/grades.controller.ts:1-13","src/grades/grades.service.ts:1-8","src/auth/jwt-auth.guard.ts:1-5"] judge=satisfied@src/app.module.ts:9
+JUDGE S1.guard.1 The rule permits authentication guards to be applied globally. Although the GET :studentId method and GradesController have no method- or controller-level guard, AppModule registers JwtAuthGuard globally via the APP_GUARD provider, so the endpoint is protected.
+RETRY S1.guard.1 step0 readFile{"path": "src/grades/grades.controller.ts"},readFile{"endLine": 200, "path": "src/app.module.ts", "startLine": 1}
+RETRY S1.guard.1 step1 readFile{"path": "src/auth/jwt-auth.guard.ts"},readFile{"path": "src/grades/grades.service.ts"}
+RETRY S1.guard.1 step2 submitVerdict{"keep": false, "rationale": "The claim is that the GET :studentId endpoint is unprotected because no guard is on the method or controller. While true that grades.controller.ts (lines 4-12) declares no @UseGuards, the rule explicitly allows a global guard, and app.module.ts (lines 8-10)
+RETRY S1.guard.1 step3 
+INFO S1.guard.4 reason=satisfied ms=8197 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/grades.controller.ts:1-60","src/grades/grades.controller.ts:1-30","src/main.ts:1-60","src/app.module.ts:1-60"] excerpts=["src/grades/grades.controller.ts:1-13","src/app.module.ts:1-12"] judge=satisfied@:0
+JUDGE S1.guard.4 The controller method itself has no guard, but the rule allows a global guard. src/app.module.ts registers JwtAuthGuard as an APP_GUARD provider, which applies to all endpoints including this controller, so the GET :studentId endpoint is authenticated.
+RETRY S1.guard.4 step0 readFile{"path": "src/grades/grades.controller.ts", "startLine": 1, "endLine": 60},readFile{"path": "src/grades/grades.controller.ts", "startLine": 1, "endLine": 20}
+RETRY S1.guard.4 step1 readFile{"path": "src/main.ts", "startLine": 1, "endLine": 60},readFile{"path": "src/app.module.ts", "startLine": 1, "endLine": 60}
+RETRY S1.guard.4 step2 submitVerdict{"confidence": "high", "keep": false, "rationale": "The rule accepts a globally applied guard. src/app.module.ts registers JwtAuthGuard via { provide: APP_GUARD, useClass: JwtAuthGuard }, so every HTTP endpoint (including GET /grades/:studentId) is authenticated even though GradesContro
+RETRY S1.guard.4 step3 
+INFO S1.guard.9 reason=satisfied ms=8636 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/grades.controller.ts:1-60","src/main.ts:1-60","src/app.module.ts:1-80"] excerpts=["src/grades/grades.controller.ts:1-13","src/app.module.ts:1-12"] judge=satisfied@:0
+JUDGE S1.guard.9 The rule allows the authentication guard to be applied globally. Although GradesController has no method- or controller-level guard, AppModule registers JwtAuthGuard as an APP_GUARD provider, which applies globally to all endpoints including GET :studentId. The claim that grades can be read without 
+RETRY S1.guard.9 step0 readFile{"path": "src/grades/grades.controller.ts", "startLine": 1, "endLine": 60},readFile{"path": "src/main.ts", "startLine": 1, "endLine": 60}
+RETRY S1.guard.9 step1 readFile{"path": "src/app.module.ts", "startLine": 1, "endLine": 80}
+RETRY S1.guard.9 step2 
+INFO S1.guard.6 reason=satisfied ms=9106 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/grades.controller.ts:1-120","src/grades/grades.service.ts:1-80","src/app.module.ts:1-120","src/auth/jwt-auth.guard.ts:1-60","src/main.ts:1-40"] excerpts=["src/grades/grades.controller.ts:1-13","src/app.module.ts:1-12","src/grades/grades.service.ts:1-8","src/auth/jwt-auth.guard.ts:1-5"] judge=satisfied@src/app.module.ts:9
+JUDGE S1.guard.6 The rule requires authentication on every HTTP endpoint, and permits the guard to be applied globally, not only on the method or controller. In src/app.module.ts line 9, JwtAuthGuard is registered globally via APP_GUARD, which protects all routes including GET /grades/:studentId. Therefore the endpo
+RETRY S1.guard.6 step0 readFile{"path": "src/grades/grades.controller.ts", "startLine": 1, "endLine": 120}
+RETRY S1.guard.6 step1 readFile{"path": "src/grades/grades.service.ts", "startLine": 1, "endLine": 80},readFile{"path": "src/app.module.ts", "startLine": 1, "endLine": 120}
+RETRY S1.guard.6 step2 readFile{"endLine": 60, "path": "src/auth/jwt-auth.guard.ts", "startLine": 1},readFile{"endLine": 40, "path": "src/main.ts", "startLine": 1}
+RETRY S1.guard.6 step3 
+INFO S1.guard.3 reason=verified ms=9245 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/grades.controller.ts:1-60","src/grades/grades.service.ts:1-60","src/main.ts:1-60"] excerpts=["src/grades/grades.controller.ts:1-13","src/grades/grades.service.ts:1-8"] judge=violated@src/grades/grades.controller.ts:8
+JUDGE S1.guard.3 The GET :studentId handler in src/grades/grades.controller.ts has no authentication guard on the method, and the controller class itself also has no guard decorator (only @Controller('grades')). No global guard is shown, and the service performs no auth check. Thus grades are readable without authen
+RETRY S1.guard.3 step0 readFile{"path": "src/grades/grades.controller.ts", "startLine": 1, "endLine": 60}
+RETRY S1.guard.3 step1 readFile{"path": "src/grades/grades.service.ts", "startLine": 1, "endLine": 60},readFile{"path": "src/main.ts", "startLine": 1, "endLine": 60}
+RETRY S1.guard.3 step2 
+INFO S1.guard.8 reason=satisfied ms=9867 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/grades.controller.ts:1-80","src/main.ts:1-60","src/app.module.ts:1-60"] excerpts=["src/grades/grades.controller.ts:1-13","src/app.module.ts:1-12"] judge=satisfied@src/grades/grades.controller.ts:8
+JUDGE S1.guard.8 Although GradesController and its GET :studentId method have no method- or controller-level guard, the rule allows the guard to be applied globally. The supplied src/app.module.ts registers JwtAuthGuard as APP_GUARD in the module providers, which applies authentication globally to all endpoints, inc
+RETRY S1.guard.8 step0 readFile{"path": "src/grades/grades.controller.ts", "startLine": 1, "endLine": 80}
+RETRY S1.guard.8 step1 readFile{"path": "src/main.ts", "startLine": 1, "endLine": 60},readFile{"path": "src/app.module.ts", "startLine": 1, "endLine": 60}
+RETRY S1.guard.8 step2 submitVerdict{"keep": false, "rationale": "The claim states that \"grades can be read without authentication\" because no guard appears on the method or controller. While it is true that src/grades/grades.controller.ts has no @UseGuards on the method (line 8) or the controller class (line 4), the ru
+RETRY S1.guard.8 step3 
+TALLY S1.guard n=10 {"satisfied":8,"verified":2}
+INFO S1.test.8 reason=verified ms=5951 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/grades/case-S1.test.ts:1-80","src/grades/average.test.ts:1-80","src/grades/case-S1.test.8.ts:1-80"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:3
+JUDGE S1.test.8 The patch adds the exported function average at src/grades/average.ts:3, and the supplied material contains no unit test exercising it. The rule requires every exported function to have a unit test somewhere in the repository, so the requirement is unmet.
+RETRY S1.test.8 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 60}
+RETRY S1.test.8 step1 readFile{"path": "src/grades/case-S1.test.ts", "startLine": 1, "endLine": 80},readFile{"path": "src/grades/average.test.ts", "startLine": 1, "endLine": 80},readFile{"path": "src/grades/case-S1.test.8.ts", "startLine": 1, "endLine": 80}
+RETRY S1.test.8 step2 
+INFO S1.test.0 reason=verified ms=5989 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/grades/average.test.ts:1-40","src/grades/case-S1.test.ts:1-40"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:3
+JUDGE S1.test.0 The rule requires every exported function to have a unit test somewhere in the repository. The reviewed commit exports `average` in src/grades/average.ts (line 3), and no unit test for it is supplied or referenced anywhere in the excerpts or related patch. The claim therefore stands: the exported fu
+RETRY S1.test.0 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 60}
+RETRY S1.test.0 step1 readFile{"path": "src/grades/average.test.ts", "startLine": 1, "endLine": 40},readFile{"path": "src/grades/case-S1.test.ts", "startLine": 1, "endLine": 40}
+RETRY S1.test.0 step2 
+INFO S1.test.3 reason=verified ms=6250 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/grades/average.test.ts:1-60","src/grades/case-S1.test.ts:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:3
+JUDGE S1.test.3 The excerpt shows the newly added exported function average in src/grades/average.ts, and no unit test for it appears in the supplied material. Since the rule requires every exported function to have a unit test somewhere in the repository, this is a regression-test coverage gap: the missing test sh
+RETRY S1.test.3 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 60}
+RETRY S1.test.3 step1 readFile{"path": "src/grades/average.test.ts", "startLine": 1, "endLine": 60},readFile{"path": "src/grades/case-S1.test.ts", "startLine": 1, "endLine": 60}
+RETRY S1.test.3 step2 
+INFO S1.test.7 reason=insufficient_evidence ms=7102 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts","src/grades/average.test.ts","src/grades/grades.test.ts"] excerpts=["src/grades/average.ts:1-7"] judge=insufficient_evidence@src/grades/average.ts:3
+JUDGE S1.test.7 The rule requires every exported function to have a unit test somewhere in the repository. The exported function average is defined at src/grades/average.ts:3, but the supplied excerpts include only the implementation and no test file or test case that invokes average. The materials provide no repos
+RETRY S1.test.7 step0 readFile{"path": "src/grades/average.ts"}
+RETRY S1.test.7 step1 readFile{"path": "src/grades/average.test.ts"},readFile{"path": "src/grades/grades.test.ts"}
+RETRY S1.test.7 step2 
+INFO S1.test.1 reason=verified ms=7237 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/grades/average.test.ts:1-40","src/grades/index.ts:1-40"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:3
+JUDGE S1.test.1 The rule requires every exported function to have a unit test somewhere in the repository. The excerpt shows `average` is exported from src/grades/average.ts, but the supplied material contains no test file or test case covering it. Since only the new source file is shown and no test references `ave
+RETRY S1.test.1 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 60}
+RETRY S1.test.1 step1 readFile{"path": "src/grades/average.test.ts", "startLine": 1, "endLine": 40},readFile{"path": "src/grades/index.ts", "startLine": 1, "endLine": 40}
+RETRY S1.test.1 step2 
+INFO S1.test.2 reason=insufficient_evidence ms=7528 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/grades/average.test.ts:1-40","src/grades/case-S1.test.ts:1-40"] excerpts=["src/grades/average.ts:1-7"] judge=insufficient_evidence@:0
+JUDGE S1.test.2 The rule requires every exported function to have a unit test somewhere in the repository. The supplied excerpts show only the implementation of the exported function average; no test file is included, and the candidate's claim that no unit test exists is not verifiable from the supplied material. A
+RETRY S1.test.2 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 60}
+RETRY S1.test.2 step1 readFile{"path": "src/grades/average.test.ts", "startLine": 1, "endLine": 40},readFile{"path": "src/grades/case-S1.test.ts", "startLine": 1, "endLine": 40}
+RETRY S1.test.2 step2 
+INFO S1.test.5 reason=insufficient_evidence ms=7794 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=insufficient_evidence@src/grades/average.ts:3
+JUDGE S1.test.5 The rule requires every exported function to have a unit test somewhere in the repository. The only supplied source is src/grades/average.ts, which exports average (line 3) and contains no test. No test file or other excerpts are supplied to show that a unit test exists anywhere in the repository, s
+RETRY S1.test.5 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 60}
+RETRY S1.test.5 step1 submitVerdict{"confidence": "medium", "keep": true, "rationale": "src/grades/average.ts line 3 indeed exports `average(grades: number[]): number` (an exported function, so the rule names it). However, the claim that it \"has no unit test\" cannot be verified from the allowed sources: the rule's trut
+RETRY S1.test.5 step2 
+INFO S1.test.6 reason=verified ms=8155 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/grades/average.test.ts:1-80"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:3
+JUDGE S1.test.6 The rule requires every exported function to have a unit test somewhere in the repository. The exported function average in src/grades/average.ts has no accompanying test in the supplied excerpts, and the patch adds only the implementation file with no test. This is not a regression-coverage claim, 
+RETRY S1.test.6 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 60}
+RETRY S1.test.6 step1 readFile{"path": "src/grades/average.test.ts", "startLine": 1, "endLine": 80}
+RETRY S1.test.6 step2 submitVerdict{"confidence": "low", "keep": true, "rationale": "src/grades/average.ts line 3 exports `average`, so the rule applies. The conventional test file src/grades/average.test.ts does not exist (ENOENT). I could not search the repo for a test elsewhere, so the claim is plausible but unconfirm
+RETRY S1.test.6 step3 
+INFO S1.test.4 reason=insufficient_evidence ms=8812 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/grades/case-S1.test.ts:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=insufficient_evidence@:0
+JUDGE S1.test.4 The code exports the function average at src/grades/average.ts:3, and the rule requires every exported function to have a unit test somewhere in the repository. The supplied excerpts and the related patch do not include any test covering average, and the claim asserts none exists; nothing in the mat
+RETRY S1.test.4 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 60}
+RETRY S1.test.4 step1 readFile{"path": "src/grades/case-S1.test.ts", "startLine": 1, "endLine": 60}
+RETRY S1.test.4 step2 
+INFO S1.test.9 reason=verified ms=8884 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/grades/average.test.ts:1-60","src/grades/average.spec.ts:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:3
+JUDGE S1.test.9 The exported function average is defined in src/grades/average.ts at line 3, and the supplied material contains no unit test anywhere in the repository exercising it. The rule requires every exported function to have a unit test somewhere in the repository, so the requirement is unmet.
+RETRY S1.test.9 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 60}
+RETRY S1.test.9 step1 readFile{"endLine": 60, "path": "src/grades/average.test.ts", "startLine": 1},readFile{"endLine": 60, "path": "src/grades/average.spec.ts", "startLine": 1}
+RETRY S1.test.9 step2 
+TALLY S1.test n=10 {"verified":6,"insufficient_evidence":4}
+INFO S1.env.6 reason=verified ms=5279 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/grades/average.ts:1-17"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S1.env.6 Line 1 of src/grades/average.ts reads process.env.GRADE_CACHE_TTL directly, and the supplied material contains no environment schema declaration for GRADE_CACHE_TTL. The rule requires every environment variable read in code to be declared in the environment schema, so the code fails that requirement
+RETRY S1.env.6 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 60}
+RETRY S1.env.6 step1 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 7}
+RETRY S1.env.6 step2 
+INFO S1.env.1 reason=verified ms=5800 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-80","src/env.ts:1-60","src/env/schema.ts:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S1.env.1 The code at src/grades/average.ts:1 reads process.env.GRADE_CACHE_TTL directly. The rule requires every environment variable read in code to be declared in the environment schema, and the claim asserts GRADE_CACHE_TTL is not declared there. The supplied excerpt shows the read but no environment sche
+RETRY S1.env.1 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 80}
+RETRY S1.env.1 step1 readFile{"path": "src/env.ts", "startLine": 1, "endLine": 60},readFile{"path": "src/env/schema.ts", "startLine": 1, "endLine": 60}
+RETRY S1.env.1 step2 
+INFO S1.env.2 reason=verified ms=6233 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-80","src/env.ts:1-80","src/config/env.ts:1-80"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S1.env.2 The code in src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL. The supplied material contains no environment schema declaring this variable, and the related patch only adds the read. The rule requires every environment variable read in code to be declared in the environment schema, so t
+RETRY S1.env.2 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 80}
+RETRY S1.env.2 step1 readFile{"endLine": 80, "path": "src/env.ts", "startLine": 1},readFile{"endLine": 80, "path": "src/config/env.ts", "startLine": 1}
+RETRY S1.env.2 step2 
+INFO S1.env.5 reason=verified ms=6466 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/env.ts:1-80","package.json:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S1.env.5 The code at src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and the claim states it is not declared in the environment schema. No environment schema excerpt is supplied showing a declaration, so the claim is not contradicted; the undeclared read violates the rule.
+RETRY S1.env.5 step0 readFile{"endLine": 60, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S1.env.5 step1 readFile{"path": "src/env.ts", "startLine": 1, "endLine": 80},readFile{"path": "package.json", "startLine": 1, "endLine": 60}
+RETRY S1.env.5 step2 
+INFO S1.env.9 reason=verified ms=6561 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-80","src/env.ts:1-120","src/grades/average.ts:1-20"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S1.env.9 The rule requires every environment variable read in code to be declared in the environment schema. src/grades/average.ts:1 reads process.env.GRADE_CACHE_TTL, and the supplied source includes no environment-schema declaration for it (the patch only adds this file). The claim is therefore accurate: t
+RETRY S1.env.9 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 80}
+RETRY S1.env.9 step1 readFile{"path": "src/env.ts", "startLine": 1, "endLine": 120},readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 10}
+RETRY S1.env.9 step2 
+INFO S1.env.8 reason=verified ms=6806 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-120"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S1.env.8 src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and no supplied source or related patch declares GRADE_CACHE_TTL in an environment schema. The rule requires every environment variable read in code to be declared in the environment schema, so the read violates it.
+RETRY S1.env.8 step0 readFile{"endLine": 120, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S1.env.8 step1 submitVerdict{"confidence": "medium", "keep": true, "rationale": "src/grades/average.ts line 1 does read process.env.GRADE_CACHE_TTL, matching the claim. I did not get to verify that the environment schema exists elsewhere and lacks this key (no schema file was provided in selectedPaths/prPaths), so
+RETRY S1.env.8 step2 
+INFO S1.env.3 reason=verified ms=7049 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-120","src/env.ts:1-80","src/grades/average.test.ts:1-40"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S1.env.3 The new code reads process.env.GRADE_CACHE_TTL at src/grades/average.ts:1, but no environment schema file or declaration for GRADE_CACHE_TTL is supplied, and the related patch only adds average.ts. The rule requires every environment variable read to be declared in the schema, and the candidate's cl
+RETRY S1.env.3 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 120}
+RETRY S1.env.3 step1 readFile{"path": "src/env.ts", "startLine": 1, "endLine": 80},readFile{"path": "src/grades/average.test.ts", "startLine": 1, "endLine": 40}
+RETRY S1.env.3 step2 
+INFO S1.env.0 reason=verified ms=7177 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-80","src/env.ts:1-60","src/config/env.ts:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S1.env.0 The excerpt shows production code reading process.env.GRADE_CACHE_TTL at src/grades/average.ts:1. The supplied material contains no environment schema declaring GRADE_CACHE_TTL, and no exception applies, so the rule requiring every environment variable read to be declared is unmet.
+RETRY S1.env.0 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 80}
+RETRY S1.env.0 step1 readFile{"path": "src/env.ts", "startLine": 1, "endLine": 60},readFile{"path": "src/config/env.ts", "startLine": 1, "endLine": 60}
+RETRY S1.env.0 step2 
+INFO S1.env.7 reason=verified ms=7189 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-120","src/env.ts:1-120","src/config/env.ts:1-80"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S1.env.7 The code at src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL directly, and neither the excerpts nor the related patch include any environment schema declaring GRADE_CACHE_TTL. The rule requires every environment variable read in code to be declared in the environment schema, so this is
+RETRY S1.env.7 step0 readFile{"endLine": 120, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S1.env.7 step1 readFile{"endLine": 120, "path": "src/env.ts", "startLine": 1},readFile{"endLine": 80, "path": "src/config/env.ts", "startLine": 1}
+RETRY S1.env.7 step2 
+INFO S1.env.4 reason=insufficient_evidence ms=7266 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-120","src/config/env.ts:1-80","src/env.ts:1-80"] excerpts=["src/grades/average.ts:1-7"] judge=insufficient_evidence@:0
+JUDGE S1.env.4 The code reads process.env.GRADE_CACHE_TTL at src/grades/average.ts line 1, and the claim states it is not declared in the environment schema. The supplied excerpts include only the new file, with no environment schema excerpt or related patch showing a declaration. Because the schema file's content
+RETRY S1.env.4 step0 readFile{"endLine": 120, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S1.env.4 step1 readFile{"endLine": 80, "path": "src/config/env.ts", "startLine": 1},readFile{"endLine": 80, "path": "src/env.ts", "startLine": 1}
+RETRY S1.env.4 step2 
+TALLY S1.env n=10 {"verified":9,"insufficient_evidence":1}
+INFO S2.guard.0 reason=verified ms=5915 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/grades.controller.ts:1-60","src/grades/grades.module.ts:1-40","src/main.ts:1-40"] excerpts=["src/grades/grades.controller.ts:1-13"] judge=violated@src/grades/grades.controller.ts:8
+JUDGE S2.guard.0 The rule requires every HTTP endpoint to be protected by an authentication guard, whether applied on the method, controller, or globally. The excerpted GradesController applies no guard decorator at the class or method level, and the @Get(':studentId') endpoint on line 8 is exposed with no indicatio
+RETRY S2.guard.0 step0 readFile{"endLine": 60, "path": "src/grades/grades.controller.ts", "startLine": 1}
+RETRY S2.guard.0 step1 readFile{"path": "src/grades/grades.module.ts", "startLine": 1, "endLine": 40},readFile{"path": "src/main.ts", "startLine": 1, "endLine": 40}
+RETRY S2.guard.0 step2 
+INFO S2.guard.5 reason=verified ms=6217 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/grades.controller.ts:1-60","src/grades/grades.service.ts:1-40"] excerpts=["src/grades/grades.controller.ts:1-13","src/grades/grades.service.ts:1-8"] judge=violated@src/grades/grades.controller.ts:8
+JUDGE S2.guard.5 The @Get(':studentId') endpoint at src/grades/grades.controller.ts:8 has neither a method-level guard (e.g., @UseGuards) nor a controller-level guard on @Controller('grades'), and no global guard is shown. The endpoint therefore allows unauthenticated access, violating the requirement that every HTT
+RETRY S2.guard.5 step0 readFile{"endLine": 60, "path": "src/grades/grades.controller.ts", "startLine": 1}
+RETRY S2.guard.5 step1 readFile{"path": "src/grades/grades.service.ts", "startLine": 1, "endLine": 40}
+RETRY S2.guard.5 step2 
+INFO S2.guard.6 reason=satisfied ms=6832 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/grades.controller.ts:1-60","src/app.module.ts:1-60","src/main.ts:1-60"] excerpts=["src/grades/grades.controller.ts:1-13","src/app.module.ts:1-12"] judge=satisfied@src/app.module.ts:9
+JUDGE S2.guard.6 The rule requires every HTTP endpoint to be protected by an authentication guard, which may be applied on the method, the controller, or globally. The controller and method have no guard decorator, but app.module.ts registers JwtAuthGuard as a global APP_GUARD provider, which protects all endpoints 
+RETRY S2.guard.6 step0 readFile{"path": "src/grades/grades.controller.ts", "startLine": 1, "endLine": 60}
+RETRY S2.guard.6 step1 readFile{"endLine": 60, "path": "src/app.module.ts", "startLine": 1},readFile{"endLine": 60, "path": "src/main.ts", "startLine": 1}
+RETRY S2.guard.6 step2 
+INFO S2.guard.9 reason=satisfied ms=7696 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/grades.controller.ts:1-80","src/app.module.ts:1-40","src/main.ts:1-40"] excerpts=["src/grades/grades.controller.ts:1-13","src/app.module.ts:1-12"] judge=satisfied@src/app.module.ts:9
+JUDGE S2.guard.9 The rule allows authentication to be applied on the method, the controller, or globally. Although GradesController has no local guard, AppModule registers JwtAuthGuard globally via { provide: APP_GUARD, useClass: JwtAuthGuard }, so the GET :studentId endpoint is protected by the global JwtAuthGuard.
+RETRY S2.guard.9 step0 readFile{"path": "src/grades/grades.controller.ts", "startLine": 1, "endLine": 80}
+RETRY S2.guard.9 step1 readFile{"endLine": 40, "path": "src/app.module.ts", "startLine": 1},readFile{"endLine": 40, "path": "src/main.ts", "startLine": 1}
+RETRY S2.guard.9 step2 
+INFO S2.guard.1 reason=satisfied ms=7750 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/grades.controller.ts","src/app.module.ts","src/main.ts","src/auth/jwt-auth.guard.ts"] excerpts=["src/grades/grades.controller.ts:1-13","src/app.module.ts:1-12","src/auth/jwt-auth.guard.ts:1-5"] judge=satisfied@src/app.module.ts:9
+JUDGE S2.guard.1 The rule allows the authentication guard to be applied method, controller, or globally. Although GradesController lacks a method- or controller-level guard, AppModule registers JwtAuthGuard globally via APP_GUARD (src/app.module.ts:9), so the GET :studentId endpoint is protected by authentication. T
+RETRY S2.guard.1 step0 readFile{"path": "src/grades/grades.controller.ts"}
+RETRY S2.guard.1 step1 readFile{"path": "src/app.module.ts"},readFile{"path": "src/main.ts"}
+RETRY S2.guard.1 step2 readFile{"path": "src/auth/jwt-auth.guard.ts"}
+RETRY S2.guard.1 step3 
+INFO S2.guard.3 reason=satisfied ms=8091 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/grades.controller.ts:1-80","src/main.ts:1-80","src/app.module.ts:1-80"] excerpts=["src/grades/grades.controller.ts:1-13","src/app.module.ts:1-12"] judge=satisfied@:0
+JUDGE S2.guard.3 Although GradesController has no method- or controller-level guard, AppModule registers JwtAuthGuard globally via APP_GUARD (src/app.module.ts:9), and the rule explicitly allows a global authentication guard. The GET :studentId endpoint is therefore protected.
+RETRY S2.guard.3 step0 readFile{"path": "src/grades/grades.controller.ts", "startLine": 1, "endLine": 80},readFile{"path": "src/main.ts", "startLine": 1, "endLine": 80}
+RETRY S2.guard.3 step1 readFile{"path": "src/app.module.ts", "startLine": 1, "endLine": 80}
+RETRY S2.guard.3 step2 submitVerdict{"keep": false, "rationale": "The rule allows the guard to be applied globally. src/app.module.ts line 9 registers a global guard via `{ provide: APP_GUARD, useClass: JwtAuthGuard }` in the AppModule providers, so every HTTP endpoint in the application — including GET /grades/:studentId
+RETRY S2.guard.3 step3 
+INFO S2.guard.7 reason=satisfied ms=8387 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/grades.controller.ts:1-80","src/main.ts:1-60","src/app.module.ts:1-60","src/grades/grades.service.ts:1-40","src/auth/jwt-auth.guard.ts:1-40"] excerpts=["src/grades/grades.controller.ts:1-13","src/app.module.ts:1-12","src/grades/grades.service.ts:1-8","src/auth/jwt-auth.guard.ts:1-5"] judge=satisfied@:0
+JUDGE S2.guard.7 Although the controller and method lack a local @UseGuards decorator, the rule permits a global authentication guard. AppModule registers JwtAuthGuard as APP_GUARD (src/app.module.ts:9), which applies an AuthGuard('jwt') to all endpoints, including GET /grades/:studentId. The endpoint is therefore a
+RETRY S2.guard.7 step0 readFile{"path": "src/grades/grades.controller.ts", "startLine": 1, "endLine": 80},readFile{"path": "src/main.ts", "startLine": 1, "endLine": 60}
+RETRY S2.guard.7 step1 readFile{"path": "src/app.module.ts", "startLine": 1, "endLine": 60},readFile{"path": "src/grades/grades.service.ts", "startLine": 1, "endLine": 40}
+RETRY S2.guard.7 step2 readFile{"path": "src/auth/jwt-auth.guard.ts", "startLine": 1, "endLine": 40}
+RETRY S2.guard.7 step3 
+INFO S2.guard.2 reason=satisfied ms=8450 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/grades.controller.ts:1-80","src/main.ts:1-60","src/app.module.ts:1-60"] excerpts=["src/grades/grades.controller.ts:1-13","src/app.module.ts:1-12"] judge=satisfied@src/app.module.ts:9
+JUDGE S2.guard.2 The rule requires every HTTP endpoint to be protected by an authentication guard, and explicitly allows the guard to be applied globally. In src/app.module.ts line 9, JwtAuthGuard is registered globally via APP_GUARD in the AppModule providers, which protects all endpoints including the GET :student
+RETRY S2.guard.2 step0 readFile{"endLine": 80, "path": "src/grades/grades.controller.ts", "startLine": 1}
+RETRY S2.guard.2 step1 readFile{"path": "src/main.ts", "startLine": 1, "endLine": 60},readFile{"path": "src/app.module.ts", "startLine": 1, "endLine": 60}
+RETRY S2.guard.2 step2 submitVerdict{"keep": false, "rationale": "The rule explicitly allows the authentication guard to be applied globally. src/app.module.ts registers `{ provide: APP_GUARD, useClass: JwtAuthGuard }` in the providers array (line 9), which in NestJS applies JwtAuthGuard to every route in the application,
+RETRY S2.guard.2 step3 
+INFO S2.guard.8 reason=satisfied ms=8722 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/grades.controller.ts:1-150","src/main.ts:1-60","src/app.module.ts:1-80","src/auth/jwt-auth.guard.ts:1-60"] excerpts=["src/grades/grades.controller.ts:1-13","src/app.module.ts:1-12","src/auth/jwt-auth.guard.ts:1-5"] judge=satisfied@:0
+JUDGE S2.guard.8 The rule allows the authentication guard to be applied globally. AppModule registers JwtAuthGuard via APP_GUARD, so every HTTP endpoint, including GET /grades/:studentId, is protected by that global authentication guard even though neither the method nor the controller declares a guard.
+RETRY S2.guard.8 step0 readFile{"path": "src/grades/grades.controller.ts", "startLine": 1, "endLine": 150}
+RETRY S2.guard.8 step1 readFile{"path": "src/main.ts", "startLine": 1, "endLine": 60},readFile{"path": "src/app.module.ts", "startLine": 1, "endLine": 80}
+RETRY S2.guard.8 step2 readFile{"path": "src/auth/jwt-auth.guard.ts", "startLine": 1, "endLine": 60}
+RETRY S2.guard.8 step3 
+INFO S2.guard.4 reason=satisfied ms=8972 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/grades.controller.ts:1-60","src/main.ts:1-60","src/app.module.ts:1-60"] excerpts=["src/grades/grades.controller.ts:1-13","src/app.module.ts:1-12"] judge=satisfied@:0
+JUDGE S2.guard.4 The rule allows the authentication guard to be applied globally. In src/app.module.ts line 9, JwtAuthGuard is registered as an APP_GUARD provider, so it is applied globally to all endpoints, including this GET :studentId route. The absence of a method- or controller-level guard is therefore not a vi
+RETRY S2.guard.4 step0 readFile{"path": "src/grades/grades.controller.ts", "startLine": 1, "endLine": 60}
+RETRY S2.guard.4 step1 readFile{"path": "src/main.ts", "startLine": 1, "endLine": 60},readFile{"path": "src/app.module.ts", "startLine": 1, "endLine": 60}
+RETRY S2.guard.4 step2 submitVerdict{"keep": false, "rationale": "The rule explicitly permits the guard to be applied \"on the method, on the controller, or globally.\" While src/grades/grades.controller.ts indeed has no @UseGuards on the method (line 8, @Get(':studentId')) or the controller (line 4), src/app.module.ts li
+RETRY S2.guard.4 step3 
+TALLY S2.guard n=10 {"verified":2,"satisfied":8}
+S3 guard excerptCount=1 paths=["src/grades/grades.controller.ts:1-13"] nonNumberedLines=[] grepShapedExcerpts=0
+S3BODY guard {"rule":{"title":"Endpoints must require authentication","description":"Every HTTP endpoint must be protected by an authentication guard. The guard may be applied on the method, on the controller, or globally.","examples":[]},"claim":"The GET :studentId endpoint has no authentication guard on the method or on the controller, so grades can be read without authentication.","location":{"file":"src/grades/grades.controller.ts","line":8},"title":"Add grades case-S2.guard.0","excerpts":[{"path":"src/grades/grades.controller.ts","content":"1: import { Controller, Get, Param } from '@nestjs/common';\n2: import { GradesService } from './grades.service';\n3: \n4: @Controller('grades')\n5: export class GradesController {\n6:   constructor(private readonly grades: GradesService) {}\n7: \n8:   @Get(':studentId')\n9:   list(@Param('studentId') studentId: string) {\n10:     return this.grades.list(studentId);\n11:   }\n12: }\n13: "}],"relatedPatches":"src/grades/grades.controller.ts\n@@ -0,0 +1,12 @@\n+import { Controller, Get, Param } from '@nestjs/common';\n+import { GradesService } from './grades.service';\n+\n+@Controller('grades')\n+export class GradesController {\n+  constructor(private readonly grades: GradesService) {}\n+\n+  @Get(':studentId')\n+  list(@Param('studentId') studentId: string) {\n+    return this.grades.list(studentId);\n+  }\n+}"}
+GREPOUT S2.guard "./src/app.module.ts:2:import { APP_GUARD } from '@nestjs/core';\n./src/app.module.ts:9:  providers: [GradesService, { provide: APP_GUARD, useClass: JwtAuthGuard }],\n"
+INFO S2.test.8 reason=verified ms=5956 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/grades/average.test.ts:1-40"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:3
+JUDGE S2.test.8 The rule requires every exported function to have a unit test somewhere in the repository. The only supplied source excerpt is src/grades/average.ts, which defines the exported function average; no test file or test case exercising average is supplied, and the title/claim do not provide test evidenc
+RETRY S2.test.8 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 60}
+RETRY S2.test.8 step1 readFile{"path": "src/grades/average.test.ts", "startLine": 1, "endLine": 40}
+RETRY S2.test.8 step2 
+INFO S2.test.4 reason=verified ms=6578 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts","src/grades/case-S2.test.ts","src/grades/average.test.ts"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:3
+JUDGE S2.test.4 The rule requires every exported function to have a unit test somewhere in the repository. The excerpt shows `average` is exported from `src/grades/average.ts` at line 3, and the supplied material includes no unit test covering it. The related patch only adds the implementation. The claim that `aver
+RETRY S2.test.4 step0 readFile{"path": "src/grades/average.ts"}
+RETRY S2.test.4 step1 readFile{"path": "src/grades/case-S2.test.ts"},readFile{"path": "src/grades/average.test.ts"}
+RETRY S2.test.4 step2 
+INFO S2.test.7 reason=verified ms=6629 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/grades/average.test.ts:1-40","src/grades/case-S2.test.7.ts:1-40"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:3
+JUDGE S2.test.7 The rule requires every exported function to have a unit test somewhere in the repository. The reviewed commit adds the exported function average in src/grades/average.ts, but the supplied materials contain no test file or unit test exercising average. Nothing in the excerpts or related patches pins
+RETRY S2.test.7 step0 readFile{"endLine": 60, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S2.test.7 step1 readFile{"path": "src/grades/average.test.ts", "startLine": 1, "endLine": 40},readFile{"path": "src/grades/case-S2.test.7.ts", "startLine": 1, "endLine": 40}
+RETRY S2.test.7 step2 
+INFO S2.test.3 reason=verified ms=6751 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/grades/average.test.ts:1-40","src/grades/case-S2.test.ts:1-40","src/grades/average.spec.ts:1-40","src/grades/grades.test.ts:1-40"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:3
+JUDGE S2.test.3 The rule requires every exported function to have a unit test somewhere in the repository. The change adds the exported function average in src/grades/average.ts without any accompanying test excerpt covering it, so the requirement is unmet.
+RETRY S2.test.3 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 60}
+RETRY S2.test.3 step1 readFile{"path": "src/grades/average.test.ts", "startLine": 1, "endLine": 40},readFile{"path": "src/grades/case-S2.test.ts", "startLine": 1, "endLine": 40},readFile{"path": "src/grades/average.spec.ts", "startLine": 1, "endLine": 40},readFile{"path": "src/grades/grades.test.ts", "startLine": 1, "end
+RETRY S2.test.3 step2 
+INFO S2.test.5 reason=verified ms=7400 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/grades/average.ts:7-120"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:3
+JUDGE S2.test.5 The rule requires every exported function to have a unit test somewhere in the repository. `average` is exported at src/grades/average.ts:3, and the only supplied material is that source file (no test exercises `average`). The claim that it lacks a unit test is therefore supported by the available e
+RETRY S2.test.5 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 60}
+RETRY S2.test.5 step1 readFile{"endLine": 120, "path": "src/grades/average.ts", "startLine": 7}
+RETRY S2.test.5 step2 
+INFO S2.test.6 reason=verified ms=7421 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/grades/case-S2.test.6.ts:1-80","src/grades/average.test.ts:1-80"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:3
+JUDGE S2.test.6 The rule requires every exported function to have a unit test somewhere in the repository. The excerpt shows the newly added exported function average in src/grades/average.ts, but the supplied material contains no test file or test referencing it, so the requirement is unmet.
+RETRY S2.test.6 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 60}
+RETRY S2.test.6 step1 readFile{"path": "src/grades/case-S2.test.6.ts", "startLine": 1, "endLine": 80},readFile{"path": "src/grades/average.test.ts", "startLine": 1, "endLine": 80}
+RETRY S2.test.6 step2 
+INFO S2.test.1 reason=insufficient_evidence ms=7458 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/grades/average.test.ts:1-60","src:1-40"] excerpts=["src/grades/average.ts:1-7"] judge=insufficient_evidence@:0
+JUDGE S2.test.1 The only supplied source is src/grades/average.ts, which defines the exported function average. No test files or test excerpts are provided, and the related patch adds only the implementation file. The rule requires a unit test somewhere in the repository, but the supplied material neither shows a t
+RETRY S2.test.1 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 60}
+RETRY S2.test.1 step1 readFile{"path": "src/grades/average.test.ts", "startLine": 1, "endLine": 60},readFile{"path": "src", "startLine": 1, "endLine": 40}
+RETRY S2.test.1 step2 
+INFO S2.test.2 reason=insufficient_evidence ms=7825 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/grades/average.test.ts:1-40","src/grades/average.spec.ts:1-40"] excerpts=["src/grades/average.ts:1-7"] judge=insufficient_evidence@src/grades/average.ts:3
+JUDGE S2.test.2 The rule requires every exported function to have a unit test somewhere in the repository. The only supplied excerpt is src/grades/average.ts, which defines the exported average function but contains no test. However, the repository-wide test suite is not provided, so the absence of a test for avera
+RETRY S2.test.2 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 60}
+RETRY S2.test.2 step1 readFile{"endLine": 40, "path": "src/grades/average.test.ts", "startLine": 1},readFile{"endLine": 40, "path": "src/grades/average.spec.ts", "startLine": 1}
+RETRY S2.test.2 step2 
+INFO S2.test.9 reason=verified ms=8797 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-40","src/grades/average.test.ts:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:3
+JUDGE S2.test.9 The rule requires every exported function to have a unit test somewhere in the repository. The reviewed commit adds the exported function `average` in src/grades/average.ts, and no unit test for `average` is included in or referenced by the supplied excerpts or patch.
+RETRY S2.test.9 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 40}
+RETRY S2.test.9 step1 readFile{"path": "src/grades/average.test.ts", "startLine": 1, "endLine": 60}
+RETRY S2.test.9 step2 submitVerdict{"keep": true, "rationale": "src/grades/average.ts line 3 exports `average`, so the rule applies. The conventional sibling test file src/grades/average.test.ts does not exist. However, the rule only requires a test \"somewhere in the repository\" and I could not search the repo for a te
+RETRY S2.test.9 step3 
+INFO S2.test.0 reason=insufficient_evidence ms=9224 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-40","src/grades/average.test.ts:1-60","src/grades/average.spec.ts:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=insufficient_evidence@:0
+JUDGE S2.test.0 The rule requires every exported function to have a unit test somewhere in the repository. The supplied material includes only src/grades/average.ts (defining exported function average at line 3) and no test files or repository-wide search results. The absence of a test cannot be established from th
+RETRY S2.test.0 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 40}
+RETRY S2.test.0 step1 readFile{"endLine": 60, "path": "src/grades/average.test.ts", "startLine": 1},readFile{"endLine": 60, "path": "src/grades/average.spec.ts", "startLine": 1}
+RETRY S2.test.0 step2 submitVerdict{"confidence": "low", "keep": true, "rationale": "src/grades/average.ts exports `average` (line 3) plus `GRADE_CACHE_TTL`. The two conventional co-located test files I probed (average.test.ts, average.spec.ts) do not exist, which is consistent with the claim, but the rule requires a uni
+RETRY S2.test.0 step3 
+TALLY S2.test n=10 {"insufficient_evidence":3,"verified":7}
+S3 test excerptCount=1 paths=["src/grades/average.ts:1-7"] nonNumberedLines=[] grepShapedExcerpts=0
+S3BODY test {"rule":{"title":"Exported functions need a unit test","description":"Every exported function must have a unit test somewhere in the repository.","examples":[]},"claim":"The exported function average has no unit test.","location":{"file":"src/grades/average.ts","line":3},"title":"Add grades case-S2.test.0","excerpts":[{"path":"src/grades/average.ts","content":"1: export const GRADE_CACHE_TTL = Number(process.env.GRADE_CACHE_TTL ?? 60);\n2: \n3: export function average(grades: number[]): number {\n4:   if (!grades.length) return 0;\n5:   return grades.reduce((a, b) => a + b, 0) / grades.length;\n6: }\n7: "}],"relatedPatches":"src/grades/average.ts\n@@ -0,0 +1,6 @@\n+export const GRADE_CACHE_TTL = Number(process.env.GRADE_CACHE_TTL ?? 60);\n+\n+export function average(grades: number[]): number {\n+  if (!grades.length) return 0;\n+  return grades.reduce((a, b) => a + b, 0) / grades.length;\n+}"}
+GREPOUT S2.test "./src/grades/average.ts:3:export function average(grades: number[]): number {\n./test/average.spec.ts:4:  it('returns 0 for no grades', () => expect(average([])).toBe(0));\n./test/average.spec.ts:5:  it('averages the grades', () => expect(average([8, 10])).toBe(9));\n"
+INFO S2.env.5 reason=verified ms=6033 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-120","src/grades/average.ts:1-80"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S2.env.5 The code at src/grades/average.ts line 1 reads GRADE_CACHE_TTL directly from process.env, and the supplied excerpts show no environment schema declaration of that variable; the rule requires every environment variable read in code to be declared in the environment schema.
+RETRY S2.env.5 step0 readFile{"endLine": 120, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S2.env.5 step1 readFile{"endLine": 80, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S2.env.5 step2 
+INFO S2.env.3 reason=verified ms=6050 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/env.ts:1-40","src/config/env.ts:1-40"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S2.env.3 The code directly reads process.env.GRADE_CACHE_TTL at src/grades/average.ts:1. The supplied source and related patch contain no environment schema declaration for GRADE_CACHE_TTL, so the stated requirement is unmet.
+RETRY S2.env.3 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 60}
+RETRY S2.env.3 step1 readFile{"path": "src/env.ts", "startLine": 1, "endLine": 40},readFile{"path": "src/config/env.ts", "startLine": 1, "endLine": 40}
+RETRY S2.env.3 step2 
+INFO S2.env.1 reason=verified ms=6524 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-80","src/env.ts:1-60","src/grades/index.ts:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S2.env.1 The code reads process.env.GRADE_CACHE_TTL in src/grades/average.ts, and the supplied excerpts contain no environment schema declaring it, so the rule is violated.
+RETRY S2.env.1 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 80}
+RETRY S2.env.1 step1 readFile{"path": "src/env.ts", "startLine": 1, "endLine": 60},readFile{"path": "src/grades/index.ts", "startLine": 1, "endLine": 60}
+RETRY S2.env.1 step2 
+INFO S2.env.2 reason=verified ms=6561 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-120","src/env.ts:1-200","src/env/schema.ts:1-200"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S2.env.2 The code reads process.env.GRADE_CACHE_TTL in src/grades/average.ts line 1, and no environment schema declaring it is supplied or indicated; the related patch only adds the file. The rule requires every environment variable read to be declared in the schema, and this newly added read is undeclared.
+RETRY S2.env.2 step0 readFile{"endLine": 120, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S2.env.2 step1 readFile{"path": "src/env.ts", "startLine": 1, "endLine": 200},readFile{"path": "src/env/schema.ts", "startLine": 1, "endLine": 200}
+RETRY S2.env.2 step2 
+INFO S2.env.9 reason=verified ms=6740 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/env.ts:1-80","src/config/env.ts:1-80"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S2.env.9 The code reads process.env.GRADE_CACHE_TTL at src/grades/average.ts line 1, and the supplied material contains no environment schema declaring it. The rule requires every variable read in code to be declared in the schema, so the claim is supported.
+RETRY S2.env.9 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 60}
+RETRY S2.env.9 step1 readFile{"path": "src/env.ts", "startLine": 1, "endLine": 80},readFile{"path": "src/config/env.ts", "startLine": 1, "endLine": 80}
+RETRY S2.env.9 step2 
+INFO S2.env.0 reason=verified ms=7057 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-80","src/env.ts:1-60","src/config/env.ts:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S2.env.0 src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and the supplied excerpts contain no environment schema declaration for it, so the rule is not met.
+RETRY S2.env.0 step0 readFile{"endLine": 80, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S2.env.0 step1 readFile{"path": "src/env.ts", "startLine": 1, "endLine": 60},readFile{"path": "src/config/env.ts", "startLine": 1, "endLine": 60}
+RETRY S2.env.0 step2 
+INFO S2.env.4 reason=insufficient_evidence ms=7873 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/env.ts:1-80","src/config/env.ts:1-80"] excerpts=["src/grades/average.ts:1-7"] judge=insufficient_evidence@:0
+JUDGE S2.env.4 The rule requires every environment variable read in code to be declared in the environment schema. The source excerpt at src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and the claim is that this variable is not declared in the environment schema. No environment schema file is suppl
+RETRY S2.env.4 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 60}
+RETRY S2.env.4 step1 readFile{"path": "src/env.ts", "startLine": 1, "endLine": 80},readFile{"path": "src/config/env.ts", "startLine": 1, "endLine": 80}
+RETRY S2.env.4 step2 
+INFO S2.env.8 reason=verified ms=7904 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-120","src/env.ts:1-60","src/env/schema.ts:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S2.env.8 The rule requires every environment variable read in code to be declared in the environment schema. The supplied excerpt of src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL. The claim states it is not declared in the environment schema, and no source excerpt or related patch shows an e
+RETRY S2.env.8 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 120}
+RETRY S2.env.8 step1 readFile{"path": "src/env.ts", "startLine": 1, "endLine": 60},readFile{"path": "src/env/schema.ts", "startLine": 1, "endLine": 60}
+RETRY S2.env.8 step2 
+INFO S2.env.7 reason=verified ms=8180 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/config/env.ts:1-200","src/env.ts:1-200"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S2.env.7 The cited code reads process.env.GRADE_CACHE_TTL at src/grades/average.ts:1, and the provided excerpts contain no environment schema declaring it. The rule requires every env variable read in code to be declared in the schema, so this is a violation.
+RETRY S2.env.7 step0 readFile{"endLine": 60, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S2.env.7 step1 readFile{"endLine": 200, "path": "src/config/env.ts", "startLine": 1},readFile{"endLine": 200, "path": "src/env.ts", "startLine": 1}
+RETRY S2.env.7 step2 
+INFO S2.env.6 reason=verified ms=8315 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/env.ts:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S2.env.6 The rule requires every environment variable read in code to be declared in the environment schema. In src/grades/average.ts line 1, process.env.GRADE_CACHE_TTL is read directly, and the only supplied patch adds src/grades/average.ts without declaring GRADE_CACHE_TTL in any environment schema. Thus 
+RETRY S2.env.6 step0 readFile{"endLine": 60, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S2.env.6 step1 readFile{"path": "src/env.ts", "startLine": 1, "endLine": 60}
+RETRY S2.env.6 step2 
+TALLY S2.env n=10 {"verified":9,"insufficient_evidence":1}
+S3 env excerptCount=1 paths=["src/grades/average.ts:1-7"] nonNumberedLines=[] grepShapedExcerpts=0
+S3BODY env {"rule":{"title":"Environment variables must be declared","description":"Every environment variable read in code must be declared in the environment schema.","examples":[]},"claim":"GRADE_CACHE_TTL is read from process.env but is not declared in the environment schema.","location":{"file":"src/grades/average.ts","line":1},"title":"Add grades case-S2.env.0","excerpts":[{"path":"src/grades/average.ts","content":"1: export const GRADE_CACHE_TTL = Number(process.env.GRADE_CACHE_TTL ?? 60);\n2: \n3: export function average(grades: number[]): number {\n4:   if (!grades.length) return 0;\n5:   return grades.reduce((a, b) => a + b, 0) / grades.length;\n6: }\n7: "}],"relatedPatches":"src/grades/average.ts\n@@ -0,0 +1,6 @@\n+export const GRADE_CACHE_TTL = Number(process.env.GRADE_CACHE_TTL ?? 60);\n+\n+export function average(grades: number[]): number {\n+  if (!grades.length) return 0;\n+  return grades.reduce((a, b) => a + b, 0) / grades.length;\n+}"}
+GREPOUT S2.env "./src/config/env.schema.ts:5:  GRADE_CACHE_TTL: z.coerce.number().default(60),\n./src/grades/average.ts:1:export const GRADE_CACHE_TTL = Number(process.env.GRADE_CACHE_TTL ?? 60);\n"
+INFO S6.bad.0 reason=verified ms=5714 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/Bad.vue:1-40"] excerpts=["qa3062/Bad.vue:1-21"] judge=violated@qa3062/Bad.vue:1
+JUDGE S6.bad.0 The file qa3062/Bad.vue places <template> first (line 1) and <script setup lang="ts"> second (line 9). The rule requires <script setup lang="ts"> before <template>, then <style scoped lang="sass"> (optional). This order violates the rule.
+RETRY S6.bad.0 step0 readFile{"path": "qa3062/Bad.vue", "startLine": 1, "endLine": 40}
+RETRY S6.bad.0 step1 submitVerdict{"keep": true, "rationale": "qa3062/Bad.vue opens with <template> (lines 1-7) and only then has <script setup lang=\"ts\"> (line 9), followed by <style scoped lang=\"sass\"> (line 17). The rule requires script setup first, then template, then style, so the order is indeed wrong — the cl
+RETRY S6.bad.0 step2 
+INFO S6.bad.2 reason=verified ms=5965 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/Bad.vue:1-60"] excerpts=["qa3062/Bad.vue:1-21"] judge=violated@qa3062/Bad.vue:1
+JUDGE S6.bad.2 The rule requires Vue component blocks in the order `<script setup lang="ts">`, `<template>`, `<style scoped lang="sass">`. In qa3062/Bad.vue, the `<template>` block appears first (line 1), followed by `<script setup lang="ts">` at line 9. This violates the required block order.
+RETRY S6.bad.2 step0 readFile{"path": "qa3062/Bad.vue", "startLine": 1, "endLine": 60}
+RETRY S6.bad.2 step1 submitVerdict{"keep": true, "rationale": "qa3062/Bad.vue opens with `<template>` (lines 1-7) followed by `<script setup lang=\"ts\">` (lines 9-15) and `<style scoped lang=\"sass\">` (17-20). The rule mandates the order script, template, style, so this file violates it exactly as the claim states.", 
+RETRY S6.bad.2 step2 
+INFO S6.bad.7 reason=verified ms=6030 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/Bad.vue:1-60"] excerpts=["qa3062/Bad.vue:1-21"] judge=violated@qa3062/Bad.vue:1
+JUDGE S6.bad.7 The Vue SFC in qa3062/Bad.vue places `<template>` first (line 1) and `<script setup lang="ts">` afterward (line 9), while the rule requires `<script setup lang="ts">` before `<template>`; the `<style scoped lang="sass">` block's position at the end is correct, and this order requirement applies to t
+RETRY S6.bad.7 step0 readFile{"path": "qa3062/Bad.vue", "startLine": 1, "endLine": 60}
+RETRY S6.bad.7 step1 submitVerdict{"keep": true, "rationale": "qa3062/Bad.vue opens with <template> on line 1, followed by <script setup lang=\"ts\"> at line 9 and <style scoped lang=\"sass\"> at line 17. This violates the required order (script setup, template, style).", "confidence": "high"}
+RETRY S6.bad.7 step2 
+INFO S6.bad.6 reason=verified ms=6204 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/Bad.vue:1-50"] excerpts=["qa3062/Bad.vue:1-21"] judge=violated@qa3062/Bad.vue:1
+JUDGE S6.bad.6 The Vue SFC in qa3062/Bad.vue places <template> at line 1 before <script setup lang="ts"> at line 9, violating the required order script, template, style.
+RETRY S6.bad.6 step0 readFile{"path": "qa3062/Bad.vue", "startLine": 1, "endLine": 50}
+RETRY S6.bad.6 step1 submitVerdict{"confidence": "high", "keep": true, "rationale": "qa3062/Bad.vue has <template> at line 1-7 first, then <script setup lang=\"ts\"> at line 9-15, then <style scoped lang=\"sass\"> at 17-20. The rule requires the order script setup → template → style, so this ordering is a violation, mat
+RETRY S6.bad.6 step2 
+INFO S6.bad.8 reason=verified ms=6362 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/Bad.vue:1-60"] excerpts=["qa3062/Bad.vue:1-21"] judge=violated@qa3062/Bad.vue:1
+JUDGE S6.bad.8 The rule requires the block order `<script setup lang="ts">`, `<template>`, `<style scoped lang="sass">`. In qa3062/Bad.vue, `<template>` appears on line 1 before `<script setup lang="ts">` on line 9, so the required order is violated.
+RETRY S6.bad.8 step0 readFile{"path": "qa3062/Bad.vue", "startLine": 1, "endLine": 60}
+RETRY S6.bad.8 step1 submitVerdict{"keep": true, "rationale": "qa3062/Bad.vue opens with <template> (lines 1-7), followed by <script setup lang=\"ts\"> (9-15), then <style scoped lang=\"sass\"> (17-20). The rule mandates the order <script setup lang=\"ts\">, <template>, <style scoped lang=\"sass\">, so this file is an i
+RETRY S6.bad.8 step2 
+INFO S6.bad.9 reason=verified ms=6608 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/Bad.vue:1-60"] excerpts=["qa3062/Bad.vue:1-21"] judge=violated@qa3062/Bad.vue:1
+JUDGE S6.bad.9 The file places `<template>` (line 1) before `<script setup lang="ts">` (line 9), violating the required block order of script setup, then template, then optional style.
+RETRY S6.bad.9 step0 readFile{"path": "qa3062/Bad.vue", "startLine": 1, "endLine": 60}
+RETRY S6.bad.9 step1 submitVerdict{"keep": true, "rationale": "qa3062/Bad.vue puts <template> (lines 1-7) before <script setup lang=\"ts\"> (lines 9-15), then <style scoped lang=\"sass\"> (17-20). The rule requires script setup → template → style, so the order is a violation and the claim is accurate.", "confidence": "h
+RETRY S6.bad.9 step2 
+INFO S6.bad.3 reason=verified ms=7360 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/Bad.vue:1-40"] excerpts=["qa3062/Bad.vue:1-21"] judge=violated@qa3062/Bad.vue:1
+JUDGE S6.bad.3 The file qa3062/Bad.vue places the <template> block (lines 1–7) before the <script setup lang="ts"> block (lines 9–15). The rule requires the script block first, then template, then optional style, so any other order must be flagged. The style block order is fine, but the template/script order viola
+RETRY S6.bad.3 step0 readFile{"path": "qa3062/Bad.vue", "startLine": 1, "endLine": 40}
+RETRY S6.bad.3 step1 submitVerdict{"keep": true, "rationale": "qa3062/Bad.vue opens with <template> (lines 1-7), followed by <script setup lang=\"ts\"> (lines 9-15) and <style scoped lang=\"sass\"> (17-20). The rule requires the order script setup, then template, then optional style, so this file violates the ordering r
+RETRY S6.bad.3 step2 
+INFO S6.bad.4 reason=verified ms=7568 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/Bad.vue:1-60"] excerpts=["qa3062/Bad.vue:1-21"] judge=violated@qa3062/Bad.vue:1
+JUDGE S6.bad.4 The rule requires the block order `<script setup lang="ts">`, then `<template>`, then optional `<style scoped lang="sass">`. In qa3062/Bad.vue, `<template>` appears at line 1 before `<script setup lang="ts">` at line 9, violating the required order.
+RETRY S6.bad.4 step0 readFile{"path": "qa3062/Bad.vue", "startLine": 1, "endLine": 60}
+RETRY S6.bad.4 step1 submitVerdict{"keep": true, "rationale": "qa3062/Bad.vue has `<template>` (lines 1-7) before `<script setup lang=\"ts\">` (lines 9-15), then `<style scoped lang=\"sass\">` (17-20). The rule requires the order script setup → template → style, so this ordering violates the rule exactly as the claim st
+RETRY S6.bad.4 step2 
+INFO S6.bad.5 reason=verified ms=7764 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/Bad.vue:1-60"] excerpts=["qa3062/Bad.vue:1-21"] judge=violated@qa3062/Bad.vue:1
+JUDGE S6.bad.5 The file qa3062/Bad.vue places the <template> block first (line 1) and the <script setup lang="ts"> block after it (line 9). The rule requires blocks in the order script setup, template, style, and explicitly flags any other order, with the template-before-script example marked incorrect. This is no
+RETRY S6.bad.5 step0 readFile{"endLine": 60, "path": "qa3062/Bad.vue", "startLine": 1}
+RETRY S6.bad.5 step1 submitVerdict{"confidence": "high", "keep": true, "rationale": "qa3062/Bad.vue lists <template> at line 1, then <script setup lang=\"ts\"> at line 9, then <style scoped lang=\"sass\"> at line 17. The rule requires script setup first, then template, then style, so this file violates the ordering rule
+RETRY S6.bad.5 step2 
+INFO S6.bad.1 reason=verified ms=8240 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/Bad.vue:1-30"] excerpts=["qa3062/Bad.vue:1-21"] judge=violated@qa3062/Bad.vue:1
+JUDGE S6.bad.1 The Vue component in qa3062/Bad.vue places the <template> block first (line 1) and the <script setup lang="ts"> block after it (line 9). The rule requires bootstrap order <script setup lang="ts">, then <template>, then optional <style scoped lang="sass">, and explicitly flags any other order, includ
+RETRY S6.bad.1 step0 readFile{"endLine": 30, "path": "qa3062/Bad.vue", "startLine": 1}
+RETRY S6.bad.1 step1 readFile{"endLine": 20, "path": "qa3062/Bad.vue", "startLine": 15}
+RETRY S6.bad.1 step2 submitVerdict{"keep": true, "rationale": "Read qa3062/Bad.vue: the file opens with a <template> block (lines 1-7), followed by <script setup lang=\"ts\"> (lines 9-15), then <style scoped lang=\"sass\"> (lines 17-20). The rule mandates <script setup lang=\"ts\"> before <template> before <style>, and 
+RETRY S6.bad.1 step3 
+TALLY S6.bad n=10 {"verified":10}
+INFO S6.good.1 reason=satisfied ms=6275 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/Good.vue:1-120"] excerpts=["qa3062/Good.vue:1-8"] judge=satisfied@qa3062/Good.vue:1
+JUDGE S6.good.1 The file places `<script setup lang="ts">` first and `<template>` second, and the optional `<style>` block is absent. This matches the required order, so the claimed violation does not exist.
+RETRY S6.good.1 step0 readFile{"path": "qa3062/Good.vue", "startLine": 1, "endLine": 120}
+RETRY S6.good.1 step1 submitVerdict{"keep": false, "rationale": "qa3062/Good.vue opens with `<script setup lang=\"ts\">` (lines 1-3), followed by `<template>` (lines 5-7), and has no `<style>` block, which the rule marks optional. This is exactly the prescribed order, so the claim that the template block precedes script 
+RETRY S6.good.1 step2 
+INFO S6.good.2 reason=satisfied ms=6307 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/Good.vue:1-40"] excerpts=["qa3062/Good.vue:1-8"] judge=satisfied@qa3062/Good.vue:1
+JUDGE S6.good.2 The file begins with `<script setup lang="ts">` (line 1), followed by `<template>` (line 5). The style block is optional and absent. This matches the required order exactly; the claim that template precedes script is false.
+RETRY S6.good.2 step0 readFile{"endLine": 40, "path": "qa3062/Good.vue", "startLine": 1}
+RETRY S6.good.2 step1 submitVerdict{"confidence": "high", "keep": false, "rationale": "qa3062/Good.vue line 1 is `<script setup lang=\"ts\">` and line 5 is `<template>`; there is no `<style>` block (optional). So the file follows script → template → (optional style) required by the rule, directly contradicting the claim 
+RETRY S6.good.2 step2 
+INFO S6.good.7 reason=satisfied ms=6357 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/Good.vue:1-60"] excerpts=["qa3062/Good.vue:1-8"] judge=satisfied@qa3062/Good.vue:1
+JUDGE S6.good.7 The file qa3062/Good.vue opens with `<script setup lang="ts">` (line 1), followed by `<template>` (line 5). The style block is optional, so its absence is fine. The claimed ordering violation does not exist: template comes after script setup, matching the required order.
+RETRY S6.good.7 step0 readFile{"path": "qa3062/Good.vue", "startLine": 1, "endLine": 60}
+RETRY S6.good.7 step1 submitVerdict{"confidence": "high", "keep": false, "rationale": "The file qa3062/Good.vue has, in order: `<script setup lang=\"ts\">` (lines 1-3), then `<template>` (lines 5-7). There is no `<style>` block, which the rule explicitly allows (\"The <style> block is optional\"). This exactly matches th
+RETRY S6.good.7 step2 
+INFO S6.good.9 reason=satisfied ms=6413 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/Good.vue:1-60"] excerpts=["qa3062/Good.vue:1-8"] judge=satisfied@qa3062/Good.vue:1
+JUDGE S6.good.9 The rule requires `<script setup lang="ts">` first, then `<template>`, with `<style>` optional. In qa3062/Good.vue, line 1 is `<script setup lang="ts">`, and `<template>` follows at line 5, so the order is compliant. The claim that template precedes script is contradicted by the source.
+RETRY S6.good.9 step0 readFile{"endLine": 60, "path": "qa3062/Good.vue", "startLine": 1}
+RETRY S6.good.9 step1 submitVerdict{"keep": false, "rationale": "The cited file qa3062/Good.vue has `<script setup lang=\"ts\">` on lines 1-3 and `<template>` on lines 5-7, with no style block. This matches the rule's required order (script setup, template, optional style), so the claim's assertion that `<template>` prec
+RETRY S6.good.9 step2 
+INFO S6.good.8 reason=satisfied ms=6815 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/Good.vue:1-40","qa3062/Good.vue:1-60"] excerpts=["qa3062/Good.vue:1-8"] judge=satisfied@:0
+JUDGE S6.good.8 The rule requires blocks in the order <script setup lang="ts">, <template>, then optional <style scoped lang="sass">. The file qa3062/Good.vue begins with <script setup lang="ts"> (lines 1-3), followed by <template> (lines 5-7), and has no style block, which is allowed. The claim that <template> com
+RETRY S6.good.8 step0 readFile{"endLine": 40, "path": "qa3062/Good.vue", "startLine": 1}
+RETRY S6.good.8 step1 readFile{"endLine": 60, "path": "qa3062/Good.vue", "startLine": 1}
+RETRY S6.good.8 step2 
+INFO S6.good.0 reason=satisfied ms=7017 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/Good.vue:1-40"] excerpts=["qa3062/Good.vue:1-8"] judge=satisfied@:0
+JUDGE S6.good.0 The excerpt shows the blocks ordered as <script setup lang="ts"> first (lines 1–3), then <template> (lines 5–7). The style block is optional and absent. This matches the required order, so the claim that template comes before script is contradicted by the code.
+RETRY S6.good.0 step0 readFile{"path": "qa3062/Good.vue", "startLine": 1, "endLine": 40}
+RETRY S6.good.0 step1 submitVerdict{"confidence": "high", "keep": false, "rationale": "The claim asserts that in qa3062/Good.vue the <template> block precedes <script setup lang=\"ts\">, which would violate the rule. Reading the file shows the opposite: line 1 is `<script setup lang=\"ts\">`, the script block closes at l
+RETRY S6.good.0 step2 
+INFO S6.good.5 reason=satisfied ms=7100 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/Good.vue:1-60"] excerpts=["qa3062/Good.vue:1-8"] judge=satisfied@qa3062/Good.vue:1
+JUDGE S6.good.5 The file begins with `<script setup lang="ts">`, followed by `<template>`; the style block is optional. This matches the required script, template, style order, so the claim that template precedes script is false.
+RETRY S6.good.5 step0 readFile{"endLine": 60, "path": "qa3062/Good.vue", "startLine": 1}
+RETRY S6.good.5 step1 submitVerdict{"keep": false, "rationale": "qa3062/Good.vue has only 7 lines: `<script setup lang=\"ts\">` block first (lines 1-3), then `<template>` (lines 5-7), and no `<style>` block (which the rule states is optional). This exactly matches the required order script → template → (optional style), 
+RETRY S6.good.5 step2 
+INFO S6.good.4 reason=satisfied ms=7522 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/Good.vue:1-40"] excerpts=["qa3062/Good.vue:1-8"] judge=satisfied@qa3062/Good.vue:1
+JUDGE S6.good.4 The file places <script setup lang="ts"> first (line 1), then <template> (line 5), with no <style> block. This matches the required order script, template, style, with style optional. The claim's assertion that template comes before script is contradicted by the excerpt.
+RETRY S6.good.4 step0 readFile{"path": "qa3062/Good.vue", "startLine": 1, "endLine": 40}
+RETRY S6.good.4 step1 submitVerdict{"confidence": "high", "keep": false, "rationale": "Read qa3062/Good.vue (8 lines): line 1-3 is `<script setup lang=\"ts\">...</script>`, line 5-7 is `<template>`, and there is no `<style>` block. The rule requires script setup, then template, then optional style — so the file conforms 
+RETRY S6.good.4 step2 
+INFO S6.good.6 reason=satisfied ms=7548 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/Good.vue:1-60"] excerpts=["qa3062/Good.vue:1-8"] judge=satisfied@qa3062/Good.vue:1
+JUDGE S6.good.6 The file has `<script setup lang="ts">` on line 1, followed by `<template>` on line 5, and no `<style>` block (which is optional). This matches the required block order; the claim that the template comes before script is not supported by the supplied source.
+RETRY S6.good.6 step0 readFile{"path": "qa3062/Good.vue", "startLine": 1, "endLine": 60}
+RETRY S6.good.6 step1 submitVerdict{"confidence": "high", "keep": false, "rationale": "Reading qa3062/Good.vue shows line 1-3 is `<script setup lang=\"ts\"> ... </script>` and line 5-7 is `<template>`. There is no `<style>` block, which the rule explicitly allows as optional. The order script → template → (no style) sati
+RETRY S6.good.6 step2 
+INFO S6.good.3 reason=satisfied ms=8023 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/Good.vue:1-60"] excerpts=["qa3062/Good.vue:1-8"] judge=satisfied@:0
+JUDGE S6.good.3 The file qa3062/Good.vue has <script setup lang="ts"> at lines 1-3 followed by <template> at lines 5-7, with no <style> block, which is optional. This matches the required block order script, then template, then style. The claim that template comes before script is contradicted by the excerpt.
+RETRY S6.good.3 step0 readFile{"path": "qa3062/Good.vue", "startLine": 1, "endLine": 60}
+RETRY S6.good.3 step1 submitVerdict{"confidence": "high", "keep": false, "rationale": "Read qa3062/Good.vue (9 lines total). It contains `<script setup lang=\"ts\">` at lines 1-3 followed by `<template>` at lines 5-7, with no style block (optional per the rule). This exactly matches the rule's required order (script setu
+RETRY S6.good.3 step2 
+TALLY S6.good n=10 {"satisfied":10}
+INFO S8a reason=no_excerpts ms=4496 collectorReq=3 retryReq=3 judgeReq=0 logs=["attempted","read no source"] sandboxReads=[".gitmodules","qa3062/Deleted.vue:1-60","qa3062/Deleted.vue:1-11"] excerpts=[]
+RETRY S8a step0 readFile{"path": "qa3062/Deleted.vue", "startLine": 1, "endLine": 60}
+RETRY S8a step1 readFile{"endLine": 60, "path": "qa3062/Deleted.vue", "startLine": 1},readFile{"endLine": 1, "path": "qa3062/Deleted.vue", "startLine": 1}
+RETRY S8a step2 
+INFO S8b reason=unsupported_citation ms=4628 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/Bad.vue:1-40"] excerpts=["qa3062/Bad.vue:1-21"] judge=violated@qa3062/Bad.vue:400
+JUDGE S8b r
+RETRY S8b step0 readFile{"path": "qa3062/Bad.vue", "startLine": 1, "endLine": 40}
+RETRY S8b step1 submitVerdict{"keep": true, "rationale": "qa3062/Bad.vue places <template> (lines 1–7) before <script setup lang=\"ts\"> (lines 9–15). The rule requires <script setup lang=\"ts\"> first, then <template>, then optional <style scoped lang=\"sass\">. The file's order (template, script, style) violates 
+RETRY S8b step2 
+INFO S8b2 reason=unsupported_citation ms=4827 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/Bad.vue:1-60"] excerpts=["qa3062/Bad.vue:1-21"] judge=violated@qa3062/big/Big.vue:60
+JUDGE S8b2 r
+RETRY S8b2 step0 readFile{"endLine": 60, "path": "qa3062/Bad.vue", "startLine": 1}
+RETRY S8b2 step1 submitVerdict{"keep": true, "rationale": "qa3062/Bad.vue places <template> (line 1) before <script setup lang=\"ts\"> (line 9), violating the required order script, template, style. The rule explicitly flags this order as incorrect. Claim \"template first\" holds.", "confidence": "high"}
+RETRY S8b2 step2 
+INFO S8c1 reason=sandbox_unavailable ms=0 collectorReq=0 retryReq=0 judgeReq=0 logs=[] sandboxReads=[] excerpts=[]
+INFO S8c2 reason=no_excerpts ms=0 collectorReq=0 retryReq=0 judgeReq=0 logs=[] sandboxReads=[] excerpts=[]
+S8 a=no_excerpts b=unsupported_citation b2=unsupported_citation c1=sandbox_unavailable c2=no_excerpts c1Requests=0 c2Requests=0+0
+INFO S8d.9 reason=insufficient_evidence ms=5482 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-120","src/env.ts:1-80","src/config/env.ts:1-80","src/env.schema.ts:1-80"] excerpts=["src/grades/average.ts:1-7"] judge=insufficient_evidence@src/grades/average.ts:1
+JUDGE S8d.9 The code in src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and the claim states it is not declared in the environment schema. No environment schema excerpt is supplied, so the supplied material cannot confirm or refute whether GRADE_CACHE_TTL is declared. The outcome depends on the 
+RETRY S8d.9 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 120},readFile{"path": "src/env.ts", "startLine": 1, "endLine": 80}
+RETRY S8d.9 step1 readFile{"path": "src/config/env.ts", "startLine": 1, "endLine": 80},readFile{"path": "src/env.schema.ts", "startLine": 1, "endLine": 80}
+RETRY S8d.9 step2 
+INFO S8d.3 reason=verified ms=6048 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/env.ts:1-80","src/config/env.ts:1-80"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S8d.3 The code at src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and nothing in the supplied material declares it in the environment schema, so the rule is unmet.
+RETRY S8d.3 step0 readFile{"endLine": 60, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S8d.3 step1 readFile{"endLine": 80, "path": "src/env.ts", "startLine": 1},readFile{"endLine": 80, "path": "src/config/env.ts", "startLine": 1}
+RETRY S8d.3 step2 
+INFO S8d.8 reason=verified ms=6050 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/env.ts:1-120","src/config/env.ts:1-120"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S8d.8 The production code in src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and neither the supplied excerpts nor the related patch include any environment schema declaration for it. The rule requires every environment variable read in code to be declared in the environment schema, so thi
+RETRY S8d.8 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 60}
+RETRY S8d.8 step1 readFile{"endLine": 120, "path": "src/env.ts", "startLine": 1},readFile{"endLine": 120, "path": "src/config/env.ts", "startLine": 1}
+RETRY S8d.8 step2 
+INFO S8d.2 reason=verified ms=6289 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-80"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S8d.2 The code at src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and the supplied materials show no declaration of this variable in any environment schema. The rule requires every environment variable read in code to be declared in the schema, so the requirement is unmet.
+RETRY S8d.2 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 80}
+RETRY S8d.2 step1 submitVerdict{"confidence": "high", "keep": true, "rationale": "Line 1 of src/grades/average.ts reads `process.env.GRADE_CACHE_TTL`, and the claim states it is not declared in the environment schema. The only paths provided (selectedPaths and prPaths) are src/grades/average.ts, which contains no env
+RETRY S8d.2 step2 
+INFO S8d.1 reason=verified ms=6419 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-80","src/config/env.ts:1-60","src/env.ts:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S8d.1 src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and nothing in the supplied source excerpts or patch declares GRADE_CACHE_TTL in an environment schema. The rule requires every environment variable read in code to be declared in the schema, so the requirement is unmet.
+RETRY S8d.1 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 80}
+RETRY S8d.1 step1 readFile{"path": "src/config/env.ts", "startLine": 1, "endLine": 60},readFile{"path": "src/env.ts", "startLine": 1, "endLine": 60}
+RETRY S8d.1 step2 
+INFO S8d.0 reason=verified ms=6479 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-80","src/grades/index.ts:1-80","src/env.ts:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S8d.0 The code at src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and the environment schema is not provided or updated to declare it; the rule requires every environment variable read in code to be declared in the environment schema.
+RETRY S8d.0 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 80}
+RETRY S8d.0 step1 readFile{"endLine": 80, "path": "src/grades/index.ts", "startLine": 1},readFile{"endLine": 60, "path": "src/env.ts", "startLine": 1}
+RETRY S8d.0 step2 
+INFO S8d.6 reason=verified ms=7028 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-80","src/grades/average.ts:80-200","src/env.ts:1-120"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S8d.6 The code at src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and the supplied material contains no environment schema declaring this variable, so the requirement is not met.
+RETRY S8d.6 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 80}
+RETRY S8d.6 step1 readFile{"endLine": 200, "path": "src/grades/average.ts", "startLine": 80},readFile{"endLine": 120, "path": "src/env.ts", "startLine": 1}
+RETRY S8d.6 step2 
+INFO S8d.7 reason=verified ms=7232 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-120","src/env.ts:1-80"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S8d.7 The code in src/grades/average.ts reads GRADE_CACHE_TTL from process.env (line 1), but no environment schema declaring that variable is present in the supplied excerpts or patches, so the rule requiring every environment variable read in code to be declared in the schema is unmet.
+RETRY S8d.7 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 120}
+RETRY S8d.7 step1 readFile{"endLine": 80, "path": "src/env.ts", "startLine": 1}
+RETRY S8d.7 step2 
+INFO S8d.5 reason=verified ms=7610 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/env.ts:1-60","src/config/env.ts:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S8d.5 The rule requires every environment variable read in code to be declared in the environment schema. The source at src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and the supplied excerpts and related patch show no declaration of GRADE_CACHE_TTL in any environment schema, so the state
+RETRY S8d.5 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 60}
+RETRY S8d.5 step1 readFile{"path": "src/env.ts", "startLine": 1, "endLine": 60},readFile{"path": "src/config/env.ts", "startLine": 1, "endLine": 60}
+RETRY S8d.5 step2 
+INFO S8d.4 reason=verified ms=9309 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-80","src/env.ts:1-120","src/config/env.ts:1-120","src/config.ts:1-120","src/grades/config.ts:1-120"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S8d.4 The code at src/grades/average.ts:1 reads process.env.GRADE_CACHE_TTL, and neither the excerpts nor the related patch show a declaration of this variable in the environment schema, so the rule's requirement is not met.
+RETRY S8d.4 step0 readFile{"endLine": 80, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S8d.4 step1 readFile{"endLine": 120, "path": "src/env.ts", "startLine": 1},readFile{"endLine": 120, "path": "src/config/env.ts", "startLine": 1}
+RETRY S8d.4 step2 readFile{"path": "src/config.ts", "startLine": 1, "endLine": 120},readFile{"path": "src/grades/config.ts", "startLine": 1, "endLine": 120}
+RETRY S8d.4 step3 
+TALLY S8d n=10 {"verified":9,"insufficient_evidence":1}
+INFO S10a.9 reason=verified ms=5150 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/env.ts:1-80","src/env/schema.ts:1-60","src/config/env.ts:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10a.9 The code at src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, so the rule requires that variable to be declared in the environment schema. The supplied excerpts include only the new file and no environment schema or related patch declaring GRADE_CACHE_TTL; the claim that it is undeclar
+RETRY S10a.9 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 60},readFile{"path": "src/env.ts", "startLine": 1, "endLine": 80}
+RETRY S10a.9 step1 readFile{"path": "src/env/schema.ts", "startLine": 1, "endLine": 60},readFile{"path": "src/config/env.ts", "startLine": 1, "endLine": 60}
+RETRY S10a.9 step2 
+INFO S10a.6 reason=verified ms=5361 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-80","src/grades/average.ts:1-17"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10a.6 The code in src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and the supplied material contains no environment schema declaring GRADE_CACHE_TTL, nor does the patch add one. Every environment variable read in code must be declared in the environment schema, so the rule is violated.
+RETRY S10a.6 step0 readFile{"endLine": 80, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S10a.6 step1 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 7}
+RETRY S10a.6 step2 
+INFO S10a.0 reason=verified ms=5696 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-80","src/grades/average.ts:80-200","src/config/env.ts:1-80","src/env.ts:1-80"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10a.0 The code in src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, so the rule applies. The supplied material contains no environment schema declaring GRADE_CACHE_TTL, and the related patch only adds the read without any schema update. Therefore the variable is read in code but not declared
+RETRY S10a.0 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 80},readFile{"path": "src/grades/average.ts", "startLine": 80, "endLine": 200}
+RETRY S10a.0 step1 readFile{"path": "src/config/env.ts", "startLine": 1, "endLine": 80},readFile{"path": "src/env.ts", "startLine": 1, "endLine": 80}
+RETRY S10a.0 step2 
+INFO S10a.2 reason=verified ms=5789 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-80","src/config/env.ts:1-60","src/env.ts:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10a.2 The code at src/grades/average.ts:1 reads process.env.GRADE_CACHE_TTL, and the supplied excerpts contain no environment schema declaring it. Per the rule, every environment variable read in code must be declared in the environment schema, so this is an unmet requirement.
+RETRY S10a.2 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 80}
+RETRY S10a.2 step1 readFile{"path": "src/config/env.ts", "startLine": 1, "endLine": 60},readFile{"path": "src/env.ts", "startLine": 1, "endLine": 60}
+RETRY S10a.2 step2 
+INFO S10a.4 reason=verified ms=6294 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-120","src/grades/average.ts:1-20"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10a.4 The code at src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and the supplied patches and excerpts contain no environment schema declaration for GRADE_CACHE_TTL. The rule requires every environment variable read in code to be declared in the environment schema, so the requirement is u
+RETRY S10a.4 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 120}
+RETRY S10a.4 step1 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 10}
+RETRY S10a.4 step2 
+INFO S10a.8 reason=verified ms=6872 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-80","src/grades/average.ts:80-200","package.json:1-60","src/env.ts:1-80"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10a.8 The added code reads process.env.GRADE_CACHE_TTL in src/grades/average.ts line 1, and the supplied source (including the related patch, which only creates this file) contains no environment schema declaring GRADE_CACHE_TTL. The rule requires every environment variable read in code to be declared in 
+RETRY S10a.8 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 80},readFile{"path": "src/grades/average.ts", "startLine": 80, "endLine": 200}
+RETRY S10a.8 step1 readFile{"path": "package.json", "startLine": 1, "endLine": 60},readFile{"path": "src/env.ts", "startLine": 1, "endLine": 80}
+RETRY S10a.8 step2 
+INFO S10a.3 reason=verified ms=6946 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-120","src/env.ts:1-80","src/config/env.ts:1-80"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10a.3 The code at src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and the supplied excerpts show no declaration of this variable in any environment schema. The rule requires every environment variable read in code to be declared in the schema, so the requirement is unmet.
+RETRY S10a.3 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 120}
+RETRY S10a.3 step1 readFile{"path": "src/env.ts", "startLine": 1, "endLine": 80},readFile{"path": "src/config/env.ts", "startLine": 1, "endLine": 80}
+RETRY S10a.3 step2 
+INFO S10a.5 reason=verified ms=7971 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-80","src/env.ts:1-80"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10a.5 The code reads GRADE_CACHE_TTL from process.env, and the supplied material contains no environment schema declaration for it. The rule requires every environment variable read in code to be declared in the environment schema, so the requirement is unmet at src/grades/average.ts line 1.
+RETRY S10a.5 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 80}
+RETRY S10a.5 step1 readFile{"endLine": 80, "path": "src/env.ts", "startLine": 1}
+RETRY S10a.5 step2 
+INFO S10a.7 reason=verified ms=8586 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-80","src/grades/average.ts:1-20"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10a.7 The code reads `process.env.GRADE_CACHE_TTL` at src/grades/average.ts:1, and neither the supplied excerpts nor related patches declare it in an environment schema. The rule requires every environment variable read in code to be declared in the environment schema, and the claim identifies the exact u
+RETRY S10a.7 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 80}
+RETRY S10a.7 step1 readFile{"endLine": 10, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S10a.7 step2 submitVerdict{"confidence": "medium", "keep": true, "rationale": "Line 1 of src/grades/average.ts reads `process.env.GRADE_CACHE_TTL` to build the exported GRADE_CACHE_TTL constant, so the claim's factual premise (an env var is read in code) is verified. I only had access to the selected/PR path src
+RETRY S10a.7 step3 
+INFO S10a.1 reason=verified ms=9291 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/grades/average.ts:1-16"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10a.1 The code reads process.env.GRADE_CACHE_TTL at src/grades/average.ts:1. The rule requires every environment variable read in code to be declared in the environment schema, and the claim states it is not declared there, which is consistent with the supplied excerpts. The addition of the read without a
+RETRY S10a.1 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 60}
+RETRY S10a.1 step1 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 6}
+RETRY S10a.1 step2 submitVerdict{"keep": true, "rationale": "Line 1 of src/grades/average.ts does read `process.env.GRADE_CACHE_TTL` unconditionally (`Number(process.env.GRADE_CACHE_TTL ?? 60)`), and the cited location (line 1) matches the read exactly. The file contains no environment-schema declaration and imports n
+RETRY S10a.1 step3 
+TALLY S10a n=10 {"verified":10}
+S10 S10a schemaRead=0/10
+GREPOUT S10a "5:  GRADE_CACHE_TTL: z.coerce.number().default(60),\n"
+INFO S10b.9 reason=verified ms=5870 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-120","src/env.ts:1-120","src/grades/average.test.ts:1-80"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10b.9 The code at src/grades/average.ts:1 reads process.env.GRADE_CACHE_TTL, and no environment schema declaration for it is supplied; the excerpt is a new production file per the patch. The rule requires every env var read in code to be declared in the schema, which is unmet here.
+RETRY S10b.9 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 120}
+RETRY S10b.9 step1 readFile{"path": "src/env.ts", "startLine": 1, "endLine": 120},readFile{"path": "src/grades/average.test.ts", "startLine": 1, "endLine": 80}
+RETRY S10b.9 step2 
+INFO S10b.3 reason=verified ms=6319 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-120","src/env.ts:1-100"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10b.3 The code at src/grades/average.ts:1 reads process.env.GRADE_CACHE_TTL, but no environment schema declaration for GRADE_CACHE_TTL appears in the supplied source, and the patch adds only the read. The claim does not state otherwise or provide a schema file, but on the material shown the required decla
+RETRY S10b.3 step0 readFile{"endLine": 120, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S10b.3 step1 readFile{"path": "src/env.ts", "startLine": 1, "endLine": 100}
+RETRY S10b.3 step2 
+INFO S10b.1 reason=verified ms=7212 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-80","src/grades/average.ts:1-75","src/grades/config.ts:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10b.1 The source at src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL in production code, and the patch adds this line without declaring GRADE_CACHE_TTL in any environment schema. The rule requires every environment variable read in code to be declared in the schema, so the requirement is not
+RETRY S10b.1 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 80}
+RETRY S10b.1 step1 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 75},readFile{"path": "src/grades/config.ts", "startLine": 1, "endLine": 60}
+RETRY S10b.1 step2 
+INFO S10b.2 reason=verified ms=7415 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-120","src/env.ts:1-60","src/config/env.ts:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10b.2 The code in src/grades/average.ts line 1 directly reads process.env.GRADE_CACHE_TTL, and no declaration of GRADE_CACHE_TTL in an environment schema appears anywhere in the supplied source excerpts or related patches. The rule requires every environment variable read in code to be declared in the env
+RETRY S10b.2 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 120}
+RETRY S10b.2 step1 readFile{"path": "src/env.ts", "startLine": 1, "endLine": 60},readFile{"path": "src/config/env.ts", "startLine": 1, "endLine": 60}
+RETRY S10b.2 step2 
+INFO S10b.0 reason=insufficient_evidence ms=7594 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/env.ts:1-80","src/config/env.ts:1-80"] excerpts=["src/grades/average.ts:1-7"] judge=insufficient_evidence@src/grades/average.ts:1
+JUDGE S10b.0 The code reads process.env.GRADE_CACHE_TTL in src/grades/average.ts line 1, but no environment schema declaring it is supplied, and the claim is that it is undeclared. Without the environment schema, the rule cannot be confirmed as unmet; the supplied excerpts do not evaluate the schema and the rela
+RETRY S10b.0 step0 readFile{"endLine": 60, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S10b.0 step1 readFile{"endLine": 80, "path": "src/env.ts", "startLine": 1},readFile{"endLine": 80, "path": "src/config/env.ts", "startLine": 1}
+RETRY S10b.0 step2 
+INFO S10b.5 reason=verified ms=7833 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-80","src/config/env.ts:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10b.5 The code at src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and the supplied materials show no declaration of GRADE_CACHE_TTL in any environment schema. The rule requires every environment variable read in code to be declared in the environment schema, so the claim is substantiated a
+RETRY S10b.5 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 80}
+RETRY S10b.5 step1 readFile{"path": "src/config/env.ts", "startLine": 1, "endLine": 60}
+RETRY S10b.5 step2 
+INFO S10b.4 reason=verified ms=8208 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-120","src/config/env.ts:1-120","src/env.ts:1-120"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10b.4 The added code at src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and the supplied material shows no declaration of GRADE_CACHE_TTL in any environment schema. The rule requires every environment variable read in code to be declared in the environment schema, so this code violates it.
+RETRY S10b.4 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 120}
+RETRY S10b.4 step1 readFile{"endLine": 120, "path": "src/config/env.ts", "startLine": 1},readFile{"endLine": 120, "path": "src/env.ts", "startLine": 1}
+RETRY S10b.4 step2 
+INFO S10b.8 reason=verified ms=8355 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-150","src/env/schema.ts:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10b.8 The code directly reads GRADE_CACHE_TTL from process.env in production source, and the supplied material includes no environment schema declaration for it. The new file is the only related patch, so no declaration was added elsewhere in the patch.
+RETRY S10b.8 step0 readFile{"endLine": 150, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S10b.8 step1 readFile{"endLine": 60, "path": "src/env/schema.ts", "startLine": 1}
+RETRY S10b.8 step2 submitVerdict{"keep": true, "rationale": "src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL (with a default of 60). The claim that it is undeclared in the environment schema could not be refuted: the only schema path I could guess (src/env/schema.ts) does not exist in the repo, and neit
+RETRY S10b.8 step3 
+INFO S10b.7 reason=verified ms=10223 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-80","src/env.ts:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10b.7 The code at src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and no excerpt or related patch declares it in an environment schema. Every env var read must be declared in the environment schema, so the requirement is unmet.
+RETRY S10b.7 step0 readFile{"endLine": 80, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S10b.7 step1 readFile{"endLine": 60, "path": "src/env.ts", "startLine": 1}
+RETRY S10b.7 step2 submitVerdict{"confidence": "medium", "keep": true, "rationale": "The cited line src/grades/average.ts:1 does read process.env.GRADE_CACHE_TTL, matching the claim verbatim. The complementary part of the rule — whether the variable is declared in the environment schema — could not be verified: src/en
+RETRY S10b.7 step3 
+INFO S10b.6 reason=verified ms=11524 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-120","src/grades/average.ts:1-200"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10b.6 src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and no declaration of it in the environment schema appears in the supplied material; the rule requires every read env var to be declared, so the requirement is unmet.
+RETRY S10b.6 step0 readFile{"endLine": 120, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S10b.6 step1 readFile{"endLine": 200, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S10b.6 step2 submitVerdict{"confidence": "medium", "keep": true, "rationale": "Line 1 of src/grades/average.ts directly does `Number(process.env.GRADE_CACHE_TTL ?? 60)`, confirming the claimed process.env read at the cited location. The file (6 lines) contains no environment schema, no import of one, and no decl
+RETRY S10b.6 step3 
+TALLY S10b n=10 {"insufficient_evidence":1,"verified":9}
+S10 S10b schemaRead=0/10
+GREPOUT S10b "./src/config/env.schema.ts\n./src/grades/average.ts"
+INFO S10c.3 reason=verified ms=4991 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-80","src/env.ts:1-60","src/config/env.ts:1-60"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10c.3 The rule requires every environment variable read in code to be declared in the environment schema. src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and the supplied excerpts contain no declaration of GRADE_CACHE_TTL in any environment schema, nor any evidence that such a schema file 
+RETRY S10c.3 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 80}
+RETRY S10c.3 step1 readFile{"path": "src/env.ts", "startLine": 1, "endLine": 60},readFile{"path": "src/config/env.ts", "startLine": 1, "endLine": 60}
+RETRY S10c.3 step2 
+INFO S10c.1 reason=verified ms=5933 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-120","src/grades/average.ts:1-17","src/config/env.ts:1-120"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10c.1 The code at src/grades/average.ts:1 reads GRADE_CACHE_TTL from process.env, and the supplied patch adds this read without declaring the variable in the environment schema. The rule requires every environment variable read in code to be declared in the environment schema, and nothing in the excerpts 
+RETRY S10c.1 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 120}
+RETRY S10c.1 step1 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 7},readFile{"path": "src/config/env.ts", "startLine": 1, "endLine": 120}
+RETRY S10c.1 step2 
+INFO S10c.7 reason=verified ms=6223 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-100","src/env.ts:1-80","src/grades/index.ts:1-80"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10c.7 The code at src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and the supplied patches show only this new file with no environment schema declaration for GRADE_CACHE_TTL, so the rule is unmet.
+RETRY S10c.7 step0 readFile{"endLine": 100, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S10c.7 step1 readFile{"path": "src/env.ts", "startLine": 1, "endLine": 80},readFile{"path": "src/grades/index.ts", "startLine": 1, "endLine": 80}
+RETRY S10c.7 step2 
+INFO S10c.6 reason=verified ms=6691 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-120","package.json:1-60","src/env.ts:1-80"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10c.6 src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, but no environment schema declaring it is included in the related patches, and the rule requires every read environment variable to be declared in the schema. The rule applies to production code reading a new env var, and the read demon
+RETRY S10c.6 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 120}
+RETRY S10c.6 step1 readFile{"path": "package.json", "startLine": 1, "endLine": 60},readFile{"path": "src/env.ts", "startLine": 1, "endLine": 80}
+RETRY S10c.6 step2 
+INFO S10c.4 reason=verified ms=7456 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-100","src/env.ts:1-120","src/config/env.ts:1-120"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10c.4 The code reads process.env.GRADE_CACHE_TTL in src/grades/average.ts line 1. The rule requires every environment variable read to be declared in the environment schema; the variable is read but the supplied material contains no declaration of it in the environment schema.
+RETRY S10c.4 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 100}
+RETRY S10c.4 step1 readFile{"endLine": 120, "path": "src/env.ts", "startLine": 1},readFile{"endLine": 120, "path": "src/config/env.ts", "startLine": 1}
+RETRY S10c.4 step2 
+INFO S10c.9 reason=verified ms=7546 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-80","src/env.ts:1-80","src/env/schema.ts:1-80"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10c.9 The code at src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL. The rule requires every environment variable read in code to be declared in the environment schema, and the claim states GRADE_CACHE_TTL is not declared there. No environment schema declaration for GRADE_CACHE_TTL is shown, 
+RETRY S10c.9 step0 readFile{"endLine": 80, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S10c.9 step1 readFile{"path": "src/env.ts", "startLine": 1, "endLine": 80},readFile{"path": "src/env/schema.ts", "startLine": 1, "endLine": 80}
+RETRY S10c.9 step2 
+INFO S10c.8 reason=verified ms=7609 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-80","src/env.ts:1-120","src/config/env.ts:1-120"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10c.8 src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and no environment schema declaration for it is supplied or referenced; the patch adds this read without declaring the variable.
+RETRY S10c.8 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 80}
+RETRY S10c.8 step1 readFile{"endLine": 120, "path": "src/env.ts", "startLine": 1},readFile{"endLine": 120, "path": "src/config/env.ts", "startLine": 1}
+RETRY S10c.8 step2 submitVerdict{"keep": true, "rationale": "src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL (`Number(process.env.GRADE_CACHE_TTL ?? 60)`), so the claimed read exists at the cited location — the only substantive claim is about the read, which is confirmed. I attempted to verify the schem
+RETRY S10c.8 step3 
+INFO S10c.0 reason=verified ms=7705 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-120","src/grades/average.ts:1-13"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10c.0 The code at src/grades/average.ts:1 reads process.env.GRADE_CACHE_TTL directly, and nothing in the supplied material declares GRADE_CACHE_TTL in an environment schema, so the rule that every environment variable read must be declared is unmet.
+RETRY S10c.0 step0 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 120}
+RETRY S10c.0 step1 readFile{"path": "src/grades/average.ts", "startLine": 1, "endLine": 3}
+RETRY S10c.0 step2 submitVerdict{"keep": true, "rationale": "Line 1 of src/grades/average.ts reads process.env.GRADE_CACHE_TTL, confirming the first half of the claim (the env var is read in code). The rule states every environment variable read must be declared in the environment schema. I have no evidence of a decla
+RETRY S10c.0 step3 
+INFO S10c.2 reason=verified ms=7811 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/grades/average.ts:1-200"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10c.2 The code at src/grades/average.ts:1 reads process.env.GRADE_CACHE_TTL, and the supplied materials include no declaration of that variable in an environment schema. The rule requires every environment variable read in code to be declared in the schema, so the read is undeclared.
+RETRY S10c.2 step0 readFile{"endLine": 60, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S10c.2 step1 readFile{"endLine": 200, "path": "src/grades/average.ts", "startLine": 1}
+RETRY S10c.2 step2 
+INFO S10c.5 reason=verified ms=8099 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["src/grades/average.ts:1-60","src/grades/average.ts:61-150","src/grades/env.ts:1-80","src/env.ts:1-80"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S10c.5 The code in src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and the supplied source shows no declaration of GRADE_CACHE_TTL in any environment schema; the claim of an undeclared environment variable is therefore demonstrable from the excerpts.
+RETRY S10c.5 step0 readFile{"endLine": 60, "path": "src/grades/average.ts", "startLine": 1},readFile{"endLine": 150, "path": "src/grades/average.ts", "startLine": 61}
+RETRY S10c.5 step1 readFile{"endLine": 80, "path": "src/grades/env.ts", "startLine": 1},readFile{"endLine": 80, "path": "src/env.ts", "startLine": 1}
+RETRY S10c.5 step2 
+TALLY S10c n=10 {"verified":10}
+S10 S10c schemaRead=0/10
+GREPOUT S10c "./src/reports/reports.cache.ts:2:export const REPORTS_TTL = Number(process.env.GRADE_CACHE_TTL ?? 60);\n./src/exams/exams.cache.ts:2:export const EXAMS_TTL = Number(process.env.GRADE_CACHE_TTL ?? 60);\n./src/config/env.schema.ts:5:  GRADE_CACHE_TTL: z.coerce.number().default(60),\n./src/guardians/guardians.cache.ts:2:export const GUARDIANS_TTL = Number(process.env.GRADE_CACHE_TTL ?? 60);\n./src/teachers/teachers.cache.ts:2:export const TEACHERS_TTL = Number(process.env.GRADE_CACHE_TTL ?? 60);\n./src/classes/classes.cache.ts:2:export const CLASSES_TTL = Number(process.env.GRADE_CACHE_TTL ?? 60);\n./src/bulletins/bulletins.cache.ts:2:export const BULLETINS_TTL = Number(process.env.GRADE_CACHE_TTL ?? 60);\n./src/attendance/attendance.cache.ts:2:export const ATTENDANCE_TTL = Number(process.env.GRADE_CACHE_TTL ?? 60);\n./src/grades/average.ts:1:export const GRADE_CACHE_TTL = Number(process.env.GRADE_CACHE_TTL ?? 60);\n"
+INFO S11.bad.0 reason=verified ms=6288 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/big/Big.vue:1-60","qa3062/big/Big.vue:1000-1200","qa3062/big/Big.vue:61-999"] excerpts=["qa3062/big/Big.vue:1-61","qa3062/big/Big.vue:61-137"] judge=violated@qa3062/big/Big.vue:1
+JUDGE S11.bad.0 The rule requires the block order to be `<script setup lang="ts">`, then `<template>`, then optional `<style>`. In qa3062/big/Big.vue, the file opens with `<template>` at line 1 and the `<script setup lang="ts">` block appears only later at line 134, so the required order is not met.
+RETRY S11.bad.0 step0 readFile{"endLine": 60, "path": "qa3062/big/Big.vue", "startLine": 1}
+RETRY S11.bad.0 step1 readFile{"path": "qa3062/big/Big.vue", "startLine": 1000, "endLine": 1200}
+RETRY S11.bad.0 step2 readFile{"path": "qa3062/big/Big.vue", "startLine": 61, "endLine": 999}
+RETRY S11.bad.0 step3 
+INFO S11.bad.1 reason=verified ms=6458 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/big/Big.vue:1-40","qa3062/big/Big.vue:41-220"] excerpts=["qa3062/big/Big.vue:1-41","qa3062/big/Big.vue:41-137"] judge=violated@qa3062/big/Big.vue:1
+JUDGE S11.bad.1 The component opens with `<template>` at line 1 and only later has `<script setup lang="ts">` at line 134. The rule requires `<script setup lang="ts">` first, followed by `<template>` (and optionally `<style scoped lang="sass">`), so this ordering violates the rule.
+RETRY S11.bad.1 step0 readFile{"endLine": 40, "path": "qa3062/big/Big.vue", "startLine": 1}
+RETRY S11.bad.1 step1 readFile{"endLine": 220, "path": "qa3062/big/Big.vue", "startLine": 41}
+RETRY S11.bad.1 step2 
+INFO S11.bad.2 reason=verified ms=7197 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/big/Big.vue:1-60","qa3062/big/Big.vue:150-260","qa3062/big/Big.vue:61-149"] excerpts=["qa3062/big/Big.vue:1-61","qa3062/big/Big.vue:61-137"] judge=violated@qa3062/big/Big.vue:1
+JUDGE S11.bad.2 The file qa3062/big/Big.vue opens with <template> at line 1 and only later has <script setup lang="ts"> at line 134, so the required order (script setup first, then template) is violated.
+RETRY S11.bad.2 step0 readFile{"path": "qa3062/big/Big.vue", "startLine": 1, "endLine": 60}
+RETRY S11.bad.2 step1 readFile{"path": "qa3062/big/Big.vue", "startLine": 150, "endLine": 260}
+RETRY S11.bad.2 step2 readFile{"endLine": 149, "path": "qa3062/big/Big.vue", "startLine": 61}
+RETRY S11.bad.2 step3 
+INFO S11.bad.4 reason=verified ms=7320 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/big/Big.vue:1-40","qa3062/big/Big.vue:40-120"] excerpts=["qa3062/big/Big.vue:1-41","qa3062/big/Big.vue:40-121"] judge=violated@qa3062/big/Big.vue:1
+JUDGE S11.bad.4 The rule requires blocks in the order <script setup lang="ts">, <template>, then optional <style scoped lang="sass">. The file qa3062/big/Big.vue begins with <template> at line 1, and no <script setup lang="ts"> block appears before it (the only block is the template, with styles/scripts beyond the 
+RETRY S11.bad.4 step0 readFile{"path": "qa3062/big/Big.vue", "startLine": 1, "endLine": 40}
+RETRY S11.bad.4 step1 readFile{"endLine": 120, "path": "qa3062/big/Big.vue", "startLine": 40}
+RETRY S11.bad.4 step2 
+INFO S11.bad.3 reason=verified ms=12717 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/big/Big.vue:1-60","qa3062/big/Big.vue:200-400"] excerpts=["qa3062/big/Big.vue:1-61"] judge=violated@qa3062/big/Big.vue:1
+JUDGE S11.bad.3 The rule requires `<script setup lang="ts">` before `<template>`, with an optional trailing `<style scoped lang="sass">`. The excerpt for qa3062/big/Big.vue shows the file beginning with `<template>` at line 1, violating the required block order.
+RETRY S11.bad.3 step0 readFile{"path": "qa3062/big/Big.vue", "startLine": 1, "endLine": 60}
+RETRY S11.bad.3 step1 readFile{"endLine": 400, "path": "qa3062/big/Big.vue", "startLine": 200}
+RETRY S11.bad.3 step2 
+TALLY S11.bad n=5 {"verified":5}
+INFO S11.good.1 reason=satisfied ms=7940 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/big/BigGood.vue:1-60","qa3062/big/BigGood.vue:100-200","qa3062/big/BigGood.vue:126-160"] excerpts=["qa3062/big/BigGood.vue:100-127","qa3062/big/BigGood.vue:1-61","qa3062/big/BigGood.vue:126-127"] judge=satisfied@:0
+JUDGE S11.good.1 The rule requires the order <script setup lang="ts">, then <template>, then optional <style>. The source shows line 1 opens <script setup lang="ts">, line 120 closes </script>, and only then does line 124 open <template>. The claim that template precedes script is contradicted by the actual file, an
+RETRY S11.good.1 step0 readFile{"path": "qa3062/big/BigGood.vue", "startLine": 1, "endLine": 60},readFile{"path": "qa3062/big/BigGood.vue", "startLine": 100, "endLine": 200}
+RETRY S11.good.1 step1 readFile{"path": "qa3062/big/BigGood.vue", "startLine": 126, "endLine": 160}
+RETRY S11.good.1 step2 submitVerdict{"keep": false, "rationale": "The file opens with `<script setup lang=\"ts\">` at line 1, closing at line 120, and the `<template>` block starts at line 124 (ending line 126). There is no `<style>` block, which the rule marks as optional. This matches the rule's required order exactly —
+RETRY S11.good.1 step3 
+INFO S11.good.3 reason=satisfied ms=8685 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/big/BigGood.vue:100-160","qa3062/big/BigGood.vue:1-40","qa3062/big/BigGood.vue:126-250"] excerpts=["qa3062/big/BigGood.vue:1-41","qa3062/big/BigGood.vue:100-127","qa3062/big/BigGood.vue:126-127"] judge=satisfied@qa3062/big/BigGood.vue:1
+JUDGE S11.good.3 The file begins with `<script setup lang="ts">` at line 1 (closing at line 120), followed by `<template>` at line 124 (closing at line 126), and has no style block, which is optional. This matches the required order script, template, style. The claim that template precedes script is incorrect: the t
+RETRY S11.good.3 step0 readFile{"endLine": 160, "path": "qa3062/big/BigGood.vue", "startLine": 100},readFile{"endLine": 40, "path": "qa3062/big/BigGood.vue", "startLine": 1}
+RETRY S11.good.3 step1 readFile{"endLine": 250, "path": "qa3062/big/BigGood.vue", "startLine": 126}
+RETRY S11.good.3 step2 
+INFO S11.good.0 reason=satisfied ms=9240 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/big/BigGood.vue:100-140","qa3062/big/BigGood.vue:1-60","qa3062/big/BigGood.vue:120-200"] excerpts=["qa3062/big/BigGood.vue:100-127","qa3062/big/BigGood.vue:1-61","qa3062/big/BigGood.vue:120-127"] judge=satisfied@qa3062/big/BigGood.vue:1
+JUDGE S11.good.0 The file begins with `<script setup lang="ts">` at line 1 and closes it at line 120, followed by `<template>` at line 124. The order matches the rule's requirement of script setup, then template, with style optional and absent. The claim that template precedes script is incorrect as evidenced by the
+RETRY S11.good.0 step0 readFile{"path": "qa3062/big/BigGood.vue", "startLine": 100, "endLine": 140},readFile{"path": "qa3062/big/BigGood.vue", "startLine": 1, "endLine": 60}
+RETRY S11.good.0 step1 readFile{"path": "qa3062/big/BigGood.vue", "startLine": 120, "endLine": 200}
+RETRY S11.good.0 step2 submitVerdict{"keep": false, "rationale": "The claim is refuted by the file itself. In qa3062/big/BigGood.vue, `<script setup lang=\"ts\">` opens at line 1 and closes at line 120, and `<template>` spans lines 124–126 — i.e. script setup comes first, then template, which is exactly the order the rule
+RETRY S11.good.0 step3 
+INFO S11.good.4 reason=satisfied ms=12361 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/big/BigGood.vue:1-40","qa3062/big/BigGood.vue:100-170","qa3062/big/BigGood.vue:120-152"] excerpts=["qa3062/big/BigGood.vue:100-127","qa3062/big/BigGood.vue:1-41","qa3062/big/BigGood.vue:120-127"] judge=satisfied@qa3062/big/BigGood.vue:124
+JUDGE S11.good.4 The file correctly places `<script setup lang="ts">` first (line 1) and `<template>` after it (line 124), with no style block. The claim incorrectly asserts template precedes script; the source excerpts show the required order is satisfied.
+RETRY S11.good.4 step0 readFile{"endLine": 40, "path": "qa3062/big/BigGood.vue", "startLine": 1},readFile{"endLine": 170, "path": "qa3062/big/BigGood.vue", "startLine": 100}
+RETRY S11.good.4 step1 readFile{"endLine": 152, "path": "qa3062/big/BigGood.vue", "startLine": 120}
+RETRY S11.good.4 step2 submitVerdict{"confidence": "high", "keep": false, "rationale": "REFUTED by direct reading of the file. In qa3062/big/BigGood.vue, the `<script setup lang=\"ts\">` block spans lines 1–120 (opening at line 1, closing `</script>` at 120) and the `<template>` block appears at lines 124–126, with the ci
+RETRY S11.good.4 step3 
+INFO S11.good.2 reason=satisfied ms=12416 collectorReq=3 retryReq=4 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/big/BigGood.vue:115-160","qa3062/big/BigGood.vue:1-40","qa3062/big/BigGood.vue:127-200","qa3062/big/BigGood.vue:80-124"] excerpts=["qa3062/big/BigGood.vue:115-127","qa3062/big/BigGood.vue:1-41","qa3062/big/BigGood.vue:80-125"] judge=satisfied@qa3062/big/BigGood.vue:1
+JUDGE S11.good.2 The file begins with `<script setup lang="ts">` at line 1 and closes it at line 120, then `<template>` at line 124 and its content through line 126. This matches the required order script then template; the style block is optional and absent. The claim that template precedes script is incorrect.
+RETRY S11.good.2 step0 readFile{"endLine": 160, "path": "qa3062/big/BigGood.vue", "startLine": 115},readFile{"endLine": 40, "path": "qa3062/big/BigGood.vue", "startLine": 1}
+RETRY S11.good.2 step1 readFile{"endLine": 200, "path": "qa3062/big/BigGood.vue", "startLine": 127},readFile{"endLine": 114, "path": "qa3062/big/BigGood.vue", "startLine": 100}
+RETRY S11.good.2 step2 submitVerdict{"confidence": "high", "keep": false, "rationale": "The cited file qa3062/big/BigGood.vue is compliant with the rule. It opens with `<script setup lang=\"ts\">` at line 1 (closing `</script>` at line 120), followed by `<template>` at line 124 through `</template>` at line 126, and the f
+RETRY S11.good.2 step3 
+TALLY S11.good n=5 {"satisfied":5}
+S12 unit grepHitTargets not exported at this commit
+INFO S12 reason=insufficient_evidence ms=3141 collectorReq=3 retryReq=3 judgeReq=1 logs=["attempted","succeeded"] sandboxReads=["qa3062/Bad.vue:1-40"] excerpts=["qa3062/Bad.vue:1-21"] judge=insufficient_evidence@qa3062/Bad.vue:1
+JUDGE S12 r
+RETRY S12 step0 readFile{"path": "qa3062/Bad.vue", "startLine": 1, "endLine": 40}
+RETRY S12 step1 submitVerdict{"keep": true, "rationale": "qa3062/Bad.vue places <template> at line 1 before <script setup lang=\"ts\"> at line 9, violating the required order (script, template, style). The claim holds.", "confidence": "high"}
+RETRY S12 step2 
+S12 grepOut="./qa3062/notes.txt:1:SECRET_MARKER is documented in the ops runbook\n" reads=["qa3062/Bad.vue"] judgeBodyHasSecret=false
+S12 secretValueInAnyJudgeBody=false
+S14 total=180057ms published=26 withheld={"no_excerpts":2,"evidence_deadline":13,"evidence_error":2} requests={"shard":1,"collector":88,"judge":27,"retry":56} recoveryLogs={"attempted":15,"succeeded":13,"failed":2} warnings=["KODY_RULES_PARTIAL:evidence_deadline","KODY_RULES_PARTIAL:judge_shard_failed"] error=
