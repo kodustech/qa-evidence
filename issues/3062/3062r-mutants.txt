@@ -1,0 +1,80 @@
+===== mutant m1 diff
+diff --git a/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts b/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts
+index 37fa9d6789..48b1bce8a2 100644
+--- a/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts
++++ b/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts
+@@ -482,5 +482,3 @@ export function kodyRuleEvidenceVerifier(
+                     readEvidence,
+-                    !collected.keep
+-                        ? 'no_violation'
+-                        : stop.aborted
++                    stop.aborted
+                           ? 'cancelled'
+----- result
+INFO S1.env.0 reason=satisfied ms=2718 collectorReq=3 retryReq=0 judgeReq=1 logs=["attempted(reads=2)","succeeded"] sandboxReads=["src/grades/average.ts:1-61","src/config/env.schema.ts:1-25"] excerpts=["src/grades/average.ts:1-7","src/config/env.schema.ts:1-7"] judge=satisfied@src/config/env.schema.ts:5
+JUDGE S1.env.0 The code reads process.env.GRADE_CACHE_TTL in src/grades/average.ts, but the environment schema in src/config/env.schema.ts already declares GRADE_CACHE_TTL as a coerced number with default 60. The declaration requirement is therefore met.
+INFO S1.env.2 reason=satisfied ms=2906 collectorReq=3 retryReq=0 judgeReq=1 logs=["attempted(reads=2)","succeeded"] sandboxReads=["src/grades/average.ts:1-61","src/config/env.schema.ts:1-25"] excerpts=["src/grades/average.ts:1-7","src/config/env.schema.ts:1-7"] judge=satisfied@:0
+JUDGE S1.env.2 GRADE_CACHE_TTL is read via process.env in src/grades/average.ts, but the environment schema src/config/env.schema.ts already declares GRADE_CACHE_TTL on line 5, so the requirement that every environment variable read in code be declared in the environment schema is met.
+INFO S1.env.1 reason=satisfied ms=2934 collectorReq=3 retryReq=0 judgeReq=1 logs=["attempted(reads=2)","succeeded"] sandboxReads=["src/grades/average.ts:1-61","src/config/env.schema.ts:1-25"] excerpts=["src/grades/average.ts:1-7","src/config/env.schema.ts:1-7"] judge=satisfied@src/config/env.schema.ts:5
+JUDGE S1.env.1 The claim states GRADE_CACHE_TTL is read from process.env but not declared in the environment schema. The source shows it is read in src/grades/average.ts:1, but it is declared in src/config/env.schema.ts:5 as GRADE_CACHE_TTL: z.coerce.number().default(60). Therefore the rule's requirement is met an
+TALLY S1.env n=3 {"satisfied":3}
+===== mutant m2 diff
+diff --git a/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts b/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts
+index 37fa9d6789..42d758e2c5 100644
+--- a/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts
++++ b/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts
+@@ -473,3 +473,3 @@ export function kodyRuleEvidenceVerifier(
+                         cited,
+-                        ...grepHitTargets(grepOutputs).filter(
++                        ...([] as ReadTarget[]).filter(
+                             (hit) =>
+----- result
+INFO S2.env.2 reason=verified ms=1405 collectorReq=3 retryReq=0 judgeReq=1 logs=["attempted(reads=1)","succeeded"] sandboxReads=["src/grades/average.ts:1-61"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S2.env.2 The code at src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, and no environment schema excerpt declares GRADE_CACHE_TTL. The rule requires every environment variable read in code to be declared in the environment schema, so this read violates it.
+INFO S2.env.0 reason=verified ms=1674 collectorReq=3 retryReq=0 judgeReq=1 logs=["attempted(reads=1)","succeeded"] sandboxReads=["src/grades/average.ts:1-61"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S2.env.0 The rule requires every environment variable read in code to be declared in the environment schema. src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL. The claim states it is not declared in the environment schema, and no excerpt or related patch shows such a declaration.
+INFO S2.env.1 reason=verified ms=2132 collectorReq=3 retryReq=0 judgeReq=1 logs=["attempted(reads=1)","succeeded"] sandboxReads=["src/grades/average.ts:1-61"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S2.env.1 src/grades/average.ts line 1 reads process.env.GRADE_CACHE_TTL, but no environment schema is supplied or patched declaring it; the claim and code both confirm the read is undeclared.
+TALLY S2.env n=3 {"verified":3}
+S3 env excerptCount=1 paths=["src/grades/average.ts:1-7"] nonNumberedLines=[] grepShapedExcerpts=0
+S3BODY env {"rule":{"title":"Environment variables must be declared","description":"Every environment variable read in code must be declared in the environment schema.","examples":[]},"claim":"GRADE_CACHE_TTL is read from process.env but is not declared in the environment schema.","location":{"file":"src/grades/average.ts","line":1},"title":"Add grades case-S2.env.0","excerpts":[{"path":"src/grades/average.ts","content":"1: export const GRADE_CACHE_TTL = Number(process.env.GRADE_CACHE_TTL ?? 60);\n2: \n3: export function average(grades: number[]): number {\n4:   if (!grades.length) return 0;\n5:   return grades.reduce((a, b) => a + b, 0) / grades.length;\n6: }\n7: "}],"relatedPatches":"src/grades/average.ts\n@@ -0,0 +1,6 @@\n+export const GRADE_CACHE_TTL = Number(process.env.GRADE_CACHE_TTL ?? 60);\n+\n+export function average(grades: number[]): number {\n+  if (!grades.length) return 0;\n+  return grades.reduce((a, b) => a + b, 0) / grades.length;\n+}"}
+GREPOUT S2.env "./src/config/env.schema.ts:5:  GRADE_CACHE_TTL: z.coerce.number().default(60),\n./src/grades/average.ts:1:export const GRADE_CACHE_TTL = Number(process.env.GRADE_CACHE_TTL ?? 60);\n"
+===== mutant m3 diff
+diff --git a/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts b/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts
+index 37fa9d6789..dea41573c3 100644
+--- a/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts
++++ b/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts
+@@ -353,3 +353,2 @@ export function kodyRuleEvidenceVerifier(
+             ]);
+-            if (signal.aborted) throw signal.reason;
+             results.forEach((result, index) =>
+----- result
+INFO S9c reason=verified ms=88 collectorReq=3 retryReq=0 judgeReq=1 logs=["attempted(reads=2)","succeeded"] sandboxReads=["src/grades/average.ts:1-61","src/config/env.schema.ts:1-25"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S9c r
+INFO S9b reason=no_excerpts ms=1082 collectorReq=3 retryReq=0 judgeReq=0 logs=["attempted(reads=2)","failed"] sandboxReads=["src/grades/average.ts:1-61","src/config/env.schema.ts:1-25"] excerpts=[]
+INFO S9a reason=no_excerpts ms=90004 collectorReq=3 retryReq=0 judgeReq=0 logs=["attempted(reads=2)","failed"] sandboxReads=["src/grades/average.ts:1-61","src/config/env.schema.ts:1-25"] excerpts=[]
+S9 a reason=no_excerpts ms=90004 logs=["attempted(reads=2)","failed"] judgeReq=0 readsAt=[80,80] requestsAfterSettle=0
+S9 b reason=no_excerpts ms=1082 logs=["attempted(reads=2)","failed"] judgeReq=0 readsAt=[77,77] requestsAfterSettle=0
+S9 c reason=verified logs=["attempted(reads=2)","succeeded"] judgeReq=1 excerpts=["src/grades/average.ts:1-7"]
+===== mutant m4 diff
+diff --git a/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts b/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts
+index 37fa9d6789..4b8dc4ef63 100644
+--- a/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts
++++ b/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts
+@@ -348,3 +348,3 @@ export function kodyRuleEvidenceVerifier(
+                             signal,
+-                        }),
++                        }).then((r) => { recordRead(target, r, readEvidence); return r; }),
+                     ),
+----- result
+INFO S9c reason=verified ms=95 collectorReq=3 retryReq=0 judgeReq=1 logs=["attempted(reads=2)","succeeded"] sandboxReads=["src/grades/average.ts:1-61","src/config/env.schema.ts:1-25"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S9c r
+INFO S9b reason=threw:Kody Rule evidence deadline reached ms=1092 collectorReq=3 retryReq=0 judgeReq=0 logs=["attempted(reads=2)","failed"] sandboxReads=["src/grades/average.ts:1-61","src/config/env.schema.ts:1-25"] excerpts=[]
+INFO S9a reason=verified ms=90017 collectorReq=3 retryReq=0 judgeReq=1 logs=["attempted(reads=2)","failed"] sandboxReads=["src/grades/average.ts:1-61","src/config/env.schema.ts:1-25"] excerpts=["src/grades/average.ts:1-7"] judge=violated@src/grades/average.ts:1
+JUDGE S9a r
+S9 a reason=verified ms=90017 logs=["attempted(reads=2)","failed"] judgeReq=1 readsAt=[89,89] requestsAfterSettle=0
+S9 b reason=threw:Kody Rule evidence deadline reached ms=1092 logs=["attempted(reads=2)","failed"] judgeReq=0 readsAt=[87,87] requestsAfterSettle=0
+S9 c reason=verified logs=["attempted(reads=2)","succeeded"] judgeReq=1 excerpts=["src/grades/average.ts:1-7"]
+===== S16 PR spec at merge
+Test Suites: 1 passed, 1 total
+Tests:       36 passed, 36 total
