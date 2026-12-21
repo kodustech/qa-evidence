@@ -1,0 +1,29 @@
+{
+ "review_comments": [
+  {
+   "id": 5002577644,
+   "path": "Plans/Plan.cs",
+   "line": 9,
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Caller PlanService still invokes Extend with the old signature**\n\n`PlanService.ExtendQuarterly` still calls `plan.Extend(3)` with the old signature, which no longer compiles. Update that caller in the same PR to pass a bool, for example `plan.Extend(3, false)`.\n\nKody rule violation: [Update every caller when a function signature changes](https://qa.web.kodus.io/settings/code-review/1502046451/kody-rules/b7a20de3-9736-41c1-871d-6cc0be065324?teamId=5e2deaef-42e5-4f77-a6a3-a1fbff3a6125)\n\n\n\n<details>\n<summary>Prompt for LLM</summary>\n\n````text\nFile Plans/Plan.cs, line 9:\n\nCaller PlanService still invokes Extend with the old signature\n\nChanging Extend to require the prorate argument leaves PlanService.ExtendQuarterly calling plan.Extend(3) with the old signature, which no longer compiles. Update that caller in the same PR to pass a bool, for example plan.Extend(3, false);\n\nKody rule violation: [Update every caller when a function signature changes](https://qa.web.kodus.io/settings/code-review/1502046451/kody-rules/b7a20de3-9736-41c1-871d-6cc0be065324?teamId=5e2deaef-42e5-4f77-a6a3-a1fbff3a6125)\n````\n\n</details>\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;",
+   "created_at": "2026-12-21T14:22:50Z",
+   "html_url": "https://github.com/kodus-olimpo/claude-2946-elig/pull/15#discussion_r5002577644"
+  },
+  {
+   "id": 5002578193,
+   "path": "Plans/Plan.cs",
+   "line": 11,
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Prorate parameter is accepted but ignored in Plan.Extend**\n\nThe new `prorate` parameter is never read, so callers requesting a prorated extension get the same result as non-prorated ones. Implement the proration logic that depends on `prorate` or remove the parameter until it is used.\n\n\n\n<details>\n<summary>Prompt for LLM</summary>\n\n````text\nFile Plans/Plan.cs, lines 9-11:\n\nProrate parameter is accepted but ignored in Plan.Extend\n\nThe new prorate parameter is accepted but never read, so callers that request a prorated extension get exactly the same result as non-prorated ones. Either implement the proration logic that depends on prorate or remove the parameter until it is used.\n````\n\n</details>\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;",
+   "created_at": "2026-12-21T14:22:53Z",
+   "html_url": "https://github.com/kodus-olimpo/claude-2946-elig/pull/15#discussion_r5002578193"
+  }
+ ],
+ "issue_comments": [
+  {
+   "id": 7915188175,
+   "body": "## Code Review Completed! 🔥\n\nThe code review was successfully completed based on your current configurations.\n\n\n\n<details>\n<summary>Kody Guide: Usage and Configuration</summary>\n\n<details>\n<summary>Interacting with Kody</summary>\n\n- **Request a Review:** Ask Kody to review your PR manually by adding a comment with the `@kody start-review` command at the root of your PR.\n\n- **Validate Business Logic:** Ask Kody to validate your code against business rules by adding a comment with the `@kody -v business-logic` command.\n\n- **Provide Feedback:** Help Kody learn and improve by reacting to its comments with a 👍 for helpful suggestions or a 👎 if improvements are needed.\n\n</details>\n\n<details>\n<summary>Current Kody Configuration</summary>\n\n<details>\n<summary>Review Options</summary>\n\nThe following review options are enabled or disabled:\n\n| Options                        | Enabled |\n|-------------------------------|---------|\n| **Bug** | ✅ |\n| **Performance** | ✅ |\n| **Security** | ✅ |\n| **Business Logic** | ✅ |\n\n</details>\n\n**[Access your configuration settings here.](https://qa.web.kodus.io/settings/code-review/global/general)**\n\n</details>\n</details>\n\n<!-- kody-codereview-completed-1797862974332-oui7h1xlokn -->\n<!-- kody-codereview -->\n&#8203;",
+   "created_at": "2026-12-21T14:21:18Z",
+   "updated_at": "2026-12-21T14:22:54Z",
+   "html_url": "https://github.com/kodus-olimpo/claude-2946-elig/pull/15#issuecomment-7915188175"
+  }
+ ]
+}
