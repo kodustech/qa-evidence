@@ -1,6 +1,6 @@
 # #3165 S15 / R1 — cloud regression: Kody Issues on QA (jr-claude-2889)
 
-QA backend `ff10e161e7` (`/health` at 14:00Z and 14:20Z). Org `jr-claude-2889` (trial, BYOK: openai_compatible via LiteLLM, default model DeepSeek V4.1 Flash effort low, model id `bc4d5d46…`, credential `122ca38a…`; no repository model override; Kody Issues auto-create on).
+QA backend `ff10e161e7` (`/health` at 14:00Z and 14:14Z). Org `jr-claude-2889` (trial, BYOK: openai_compatible via LiteLLM, default model DeepSeek V4.1 Flash effort low, model id `bc4d5d46…`, credential `122ca38a…`; no repository model override; Kody Issues auto-create on).
 
 1. 14:02:29Z opened https://github.com/kodus-olimpo/claude-2889-a/pull/11 (new `src/guardians/guardian-contact.service.ts`: `guardians.find((g) => g.isPrimary)` dereferenced without a check).
 2. 14:04Z Kody posted 2 findings: "Dereference of undefined primary guardian crashes invoice notification" (high, line 27) and "notifyInvoiceIssued has no callers, so invoice emails are never sent" (medium, line 36).
