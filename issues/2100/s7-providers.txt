@@ -1,0 +1,28 @@
+# #2100 S7: doctor ast.graph read per provider (slot orgs, read-only), first parent vs merge, plus the merge query with another platform
+jr-claude-github GITHUB configValue id types: [['string', '1468014267'], ['string', '1468014677']]
+   parent: {'claude-athena': 'ready', 'claude-ares': 'ready'}
+   merge : {'claude-athena': 'ready', 'claude-ares': 'ready'}
+   merge with platform=GITLAB: {'claude-athena': 'null -> "never built"', 'claude-ares': 'null -> "never built"'} rows []
+jr-claude-gitlab GITLAB configValue id types: [['string', '89319184'], ['string', '89319162']]
+   parent: {'sartorijr/claude-ares': 'ready', 'sartorijr/claude-athena': 'ready'}
+   merge : {'sartorijr/claude-ares': 'ready', 'sartorijr/claude-athena': 'ready'}
+   merge with platform=GITHUB: {'sartorijr/claude-ares': 'null -> "never built"', 'sartorijr/claude-athena': 'null -> "never built"'} rows []
+jr-claude-azure AZURE_REPOS configValue id types: [['string', '72cb04d0-2e4d-4306-b514-5071fb24177a'], ['string', '2007810a-9897-407b-accc-6d8498dc36bb']]
+   parent: {'claude-athena': 'ready', 'claude-ares': 'failed'}
+   merge : {'claude-athena': 'ready', 'claude-ares': 'failed'}
+   merge with platform=GITHUB: {'claude-athena': 'null -> "never built"', 'claude-ares': 'null -> "never built"'} rows []
+jr-claude-forgejo FORGEJO configValue id types: [['string', '2929811'], ['string', '2929808'], ['string', '3020234']]
+   parent: {'kodus/claude-ares': 'failed', 'kodus/claude-athena': 'ready', 'sartorijr/claude-athena-sha256': 'ready'}
+   merge : {'kodus/claude-ares': 'failed', 'kodus/claude-athena': 'ready', 'sartorijr/claude-athena-sha256': 'ready'}
+   merge with platform=GITLAB: {'kodus/claude-ares': 'null -> "never built"', 'kodus/claude-athena': 'null -> "never built"', 'sartorijr/claude-athena-sha256': 'null -> "never built"'} rows []
+jr-claude-bitbucket BITBUCKET configValue id types: [['string', '3ac23d16-5601-42e4-91b0-f71b5724c441'], ['string', '94f1ecda-4b46-489f-9123-f29a4e0a46e2'], ['string', 'e4e2ea45-7597-4333-8e23-8e897f6791a7']]
+   parent: {'claude-athena': 'ready', 'claude-ares': 'failed', 'claude-qa2100-link': 'null -> "never built"'}
+   merge : {'claude-athena': 'ready', 'claude-ares': 'failed', 'claude-qa2100-link': 'ready'}
+   merge with platform=GITHUB: {'claude-athena': 'null -> "never built"', 'claude-ares': 'null -> "never built"', 'claude-qa2100-link': 'null -> "never built"'} rows []
+
+# JSON type of configValue ids across all QA CODE_MANAGEMENT REPOSITORIES configs: platform, type, count, with a repositories record, braced ids
+AZURE_REPOS	string	15	15	0
+BITBUCKET	string	37	37	0
+FORGEJO	string	19	19	0
+GITHUB	string	616	609	0
+GITLAB	string	38	38	0
