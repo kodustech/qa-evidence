@@ -1,0 +1,45 @@
+{
+ "review_comments": [
+  {
+   "id": 5002337773,
+   "path": "Memberships/Membership.cs",
+   "line": 10,
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Private setter breaks direct MonthlyFee assignment in ApplyPromo**\n\nMembershipService.ApplyPromo still assigns membership.MonthlyFee directly and will no longer compile. Route that update through ChangeFee or another public mutator.\n\n\n\n<details>\n<summary>Prompt for LLM</summary>\n\n````text\nFile Memberships/Membership.cs, lines 8-10:\n\nPrivate setter breaks direct MonthlyFee assignment in ApplyPromo\n\nMaking MonthlyFee's setter private breaks MembershipService.ApplyPromo (Memberships/MembershipService.cs:7), which still assigns membership.MonthlyFee directly and will no longer compile. Route that promo update through ChangeFee (or another public mutator) instead of the setter.\n````\n\n</details>\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;",
+   "created_at": "2026-12-21T14:05:13Z",
+   "html_url": "https://github.com/kodus-olimpo/claude-2946-elig/pull/12#discussion_r5002337773"
+  },
+  {
+   "id": 5002338435,
+   "path": "app/jobs.py",
+   "line": 12,
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![critical](https://img.shields.io/badge/severity_level-critical-FF3D3D)\n\n\n**Order sync fetches only one page, silently skipping later orders**\n\nOrders past the first batch are silently skipped while the job still reports success. Loop over pages until a short page is returned.\n\n\n\n<details>\n<summary>Prompt for LLM</summary>\n\n````text\nFile app/jobs.py, line 12:\n\nOrder sync fetches only one page, silently skipping later orders\n\nlist_orders is called once with limit=batch_size and the result is never paginated, so any orders beyond the first batch are silently skipped while the job still returns a successful count. Loop over pages until a short page is returned, or the hourly sync will lose orders.\n````\n\n</details>\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;",
+   "created_at": "2026-12-21T14:05:16Z",
+   "html_url": "https://github.com/kodus-olimpo/claude-2946-elig/pull/12#discussion_r5002338435"
+  },
+  {
+   "id": 5002339858,
+   "path": "app/jobs.py",
+   "line": 12,
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**sync_orders requires batch_size but caller passes only since**\n\nEvery hourly run will raise TypeError. Pass a batch size from run_hourly, or give batch_size a default value.\n\n\n\n<details>\n<summary>Prompt for LLM</summary>\n\n````text\nFile app/jobs.py, lines 11-12:\n\nsync_orders requires batch_size but caller passes only since\n\nsync_orders now requires batch_size, but its caller app/scheduler.py:8 still calls job.sync_orders(since) with only the timestamp, so every hourly run will raise TypeError. Pass a batch size from run_hourly (or give batch_size a default value).\n\nSuggested code:\n\nasync def sync_orders(self, since, batch_size=100):\n    orders = await self.client.list_orders(updated_after=since, limit=batch_size)\n````\n\n</details>\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;",
+   "created_at": "2026-12-21T14:05:22Z",
+   "html_url": "https://github.com/kodus-olimpo/claude-2946-elig/pull/12#discussion_r5002339858"
+  },
+  {
+   "id": 5002340640,
+   "path": "billing/InvoiceCalculator.java",
+   "line": 17,
+   "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**recalc signature gained a parameter but its caller in InvoiceController was not updated**\n\nThe existing caller in billing/InvoiceController.java still calls calculator.recalc(invoice) and will not compile. Update it in the same pull request and pass the includeShipping value explicitly.\n\n**Also found in:**\n- `Memberships/Membership.cs:8-8`\n- `app/jobs.py:11-11`\n\nKody rule violation: [Update every caller when a function signature changes](https://qa.web.kodus.io/settings/code-review/1502046451/kody-rules/b7a20de3-9736-41c1-871d-6cc0be065324?teamId=5e2deaef-42e5-4f77-a6a3-a1fbff3a6125)\n\n\n\n<details>\n<summary>Prompt for LLM</summary>\n\n````text\nFile billing/InvoiceCalculator.java, line 17:\n\nrecalc signature gained a parameter but its caller in InvoiceController was not updated\n\nThe signature of recalc changed from a single Invoice parameter to (Invoice, boolean includeShipping), but the existing caller in billing/InvoiceController.java line 15 still calls calculator.recalc(invoice) with one argument. That caller must be updated in the same pull request, for example calculator.recalc(invoice, <includeShipping value>), so the code compiles and the shipping flag is chosen deliberately at the call site.\n\n**Also found in:**\n- `Memberships/Membership.cs:8-8`\n- `app/jobs.py:11-11`\n\nKody rule violation: [Update every caller when a function signature changes](https://qa.web.kodus.io/settings/code-review/1502046451/kody-rules/b7a20de3-9736-41c1-871d-6cc0be065324?teamId=5e2deaef-42e5-4f77-a6a3-a1fbff3a6125)\n````\n\n</details>\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;",
+   "created_at": "2026-12-21T14:05:25Z",
+   "html_url": "https://github.com/kodus-olimpo/claude-2946-elig/pull/12#discussion_r5002340640"
+  }
+ ],
+ "issue_comments": [
+  {
+   "id": 7914576754,
+   "body": "## Code Review Completed! 🔥\n\nThe code review was successfully completed based on your current configurations.\n\n\n\n<details>\n<summary>Kody Guide: Usage and Configuration</summary>\n\n<details>\n<summary>Interacting with Kody</summary>\n\n- **Request a Review:** Ask Kody to review your PR manually by adding a comment with the `@kody start-review` command at the root of your PR.\n\n- **Validate Business Logic:** Ask Kody to validate your code against business rules by adding a comment with the `@kody -v business-logic` command.\n\n- **Provide Feedback:** Help Kody learn and improve by reacting to its comments with a 👍 for helpful suggestions or a 👎 if improvements are needed.\n\n</details>\n\n<details>\n<summary>Current Kody Configuration</summary>\n\n<details>\n<summary>Review Options</summary>\n\nThe following review options are enabled or disabled:\n\n| Options                        | Enabled |\n|-------------------------------|---------|\n| **Bug** | ✅ |\n| **Performance** | ✅ |\n| **Security** | ✅ |\n| **Business Logic** | ✅ |\n\n</details>\n\n**[Access your configuration settings here.](https://qa.web.kodus.io/settings/code-review/global/general)**\n\n</details>\n</details>\n\n<!-- kody-codereview-completed-1797861926244-dy49fp8n2gn -->\n<!-- kody-codereview -->\n&#8203;",
+   "created_at": "2026-12-21T14:03:48Z",
+   "updated_at": "2026-12-21T14:05:26Z",
+   "html_url": "https://github.com/kodus-olimpo/claude-2946-elig/pull/12#issuecomment-7914576754"
+  }
+ ]
+}
