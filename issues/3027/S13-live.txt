@@ -1,0 +1,8 @@
+2026-12-21T21:26:02Z health 39671509ee
+body: {"gitId": "17408306", "gitTool": "github", "licenseStatus": "inactive", "organizationId": "<orgA>", "teamId": "<teamA>", "editedBy": {"userId": "<ownerA>", "email": "<email>"}, "userName": "forged"}
+2026-12-21T21:26:03Z a no signature -> HTTP 401 {"statusCode":401,"timestamp":"2026-12-21T21:26:03.186Z","path":"/billing/events/user-status-changed","error":"Unauthorized","message":"Missing signature"}
+2026-12-21T21:26:03Z b fake 64-hex signature, fresh timestamp -> HTTP 401 {"statusCode":401,"timestamp":"2026-12-21T21:26:03.629Z","path":"/billing/events/user-status-changed","error":"Unauthorized","message":"Invalid signature"}
+2026-12-21T21:26:04Z c fake signature, timestamp now-10min -> HTTP 401 {"statusCode":401,"timestamp":"2026-12-21T21:26:04.083Z","path":"/billing/events/user-status-changed","error":"Unauthorized","message":"Missing or stale timestamp"}
+2026-12-21T21:26:04Z d text/plain JSON body + fake signature -> HTTP 500 {"statusCode":500,"timestamp":"2026-12-21T21:26:04.534Z","path":"/billing/events/user-status-changed","error":"Internal Server Error","message":"Raw body not captured"}
+2026-12-21T21:26:05Z d-control text/plain on /billing/events/payment-failed -> HTTP 500 {"statusCode":500,"timestamp":"2026-12-21T21:26:04.985Z","path":"/billing/events/payment-failed","error":"Internal Server Error","message":"Raw body not captured"}
+2026-12-21T21:26:05Z e fallback /user-log/status-change fake signature -> HTTP 401 {"statusCode":401,"timestamp":"2026-12-21T21:26:05.438Z","path":"/user-log/status-change","error":"Unauthorized","message":"Invalid signature"}
