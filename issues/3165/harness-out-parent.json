@@ -1,0 +1,406 @@
+{
+  "sha": "6117b1d8f0",
+  "S1": {
+    "allowed": true,
+    "byokConfig": "undefined",
+    "byokReads": 0
+  },
+  "S2": {
+    "licensed_no_user": {
+      "allowed": true,
+      "errorType": null,
+      "byokConfig": "undefined",
+      "metadata": null,
+      "byokReads": 0
+    },
+    "licensed_user_has_seat": {
+      "allowed": true,
+      "errorType": null,
+      "byokConfig": "undefined",
+      "metadata": null,
+      "byokReads": 0
+    },
+    "licensed_user_no_seat": {
+      "allowed": false,
+      "errorType": "USER_NOT_LICENSED",
+      "byokConfig": "undefined",
+      "metadata": {
+        "userGitId": "u1",
+        "availableUsers": 1
+      },
+      "byokReads": 0
+    },
+    "licensed_user_no_seat_empty_list": {
+      "allowed": false,
+      "errorType": "USER_NOT_LICENSED",
+      "byokConfig": "undefined",
+      "metadata": {
+        "userGitId": "u1",
+        "availableUsers": 0
+      },
+      "byokReads": 0
+    },
+    "review_stage_no_seat": {
+      "allowed": false,
+      "errorType": "USER_NOT_LICENSED",
+      "byokConfig": "undefined",
+      "byokReads": 1
+    }
+  },
+  "S4": {
+    "no_byok_row": {
+      "allowed": true,
+      "errorType": null,
+      "byokConfig": "undefined",
+      "warns": []
+    },
+    "empty_entity": {
+      "allowed": true,
+      "errorType": null,
+      "byokConfig": "undefined",
+      "warns": []
+    },
+    "routing_no_default": {
+      "allowed": true,
+      "errorType": null,
+      "byokConfig": "undefined",
+      "warns": []
+    },
+    "incomplete_credential": {
+      "allowed": true,
+      "errorType": null,
+      "byokConfig": "undefined",
+      "warns": []
+    }
+  },
+  "S5": {
+    "allowed": true,
+    "byokConfig": "undefined",
+    "logs": [],
+    "canaryInAnyLog": false,
+    "urlInAnyLog": false,
+    "reviewStage": {
+      "allowed": true,
+      "byokConfig": "undefined",
+      "logs": [
+        {
+          "level": "debug",
+          "message": "BYOK integrity probe errored; skipping the block and continuing (fail open)",
+          "hasErrorObj": true
+        }
+      ],
+      "canaryInSvcLogs": false
+    }
+  },
+  "S11": {
+    "kody_issues": {
+      "allowed": true,
+      "byokConfig": "undefined",
+      "byokReads": 0,
+      "allowedWhenReadFails": true
+    },
+    "review_stage": {
+      "allowed": true,
+      "byokConfig": "undefined",
+      "byokReads": 1,
+      "allowedWhenReadFails": true
+    },
+    "risk_assessment": {
+      "allowed": true,
+      "byokConfig": "undefined",
+      "byokReads": 1,
+      "allowedWhenReadFails": true
+    },
+    "business_validation": {
+      "allowed": true,
+      "byokConfig": "undefined",
+      "byokReads": 0,
+      "allowedWhenReadFails": true
+    },
+    "chat": {
+      "allowed": true,
+      "byokConfig": "undefined",
+      "byokReads": 0,
+      "allowedWhenReadFails": true
+    },
+    "runtime": {
+      "allowed": true,
+      "byokConfig": "undefined",
+      "byokReads": 1,
+      "allowedWhenReadFails": true
+    }
+  },
+  "S12": {
+    "allowed": true,
+    "byokConfig": "undefined",
+    "byokReads": 0
+  },
+  "cloudReference": {
+    "allowed": true,
+    "byokConfig": {
+      "provider": "openai_compatible",
+      "model": "opencode_go/deepseek-v4.1-flash",
+      "byokModelId": "bc4d5d46-0000-4000-8000-0000000000d5",
+      "route": "codeReview",
+      "credentialId": "cred-litellm"
+    }
+  },
+  "S3": {
+    "llmCalls": [
+      {
+        "runName": "KodyIssuesAnalysisService::mergeSuggestionsIntoIssues",
+        "byokConfig": "undefined"
+      },
+      {
+        "runName": "KodyIssuesAnalysisService::resolveExistingIssues",
+        "byokConfig": "undefined"
+      }
+    ],
+    "issuesCreated": 1,
+    "addContributing": 1,
+    "synced": 1,
+    "errors": []
+  },
+  "S3_noByok": {
+    "llmCalls": [
+      {
+        "runName": "KodyIssuesAnalysisService::mergeSuggestionsIntoIssues",
+        "byokConfig": "undefined"
+      },
+      {
+        "runName": "KodyIssuesAnalysisService::resolveExistingIssues",
+        "byokConfig": "undefined"
+      }
+    ],
+    "issuesCreated": 1,
+    "addContributing": 1,
+    "synced": 1,
+    "errors": []
+  },
+  "S3_noSeat": {
+    "llmCalls": [],
+    "issuesCreated": 0,
+    "addContributing": 0,
+    "synced": 0,
+    "errors": []
+  },
+  "S6": {
+    "runOptionResolveModel": "undefined",
+    "resolveTaskSlotCalls": [],
+    "byokReads": 0,
+    "llmCalls": [
+      {
+        "runName": "analytics.pr-type-classifier",
+        "byokConfig": "undefined",
+        "ids": 3
+      }
+    ],
+    "insertedRows": 3,
+    "nestLogs": [
+      "log AnalyticsClassifierCron: analytics classifier done in 1ms — {\"scanned\":3,\"classified\":3,\"failed\":0,\"batches\":1,\"durationMs\":1}"
+    ]
+  },
+  "S6_orgWithoutByok": {
+    "runOptionResolveModel": "undefined",
+    "resolveTaskSlotCalls": [],
+    "byokReads": 0,
+    "llmCalls": [
+      {
+        "runName": "analytics.pr-type-classifier",
+        "byokConfig": "undefined",
+        "ids": 3
+      }
+    ],
+    "insertedRows": 3,
+    "nestLogs": [
+      "log AnalyticsClassifierCron: analytics classifier done in 0ms — {\"scanned\":3,\"classified\":3,\"failed\":0,\"batches\":1,\"durationMs\":0}"
+    ]
+  },
+  "S6_sixtyRowsOneOrg": {
+    "runOptionResolveModel": "undefined",
+    "resolveTaskSlotCalls": [],
+    "byokReads": 0,
+    "llmCalls": [
+      {
+        "runName": "analytics.pr-type-classifier",
+        "byokConfig": "undefined",
+        "ids": 25
+      },
+      {
+        "runName": "analytics.pr-type-classifier",
+        "byokConfig": "undefined",
+        "ids": 25
+      },
+      {
+        "runName": "analytics.pr-type-classifier",
+        "byokConfig": "undefined",
+        "ids": 10
+      }
+    ],
+    "insertedRows": 60,
+    "nestLogs": [
+      "log AnalyticsClassifierCron: analytics classifier done in 0ms — {\"scanned\":60,\"classified\":60,\"failed\":0,\"batches\":3,\"durationMs\":0}"
+    ]
+  },
+  "S7_mixedBatch": {
+    "runOptionResolveModel": "undefined",
+    "resolveTaskSlotCalls": [],
+    "byokReads": 0,
+    "llmCalls": [
+      {
+        "runName": "analytics.pr-type-classifier",
+        "byokConfig": "undefined",
+        "ids": 3
+      }
+    ],
+    "insertedRows": 3,
+    "nestLogs": [
+      "log AnalyticsClassifierCron: analytics classifier done in 0ms — {\"scanned\":3,\"classified\":3,\"failed\":0,\"batches\":1,\"durationMs\":0}"
+    ]
+  },
+  "S7_interleaved60": {
+    "runOptionResolveModel": "undefined",
+    "resolveTaskSlotCalls": [],
+    "byokReads": 0,
+    "llmCalls": [
+      {
+        "runName": "analytics.pr-type-classifier",
+        "byokConfig": "undefined",
+        "ids": 25
+      },
+      {
+        "runName": "analytics.pr-type-classifier",
+        "byokConfig": "undefined",
+        "ids": 25
+      },
+      {
+        "runName": "analytics.pr-type-classifier",
+        "byokConfig": "undefined",
+        "ids": 10
+      }
+    ],
+    "insertedRows": 60,
+    "nestLogs": [
+      "log AnalyticsClassifierCron: analytics classifier done in 0ms — {\"scanned\":60,\"classified\":60,\"failed\":0,\"batches\":3,\"durationMs\":0}"
+    ]
+  },
+  "S7_twoBursts": {
+    "runOptionResolveModel": "undefined",
+    "resolveTaskSlotCalls": [],
+    "byokReads": 0,
+    "llmCalls": [
+      {
+        "runName": "analytics.pr-type-classifier",
+        "byokConfig": "undefined",
+        "ids": 25
+      },
+      {
+        "runName": "analytics.pr-type-classifier",
+        "byokConfig": "undefined",
+        "ids": 25
+      },
+      {
+        "runName": "analytics.pr-type-classifier",
+        "byokConfig": "undefined",
+        "ids": 10
+      }
+    ],
+    "insertedRows": 60,
+    "nestLogs": [
+      "log AnalyticsClassifierCron: analytics classifier done in 0ms — {\"scanned\":60,\"classified\":60,\"failed\":0,\"batches\":3,\"durationMs\":0}"
+    ]
+  },
+  "S8": {
+    "runOptionResolveModel": "undefined",
+    "resolveTaskSlotCalls": [],
+    "byokReads": 0,
+    "llmCalls": [
+      {
+        "runName": "analytics.pr-type-classifier",
+        "byokConfig": "undefined",
+        "ids": 3
+      }
+    ],
+    "insertedRows": 3,
+    "nestLogs": [
+      "log AnalyticsClassifierCron: analytics classifier done in 0ms — {\"scanned\":3,\"classified\":3,\"failed\":0,\"batches\":1,\"durationMs\":0}"
+    ],
+    "canaryInAnyLog": false,
+    "urlInAnyLog": false
+  },
+  "S9": {
+    "runOptionResolveModel": "undefined",
+    "resolveTaskSlotCalls": [],
+    "byokReads": 0,
+    "llmCalls": [
+      {
+        "runName": "analytics.pr-type-classifier",
+        "byokConfig": "undefined",
+        "ids": 3
+      }
+    ],
+    "insertedRows": 3,
+    "nestLogs": [
+      "log AnalyticsClassifierCron: analytics classifier done in 0ms — {\"scanned\":3,\"classified\":3,\"failed\":0,\"batches\":1,\"durationMs\":0}"
+    ]
+  },
+  "S10": {
+    "prerequisitesSlot": "undefined",
+    "a_default": {
+      "byokConfig": {
+        "provider": "openai_compatible",
+        "model": "opencode_go/deepseek-v4.1-flash",
+        "byokModelId": "bc4d5d46-0000-4000-8000-0000000000d5",
+        "route": "codeReview",
+        "credentialId": "cred-litellm"
+      },
+      "resolvedModelSlot": {
+        "provider": "openai_compatible",
+        "model": "opencode_go/deepseek-v4.1-flash",
+        "byokModelId": "bc4d5d46-0000-4000-8000-0000000000d5",
+        "route": "codeReview",
+        "credentialId": "cred-litellm"
+      },
+      "heavy": false
+    },
+    "b_repoOverrideGLM": {
+      "byokConfig": {
+        "provider": "openai_compatible",
+        "model": "opencode_go/glm-5.3-flash",
+        "byokModelId": "4123eafc-0000-4000-8000-0000000000a1",
+        "route": "codeReview",
+        "credentialId": "cred-litellm"
+      },
+      "resolvedModelSlot": {
+        "provider": "openai_compatible",
+        "model": "opencode_go/glm-5.3-flash",
+        "byokModelId": "4123eafc-0000-4000-8000-0000000000a1",
+        "route": "codeReview",
+        "credentialId": "cred-litellm"
+      },
+      "heavy": false
+    },
+    "c_heavy": {
+      "byokConfig": {
+        "provider": "openai_compatible",
+        "model": "opencode_go/glm-5.3-flash",
+        "byokModelId": "4123eafc-0000-4000-8000-0000000000a1",
+        "route": "codeReviewHeavy",
+        "credentialId": "cred-litellm"
+      },
+      "resolvedModelSlot": {
+        "provider": "openai_compatible",
+        "model": "opencode_go/glm-5.3-flash",
+        "byokModelId": "4123eafc-0000-4000-8000-0000000000a1",
+        "route": "codeReviewHeavy",
+        "credentialId": "cred-litellm"
+      },
+      "heavy": true
+    },
+    "d_noByokStored": {
+      "byokConfig": "undefined",
+      "resolvedModelSlot": "undefined",
+      "heavy": false
+    }
+  }
+}
