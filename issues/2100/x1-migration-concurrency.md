@@ -50,7 +50,7 @@ docker exec $C psql -U postgres -tA -c "SELECT uuid, integration_config_id, \"up
 docker rm -f $C >/dev/null
 ```
 
-Output (lines sorted by timestamp text; B's first line is the migration's own per-team count `org|team|relinked`). Real: B waits for A (start 48.89 < A commit 51.89 < B end 51.89), relinks only R2, and R1 keeps A's link c2222222. Mutant without the `IS NOT DISTINCT FROM c.stored` guard: R1 overwritten back to c1111111 and 2 rows counted.
+Output (lines sorted by timestamp text; B's first line is the migration's own per-team count `org|team|relinked`). Real: B waits for A (start 14:36:07.55 < A commit 14:36:10.52 < B end 14:36:10.52), relinks only R2, and R1 keeps A's link c2222222. Mutant without the `IS NOT DISTINCT FROM c.stored` guard: R1 overwritten back to c1111111 and 2 rows counted.
 ```
 # X1 local concurrency: migration up() query 1 of 2d7c1466cb (extracted verbatim) vs a concurrent writer, postgres:16-alpine
 # Output line 1 of B = relinked row count per org/team (the migration's own SELECT)
