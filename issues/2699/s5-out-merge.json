@@ -1,0 +1,188 @@
+{
+ "a assign, no free seat": {
+  "returned": false,
+  "sentUsers": [
+   {
+    "gitId": "1663383",
+    "gitTool": "forgejo",
+    "licenseStatus": "active"
+   }
+  ],
+  "logs": [
+   {
+    "level": "warn",
+    "message": "Billing refused the seat",
+    "metadata": {
+     "organizationId": "org-1",
+     "teamId": "team-1",
+     "integrationId": "conn-1",
+     "userGitId": "1663383",
+     "gitTool": "forgejo",
+     "refusals": [
+      {
+       "gitId": "1663383",
+       "reason": "Não há mais licenças disponíveis"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "a2 assign, enum refusal text (pre-billing-#63 prod)": {
+  "returned": false,
+  "sentUsers": [
+   {
+    "gitId": "1663383",
+    "gitTool": "forgejo",
+    "licenseStatus": "active"
+   }
+  ],
+  "logs": [
+   {
+    "level": "warn",
+    "message": "Billing refused the seat",
+    "metadata": {
+     "organizationId": "org-1",
+     "teamId": "team-1",
+     "integrationId": "conn-1",
+     "userGitId": "1663383",
+     "gitTool": "forgejo",
+     "refusals": [
+      {
+       "gitId": "1663383",
+       "reason": "invalid input value for enum billing.user_licenses_git_tool_enum: \"forgejo\""
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "a3 assign ok": {
+  "returned": true,
+  "sentUsers": [
+   {
+    "gitId": "1663383",
+    "gitTool": "forgejo",
+    "licenseStatus": "active"
+   }
+  ],
+  "logs": []
+ },
+ "b release, one already inactive": {
+  "returned": {
+   "revoked": [
+    "111"
+   ],
+   "failed": [
+    "222"
+   ]
+  },
+  "sentUsers": [
+   {
+    "gitId": "111",
+    "gitTool": "forgejo",
+    "licenseStatus": "inactive"
+   },
+   {
+    "gitId": "222",
+    "gitTool": "forgejo",
+    "licenseStatus": "inactive"
+   }
+  ],
+  "logs": [
+   {
+    "level": "warn",
+    "message": "Billing refused to release the seats",
+    "metadata": {
+     "organizationId": "org-1",
+     "teamId": "team-1",
+     "integrationId": "conn-1",
+     "gitTool": "forgejo",
+     "failedGitIds": [
+      "222"
+     ],
+     "refusals": [
+      {
+       "gitId": "222",
+       "reason": "Não é possível reativar uma licença que não está desativada"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "c release all ok": {
+  "returned": {
+   "revoked": [
+    "111",
+    "222"
+   ],
+   "failed": []
+  },
+  "sentUsers": [
+   {
+    "gitId": "111",
+    "gitTool": "github",
+    "licenseStatus": "inactive"
+   },
+   {
+    "gitId": "222",
+    "gitTool": "github",
+    "licenseStatus": "inactive"
+   }
+  ],
+  "logs": []
+ },
+ "d1 assign, billing 500": {
+  "returned": false,
+  "sentUsers": [
+   {
+    "gitId": "1663383",
+    "gitTool": "forgejo",
+    "licenseStatus": "active"
+   }
+  ],
+  "logs": [
+   {
+    "level": "error",
+    "message": "AssignLicense not working",
+    "metadata": {
+     "organizationId": "org-1",
+     "teamId": "team-1",
+     "integrationId": "conn-1",
+     "userGitId": "1663383",
+     "provider": "FORGEJO"
+    }
+   }
+  ]
+ },
+ "d2 release, billing 500": {
+  "returned": {
+   "revoked": [],
+   "failed": [
+    "111"
+   ]
+  },
+  "sentUsers": [
+   {
+    "gitId": "111",
+    "gitTool": "forgejo",
+    "licenseStatus": "inactive"
+   }
+  ],
+  "logs": [
+   {
+    "level": "error",
+    "message": "UnassignLicenses not working",
+    "metadata": {
+     "organizationId": "org-1",
+     "teamId": "team-1",
+     "integrationId": "conn-1",
+     "userGitIds": [
+      "111"
+     ]
+    }
+   }
+  ]
+ }
+}
