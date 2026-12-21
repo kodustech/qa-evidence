@@ -1,0 +1,42 @@
+[
+ {
+  "id": 4538686904,
+  "body": "## Code Review Completed! 🔥\n\nThe code review was successfully completed based on your current configurations.\n\n\n\n<details>\n<summary>Kody Guide: Usage and Configuration</summary>\n\n<details>\n<summary>Interacting with Kody</summary>\n\n- **Request a Review:** Ask Kody to review your PR manually by adding a comment with the `@kody start-review` command at the root of your PR.\n\n- **Validate Business Logic:** Ask Kody to validate your code against business rules by adding a comment with the `@kody -v business-logic` command.\n\n- **Provide Feedback:** Help Kody learn and improve by reacting to its comments with a 👍 for helpful suggestions or a 👎 if improvements are needed.\n\n</details>\n\n<details>\n<summary>Current Kody Configuration</summary>\n\n<details>\n<summary>Review Options</summary>\n\nThe following review options are enabled or disabled:\n\n| Options                        | Enabled |\n|-------------------------------|---------|\n| **Bug** | ✅ |\n| **Performance** | ✅ |\n| **Security** | ✅ |\n| **Business Logic** | ✅ |\n\n</details>\n\n**[Access your configuration settings here.](https://qa.web.kodus.io/settings/code-review/global/general)**\n\n</details>\n</details>\n\n<!-- kody-codereview-completed-1797861551066-ia73p92gp8 -->\n<!-- kody-codereview -->\n&#8203;",
+  "created_at": "2026-12-21T13:56:15.870Z",
+  "updated_at": "2026-12-21T13:59:11.207Z",
+  "position": {
+   "new_path": null,
+   "new_line": null
+  }
+ },
+ {
+  "id": 4538714230,
+  "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**Required discount reason is not passed by any caller**\n\nThe new required `reason` parameter is never supplied, so every existing discount path breaks at compile time and runtime and the API can never provide the audit reason this PR requires. Thread `reason` through `postDiscount` in src/api/orders.controller.ts and the caller in src/checkout/cart.tsx.\n\n<details>\n<summary>Prompt for LLM</summary>\n\n````text\nFile src/orders/order.service.ts, line 17:\n\nRequired discount reason is not passed by any caller\n\nThe new required `reason` parameter is not threaded through any caller: `postDiscount` in src/api/orders.controller.ts:11 passes only `order` and `req.body.pct` (the request body has no `reason` field and the controller never reads one), and src/checkout/cart.tsx:14 passes only `order, coupon`. Every existing discount path breaks at compile time and at runtime, and the API cannot ever supply the audit reason this PR requires.\n````\n\n</details>\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;",
+  "created_at": "2026-12-21T13:59:08.475Z",
+  "updated_at": "2026-12-21T13:59:08.475Z",
+  "position": {
+   "new_path": "src/orders/order.service.ts",
+   "new_line": 17
+  }
+ },
+ {
+  "id": 4538714328,
+  "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Bug](https://img.shields.io/badge/Bug-B71C1C) ![medium](https://img.shields.io/badge/severity_level-medium-1A7BBE)\n\n\n**Missing/undefined discount reason crashes on .trim() before validation**\n\nA missing or undefined `reason` throws a `TypeError` from `reason.trim()` instead of the intended validation error, and every current caller passes no reason. Guard with `typeof reason !== 'string' || !reason.trim()` so absent values yield the audit-log error rather than an unhandled crash.\n\n<details>\n<summary>Prompt for LLM</summary>\n\n````text\nFile src/orders/order.service.ts, lines 21-23:\n\nMissing/undefined discount reason crashes on .trim() before validation\n\n`reason.trim()` is dereferenced without checking that `reason` is a non-empty string, so a missing/undefined reason (as passed by every current caller) throws `TypeError: Cannot read properties of undefined (reading 'trim')` instead of the intended validation error. Guard with `if (!reason?.trim())` so absent or non-string reasons produce the audit-log error rather than an unhandled crash.\n\nSuggested code:\n\nif (typeof reason !== 'string' || !reason.trim()) {\n  throw new Error('a discount needs a reason for the audit log');\n}\n````\n\n</details>\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;",
+  "created_at": "2026-12-21T13:59:09.319Z",
+  "updated_at": "2026-12-21T13:59:09.319Z",
+  "position": {
+   "new_path": "src/orders/order.service.ts",
+   "new_line": 23
+  }
+ },
+ {
+  "id": 4538714410,
+  "body": "![kody code-review](https://img.shields.io/badge/kody-code--review-312B4B?labelColor=C9BBF2) ![Kody Rules](https://img.shields.io/badge/Kody_Rules-4527A0) ![high](https://img.shields.io/badge/severity_level-high-6B6B92)\n\n\n**formatPrice signature changed without updating one-argument callers**\n\nThe new required `currency` argument breaks the one-argument callers in src/checkout/cart.tsx and src/api/orders.controller.ts. Pass the order currency at those call sites in this PR, or make the parameter optional to stay compatible.\n\n**Also found in:**\n- `src/orders/order.service.ts:17-17`\n\nKody rule violation: [Update every caller when a function signature changes](https://qa.web.kodus.io/settings/code-review/90477767/kody-rules/410cb8c3-bd7c-434f-b1b8-4bf7cf5e6fd4?teamId=8fd724eb-0b94-4053-b4d1-311544996474)\n\n<details>\n<summary>Prompt for LLM</summary>\n\n````text\nFile src/pricing/format.ts, lines 1-2:\n\nformatPrice signature changed without updating one-argument callers\n\nformatPrice now requires a second `currency` argument, but callers still use the old one-argument signature: src/checkout/cart.tsx:15 (`formatPrice(sumItems(priced.items))`) and src/api/orders.controller.ts:12 (`formatPrice(updated.total)`). Update those callers to pass the order currency in this same PR, or the signature change should be made optional to remain compatible.\n\n**Also found in:**\n- `src/orders/order.service.ts:17-17`\n\nKody rule violation: [Update every caller when a function signature changes](https://qa.web.kodus.io/settings/code-review/90477767/kody-rules/410cb8c3-bd7c-434f-b1b8-4bf7cf5e6fd4?teamId=8fd724eb-0b94-4053-b4d1-311544996474)\n````\n\n</details>\n\n\n<sub>Talk to Kody by mentioning @kody</sub>\n\n\n<sub>Was this suggestion helpful? React with 👍 or 👎 to help Kody learn from this interaction.</sub>\n\n<!-- kody-codereview -->&#8203;\n&#8203;",
+  "created_at": "2026-12-21T13:59:10.178Z",
+  "updated_at": "2026-12-21T13:59:10.178Z",
+  "position": {
+   "new_path": "src/pricing/format.ts",
+   "new_line": 2
+  }
+ }
+]
