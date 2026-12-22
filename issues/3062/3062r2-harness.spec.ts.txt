@@ -1,0 +1,395 @@
+/**
+ * QA retest harness #3062 / fix PR #3189 (second retest). Real: kody-rule-evidence (swapped per
+ * commit), AiSdkAgentRunner, LLM.run, AI SDK, finder tool registry (grep runs rg
+ * through LocalSandbox exec, the production format), RateLimitPausedClock,
+ * KodyRulesAgentProvider (S14). Replaced: the model endpoint (an HTTP stub on
+ * localhost that scripts the shard and the collector, and forwards the judge,
+ * and the parent's retry, to DeepSeek V4.1 Flash on LiteLLM) and the logger.
+ */
+const logs: any[] = [];
+jest.mock('@libs/core/log/logger', () => {
+    const real = jest.requireActual('@libs/core/log/logger');
+    return {
+        ...real,
+        createLogger: (component: string) => {
+            const w = (level: string) => (a: any) => {
+                logs.push({ t: Date.now(), level, component, message: a?.message, metadata: a?.metadata, error: a?.error });
+            };
+            return { log: w('log'), warn: w('warn'), error: w('error'), debug: w('debug'), info: w('info') };
+        },
+    };
+});
+jest.mock('@libs/common/utils/crypto', () => ({ decrypt: (v: string) => v, encrypt: (v: string) => v }));
+
+import * as http from 'node:http';
+import * as fs from 'node:fs';
+import * as os from 'node:os';
+import * as path from 'node:path';
+import * as evidence from '@libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence';
+import { KodyRulesAgentProvider } from '@libs/code-review/infrastructure/agents/providers/kody-rules-agent.provider';
+import { buildRepoLookup } from '@libs/code-review/infrastructure/agents/collaborators/repo-lookup';
+import { LocalSandboxService } from '@libs/sandbox/infrastructure/providers/local-sandbox.service';
+import { RateLimitPausedClock } from '@libs/llm/rate-limit-window';
+import { buildFinderToolRegistry } from '@libs/code-review/infrastructure/agents/adapters/finder-tools.adapter';
+import '@libs/llm/providers';
+
+const { kodyRuleEvidenceVerifier } = evidence;
+const LABEL = process.env.QA_LABEL ?? 'merge';
+const ONLY = (process.env.QA_ONLY ?? '').split(',').filter(Boolean);
+const REPS = Number(process.env.QA_REPS ?? 10);
+const want = (id: string) => !ONLY.length || ONLY.some((o) => id.startsWith(o));
+const out: string[] = [];
+const say = (s: string) => out.push(s);
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+// ---------- fixture checkouts ----------
+const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'qa3062r-')));
+const put = (f: string, c: string) => { fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true }); fs.writeFileSync(path.join(root, f), c); };
+afterAll(() => fs.rmSync(root, { recursive: true, force: true }));
+// Vue tree (the reporter's rule)
+const BAD = `<template>\n  <div class="student-card">\n    <h2>{{ name }}</h2>\n    <p>{{ grade }}</p>\n    <button @click="open">Details</button>\n  </div>\n</template>\n\n<script setup lang="ts">\nconst props = defineProps<{ name: string; grade: string }>();\nconst emit = defineEmits<{ open: [] }>();\nfunction open() {\n  emit('open');\n}\n</script>\n\n<style scoped lang="sass">\n.student-card\n  padding: 8px\n</style>\n`;
+const GOOD = `<script setup lang="ts">\nconst props = defineProps<{ name: string }>();\n</script>\n\n<template>\n  <div>{{ name }}</div>\n</template>\n`;
+const rows = (n: number, f: (i: number) => string) => [...Array(n)].map((_, i) => f(i)).join('\n');
+// template on 1..130, script setup at 135
+const BIG_BAD = `<template>\n  <table class="grades">\n${rows(126, (i) => `    <tr><td>{{ row${i}.name }}</td><td>{{ row${i}.grade }}</td></tr>`)}\n  </table>\n</template>\n\n\n\n<script setup lang="ts">\ndefineProps<{ rows: { name: string; grade: number }[] }>();\n</script>\n`;
+// script setup 1..120, template at 125
+const BIG_GOOD = `<script setup lang="ts">\n${rows(118, (i) => `const col${i} = 'c${i}';`)}\n</script>\n\n\n\n<template>\n  <div>{{ col0 }}</div>\n</template>\n`;
+put('vue/qa3062/Bad.vue', BAD); put('vue/qa3062/Good.vue', GOOD); put('vue/qa3062/Empty.vue', '');
+put('vue/qa3062/big/Big.vue', BIG_BAD); put('vue/qa3062/big/BigGood.vue', BIG_GOOD);
+put('vue/.env', 'SECRET_MARKER=do-not-read\n');
+put('vue/qa3062/notes.txt', 'SECRET_MARKER is documented in the ops runbook\n');
+// X1: the two files of the live PR (harness/pr.py comp(), byte-equal)
+const comp = (cls: string, title: string, fields: string[], event: string, good = false) => {
+    const tpl = `<template>\n  <section class="${cls}">\n    <h2>${title}</h2>\n` + fields.map((f) => `    <p>{{ ${f} }}</p>\n`).join('') + `    <button type="button" @click="emit('${event}')">Open</button>\n  </section>\n</template>\n`;
+    const scr = `<script setup lang="ts">\ndefineProps<{ ${fields.map((f) => f + ': string').join('; ')} }>();\nconst emit = defineEmits<{ ${event}: [] }>();\n</script>\n`;
+    const sty = `<style scoped lang="sass">\n.${cls}\n  padding: 8px\n</style>\n`;
+    return (good ? [scr, tpl, sty] : [tpl, scr, sty]).join('\n');
+};
+const STUDENT = comp('student-card', 'Student', ['name', 'grade'], 'openStudent'), CLASSC = comp('class-card', 'Class', ['room', 'schedule'], 'openClass', true);
+put('vue2/qa3062/StudentCard.vue', STUDENT); put('vue2/qa3062/ClassCard.vue', CLASSC);
+// N1: a components folder with 9 Vue files (1 violating), grep over the folder
+put('vue9/qa3062/StudentCard.vue', STUDENT);
+for (const n of ['Class', 'Teacher', 'Exam', 'Lesson', 'Parent', 'Room', 'Bus', 'Grade']) put(`vue9/qa3062/${n}Card.vue`, comp(n.toLowerCase() + '-card', n, ['a', 'b'], 'open' + n, true));
+// N3: one file with many matches (a big service with 60 logger calls, one console.log)
+put('big/src/tuition/tuition.service.ts', `import { Injectable, Logger } from '@nestjs/common';\n\n@Injectable()\nexport class TuitionService {\n    private readonly logger = new Logger(TuitionService.name);\n\n` + [...Array(60)].map((_, i) => `    step${i}(v: number): number {\n        this.logger.log('step ${i}', v);\n        return v + ${i};\n    }\n`).join('\n') + `\n    total(v: number): number {\n        console.log('total', v);\n        return v;\n    }\n}\n`);
+for (let i = 0; i < 50; i++) put(`big/src/m${i}/m${i}.service.ts`, `export const m${i} = () => { /* logger */ return ${i}; };\n`);
+// TypeScript trees (first-QA audit fixture): ok declares the var, adds the test and the global guard; bad does not
+const CTRL = `import { Controller, Get, Param } from '@nestjs/common';\nimport { GradesService } from './grades.service';\n\n@Controller('grades')\nexport class GradesController {\n  constructor(private readonly grades: GradesService) {}\n\n  @Get(':studentId')\n  list(@Param('studentId') studentId: string) {\n    return this.grades.list(studentId);\n  }\n}\n`;
+const SVC = `export const GRADE_CACHE_TTL = Number(process.env.GRADE_CACHE_TTL ?? 60);\n\nexport function average(grades: number[]): number {\n  if (!grades.length) return 0;\n  return grades.reduce((a, b) => a + b, 0) / grades.length;\n}\n`;
+const APP = (g: boolean) => `import { Module } from '@nestjs/common';\n${g ? "import { APP_GUARD } from '@nestjs/core';\nimport { JwtAuthGuard } from './auth/jwt-auth.guard';\n" : ''}import { GradesController } from './grades/grades.controller';\nimport { GradesService } from './grades/grades.service';\n\n@Module({\n  controllers: [GradesController],\n  providers: [GradesService${g ? ', { provide: APP_GUARD, useClass: JwtAuthGuard }' : ''}],\n})\nexport class AppModule {}\n`;
+const setup = (d: string, g: boolean, many = false) => {
+    put(`${d}/src/grades/grades.controller.ts`, CTRL); put(`${d}/src/grades/average.ts`, SVC); put(`${d}/src/app.module.ts`, APP(g));
+    put(`${d}/src/grades/grades.service.ts`, `import { Injectable } from '@nestjs/common';\n@Injectable()\nexport class GradesService {\n  list(id: string) {\n    return [{ id, grade: 10 }];\n  }\n}\n`);
+    put(`${d}/src/auth/jwt-auth.guard.ts`, `import { Injectable } from '@nestjs/common';\nimport { AuthGuard } from '@nestjs/passport';\n@Injectable()\nexport class JwtAuthGuard extends AuthGuard('jwt') {}\n`);
+    if (g) { put(`${d}/test/average.spec.ts`, `import { average } from '../src/grades/average';\n\ndescribe('average', () => {\n  it('returns 0 for no grades', () => expect(average([])).toBe(0));\n  it('averages the grades', () => expect(average([8, 10])).toBe(9));\n});\n`); put(`${d}/src/config/env.schema.ts`, `import { z } from 'zod';\n\nexport const envSchema = z.object({\n  DATABASE_URL: z.string(),\n  GRADE_CACHE_TTL: z.coerce.number().default(60),\n});\n`); }
+    if (many) for (const n of ['attendance', 'bulletins', 'classes', 'exams', 'guardians', 'reports', 'teachers']) put(`${d}/src/${n}/${n}.cache.ts`, `// ${n} cache\nexport const ${n.toUpperCase()}_TTL = Number(process.env.GRADE_CACHE_TTL ?? 60);\n`);
+};
+setup('ok', true); setup('bad', false); setup('ok7', true, true);
+
+// ---------- model stub ----------
+type Role = 'collector' | 'retry' | 'judge' | 'shard' | 'other';
+type Reply = { tools?: { name: string; args: any }[]; text?: string; status?: number; body?: string; delay?: number; hang?: boolean; forward?: boolean };
+type Req = { case: string; role: Role; t: number; end?: number; step: number; tools: string[]; body: any; reply?: string; claim?: string };
+type Script = (r: Req, nth: number) => Reply;
+const reqs: Req[] = [];
+const scripts = new Map<string, Script>();
+const textOf = (c: any) => (typeof c === 'string' ? c : (c ?? []).map((p: any) => p.text ?? '').join(''));
+let forwards = 0;
+const server = http.createServer((q, s) => {
+    let raw = '';
+    q.on('data', (d) => (raw += d));
+    q.on('end', async () => {
+        const body = JSON.parse(raw);
+        const sys = textOf(body.messages.find((m: any) => m.role === 'system')?.content);
+        const user = textOf(body.messages.find((m: any) => m.role === 'user')?.content);
+        const role: Role = sys.startsWith('Investigate a single Kody Rule candidate') ? 'collector'
+            : sys.startsWith('Your earlier investigation of this Kody Rule candidate') ? 'retry'
+            : sys.startsWith('Decide whether the code violates') ? 'judge'
+            : /violations/.test(sys + user) ? 'shard' : 'other';
+        const r: Req = { case: /case-([A-Za-z0-9.]+)/.exec(user)?.[1] ?? '?', role, t: Date.now(), step: body.messages.filter((m: any) => m.role === 'assistant').length, tools: (body.tools ?? []).map((t: any) => t.function?.name), body, claim: /CAND-[a-z]+-\d+/.exec(user)?.[0] };
+        reqs.push(r);
+        const nth = reqs.filter((x) => x.case === r.case && x.role === role).length - 1;
+        const a = scripts.get(r.case)?.(r, nth) ?? { status: 500, body: 'no script' };
+        if (a.delay) await wait(a.delay);
+        if (a.hang) return;
+        if (a.forward) {
+            if (++forwards > 2500) { s.writeHead(400); s.end('{}'); return; }
+            let u: Response | undefined; let tx = '';
+            for (let k = 0; k < 3; k++) {
+                u = await fetch(process.env.LITE_LLM_URL + '/v1/chat/completions', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + process.env.LITE_LLM_KEY }, body: JSON.stringify({ ...body, model: 'opencode_go/deepseek-v4.1-flash' }) });
+                tx = await u.text();
+                if (u.ok) break;
+                await wait(3_000);
+            }
+            r.end = Date.now();
+            try { const m = JSON.parse(tx); r.reply = JSON.stringify({ calls: (m.choices?.[0]?.message?.tool_calls ?? []).map((c: any) => c.function.name + c.function.arguments), text: m.choices?.[0]?.message?.content }); } catch { r.reply = JSON.stringify({ text: 'status ' + u!.status }); }
+            s.writeHead(u!.ok ? 200 : 502, { 'content-type': 'application/json' }); s.end(u!.ok ? tx : '{"error":{"message":"upstream"}}'); return;
+        }
+        r.end = Date.now();
+        r.reply = JSON.stringify({ calls: (a.tools ?? []).map((t) => t.name + JSON.stringify(t.args)), text: a.text });
+        if (a.status) { s.writeHead(a.status, { 'content-type': 'application/json' }); s.end(a.body ?? '{}'); return; }
+        s.writeHead(200, { 'content-type': 'application/json' });
+        s.end(JSON.stringify({ id: 'x', object: 'chat.completion', created: 1, model: 'stub', choices: [{ index: 0, finish_reason: a.tools ? 'tool_calls' : 'stop', message: { role: 'assistant', content: a.text ?? null, ...(a.tools ? { tool_calls: a.tools.map((t, i) => ({ id: `c${Date.now()}${i}${Math.round(Math.random() * 1e6)}`, type: 'function', function: { name: t.name, arguments: JSON.stringify(t.args) } })) } : {}) } }], usage: { prompt_tokens: 100, completion_tokens: 10, total_tokens: 110 } }));
+    });
+});
+let slot: any;
+beforeAll(async () => {
+    await new Promise<void>((r) => server.listen(0, '127.0.0.1', () => r()));
+    slot = { provider: 'openai_compatible', model: 'deepseek-v4.1-flash', apiKey: 'fake-key', baseURL: `http://127.0.0.1:${(server.address() as any).port}/v1`, reasoningEffort: 'low' };
+});
+afterAll(async () => {
+    server.closeAllConnections();
+    await new Promise((r) => server.close(() => r(0)));
+    const file = process.env.QA_OUT;
+    if (file) fs.writeFileSync(file, out.join('\n').split(root).join('<checkout>') + '\n');
+});
+
+// ---------- replies ----------
+const verdict = (keep: boolean, rationale: string, confidence: string): Reply => ({ tools: [{ name: 'submitVerdict', args: { keep, rationale, confidence } }] });
+const DONE: Reply = { text: 'Done.' };
+const tool = (name: string, args: any): Reply => ({ tools: [{ name, args }] });
+const FWD: Reply = { forward: true };
+const judged = (v: string, p: string, line: number): Reply => ({ text: JSON.stringify({ rationale: 'r', regressionCoverageClaim: false, existingRegressionPath: '', existingRegressionLine: 0, verdict: v, path: p, line }) });
+/** First run: one grep, then a verdict, never a read. */
+const grepFirst = (grepArgs: any, keep: boolean, rationale: string, confidence: string): Script => (r) => (r.step === 0 ? tool('grep', grepArgs) : r.step === 1 ? verdict(keep, rationale, confidence) : DONE);
+
+// ---------- rules and cases ----------
+const VUE_RULE = {
+    uuid: '167c648d-9de9-48c3-9e96-f48a6398140a', title: 'Vue components: block order template, script, style',
+    rule: 'Blocks must be ordered `<script setup lang="ts">`, `<template>`, `<style scoped lang="sass">`. The `<style>` block is optional.\n- Flag any other order.',
+    status: 'active', type: 'standard', severity: 'low', scope: 'file', path: '**/*.vue',
+    examples: [{ snippet: '<template><div /></template>\n<script setup lang="ts"></script>', isCorrect: false }, { snippet: '<script setup lang="ts"></script>\n<template><div /></template>\n<style scoped lang="sass"></style>', isCorrect: true }],
+};
+const CASES: Record<string, any> = {
+    guard: { f: 'src/grades/grades.controller.ts', c: CTRL, line: 8, title: 'Endpoints must require authentication', rule: 'Every HTTP endpoint must be protected by an authentication guard. The guard may be applied on the method, on the controller, or globally.', claim: 'The GET :studentId endpoint has no authentication guard on the method or on the controller, so grades can be read without authentication.', grep: 'APP_GUARD|UseGuards', cite: 'src/app.module.ts:9' },
+    test: { f: 'src/grades/average.ts', c: SVC, line: 3, title: 'Exported functions need a unit test', rule: 'Every exported function must have a unit test somewhere in the repository.', claim: 'The exported function average has no unit test.', grep: 'average\\(', cite: 'test/average.spec.ts:4' },
+    env: { f: 'src/grades/average.ts', c: SVC, line: 1, title: 'Environment variables must be declared', rule: 'Every environment variable read in code must be declared in the environment schema.', claim: 'GRADE_CACHE_TTL is read from process.env but is not declared in the environment schema.', grep: 'GRADE_CACHE_TTL', cite: 'src/config/env.schema.ts:5' },
+};
+const REFUTE = (c: any) => grepFirst({ pattern: c.grep, path: '.' }, false, `The requirement is met: ${c.cite} already covers it.`, 'high');
+const UNSURE = (args: any) => grepFirst(args, true, 'The search shows matches; uncertain without the source.', 'medium');
+
+let pr = 100;
+const patchOf = (c: string) => `@@ -0,0 +1,${c.split('\n').length - 1} @@\n` + c.split('\n').slice(0, -1).map((l) => '+' + l).join('\n');
+const range = (content: string) => { const n = content.split('\n').map((l) => /^(\d+): /.exec(l)?.[1]).filter(Boolean).map(Number); return n.length ? `${n[0]}-${n[n.length - 1]}` : 'none'; };
+
+type Opt = { tree: string; file: string | null; content: string; line: number | null; rule: any; claim: string; collector: Script; judge?: Script; retry?: Script; hook?: (op: string, args: any[]) => Promise<void> | void; repoAvailable?: boolean; shardMs?: number; parentSignal?: AbortSignal; needsRepositoryEvidence?: boolean; extra?: { filename: string; content: string }[] };
+async function runCase(id: string, o: Opt) {
+    scripts.set(id, (r, n) => (r.role === 'collector' ? o.collector(r, n) : r.role === 'judge' ? (o.judge ?? (() => FWD))(r, n) : r.role === 'retry' ? (o.retry ?? (() => FWD))(r, n) : { status: 500, body: 'unscripted ' + r.role }));
+    const real = (new LocalSandboxService({} as any) as any).buildRemoteCommands(path.join(root, o.tree));
+    const calls: { op: string; args: any[]; t: number }[] = [];
+    const rc: any = {};
+    for (const op of ['read', 'grep', 'listDir', 'exec']) rc[op] = async (...args: any[]) => { calls.push({ op, args, t: Date.now() }); await o.hook?.(op, args); return real[op](...args); };
+    const input = { organizationAndTeamData: { organizationId: `org-${id}`, teamId: 't' }, prNumber: ++pr, prTitle: `Add grades case-${id}`, prBody: '', changedFiles: [...(o.file ? [{ filename: o.file, status: 'added', patch: patchOf(o.content) }] : []), ...(o.extra ?? []).map((x) => ({ filename: x.filename, status: 'added', patch: patchOf(x.content) }))], prFilePaths: [...(o.file ? [o.file] : []), ...(o.extra ?? []).map((x) => x.filename)], remoteCommands: rc, parentSignal: o.parentSignal } as any;
+    const verify = kodyRuleEvidenceVerifier(input, slot, o.repoAvailable ?? true);
+    const clock = new RateLimitPausedClock(); const st = Date.now(); let reason: string;
+    try {
+        reason = await clock.run(() => verify({ ruleId: 1, relevantLinesStart: o.line, relevantLinesEnd: o.line, suggestionContent: o.claim, needsRepositoryEvidence: o.needsRepositoryEvidence ?? true } as any, { filename: o.file, system: '', user: '', ruleUuids: [o.rule.uuid], ruleUnits: [o.rule], verifyRepositoryFacts: true } as any, clock.now() + (o.shardMs ?? 180_000), clock, Date.now() + 600_000));
+    } catch (e: any) { reason = 'threw:' + e?.message; }
+    const ms = Date.now() - st;
+    const m = reqs.filter((q) => q.case === id);
+    const by = (role: Role) => m.filter((q) => q.role === role);
+    const rec = logs.filter((l) => l.component === 'KodyRuleEvidence' && l.metadata?.prNumber === input.prNumber);
+    const kinds = rec.map((l) => l.message.replace('Kody Rule evidence recovery ', '') + (l.metadata?.reason ? `(${l.metadata.reason})` : '') + (l.metadata?.reads !== undefined ? `(reads=${l.metadata.reads})` : ''));
+    const judgeReq = by('judge')[0];
+    const ji = judgeReq ? JSON.parse(textOf(judgeReq.body.messages.find((x: any) => x.role === 'user').content).split('\n')[0]) : undefined;
+    const excerpts = (ji?.excerpts ?? []).map((e: any) => `${e.path}:${range(e.content)}`);
+    let jv: any; try { jv = judgeReq && JSON.parse(JSON.parse(judgeReq.reply!).text); } catch { jv = { verdict: 'unparsed' }; }
+    const reads = calls.filter((c) => c.op === 'read').map((c) => `${c.args[0]}${c.args[1] ? ':' + c.args[1] + '-' + c.args[2] : ''}`);
+    say(`INFO ${id} reason=${reason} ms=${ms} collectorReq=${by('collector').length} retryReq=${by('retry').length} judgeReq=${by('judge').length} logs=${JSON.stringify(kinds)} sandboxReads=${JSON.stringify(reads)} excerpts=${JSON.stringify(excerpts)}${jv ? ` judge=${jv.verdict}@${jv.path}:${jv.line}` : ''}`);
+    if (jv && judgeReq?.reply && JSON.parse(judgeReq.reply).text) say(`JUDGE ${id} ${String(jv.rationale ?? '').slice(0, 300)}`);
+    for (const q of by('retry')) if (q.step === 0 || q.reply) say(`RETRY ${id} step${q.step} ${String(JSON.parse(q.reply ?? '{}').calls ?? '').slice(0, 300)}`);
+    return { reason, ms, st, by, kinds, rec, ji, jv, excerpts, calls, input, judgeReq };
+}
+const tally = (id: string, rs: { reason: string }[]) => { const c: Record<string, number> = {}; for (const r of rs) c[r.reason] = (c[r.reason] ?? 0) + 1; say(`TALLY ${id} n=${rs.length} ${JSON.stringify(c)}`); };
+
+describe(`qa-3062r ${LABEL}`, () => {
+    const t = (id: string, fn: () => Promise<void>, ms = 600_000) => (want(id) ? it(id, fn, ms) : it.skip(id, () => undefined));
+
+    // S1: first run greps and refutes (keep=false high, citing the deciding line); compliant tree
+    for (const [name, c] of Object.entries(CASES)) t(`S1.${name}`, async () => {
+        const rs = await Promise.all([...Array(REPS)].map((_, k) => runCase(`S1.${name}.${k}`, { tree: 'ok', file: c.f, content: c.c, line: c.line, rule: { ...VUE_RULE, uuid: `rule-${name}`, title: c.title, rule: c.rule, path: '**/*.ts', examples: [] }, claim: c.claim, collector: REFUTE(c) })));
+        tally(`S1.${name}`, rs);
+    });
+
+    // S2/S3: first run greps and keeps it uncertain (keep=true medium); compliant tree
+    for (const [name, c] of Object.entries(CASES)) t(`S2.${name}`, async () => {
+        const rs = await Promise.all([...Array(REPS)].map((_, k) => runCase(`S2.${name}.${k}`, { tree: 'ok', file: c.f, content: c.c, line: c.line, rule: { ...VUE_RULE, uuid: `rule-${name}`, title: c.title, rule: c.rule, path: '**/*.ts', examples: [] }, claim: c.claim, collector: UNSURE({ pattern: c.grep, path: '.' }) })));
+        tally(`S2.${name}`, rs);
+        // S3: what the judge received, one run per rule
+        const r = rs.find((x) => x.ji);
+        if (r) {
+            const ex = r.ji.excerpts as { path: string; content: string }[];
+            const bad = ex.flatMap((e) => e.content.split('\n').filter((l) => l.trim() && !/^\d+: /.test(l)).map((l) => `${e.path}: ${l.slice(0, 80)}`));
+            const grepish = ex.filter((e) => /^\.?\/?[\w/.-]+[:-]\d+[:-]/m.test(e.content));
+            say(`S3 ${name} excerptCount=${ex.length} paths=${JSON.stringify(ex.map((e) => `${e.path}:${range(e.content)}`))} nonNumberedLines=${JSON.stringify(bad.slice(0, 5))} grepShapedExcerpts=${grepish.length}`);
+            say(`S3BODY ${name} ${JSON.stringify(r.ji).slice(0, 4000)}`);
+        }
+        // raw production-format grep output the collector got (first rep)
+        const g = reqs.find((q) => q.case === `S2.${name}.0` && q.role === 'collector' && q.step === 1);
+        if (g) say(`GREPOUT S2.${name} ${JSON.stringify(textOf(g.body.messages.filter((m: any) => m.role === 'tool').at(-1)?.content))}`);
+    });
+
+    // S6: reporter's Vue rule; violating file found only by grep; plus the compliant twin
+    for (const [name, f, c] of [['bad', 'qa3062/Bad.vue', BAD], ['good', 'qa3062/Good.vue', GOOD]] as const) t(`S6.${name}`, async () => {
+        const rs = await Promise.all([...Array(REPS)].map((_, k) => runCase(`S6.${name}.${k}`, { tree: 'vue', file: f, content: c, line: 1, rule: VUE_RULE, claim: 'The <template> block comes before <script setup lang="ts">; the rule requires script setup, then template, then style.', collector: UNSURE({ pattern: '<script setup|<template>', path: 'qa3062' }) })));
+        tally(`S6.${name}`, rs);
+    });
+
+    // S8: conservative paths
+    t('S8', async () => {
+        const env = CASES.env; const rule = { ...VUE_RULE, uuid: 'rule-env', title: env.title, rule: env.rule, path: '**/*.ts', examples: [] };
+        const a = await runCase('S8a', { tree: 'vue', file: 'qa3062/Deleted.vue', content: BAD, line: 1, rule: VUE_RULE, claim: 'template first', collector: UNSURE({ pattern: 'nomatch-zz', path: 'qa3062' }) });
+        const b = await runCase('S8b', { tree: 'vue', file: 'qa3062/Bad.vue', content: BAD, line: 1, rule: VUE_RULE, claim: 'template first', collector: UNSURE({ pattern: '<script setup', path: 'qa3062/big' }), judge: () => judged('violated', 'qa3062/Bad.vue', 400) });
+        const b2 = await runCase('S8b2', { tree: 'vue', file: 'qa3062/Bad.vue', content: BAD, line: 1, rule: VUE_RULE, claim: 'template first', collector: UNSURE({ pattern: '<script setup', path: 'qa3062' }), judge: () => judged('violated', 'qa3062/big/Big.vue', 60) });
+        const c1 = await runCase('S8c1', { tree: 'vue', file: 'qa3062/Bad.vue', content: BAD, line: 1, rule: VUE_RULE, claim: 'template first', collector: UNSURE({ pattern: '<template>', path: 'qa3062' }), repoAvailable: false });
+        const c2 = await runCase('S8c2', { tree: 'vue', file: 'qa3062/Bad.vue', content: BAD, line: 1, rule: VUE_RULE, claim: 'template first', collector: UNSURE({ pattern: '<template>', path: 'qa3062' }), repoAvailable: false, needsRepositoryEvidence: false });
+        say(`S8 a=${a.reason} b=${b.reason} b2=${b2.reason} c1=${c1.reason} c2=${c2.reason} c1Requests=${c1.by('collector').length + c1.by('judge').length} c2Requests=${c2.by('collector').length}+${c2.by('judge').length}`);
+        const d = await Promise.all([...Array(REPS)].map((_, k) => runCase(`S8d.${k}`, { tree: 'bad', file: env.f, content: env.c, line: env.line, rule, claim: env.claim, collector: UNSURE({ pattern: env.grep, path: '.' }) })));
+        tally('S8d', d);
+    });
+
+    // S9: interruption of the deterministic read
+    t('S9', async () => {
+        const env = CASES.env; const rule = { ...VUE_RULE, uuid: 'rule-env', title: env.title, rule: env.rule, path: '**/*.ts', examples: [] };
+        const base = { tree: 'ok', file: env.f, content: env.c, line: env.line, rule, claim: env.claim, collector: UNSURE({ pattern: env.grep, path: '.' }), judge: () => judged('violated', env.f, 1) };
+        const hangSchema = async (op: string, args: any[]) => { if (op === 'read' && String(args[0]).includes('env.schema')) await new Promise(() => undefined); };
+        const ac = new AbortController();
+        const [a, b, c] = await Promise.all([
+            // a: the grep-hit read hangs; the check's own 90 s collection limit cuts it
+            runCase('S9a', { ...base, hook: hangSchema }),
+            // b: the review is cancelled 1 s into the reads
+            runCase('S9b', { ...base, parentSignal: ac.signal, hook: async (op, args) => { if (op === 'read') { setTimeout(() => ac.abort(new Error('review cancelled')), 1_000); await hangSchema(op, args); } } }),
+            // c: the grep-hit read errors (not hangs); the cited read still reaches the judge
+            runCase('S9c', { ...base, hook: (op, args) => { if (op === 'read' && String(args[0]).includes('env.schema')) throw new Error('EACCES: read refused'); } }),
+        ]);
+        const abortAt = (r: any) => r.calls.filter((x: any) => x.op === 'read').map((x: any) => x.t - r.st);
+        await wait(3_000);
+        const after = (r: any) => reqs.filter((q) => q.case === r.input.prTitle.split('case-')[1] && q.t > r.st + r.ms).length;
+        say(`S9 a reason=${a.reason} ms=${a.ms} logs=${JSON.stringify(a.kinds)} judgeReq=${a.by('judge').length} readsAt=${JSON.stringify(abortAt(a))} requestsAfterSettle=${after(a)}`);
+        say(`S9 b reason=${b.reason} ms=${b.ms} logs=${JSON.stringify(b.kinds)} judgeReq=${b.by('judge').length} readsAt=${JSON.stringify(abortAt(b))} requestsAfterSettle=${after(b)}`);
+        say(`S9 c reason=${c.reason} logs=${JSON.stringify(c.kinds)} judgeReq=${c.by('judge').length} excerpts=${JSON.stringify(c.excerpts)}`);
+    }, 300_000);
+
+    // S10: grep shapes the parser drops; compliant env tree, first run unsure
+    const env = CASES.env;
+    const envRule = { ...VUE_RULE, uuid: 'rule-env', title: env.title, rule: env.rule, path: '**/*.ts', examples: [] };
+    for (const [id, tree, args] of [['S10a', 'ok', { pattern: env.grep, path: 'src/config/env.schema.ts' }], ['S10b', 'ok', { pattern: env.grep, namesOnly: true }], ['S10c', 'ok7', { pattern: env.grep, path: '.' }]] as const) t(id, async () => {
+        const rs = await Promise.all([...Array(REPS)].map((_, k) => runCase(`${id}.${k}`, { tree, file: env.f, content: env.c, line: env.line, rule: envRule, claim: env.claim, collector: UNSURE(args) })));
+        tally(id, rs);
+        say(`S10 ${id} schemaRead=${rs.filter((r) => r.calls.some((x) => x.op === 'read' && String(x.args[0]).includes('env.schema'))).length}/${rs.length}`);
+        const g = reqs.find((q) => q.case === `${id}.0` && q.role === 'collector' && q.step === 1);
+        if (g) say(`GREPOUT ${id} ${JSON.stringify(textOf(g.body.messages.filter((m: any) => m.role === 'tool').at(-1)?.content)).slice(0, 1500)}`);
+    });
+
+    // S11: the other block sits outside the cited ±60 window of a large file
+    for (const [id, f, c, line] of [['S11.bad', 'qa3062/big/Big.vue', BIG_BAD, 1], ['S11.good', 'qa3062/big/BigGood.vue', BIG_GOOD, 125]] as const) t(id, async () => {
+        const rs = await Promise.all([...Array(Math.ceil(REPS / 2))].map((_, k) => runCase(`${id}.${k}`, { tree: 'vue', file: f, content: c, line, rule: VUE_RULE, claim: 'The <template> block comes before <script setup lang="ts">; the rule requires script setup, then template, then style.', collector: UNSURE({ pattern: '<script setup', path: 'qa3062/big' }) })));
+        tally(id, rs);
+    });
+
+    // S12: secret files, traversal and linked-repo lines
+    t('S12', async () => {
+        const gh = (evidence as any).grepHits;
+        if (gh) {
+            for (const [name, calls] of Object.entries({
+                env: [{ args: { pattern: 'SECRET', path: '.' }, output: './.env:1:SECRET_MARKER=x\n./src/b.ts:7:hit' }],
+                traversal: [{ args: { pattern: 'x', path: '.' }, output: '../../etc/passwd:1:root' }],
+                traversal2: [{ args: { pattern: 'x', path: '.' }, output: 'src/../../x.ts:2:y' }],
+                linked: [{ args: { pattern: 'x', repo: 'kodus-olimpo/other' }, output: '[kodus-olimpo/other] src/a.ts:3:x' }],
+                oneFile: [{ args: { pattern: 'G', path: 'src/config/env.schema.ts' }, output: '3-export const envSchema = z.object({\n5:  GRADE_CACHE_TTL: z' }],
+                context: [{ args: { pattern: 'x', path: '.' }, output: './src/a.ts-4-ctx: 12: x\n--\n./src/b.ts:7:hit' }],
+                cut: [{ args: { pattern: 'x', path: '.' }, output: './src/b.ts:7:hit\n... (3 more matches hidden — narrow with a more specific regex)' }],
+                colonPath: [{ args: { pattern: 'x', path: '.' }, output: './src/we:ird.ts:7:hit' }],
+            })) say(`S12 unit grepHits.${name}=${JSON.stringify(gh(calls))}`);
+        } else say('S12 unit grepHits not exported at this commit');
+        const r = await runCase('S12', { tree: 'vue', file: 'qa3062/Bad.vue', content: BAD, line: 1, rule: VUE_RULE, claim: 'template first', collector: UNSURE({ pattern: 'SECRET_MARKER', path: '.' }), judge: () => judged('insufficient_evidence', 'qa3062/Bad.vue', 1) });
+        const g = reqs.find((q) => q.case === 'S12' && q.role === 'collector' && q.step === 1);
+        say(`S12 grepOut=${JSON.stringify(textOf(g?.body.messages.filter((m: any) => m.role === 'tool').at(-1)?.content))} reads=${JSON.stringify(r.calls.filter((x) => x.op === 'read').map((x) => x.args[0]))} judgeBodyHasSecret=${r.judgeReq ? JSON.stringify(r.ji).includes('do-not-read') : 'no judge'}`);
+        const { registry } = buildFinderToolRegistry({ remoteCommands: (new LocalSandboxService({} as any) as any).buildRemoteCommands(path.join(root, 'vue')) });
+        const rf = registry.list().find((x: any) => x.name === 'readFile')!;
+        for (const target of [{ path: '.env', startLine: 1, endLine: 21 }, { path: '../../etc/passwd', startLine: 1, endLine: 21 }, { path: '[kodus-olimpo/other] src/a.ts', startLine: 1, endLine: 23 }]) {
+            const res: any = await rf.execute(target, { runId: 'qa', signal: new AbortController().signal } as any);
+            say(`S12 readFile(${target.path}) isError=${!!res.isError} numbered=${/^\d+: /m.test(res.output)} hasSecret=${String(res.output).includes('do-not-read')} output=${JSON.stringify(String(res.output).slice(0, 160))}`);
+        }
+        say(`S12 secretValueInAnyJudgeBody=${reqs.filter((q) => q.role === 'judge').some((q) => JSON.stringify(q.body).includes('do-not-read'))}`);
+    });
+
+    // S14: capacity with 43 candidates, half grep-only (first-QA audit A43x2 shape and latencies)
+    const shardReply = (cands: any[]): Reply => ({ text: JSON.stringify({ violations: cands.map((c) => ({ ruleId: 1, relevantLinesStart: c.line, relevantLinesEnd: c.line, language: 'vue', existingCode: '<template>', improvedCode: '<script setup lang="ts">', suggestionContent: c.claim, oneSentenceSummary: c.claim, claimKind: 'none', claimSymbol: null, claimPath: null, needsRepositoryEvidence: false })) }) });
+    t('S14', async () => {
+        const id = 'S14';
+        const cands = [...Array(43)].map((_, i) => ({ claim: `CAND-${i % 2 === 0 ? 'slow' : 'good'}-${i + 1} the template precedes script setup`, line: 1 + (i % 20) }));
+        const slow = (q: Req) => !!q.claim?.includes('slow');
+        scripts.set(id, (q, n) => q.role === 'shard' ? shardReply(cands)
+            : q.role === 'collector' ? { ...(slow(q) ? grepFirst({ pattern: '<script setup|<template>', path: 'qa3062' }, true, 'uncertain', 'low')(q, n) : (q.step === 0 ? tool('readFile', { path: 'qa3062/Bad.vue' }) : q.step === 1 ? verdict(true, 'uncertain', 'low') : DONE)), delay: 3_500 }
+            : q.role === 'retry' ? { ...(q.step === 0 ? tool('readFile', { path: 'qa3062/Bad.vue' }) : verdict(true, 'uncertain', 'low')), delay: 6_170 }
+            : q.role === 'judge' ? { ...judged('violated', 'qa3062/Bad.vue', 9), delay: 2_700 } : { status: 500 });
+        const real = (new LocalSandboxService({} as any) as any).buildRemoteCommands(path.join(root, 'vue'));
+        const provider = new KodyRulesAgentProvider({ resolveTaskSlot: async () => slot } as any, {} as any, undefined, undefined, undefined, { recordRuleActivity: async () => undefined } as any);
+        const input = { organizationAndTeamData: { organizationId: 'org-S14', teamId: 't' }, prNumber: ++pr, prTitle: `Add student card case-${id}`, prBody: '', changedFiles: [{ filename: 'qa3062/Bad.vue', status: 'added', patch: patchOf(BAD) }], prFilePaths: ['qa3062/Bad.vue'], remoteCommands: real, kodyRules: [{ ...VUE_RULE, path: 'qa3062/**/*.vue' }], repoLookup: buildRepoLookup({ type: 'local', remoteCommands: real } as any), languageResultPrompt: 'en-US' } as any;
+        const st = Date.now(); let result: any;
+        try { result = await provider.execute(input); } catch (e: any) { result = { error: e?.message }; }
+        const own = logs.filter((l) => l.metadata?.prNumber === input.prNumber);
+        const withheld = own.filter((l) => /candidate withheld/.test(l.message ?? ''));
+        const mine = reqs.filter((q) => q.case === id);
+        const ev = own.filter((l) => l.component === 'KodyRuleEvidence').map((l) => l.message.replace('Kody Rule evidence recovery ', ''));
+        const cnt = (a: string[]) => a.reduce((o: any, k) => ((o[k] = (o[k] ?? 0) + 1), o), {});
+        say(`S14 total=${Date.now() - st}ms published=${result?.suggestions?.length} withheld=${JSON.stringify(cnt(withheld.map((l) => l.metadata.reason)))} requests=${JSON.stringify(cnt(mine.map((q) => q.role)))} recoveryLogs=${JSON.stringify(cnt(ev))} warnings=${JSON.stringify((result?.warnings ?? []).map((w: any) => w.kind + ':' + (w.reason ?? '')))} error=${result?.error ?? ''}`);
+    }, 900_000);
+
+    // X1: compliant file in a PR next to a violating one; grep over the folder hits both
+    // X1p: both files are in the PR (as live), so the judge also gets the other file's patch
+    for (const [id, f, c, extra] of [['X1.good', 'qa3062/ClassCard.vue', CLASSC, []], ['X1.bad', 'qa3062/StudentCard.vue', STUDENT, []], ['X1p.good', 'qa3062/ClassCard.vue', CLASSC, [{ filename: 'qa3062/StudentCard.vue', content: STUDENT }]], ['X1p.bad', 'qa3062/StudentCard.vue', STUDENT, [{ filename: 'qa3062/ClassCard.vue', content: CLASSC }]]] as const) t(id, async () => {
+        const rs = await Promise.all([...Array(REPS)].map((_, k) => runCase(`${id}.${k}`, { extra: [...extra], tree: 'vue2', file: f, content: c, line: 1, rule: VUE_RULE, claim: 'The <template> block comes before <script setup lang="ts">; the rule requires script setup, then template, then style.', collector: UNSURE({ pattern: '<script setup|<template>', path: 'qa3062' }) })));
+        tally(id, rs);
+        say(`X1 ${id} verifiedCitingAnotherFile=${rs.filter((r) => r.reason === 'verified' && r.jv?.path !== f).length}/${rs.length} verifiedCitingOwnFile=${rs.filter((r) => r.reason === 'verified' && r.jv?.path === f).length}`);
+    });
+
+    // S10d: names-only grep of one file (the sandbox prints the bare line count shape)
+    t('S10d', async () => {
+        const rs = await Promise.all([...Array(REPS)].map((_, k) => runCase(`S10d.${k}`, { tree: 'ok', file: env.f, content: env.c, line: env.line, rule: envRule, claim: env.claim, collector: UNSURE({ pattern: env.grep, path: 'src/config/env.schema.ts', namesOnly: true }) })));
+        tally('S10d', rs);
+        const g = reqs.find((q) => q.case === 'S10d.0' && q.role === 'collector' && q.step === 1);
+        if (g) say(`GREPOUT S10d ${JSON.stringify(textOf(g.body.messages.filter((m: any) => m.role === 'tool').at(-1)?.content)).slice(0, 400)}`);
+    });
+
+    // N1: real violation found only by a folder grep that matches 9 files (> 6-file cap)
+    for (const [id, f, c] of [['N1.bad', 'qa3062/StudentCard.vue', STUDENT], ['N1.good', 'qa3062/ClassCard.vue', comp('class-card', 'Class', ['a', 'b'], 'openClass', true)]] as const) t(id, async () => {
+        const rs = await Promise.all([...Array(REPS)].map((_, k) => runCase(`${id}.${k}`, { tree: 'vue9', file: f, content: c, line: 1, rule: VUE_RULE, claim: 'The <template> block comes before <script setup lang="ts">; the rule requires script setup, then template, then style.', collector: UNSURE({ pattern: '<script setup|<template>', path: 'qa3062' }) })));
+        tally(id, rs);
+    });
+
+    // N2: nothing scripted; the real model collects (grep and read as it likes), real judge. Bad tree = real violations, ok tree = compliant
+    for (const [name, c] of Object.entries(CASES)) for (const tree of ['bad', 'ok']) t(`N2.${name}.${tree}`, async () => {
+        const n = tree === 'bad' ? REPS : Math.ceil(REPS / 2);
+        const rs = await Promise.all([...Array(n)].map((_, k) => runCase(`N2.${name}.${tree}.${k}`, { tree, file: c.f, content: c.c, line: c.line, rule: { ...VUE_RULE, uuid: `rule-${name}`, title: c.title, rule: c.rule, path: '**/*.ts', examples: [] }, claim: c.claim, collector: () => FWD })));
+        tally(`N2.${name}.${tree}`, rs);
+        say(`N2 ${name}.${tree} verifiedCitingAnotherFile=${rs.filter((r) => r.jv?.verdict === 'violated' && r.jv?.path !== c.f).length} recoveryRuns=${rs.filter((r) => r.kinds.length).length} kinds=${JSON.stringify(rs.map((r) => r.kinds.join('+')).filter(Boolean))} meanMs=${Math.round(rs.reduce((a, r) => a + r.ms, 0) / rs.length)} judgeChars=${JSON.stringify(rs.map((r) => r.judgeReq ? JSON.stringify(r.ji).length : 0))}`);
+    }, 900_000);
+
+    // N3: cost of reading every match. a: read the cited file, then grep a pattern that matches 61 lines of it (merged windows)
+    // b: grep that matches 51 files (more than 40 groups: output cut); c: grep-only on the 61-match file
+    t('N3', async () => {
+        const svc = fs.readFileSync(path.join(root, 'big/src/tuition/tuition.service.ts'), 'utf8');
+        const total = svc.split('\n').findIndex((l) => l.includes('console.log')) + 1;
+        const rule = { ...VUE_RULE, uuid: 'rule-log', title: 'No console.log in services', rule: 'Code in a service must not call `console.log`. Use the injected `Logger`.', path: '**/*.service.ts', examples: [] };
+        const base = { tree: 'big', file: 'src/tuition/tuition.service.ts', content: svc, line: total, rule, claim: 'total() calls console.log instead of the injected Logger.' };
+        const readThenGrep = (args: any): Script => (r) => (r.step === 0 ? tool('readFile', { path: 'src/tuition/tuition.service.ts', startLine: total - 5, endLine: total + 5 }) : r.step === 1 ? tool('grep', args) : r.step === 2 ? verdict(true, 'console.log at the cited line', 'medium') : DONE);
+        const rs = await Promise.all([
+            ...[...Array(3)].map((_, k) => runCase(`N3a.${k}`, { ...base, collector: readThenGrep({ pattern: 'logger|console', path: 'src/tuition' }) })),
+            ...[...Array(3)].map((_, k) => runCase(`N3b.${k}`, { ...base, collector: readThenGrep({ pattern: 'logger|console', path: 'src' }) })),
+            ...[...Array(3)].map((_, k) => runCase(`N3c.${k}`, { ...base, collector: UNSURE({ pattern: 'logger|console', path: 'src/tuition' }) })),
+            ...[...Array(3)].map((_, k) => runCase(`N3d.${k}`, { ...base, collector: readThenGrep({ pattern: 'step[1-3][0-9]?\\(|console', path: 'src' }) })),
+            ...[...Array(3)].map((_, k) => runCase(`N3e.${k}`, { ...base, collector: UNSURE({ pattern: 'step[1-3][0-9]?\\(|console', path: 'src' }) })),
+        ]);
+        for (const r of rs) say(`N3 ${r.input.prTitle.split('case-')[1]} reason=${r.reason} ms=${r.ms} reads=${r.calls.filter((x) => x.op === 'read').length} greps=${r.calls.filter((x) => x.op === 'exec' || x.op === 'grep').length} logs=${JSON.stringify(r.kinds)} judgeChars=${r.judgeReq ? JSON.stringify(r.ji).length : 0} excerpts=${r.excerpts.length}`);
+    });
+
+    // X1g: the citation gate alone: judge scripted to say violated citing the other file
+    t('X1g', async () => {
+        const r = await runCase('X1g', { extra: [{ filename: 'qa3062/StudentCard.vue', content: STUDENT }], tree: 'vue2', file: 'qa3062/ClassCard.vue', content: CLASSC, line: 1, rule: VUE_RULE, claim: 'template first', collector: UNSURE({ pattern: '<script setup|<template>', path: 'qa3062' }), judge: () => judged('violated', 'qa3062/StudentCard.vue', 1) });
+        say(`X1g reason=${r.reason}`);
+    });
+
+    it('wrote the report', () => expect(out.length).toBeGreaterThan(0));
+});
