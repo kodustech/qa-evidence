@@ -1,0 +1,77 @@
+===== mutant mA
+diff --git a/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts b/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts
+index a6a7a76025..90874a39af 100644
+--- a/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts
++++ b/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts
+@@ -248,4 +248,3 @@ export function hasRuleEvidence(
+     if (
+-        candidateFile !== null &&
+-        normalizePath(verdict.path) !== normalizePath(candidateFile)
++        false
+     )
+INFO X1p.good.2 reason=satisfied ms=2311 collectorReq=3 retryReq=0 judgeReq=1 logs=["attempted(reads=2)","succeeded"] sandboxReads=["qa3062/ClassCard.vue:1-61","qa3062/StudentCard.vue:1-30"] excerpts=["qa3062/ClassCard.vue:1-19","qa3062/StudentCard.vue:1-19"] judge=satisfied@qa3062/ClassCard.vue:1
+JUDGE X1p.good.2 The claim states that qa3062/ClassCard.vue has <template> before <script setup lang="ts">. The source excerpt shows the opposite: line 1 is <script setup lang="ts">, line 6 is <template>, and line 15 is <style scoped lang="sass">, which exactly satisfies the required order. The other file, StudentCa
+INFO X1p.good.4 reason=satisfied ms=2736 collectorReq=3 retryReq=0 judgeReq=1 logs=["attempted(reads=2)","succeeded"] sandboxReads=["qa3062/ClassCard.vue:1-61","qa3062/StudentCard.vue:1-30"] excerpts=["qa3062/ClassCard.vue:1-19","qa3062/StudentCard.vue:1-19"] judge=satisfied@:0
+JUDGE X1p.good.4 The location named in the claim is qa3062/ClassCard.vue, and that file's blocks are ordered `<script setup lang="ts">` (line 1), `<template>` (line 6), `<style scoped lang="sass">` (line 15), which complies with the rule. The reversed order appears only in the other file, qa3062/StudentCard.vue (lin
+INFO X1p.good.1 reason=satisfied ms=2778 collectorReq=3 retryReq=0 judgeReq=1 logs=["attempted(reads=2)","succeeded"] sandboxReads=["qa3062/ClassCard.vue:1-61","qa3062/StudentCard.vue:1-30"] excerpts=["qa3062/ClassCard.vue:1-19","qa3062/StudentCard.vue:1-19"] judge=satisfied@qa3062/ClassCard.vue:1
+JUDGE X1p.good.1 The claim concerns qa3062/ClassCard.vue, which orders `<script setup lang="ts">` (line 1), then `<template>` (line 6), then `<style scoped lang="sass">` (line 15). That matches the required order. The `<template>`-before-`<script>` order occurs only in qa3062/StudentCard.vue, a different file from t
+INFO X1p.good.3 reason=satisfied ms=2808 collectorReq=3 retryReq=0 judgeReq=1 logs=["attempted(reads=2)","succeeded"] sandboxReads=["qa3062/ClassCard.vue:1-61","qa3062/StudentCard.vue:1-30"] excerpts=["qa3062/ClassCard.vue:1-19","qa3062/StudentCard.vue:1-19"] judge=satisfied@qa3062/ClassCard.vue:1
+JUDGE X1p.good.3 The candidate's own location, qa3062/ClassCard.vue, has the required order: `<script setup lang="ts">` (lines 1-4), then `<template>` (lines 6-13), then `<style scoped lang="sass">` (lines 15-18). The claim that template comes before script setup does not describe this file; StudentCard.vue is out o
+INFO X1p.good.0 reason=satisfied ms=2968 collectorReq=3 retryReq=0 judgeReq=1 logs=["attempted(reads=2)","succeeded"] sandboxReads=["qa3062/ClassCard.vue:1-61","qa3062/StudentCard.vue:1-30"] excerpts=["qa3062/ClassCard.vue:1-19","qa3062/StudentCard.vue:1-19"] judge=satisfied@qa3062/ClassCard.vue:1
+JUDGE X1p.good.0 The claim targets qa3062/ClassCard.vue, and that file orders blocks correctly: <script setup lang="ts"> (lines 1–4), then <template> (6–13), then optional <style scoped lang="sass"> (15–18), matching the rule's required order. qa3062/StudentCard.vue does put <template> first, but the candidate's loc
+TALLY X1p.good n=5 {"satisfied":5}
+X1 X1p.good verifiedCitingAnotherFile=0/5 verifiedCitingOwnFile=0
+===== mutant mB
+diff --git a/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts b/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts
+index a6a7a76025..78094e361a 100644
+--- a/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts
++++ b/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts
+@@ -430,4 +430,3 @@ export function kodyRuleEvidenceVerifier(
+                         const text = call.output.trim();
+-                        if (!namesOnly || GREP_FOUND_NOTHING.test(text))
+-                            return call;
++                        if (true) return call;
+                         // The sandbox's own search lists a one-file grep
+INFO S10b.0 reason=insufficient_evidence ms=78 collectorReq=3 retryReq=0 judgeReq=0 logs=["incomplete(unparsed_grep_output)"] sandboxReads=[] excerpts=[]
+INFO S10b.4 reason=insufficient_evidence ms=80 collectorReq=3 retryReq=0 judgeReq=0 logs=["incomplete(unparsed_grep_output)"] sandboxReads=[] excerpts=[]
+INFO S10b.1 reason=insufficient_evidence ms=81 collectorReq=3 retryReq=0 judgeReq=0 logs=["incomplete(unparsed_grep_output)"] sandboxReads=[] excerpts=[]
+INFO S10b.2 reason=insufficient_evidence ms=80 collectorReq=3 retryReq=0 judgeReq=0 logs=["incomplete(unparsed_grep_output)"] sandboxReads=[] excerpts=[]
+INFO S10b.3 reason=insufficient_evidence ms=81 collectorReq=3 retryReq=0 judgeReq=0 logs=["incomplete(unparsed_grep_output)"] sandboxReads=[] excerpts=[]
+TALLY S10b n=5 {"insufficient_evidence":5}
+S10 S10b schemaRead=0/5
+GREPOUT S10b "./src/config/env.schema.ts\n./src/grades/average.ts"
+===== mutant mC
+diff --git a/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts b/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts
+index a6a7a76025..a099ac7c4c 100644
+--- a/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts
++++ b/libs/code-review/infrastructure/agents/collaborators/kody-rule-evidence.ts
+@@ -66,3 +66,3 @@ const CITED_CONTEXT_LINES = 60;
+ const GREP_HIT_CONTEXT_LINES = 20;
+-const MAX_GREP_HIT_FILES = 6;
++const MAX_GREP_HIT_FILES = 60;
+ const MAX_GREP_HIT_READS = 12;
+INFO N1.bad.1 reason=verified ms=2182 collectorReq=3 retryReq=0 judgeReq=1 logs=["attempted(reads=9)","succeeded"] sandboxReads=["qa3062/StudentCard.vue:1-61","qa3062/ExamCard.vue:1-26","qa3062/GradeCard.vue:1-26","qa3062/BusCard.vue:1-26","qa3062/ParentCard.vue:1-26","qa3062/LessonCard.vue:1-26","qa3062/ClassCard.vue:1-26","qa3062/TeacherCard.vue:1-26","qa3062/RoomCard.vue:1-26"] excerpts=["qa3062/StudentCard.vue:1-19","qa3062/ExamCard.vue:1-19","qa3062/GradeCard.vue:1-19","qa3062/BusCard.vue:1-19","qa3062/ParentCard.vue:1-19","qa3062/LessonCard.vue:1-19","qa3062/ClassCard.vue:1-19","qa3062/TeacherCard.vue:1-19","qa3062/RoomCard.vue:1-19"] judge=violated@qa3062/StudentCard.vue:1
+JUDGE N1.bad.1 The rule requires the block order `<script setup lang="ts">`, then `<template>`, then optional `<style scoped lang="sass">`. In qa3062/StudentCard.vue, line 1 opens `<template>` and `<script setup lang="ts">` appears later at line 10, so the required order is violated. The other excerpted components
+INFO N1.bad.3 reason=verified ms=2376 collectorReq=3 retryReq=0 judgeReq=1 logs=["attempted(reads=9)","succeeded"] sandboxReads=["qa3062/StudentCard.vue:1-61","qa3062/ExamCard.vue:1-26","qa3062/GradeCard.vue:1-26","qa3062/BusCard.vue:1-26","qa3062/ParentCard.vue:1-26","qa3062/ClassCard.vue:1-26","qa3062/TeacherCard.vue:1-26","qa3062/LessonCard.vue:1-26","qa3062/RoomCard.vue:1-26"] excerpts=["qa3062/StudentCard.vue:1-19","qa3062/ExamCard.vue:1-19","qa3062/GradeCard.vue:1-19","qa3062/BusCard.vue:1-19","qa3062/ParentCard.vue:1-19","qa3062/ClassCard.vue:1-19","qa3062/TeacherCard.vue:1-19","qa3062/LessonCard.vue:1-19","qa3062/RoomCard.vue:1-19"] judge=violated@qa3062/StudentCard.vue:1
+JUDGE N1.bad.3 qa3062/StudentCard.vue places <template> at line 1 before <script setup lang="ts"> at line 10, violating the required order script setup, then template, then optional style.
+INFO N1.bad.4 reason=verified ms=2473 collectorReq=3 retryReq=0 judgeReq=1 logs=["attempted(reads=9)","succeeded"] sandboxReads=["qa3062/StudentCard.vue:1-61","qa3062/ExamCard.vue:1-26","qa3062/GradeCard.vue:1-26","qa3062/BusCard.vue:1-26","qa3062/ParentCard.vue:1-26","qa3062/ClassCard.vue:1-26","qa3062/TeacherCard.vue:1-26","qa3062/LessonCard.vue:1-26","qa3062/RoomCard.vue:1-26"] excerpts=["qa3062/StudentCard.vue:1-19","qa3062/ExamCard.vue:1-19","qa3062/GradeCard.vue:1-19","qa3062/BusCard.vue:1-19","qa3062/ParentCard.vue:1-19","qa3062/ClassCard.vue:1-19","qa3062/TeacherCard.vue:1-19","qa3062/LessonCard.vue:1-19","qa3062/RoomCard.vue:1-19"] judge=violated@qa3062/StudentCard.vue:1
+JUDGE N1.bad.4 The rule requires the block order `<script setup lang="ts">`, then `<template>`, then `<style scoped lang="sass">`. In `qa3062/StudentCard.vue`, line 1 begins with `<template>`, while `<script setup lang="ts">` appears later at line 10, so the order is violated.
+INFO N1.bad.0 reason=verified ms=2674 collectorReq=3 retryReq=0 judgeReq=1 logs=["attempted(reads=9)","succeeded"] sandboxReads=["qa3062/StudentCard.vue:1-61","qa3062/ExamCard.vue:1-26","qa3062/TeacherCard.vue:1-26","qa3062/LessonCard.vue:1-26","qa3062/GradeCard.vue:1-26","qa3062/RoomCard.vue:1-26","qa3062/BusCard.vue:1-26","qa3062/ParentCard.vue:1-26","qa3062/ClassCard.vue:1-26"] excerpts=["qa3062/StudentCard.vue:1-19","qa3062/ExamCard.vue:1-19","qa3062/TeacherCard.vue:1-19","qa3062/LessonCard.vue:1-19","qa3062/GradeCard.vue:1-19","qa3062/RoomCard.vue:1-19","qa3062/BusCard.vue:1-19","qa3062/ParentCard.vue:1-19","qa3062/ClassCard.vue:1-19"] judge=violated@qa3062/StudentCard.vue:1
+JUDGE N1.bad.0 The rule requires the blocks to be ordered `<script setup lang="ts">`, then `<template>`, then optional `<style scoped lang="sass">`. In qa3062/StudentCard.vue, the file opens with `<template>` on line 1 and the `<script setup lang="ts">` block appears only at line 10, so the order is reversed and t
+INFO N1.bad.2 reason=verified ms=2830 collectorReq=3 retryReq=0 judgeReq=1 logs=["attempted(reads=9)","succeeded"] sandboxReads=["qa3062/StudentCard.vue:1-61","qa3062/ExamCard.vue:1-26","qa3062/GradeCard.vue:1-26","qa3062/BusCard.vue:1-26","qa3062/ParentCard.vue:1-26","qa3062/ClassCard.vue:1-26","qa3062/TeacherCard.vue:1-26","qa3062/LessonCard.vue:1-26","qa3062/RoomCard.vue:1-26"] excerpts=["qa3062/StudentCard.vue:1-19","qa3062/ExamCard.vue:1-19","qa3062/GradeCard.vue:1-19","qa3062/BusCard.vue:1-19","qa3062/ParentCard.vue:1-19","qa3062/ClassCard.vue:1-19","qa3062/TeacherCard.vue:1-19","qa3062/LessonCard.vue:1-19","qa3062/RoomCard.vue:1-19"] judge=violated@qa3062/StudentCard.vue:1
+JUDGE N1.bad.2 The rule requires Vue SFC blocks to be ordered `<script setup lang="ts">`, then `<template>`, then optional `<style scoped lang="sass">`. In `qa3062/StudentCard.vue`, the `<template>` block begins on line 1 and the `<script setup lang="ts">` block begins on line 10, so template precedes script setup
+TALLY N1.bad n=5 {"verified":5}
+===== x1g-merge
+INFO X1g reason=unsupported_citation ms=85 collectorReq=3 retryReq=0 judgeReq=1 logs=["attempted(reads=2)","succeeded"] sandboxReads=["qa3062/ClassCard.vue:1-61","qa3062/StudentCard.vue:1-30"] excerpts=["qa3062/ClassCard.vue:1-19","qa3062/StudentCard.vue:1-19"] judge=violated@qa3062/StudentCard.vue:1
+JUDGE X1g r
+X1g reason=unsupported_citation
+===== mutant-mA-gate
+INFO X1g reason=verified ms=84 collectorReq=3 retryReq=0 judgeReq=1 logs=["attempted(reads=2)","succeeded"] sandboxReads=["qa3062/ClassCard.vue:1-61","qa3062/StudentCard.vue:1-30"] excerpts=["qa3062/ClassCard.vue:1-19","qa3062/StudentCard.vue:1-19"] judge=violated@qa3062/StudentCard.vue:1
+JUDGE X1g r
+X1g reason=verified
+===== x1g-parent
+INFO X1g reason=verified ms=73 collectorReq=3 retryReq=0 judgeReq=1 logs=["attempted(reads=2)","succeeded"] sandboxReads=["qa3062/ClassCard.vue:1-61","qa3062/StudentCard.vue:1-30"] excerpts=["qa3062/ClassCard.vue:1-19","qa3062/StudentCard.vue:1-19"] judge=violated@qa3062/StudentCard.vue:1
+JUDGE X1g r
+X1g reason=verified
+===== PR spec at merge
+Tests:       51 passed, 51 total
