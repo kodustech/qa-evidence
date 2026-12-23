@@ -1,0 +1,86 @@
+FAIL libs/common/utils/patch.spec.ts
+  ● patch utils (mutation-killing) › handlePatchDeletions › keeps a hunk that contains only deletions (#3176)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "@@ -1,3 +1,2 @@
+     context
+    -removed line"
+    Received: ""
+
+      40 |                 '\n',
+      41 |             );
+    > 42 |             expect(handlePatchDeletions(patch, 'file.ts', 'modified')).toBe(
+         |                                                                        ^
+      43 |                 patch,
+      44 |             );
+      45 |         });
+
+      at Object.toBe (libs/common/utils/patch.spec.ts:42:72)
+
+  ● patch utils (mutation-killing) › handlePatchDeletions › the issue #3176 patch: +import os, then -raise › keeps both hunks in source order when the addition comes first
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "-        raise"
+    Received string:    "## file: 'pay.py'
+    @@ -1,3 +1,4 @@
+         1  import logging
+         2 +import os
+         3  logger = logging.getLogger(__name__)
+         4  "
+
+      86 |             it('keeps both hunks in source order when the addition comes first', () => {
+      87 |                 const out = numbered([...addHunk, ...delHunk].join('\n'));
+    > 88 |                 expect(out).toContain('-        raise');
+         |                             ^
+      89 |                 expect(out.indexOf('+import os')).toBeLessThan(
+      90 |                     out.indexOf('-        raise'),
+      91 |                 );
+
+      at Object.toContain (libs/common/utils/patch.spec.ts:88:29)
+
+  ● patch utils (mutation-killing) › handlePatchDeletions › the issue #3176 patch: +import os, then -raise › numbers a file whose only change is the removal, with no added line
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "-        raise"
+    Received string:    ""
+
+      105 |             it('numbers a file whose only change is the removal, with no added line', () => {
+      106 |                 const out = numbered(delHunkFirst.join('\n'));
+    > 107 |                 expect(out).toContain('-        raise');
+          |                             ^
+      108 |                 expect(extractLinesFromUnifiedDiff(out)).toEqual([]);
+      109 |             });
+      110 |         });
+
+      at Object.toContain (libs/common/utils/patch.spec.ts:107:29)
+
+(node:33) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL libs/code-review/pipeline/stages/fetch-changed-files.stage.spec.ts
+  ● FetchChangedFilesStage › trailing deletion hunks reach the prompt (#3176) › puts the added line and the removed line of each file in the user prompt, in source order
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 101
+    Received:   -1
+
+      537 |             const addFirst = section('add_then_del.py', 'del_then_add.py');
+      538 |             expect(addFirst.indexOf('+import os')).toBeGreaterThan(-1);
+    > 539 |             expect(addFirst.indexOf('-        raise')).toBeGreaterThan(
+          |                                                        ^
+      540 |                 addFirst.indexOf('+import os'),
+      541 |             );
+      542 |             const delFirst = section('del_then_add.py', 'del_only.py');
+
+      at Object.toBeGreaterThan (libs/code-review/pipeline/stages/fetch-changed-files.stage.spec.ts:539:56)
+
+Test Suites: 2 failed, 2 total
+Tests:       4 failed, 55 passed, 59 total
+Snapshots:   0 total
+Time:        2.787 s
+Ran all test suites matching libs/common/utils/patch.spec.ts|libs/code-review/pipeline/stages/fetch-changed-files.stage.spec.ts.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+exit=1
