@@ -1,0 +1,72 @@
+######## head
+=== payments/charge.py: numbered diff; removed raise present: true
+## file: 'payments/charge.py'
+@@ -1,4 +1,5 @@
+     1  import logging
+     2 +import os
+     3  from dataclasses import dataclass
+     4  from decimal import Decimal
+     5  
+@@ -41,5 +42,4 @@ def charge(order: Order, gateway: Gateway) -> Receipt:
+    42          transaction_id = gateway.capture(order.customer_id, order.amount, order.currency)
+    43      except PaymentFailed:
+    44          logger.exception("Payment failed")
+       -        raise
+    45      return Receipt(order_id=order.id, transaction_id=transaction_id, amount=order.amount)
+=== payments/payout.py: numbered diff; removed raise present: true
+## file: 'payments/payout.py'
+@@ -15,5 +15,4 @@ def payout(merchant_id: str, amount: Decimal, gateway: Gateway) -> str:
+    15          payout_id = gateway.payout(merchant_id, amount)
+    16      except PayoutFailed:
+    17          logger.exception("Payout failed")
+       -        raise
+    18      return payout_id
+=== payments/refund.py: numbered diff; removed raise present: true
+## file: 'payments/refund.py'
+@@ -12,7 +12,6 @@ def refund(transaction_id: str, amount: Decimal, gateway: Gateway) -> str:
+    12          refund_id = gateway.refund(transaction_id, amount)
+    13      except RefundFailed:
+    14          logger.exception("Refund failed")
+       -        raise
+    15      return refund_id
+    16  
+    17  
+@@ -26,4 +25,5 @@ def refund_many(transactions: list[tuple[str, Decimal]], gateway: Gateway) -> li
+    25  def summarize(refund_ids: list[str]) -> str:
+    26      if not refund_ids:
+    27          return "no refunds"
+    28 +    logger.info("Summarizing %d refunds", len(refund_ids))
+    29      return ", ".join(refund_ids)
+######## main
+=== payments/charge.py: numbered diff; removed raise present: false
+## file: 'payments/charge.py'
+@@ -1,4 +1,5 @@
+     1  import logging
+     2 +import os
+     3  from dataclasses import dataclass
+     4  from decimal import Decimal
+     5  
+=== payments/payout.py: raw patch fallback; removed raise present: true
+(raw patch, unnumbered)
+@@ -15,5 +15,4 @@ def payout(merchant_id: str, amount: Decimal, gateway: Gateway) -> str:
+         payout_id = gateway.payout(merchant_id, amount)
+     except PayoutFailed:
+         logger.exception("Payout failed")
+-        raise
+     return payout_id
+=== payments/refund.py: numbered diff; removed raise present: true
+## file: 'payments/refund.py'
+@@ -12,7 +12,6 @@ def refund(transaction_id: str, amount: Decimal, gateway: Gateway) -> str:
+    12          refund_id = gateway.refund(transaction_id, amount)
+    13      except RefundFailed:
+    14          logger.exception("Refund failed")
+       -        raise
+    15      return refund_id
+    16  
+    17  
+@@ -26,4 +25,5 @@ def refund_many(transactions: list[tuple[str, Decimal]], gateway: Gateway) -> li
+    25  def summarize(refund_ids: list[str]) -> str:
+    26      if not refund_ids:
+    27          return "no refunds"
+    28 +    logger.info("Summarizing %d refunds", len(refund_ids))
+    29      return ", ".join(refund_ids)
