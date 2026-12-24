@@ -1,0 +1,37 @@
+Reviews: RUNNING, DEGRADED
+! 1   ? 1   i 10   ✔ 21   (Kodus local)
+
+! 8 of 10 reviews ran Heavy mode with some specialist lenses failing. [qa-2364-runo-github-OWHDZRZRmGP8ozSm/qa-2364-runo-github - team]
+    Impact: The findings of the failed lenses are missing from those reviews.
+    Fix: Check the BYOK provider's rate limit and concurrency (user menu > BYOK); the review timeline names the failed lenses.
+? Could not tell which Kodus version this is (local).
+    Fix: Compare RELEASE_VERSION with https://github.com/kodustech/kodus-ai/releases.
+i The web app is not running in self-hosted mode.
+    Impact: Settings pages behave as in Kodus Cloud: some self-hosted options are hidden and the update banner is off. Reviews are not affected.
+    Fix: Set WEB_NODE_ENV=self-hosted (now "development") and restart the web service.
+i Duplicate suggestions are compared by the review model, not by embeddings.
+    Impact: Each likely duplicate costs one extra call to the review model.
+    Fix: Optional: set API_OPEN_AI_API_KEY (used for embeddings).
+i Running the Community Edition (no license key).
+    Impact: Only the first 10 Kody Rules are applied during reviews, custom agents do not run, and analytics, SSO and seat management are off.
+    Fix: Optional: set KODUS_LICENSE_KEY.
+i 2 of 10 reviews left tests, docs and styles out to fit the pull request. [qa-2364-runo-github-OWHDZRZRmGP8ozSm/qa-2364-runo-github - team]
+    Impact: Findings in those files were not looked for.
+    Fix: Expected on very large pull requests: split them, or use a model with a larger context window.
+i 1 of 10 reviews dropped findings that named a file outside the pull request. [qa-2364-runo-github-OWHDZRZRmGP8ozSm/qa-2364-runo-github - team]
+    Impact: Those findings never reached the pull request.
+    Fix: Not a setting: report it to Kodus with the pull request numbers.
+i 1 of 10 reviews finished with issues: a step around the review failed. [qa-2364-runo-github-OWHDZRZRmGP8ozSm/qa-2364-runo-github - team]
+    Impact: Part of those reviews may be missing, for example the summary or the pull-request-level comments.
+    Fix: Open the review timeline of those pull requests in the dashboard to see which step failed.
+i 1 of 10 reviews had an agent stop before it finished (time or step limit, or an error). [qa-2364-runo-github-OWHDZRZRmGP8ozSm/qa-2364-runo-github - team]
+    Impact: Part of those pull requests was not reviewed.
+    Fix: Check the review timeline of those pull requests in the dashboard; a slow model or a very large pull request causes it.
+i 4 of 10 reviews posted a finding without its code fix, because the fix was unusable. [qa-2364-runo-github-OWHDZRZRmGP8ozSm/qa-2364-runo-github - team]
+    Impact: Those findings came as plain comments.
+    Fix: Nothing to configure; a stronger review model produces fewer of them.
+i Last 7 days: 45 finding(s) posted, 128 held back by design (severity filter, verification, outside the diff, limit per pull request), 0 implemented. [qa-2364-runo-github-OWHDZRZRmGP8ozSm]
+i Kody's comments whose reactions were synced in the last 7 days have 0 👍 and 0 👎 in total. [qa-2364-runo-github-OWHDZRZRmGP8ozSm]
+✔ 21 check(s) passed (--verbose to list them).
+
+✘ reviews do not run   ! reviews run degraded   ? could not verify   i optional feature off   - skipped by your settings
